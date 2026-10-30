@@ -1,0 +1,137 @@
+-- The categories of the default F4 menu.
+
+-- Please read this page for more information:
+-- https://darkrp.miraheze.org/wiki/DarkRP:Categories
+
+-- In case that page can't be reached, here's an example with explanation:
+
+-- DarkRP.createCategory{
+--     name = "Citizens", -- The name of the category.
+--     categorises = "jobs", -- What it categorises. MUST be one of "jobs", "entities", "shipments", "weapons", "vehicles", "ammo".
+--     startExpanded = true, -- Whether the category is expanded when you open the F4 menu.
+--     color = Color(0, 107, 0, 255), -- The color of the category header.
+--     canSee = function(ply) return true end, -- OPTIONAL: whether the player can see this category AND EVERYTHING IN IT.
+--     sortOrder = 100, -- OPTIONAL: With this you can decide where your category is. Low numbers to put it on top, high numbers to put it on the bottom. It's 100 by default.
+-- }
+
+DarkRP.createCategory
+  name: "Union Without Borders"
+  categorises: "jobs"
+  startExpanded: true
+  color: Color(200, 200, 0)
+  canSee: (ply) -> true
+  sortOrder: 100
+  
+DarkRP.createCategory
+  name: "Indebted Inmates"
+  categorises: "jobs"
+  startExpanded: true
+  color: Color(128, 64, 0)
+  canSee: (ply) -> true
+  sortOrder: 100
+
+DarkRP.createCategory
+  name: "Kommission"
+  categorises: "jobs"
+  startExpanded: true
+  color: Color(0, 200, 0)
+  canSee: (ply) -> true
+  sortOrder: 100
+
+DarkRP.createCategory
+  name: "Bureaukracy"
+  categorises: "jobs"
+  startExpanded: true
+  color: Color(200, 0, 0)
+  canSee: (ply) -> true
+  sortOrder: 100
+
+DarkRP.createCategory{
+  name: "Other",
+  categorises: "entities",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 255,
+}
+
+DarkRP.createCategory{
+  name: "Other",
+  categorises: "shipments",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 255,
+}
+
+DarkRP.createCategory{
+  name: "Rifles",
+  categorises: "shipments",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 100,
+}
+
+DarkRP.createCategory{
+  name: "Shotguns",
+  categorises: "shipments",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 101,
+}
+
+DarkRP.createCategory{
+  name: "Snipers",
+  categorises: "shipments",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 102,
+}
+
+DarkRP.createCategory{
+  name: "Tools",
+  categorises: "shipments",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 100,
+}
+  
+DarkRP.createCategory{
+  name: "Pistols",
+  categorises: "shipments",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 100,
+}
+
+DarkRP.createCategory{
+  name: "Submachine Guns",
+  categorises: "shipments",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 100,
+}
+  
+DarkRP.createCategory{
+  name: "Other",
+  categorises: "weapons",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 255,
+}
+
+DarkRP.createCategory{
+  name: "Other",
+  categorises: "vehicles",
+  startExpanded: true,
+  color: Color(0, 107, 0, 255),
+  canSee: fp{fn.Id, true},
+  sortOrder: 255,
+}

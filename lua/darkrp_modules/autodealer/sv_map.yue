@@ -1,0 +1,26 @@
+create_autodealers = ->
+  EVIL_AUTODEALER_POSITIONS = {
+    ["rp_liverfailure_kidneydagger"]:
+      * pos: Vector(1492, 500, 138)
+        ang: Angle(0, -90, 0)
+      * pos: Vector(3819, 1701, 126)
+        ang: Angle(0, 90, 0)
+      * pos: Vector(6622, 1878, 105)
+        ang: Angle(0, 90, 0)
+      * pos: Vector(1139, 2115, 105)
+        ang: Angle(0, 90, 0)
+  }
+  map = game.GetMap!
+  if EVIL_AUTODEALER_POSITIONS[map]
+    for v in *EVIL_AUTODEALER_POSITIONS[map]
+      sp = ents.Create"autodealer"
+      with sp
+        \SetPos v.pos
+        \SetAngles v.ang
+        \Spawn!
+        \Activate!
+        \GetPhysicsObject!\EnableMotion false
+  return
+
+hook.Add "InitPostEntity", "evilrp_create_autodealers", create_autodealers
+  

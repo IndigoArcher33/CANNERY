@@ -1,0 +1,105 @@
+PERSONA.index = 0
+PERSONA.list = {}
+
+class Mentat extends Persona
+  name: "Mentat"
+  desc: "A human computer with a plan for everything."
+global PERSONA_MENTAT = Mentat.index
+
+class Logikant extends Persona
+  name: "Logikant"
+  desc: "A tactician with a heroic past."
+global PERSONA_LOGIKANT = Logikant.index
+
+class Kommander extends Persona
+  name: "Kommander"
+  desc: "A leader with a bloody past."
+global PERSONA_KOMMANDER = Kommander.index
+
+class Debatant extends Persona
+  name: "Debatant"
+  desc: "A quick-witted public speaker."
+global PERSONA_DEBATANT = Debatant.index
+
+class Idealist extends Persona
+  name: "Idealist"
+  desc: "A dreamer with a goal."
+global PERSONA_IDEALIST = IDEALIST.index
+
+class Delusionist extends Persona
+  name: "Delusionist"
+  desc: "An expert at shattering dreams."
+global PERSONA_DELUSIONIST = Delusionist.index
+
+class Narcissist extends Persona
+  name: "Narcissist"
+  desc: "A god, a golden god."
+global PERSONA_NARCISSIST = Narcissist.index
+
+class Politician extends Persona
+  name: "Politician"
+  desc: "A political figure with no power."
+global PERSONA_POLITICIAN = Politician.index
+
+class Poindexter extends Persona
+  name: "Poindexter"
+  desc: "A shifty drifter with street smarts."
+global PERSONA_POINDEXTER = Poindexter.index
+
+class Altruist extends Persona
+  name: "Altruist"
+  desc: "A humanitarian willing to go do anything."
+global PERSONA_ALTRUIST = Altruist.index
+
+class Grinder extends Persona
+  name: "Grinder"
+  desc: "A hard worker built for duty."
+global PERSONA_GRINDER = Grinder.index
+
+class FamilyMan extends Persona
+  name: "Family Man"
+  desc: "A family man, a swingin' man."
+global PERSONA_FAMILYMAN = Familyman.index
+
+class Tinkerer extends Persona
+  name: "Tinkerer"
+  desc: "An engineer focused on innovation."
+global PERSONA_TINKERER = Tinkerer.index
+
+class Prospect extends Persona
+  name: "Prospect"
+  desc: "A blank canvas."
+global PERSONA_PROSPECT = Prospect.index
+
+class CEO extends Persona
+  name: "CEO"
+  desc: "An executive who rules with money."
+global PERSONA_CEO = CEO.index
+
+class Jester extends Persona
+  name: "Jester"
+  desc: "An entertainer who lives by Jester Law."
+global PERSONA_JESTER = Jester.index
+
+meta = FindMetaTable"Player"
+meta[k] = v for k, v in pairs{
+  Personas: => @GetNWInt("evilrp_personas", 0)
+  PersonaList: =>
+    returns = {}
+    for k, v in pairs(PERSONAS)
+      returns[] = v if @HasPersona k
+    return returns
+  HasPersona: (persona) => bit.Check(@Personas!, persona)
+  ClearPersonas: => @SetNWInt("evilrp_personas", 0)
+  AddPersona: (persona) =>
+    return if @HasPersona(persona)
+    odds = bit.Set(@Personas!, persona)
+    @SetNWInt("evilrp_personas", odds)
+    timer.Simple( 1, -> PERSONAS[persona]\Inform @ )
+    return odds
+  RemovePersona: (persona) =>
+    return unless @HasPersona(persona)
+    odds = bit.Unset(@Personas!, persona)
+    @SetNWInt("evilrp_personas", odds)
+    return odds
+}

@@ -1,0 +1,102 @@
+create_computers = ->
+  EVIL_COMPUTER_POSITIONS = {
+    ["rp_liverfailure_kidneydagger"]:
+      * pos: Vector( 5571, 1166, 278 )
+        ang: Angle( 0, 180, 0 )
+        cls: "terminal/xombokom"
+      * pos: Vector( 1100, -109, 132 )
+        ang: Angle( 0, 180, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 1145, -111, 132 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 154, -133, 135 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( -826, 40, 135 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 1006, 1666, 135 )
+        ang: Angle( 0, 90, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 4734, 1737, 136 )
+        ang: Angle( 0, -90, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 1947, 351, 140 )
+        ang: Angle( 0, -90, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 1395, 951, 140 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 1359, 1910, 140 )
+        ang: Angle( 0, 180, 0 )
+        cls: "terminal/public"
+      * pos: Vector( -774, 1972, 138 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 500, 918, 140 )
+        ang: Angle( 0, -90, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 1063, 1568, 140 )
+        ang: Angle( 0, 180, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 2634, 1987, 196 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 1300, -443, 140 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( -393, 576, 140 )
+        ang: Angle( 0, 180, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 1800, 503, 140 )
+        ang: Angle( 0, 90, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 5762, 1789, 136 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 3058, 1149, 240 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 5104, 2383, 140 )
+        ang: Angle( 0, -90, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 3211, -140, 108 )
+        ang: Angle( -45, -90, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 1954, -538, 137 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 2359, -275, 137 )
+        ang: Angle( 0, -180, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 3211, -80, 108 )
+        ang: Angle( -45, 90, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 4719, 1164, 182 )
+        ang: Angle( 0, 180, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 4570, 1164, 182 )
+        ang: Angle( 0, 0, 0 )
+        cls: "terminal/public"
+      * pos: Vector( 5999, 1161, 162 )
+        ang: Angle( 0, 180, 0 )
+        cls: "terminal/public"
+  }
+  map = game.GetMap!
+  for computer in *ents.FindByClass"terminal*"
+    computer\Remove!
+  if EVIL_COMPUTER_POSITIONS[map]
+    for v in *EVIL_COMPUTER_POSITIONS[map]
+      sp = ents.Create v.cls
+      with sp
+        \SetPos v.pos
+        \SetAngles v.ang
+        \Spawn!
+        \Activate!
+        \GetPhysicsObject!\EnableMotion false
+      MsgC Color(0, 200, 200),
+        "#{sp} created.\n"
+  return
+
+hook.Add "InitPostEntity", "evilrp_create_computers", create_computers

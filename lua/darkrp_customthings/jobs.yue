@@ -1,0 +1,513 @@
+-- For examples and explanation please visit this wiki page:
+-- https://darkrp.miraheze.org/wiki/DarkRP:CustomJobFields
+
+import Config from GAMEMODE
+
+-- `global ^' makes all variable defs that begin with uppercase
+-- characters globals by default.
+global ^
+
+set_bodygroup = (ply, slot, val) ->
+  if type(val) == "table"
+    -- it *should* be a sequential table
+    val = val[math.random(1, #val)]
+  ply\SetBodygroup slot, val
+
+open_player_menu = (ply) ->
+  return unless CLIENT
+  if lp\Alive!
+    GAMEMODE\CreatePlayerMenu!
+  else
+    GAMEMODE\Frighten!
+
+open_action_menu = (ply) ->
+  return unless CLIENT
+  tr = GAMEMODE\GetHandTrace(ply, 80)
+  GAMEMODE\OpenActionMenu(tr.HitPos, tr.Entity)
+
+TEAM_GHOST = DarkRP.createJob "Ghost",
+  color: Color(150, 150, 150)
+  model: "models/player/skeleton.mdl"
+  description: "A lost soul."
+  instant_respawn: true
+  weapons: {}
+  command: "ghost"
+  salary: 1
+  max: 0
+  speech_sounds: {"ambient/voices/squeal1.wav"}
+  crosstext: (ply) ->
+    -- presumably, these only apply to cotards
+    text = "OH SOTLA,\nTHE HORROR."
+    switch lp\Team!
+      when TEAM_SURGEON
+        text = "Evil spirits wander!\n<wiggle>Not on my shift."
+      when TEAM_GHOST
+        text = "We're the same,\nyou and I."
+    return { :text, font: "Spleen_Label_Small" }
+  first_names: {"Suffering", "Fear", "Agony", "Malice", "Hatred", "Grief", "Pain", "Despair", "Rage" }
+  -- special_name: "gost"
+  -- special_name_chance: 10000
+  ShowSpare1: (ply) ->
+    if CLIENT
+      GAMEMODE\Frighten!
+  ShowSpare2: (ply) ->
+    nearby = ents.FindInSphere(ply\GetPos!, 16)
+    local found
+    for ent in *nearby
+      if ent\GetClass!\find"portal/spawn"
+        found = ent
+        break
+    unless found and IsValid(found)
+      if CLIENT
+        GAMEMODE\Frighten!
+      else
+        ply\Notify"<c=200,0,0>There is no purpose in life near me."
+    elseif SERVER
+      found\Use(ply)
+  PlayerLoadout: (ply) ->
+    -- We don't want ghosts to get default weapons.
+    ply\ClearOddities!
+    ply\SetNWInt "evilrp_gasmask", 0
+    return true
+  ColorMod: (ply) ->
+    import abs, cos, sin from math
+    ct = CurTime!
+    tab =
+        ["$pp_colour_addr"]: 0
+        ["$pp_colour_addg"]: 0
+        ["$pp_colour_addb"]: 0
+        ["$pp_colour_brightness"]: 0 + (-0.01 * cos(ct))
+        ["$pp_colour_contrast"]: 0.6 + (abs(sin(ct * 0.166)) * 0.5)
+        ["$pp_colour_colour"]: 0
+        ["$pp_colour_mulr"]: 0 + abs(sin(ct * 0.789))
+        ["$pp_colour_mulg"]: 0
+        ["$pp_colour_mulb"]: 0
+    return tab
+
+class SpeechBonehead extends SOUND
+  sound: "placenta/bonehead_aggrod4.wav"
+  pitch: {200, 250}
+
+TEAM_BONEHEAD = DarkRP.createJob "Bonehead",
+  color: Color(150, 150, 150)
+  model: "models/splinks/thug2/skaters/phil.mdl"
+  description: "my big dirty azz."
+  instant_respawn: true
+  command: "bonehead"
+  salary: 1
+  max: 0
+  speech_sounds: "SpeechBonehead"
+  hurt_sounds: ["placenta/bonehead_slice#{i}.wav" for i=1,2]
+  become_sounds: ["placenta/bonehead_aggrod#{i}.wav" for i=1,4]
+  crosstext: (ply) ->
+    text = "Don't panic."
+    switch lp\Team!
+      when TEAM_KONVICT
+        text = "Oh no! He's real!"
+      when TEAM_SOCIOSEC
+        text = "Oh boy."
+      when TEAM_SURGEON
+        text = "Oh no! It happened again!"
+      when TEAM_WARDEN
+        text = "Ha. It happened again."
+      when TEAM_GHOST
+        text = "Lookin' good."
+      when TEAM_BONEHEAD
+        text = "THERE'S ANOTHER ONE."
+    return { :text, font: "Spleen_Label_Small" }, false
+  first_names: { "Phil" }
+  last_names: { "Margera"}
+  no_needs: true
+  hint: "You are a truly pissed off skeleton. Go get 'em!"
+  bar_names:
+    health: "MARGERA POWER"
+  bar_colors:
+    health: Color(200,0,0)
+  RenderScreenspaceEffects: (ply) ->
+    ct = CurTime!
+    DrawMotionBlur 0.25, 0.2, 0.3
+    DrawSharpen 1 * math.sin(ct), 2 * math.random(0.8, 1.2)
+  ColorMod: (ply) ->
+    import abs, cos, sin from math
+    ct = CurTime!
+    tab =
+      ["$pp_colour_addr"]: 0.1
+      ["$pp_colour_addg"]: 0
+      ["$pp_colour_addb"]: 0
+      ["$pp_colour_brightness"]: 0 + (-0.01 * cos(ct))
+      ["$pp_colour_contrast"]: 1.6 + (abs(sin(ct * 0.166)) * 0.5)
+      ["$pp_colour_colour"]: 0
+      ["$pp_colour_mulr"]: 0 + abs(sin(ct * 0.789))
+      ["$pp_colour_mulg"]: 0
+      ["$pp_colour_mulb"]: 0
+    return tab
+  ShowSpare1: ->
+    if CLIENT
+      GAMEMODE\Frighten!
+  ShowSpare2: ->
+    if CLIENT
+      GAMEMODE\Frighten!
+  PlayerLoadout: (ply) ->
+    ply\SetNWInt "evilrp_gasmask", 0
+    ply\Give("evilrp_melee/hands/boneclaws")
+    return true
+  HandleRagdoll: (rag, ply) ->
+    rag\SetNWInt("decomp_stage", DSTAGE_BONES)
+    
+TEAM_KONVICT = DarkRP.createJob "Konvict",
+  color: Color(20, 150, 20)
+  model: {"models/skum/player/scurvy.mdl",
+    "models/skum/player/dementia.mdl"
+    "models/skum/player/leprosy.mdl"
+    "models/skum/player/cirrhosis.mdl"}
+  description: "Common inmate.\nThe citizens of the station."
+  weapons: {}
+  command: "konvict"
+  salary: 1
+  max: 0
+  hasLicense: false
+  candemote: false
+  category: "Indebted Inmates"
+  speech_sounds: (ply) ->
+    sounds = switch ply\GetModel!
+      when "models/skum/player/scurvy.mdl"
+        ["placenta/speech/prole#{i}.wav" for i=1,3]
+      when "models/skum/player/dementia.mdl"
+        ["placenta/speech/sentinel#{i}.wav" for i=1,4]
+      when "models/skum/player/leprosy.mdl"
+        ["placenta/speech/dealer#{i}.wav" for i=1,3]
+      when "models/skum/player/cirrhosis.mdl"
+        ["placenta/speech/prisoner#{i}.wav" for i=1,4]
+      else
+        ["npc/stalker/stalker_pain#{i}.wav" for i=1,3]
+        
+    return sounds[math.random(1,#sounds)]
+  hurt_sounds: ["placenta/pain/prole#{i}.wav" for i=1,5]
+  become_sounds: ["npc/zombie/zombie_alert#{i}.wav" for i=1,3]
+  death_sounds: ["placenta/death/prole#{i}.wav" for i=1,3]
+  crosstext: (ply) ->
+    text = "Don't panic."
+    switch lp\Team!
+      when TEAM_KONVICT
+        text = "United in labor?"
+      when TEAM_SOCIOSEC
+        text = "Keep the fear\nin their hearts."
+      when TEAM_SURGEON
+        text = "United in konviction?"
+      when TEAM_WARDEN
+        text = "Is he working hard enough?"
+      when TEAM_GHOST
+        text = "Sad, but funny."
+      when TEAM_BONEHEAD
+        text = "SKIN...!"
+    return { :text, font: "Spleen_Label_Small" }, false
+  first_names: { "Bender", "Daimler", "Hammer", "Clay", "Coker", "Cutter", "Scrapper", "Glover", "Butcher", "Brick", "Mortar", "Slab", "Rebar", "Rotor", "Morphine", "Orphan", "Retch", "Prybar", "Heckler", "Meter", "Driver", "Strabag", "Crusher", "Rolf", "Dozer", "Ratchet", "Plier", "Loader", "Miller", "Welder", "Striker", "Grinder", "Crash", "Squibs", "Butch", "Guy", "Kyler", "Clark", "Eisen", "Elsen", "Stoker", "Twakky", "Chip", "Rick", "Klack", "Axel", "Greasy", "Sin", "Korb" }
+  last_names: { "Dynamite", "Sledge", "Stamp", "Morgue", "Graves", "Drone", "Drill", "Chain", "Forge", "Benzo", "Oxide", "Memantine", "Dextrom", "Datura", "Beatnik", "Dasa", "Dragline", "Jack", "Pan", "Pumice", "Groovelock", "Mallet", "Wright", "Timbrend", "Peat", "Typhus", "Mumps", "Diligent", "Hexogen", "Semtex", "Pentolite", "Torpex", "Guncotton", "Serf", "Pilot", "Hackbone", "Hacksalt", "Hackstone", "Lunchman", "Toolman", "Pitman", "Steele", "Swanton", "Deathtrap", "Failure", "Mud", "Sludge", "Grease", "Moonshine", "Viscera", "Leech", "Torson", "Gruesome", "Corpsington", "Cadaverelli" }
+  special_name: "Meatwad"
+  special_name_chance: 1000
+  ShowSpare1: open_player_menu
+  ShowSpare2: open_action_menu
+  PlayerLoadout: (ply) ->
+    ply\ClearOddities!
+    ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
+    if ply\HasOddity(ODDITY_SKUMBORN)
+     ply\SetModel "models/skum/player/sepsis.mdl"
+    ply\ClearPersonas!
+    ply\AddPersona PERSONA.list[math.random(#PERSONA.list)]
+    set_bodygroup(ply, slot, val) for slot, val in pairs {
+      -- head
+      [0]: 0
+      -- legs
+      [1]: 0
+      -- torso
+      [2]: 0
+      -- headgear
+      [3]: {0, 2, 6, 9}
+      -- bandana
+      [4]: 0
+      -- mask
+      [5]: 0
+      -- hat mask
+      [6]: 0
+      -- fullmask
+      [7]: 0
+      -- glasses
+      [8]: {0, 1, 2, 3, 4, 5}
+      -- hands
+      [9]: 0
+    }
+    skins = {1, 2, 3, 5, 6, 7, 8, 9, 10}
+    ply\SetSkin skins[math.random(1, #skins)]
+    return false
+
+TEAM_SOCIOSEC = DarkRP.createJob "SocioSec",
+  color: Color(25, 170, 0)
+  model: "models/liver_failure/liverish/liverish.mdl"
+  description: "The Kommission's security.\nPrevents social disorder,\ncompany property is above life."
+  weapons: {"evilrp_weapon/pacifier", "simple_hl2_stunstick", "door_ram"}
+  command: "ss"
+  salary: 1
+  max: 6
+  hasLicense: true
+  ammo:
+    pistol: 60
+  category: "Kommission"
+  speech_sounds: ["placenta/speech/chatter#{i}.ogg" for i=1,15]
+  hurt_sounds: ["placenta/pain/sanitar#{i}.wav" for i=1,4]
+  become_sounds: ["ambient/levels/prison/radio_random#{i}.wav" for i=1, 15]
+  crosstext: (ply) ->
+    text = "Don't panic."
+    switch lp\Team!
+      when TEAM_KONVICT
+        text = "The Cell is here."
+      when TEAM_SOCIOSEC
+        text = "One of my only\n friends here."
+      when TEAM_SURGEON
+        text = "Beware of the PIGS."
+      when TEAM_WARDEN
+        text = "A tentacle of mine."
+      when TEAM_GHOST
+        text = "Evil, stupid,\n maybe both."
+      when TEAM_BONEHEAD
+        text = "DANGER."
+    return { :text, font: "Spleen_Label_Small" }, true
+  first_names: {"Cleaner", "Janitor", "Officer", "Sanitator", "Purifier", "Filter", "Operator", "Enforcer", "Disinfectant", "Antiseptic", "Cleanser", "Sentry", "Scrub" }
+  arms_model: "models/weapons/c_arms_refugee.mdl"
+  GenerateName: (ply) =>
+    unit_id = math.random 1, 999
+    if unit_id < 10
+      unit_id = "00#{unit_id}"
+    elseif unit_id < 100
+      unit_id = "0#{unit_id}"
+    else
+      unit_id = tostring unit_id
+    return @first_names[math.random(1,#@first_names)] .. " #" .. unit_id
+  ShowSpare1: open_player_menu
+  ShowSpare2: open_action_menu
+  bar_names:
+    health: "resolve"
+  PlayerLoadout: (ply) ->
+    ply\ClearOddities!
+    ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
+    if ply\HasOddity(ODDITY_SKUMBORN)
+      ply\SetModel "models/skum/player/sepsis.mdl"
+    set_bodygroup(ply, slot, val) for slot, val in pairs {
+      -- head
+      [0]: 0
+      -- legs
+      [1]: 2
+      -- torso
+      [2]: 11
+      -- headgear
+      [3]: 1
+      -- bandana
+      [4]: 0
+      -- mask
+      [5]: 0
+      -- hat mask
+      [6]: 1
+      -- fullmask
+      [7]: 0
+      -- glasses
+      [8]: {7, 8}
+      -- hands
+      [9]: {1, 2}
+    }
+    ply\SetSkin 4
+    ply\SetNWInt("evilrp_gasmask", 1)
+    return false
+
+TEAM_DEALER = DarkRP.createJob "Urchin",
+  color: Color(255, 140, 0)
+  model: {"models/liver_failure/liverish/liverish.mdl",
+    "models/liver_failure/kidneystani/kidneystani.mdl"
+    "models/liver_failure/arrythmian/arrythmian.mdl"}
+  description: "A Kommission-sponsored merchant.\nControl them through their money."
+  weapons: {}
+  command: "urchin"
+  salary: 1
+  max: 2
+  hasLicense: false
+  category: "Indebted Inmates"
+  speech_sounds: ["placenta/speech/dealer#{i}.wav" for i=1,3]
+  first_names: { "Kanan", "Merce", "Ameel", "Otis", "Cedric", "Edwin", "Floy", "Benjamin", "Fortune", "William", "Thomas", "Dean", "Aurum", "Klep" }
+  last_names: { "Chapman", "Merchant", "Cash", "Keeper", "Bones", "Ryker", "Plutarch", "Nasir", "Greenback", "Grocer", "Flanders", "Hooper", "Watto", "Loman", "Stehlen", "Reichmann", "Kaufmann" } 
+  special_name: "Unfortunate Shopkeep"
+  special_name_chance: 1000
+  ShowSpare1: open_player_menu
+  ShowSpare2: open_action_menu
+  bar_names:
+    health: "insurance"
+  PlayerLoadout: (ply) ->
+    ply\ClearOddities!
+    ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
+    if ply\HasOddity(ODDITY_SKUMBORN)
+     ply\SetModel "models/skum/player/sepsis.mdl"
+    set_bodygroup(ply, slot, val) for slot, val in pairs {
+      -- head
+      [0]: 0
+      -- legs
+      [1]: 0
+      -- torso
+      [2]: {3, 5, 16}
+      -- headgear
+      [3]: 22
+      -- bandana
+      [4]: 0
+      -- mask
+      [5]: 0
+      -- hat mask
+      [6]: 1
+      -- fullmask
+      [7]: 0
+      -- glasses
+      [8]: {0, 1, 2, 3, 4, 5}
+      -- hands
+      [9]: 0
+    }
+    skins = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
+    ply\SetSkin skins[math.random(1, #skins)]
+    return false
+
+TEAM_SURGEON = DarkRP.createJob "Surgeon",
+  color: Color(79, 150, 150)
+  model: {"models/liver_failure/liverish/liverish.mdl",
+    "models/liver_failure/kidneystani/kidneystani.mdl"
+    "models/liver_failure/arrythmian/arrythmian.mdl"}
+  description: "You keep people alive in this prison.\nYou're still an inmate, self-preservation above all."
+  weapons: {"evilrp/medkit"}
+  command: "medic"
+  salary: 1
+  max: 3
+  hasLicense: false
+  medic: true
+  category: "Indebted Inmates"
+  speech_sounds: ["placenta/speech/korps#{i}.wav" for i=1,4]
+  hurt_sounds: ["placenta/pain/sanitar#{i}.wav" for i=1,4]
+  become_sounds: {"items/suitchargeok1.wav"}
+  crosstext: (ply) ->
+    text = "Don't panic."
+    switch lp\Team!
+      when TEAM_KONVICT
+        text = "Why are you even here?"
+      when TEAM_SOCIOSEC
+        text = "Better remember\nwho lets them live."
+      when TEAM_SURGEON
+        text = "Something to\nbe happy about."
+      when TEAM_WARDEN
+        text = "What a strange,\nselfless thing."
+      when TEAM_GHOST
+        text = "A respectable mortal."
+      when TEAM_BONEHEAD
+        text = "CONFUSING."
+    return { :text, font: "Spleen_Label_Small" }, true
+  first_names: {"Dissector", "Retractor", "Suture", "Femur", "Cystic", "Rasp", "Ferrum", "Fascia", "Marrow", "Lienis", "Aorta", "Tunica", "Maxilla", "Sacrum", "Leach" }
+  last_names: { "Forceps", "Scalpel", "Curette", "Rongeur", "Trocar", "Babcock", "Duval", "Hemostat", "Ossis", "Caro", "Cadaver", "Sanguis", "Bilis", "Viscera", "Jugular", "Clavius" }
+  special_name: "Corpseman"
+  special_name_chance: 1000
+  ShowSpare1: open_player_menu
+  ShowSpare2: open_action_menu
+  bar_names:
+    health: "Bio-reserves"  
+  PlayerLoadout: (ply) ->
+    ply\ClearOddities!
+    ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
+    if ply\HasOddity(ODDITY_SKUMBORN)
+     ply\SetModel "models/skum/player/sepsis.mdl"
+    ply\SetSkin 4
+    set_bodygroup(ply, slot, val) for slot, val in pairs {
+      -- head
+      [0]: 0
+      -- legs
+      [1]: 0
+      -- torso
+      [2]: {0, 0, 5, 0}
+      -- headgear
+      [3]: 0
+      -- bandana
+      [4]: 0
+      -- mask
+      [5]: 0
+      -- hat mask
+      [6]: 0
+      -- fullmask
+      [7]: 2
+      -- glasses
+      [8]: 0
+      -- hands
+      [9]: 2
+    }
+    return false
+
+TEAM_WARDEN = DarkRP.createJob "Warden",
+  color: Color(150, 20, 20)
+  model: "models/liver_failure/liverish/liverish.mdl"
+  description: "Rule with an iron fist."
+  command: "Warden"
+  salary: 1
+  weapons: {"evilrp_weapon/novoluger"}
+  max: 1
+  weapons: {}
+  hasLicense: true
+  mayor: true
+  category: "Bureaukracy"
+  speech_sounds: ["placenta/speech/chatter#{i}.ogg" for i=1,15]
+  become_sounds: {"kidneydagger/broadcast1.wav"}
+  crosstext: (ply) ->
+    text = "Don't panic."
+    switch lp\Team!
+      when TEAM_KONVICT
+        text = "Listen carefully."
+      when TEAM_SOCIOSEC
+        text = "Hail, hail!"
+      when TEAM_SURGEON
+        text = "Is he feeling okay?"
+      when TEAM_WARDEN
+        text = "Our strength\nshall prevail."
+      when TEAM_GHOST
+        text = "So full of lies."
+      when TEAM_BONEHEAD
+        text = "THERE HE IS!!"
+    return { :text, font: "Spleen_Label_Small" }, true
+  first_names: ("Kommandant")
+  special_name: "Kamdonot"
+  special_name_chance: 1000
+  ShowSpare1: open_player_menu
+  ShowSpare2: open_action_menu
+  bar_names:
+    health: "PRIDE"
+  PlayerLoadout: (ply) ->
+    ply\ClearOddities!
+    oddities = [v for k, v in pairs(ODDITY.list) when v ~= ODDITY_ILLITERACY]
+    ply\AddOddity oddities[math.random(#oddities)]
+    set_bodygroup(ply, slot, val) for slot, val in pairs {
+      -- head
+      [0]: 0
+      -- legs
+      [1]: 3
+      -- torso
+      [2]: 21
+      -- headgear
+      [3]: 16
+      -- bandana
+      [4]: 0
+      -- mask
+      [5]: 0
+      -- hat mask
+      [6]: 8
+      -- fullmask
+      [7]: 0
+      -- glasses
+      [8]: 0
+      -- hands
+      [9]: 2
+    }
+    ply\SetNWInt("evilrp_gasmask", 4)
+    ply\Give"evilrp_weapon/novoluger"
+    return false
+
+GAMEMODE.CivilProtection =
+  [TEAM_SOCIOSEC]: true
+  [TEAM_WARDEN]: true
+
+GAMEMODE.DefaultTeam = TEAM_GHOST

@@ -1,0 +1,19 @@
+global PERSONAS = {}
+global class PERSONA
+  @__inherited: (child) =>
+    @index += 1
+    PERSONAS[2^@index] = child
+    child.index = 2^@index
+    @list[] = child.index
+
+  @index: 0
+  @list: {}
+
+  name: ""
+  desc: "Your shining personality."
+
+  GetDesc: (ply) => @desc
+
+  Inform: (ply) =>
+    ply\Notify"<c=128,128,128>\"#{@GetDesc ply}\""
+        

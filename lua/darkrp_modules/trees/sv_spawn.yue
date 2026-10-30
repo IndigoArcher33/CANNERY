@@ -1,0 +1,33 @@
+global EVIL_NEXT_TREE = 0
+EVIL_TREE_DELAY = 15
+EVIL_TREE_MAX = 5
+global EVIL_TREES = {}
+EVIL_TREE_POSITIONS = {
+  ["rp_liverfailure_kidneydagger"]: {
+    Vector(2549, -349, 72)
+    Vector(2600, -119, 72)
+    Vector(1528, 1183, -143)
+    Vector(2768, 2075, -143)
+    Vector(2090, 2067, -143)
+    Vector(1540, 776, -143)
+    Vector(255, 3507, 49)
+    Vector(95, 3403, 49)
+    Vector(3, 3538, 49)
+    Vector(-154, 3459, 49)
+  }
+}
+
+hook.Add "Think", "evilrp_tree_spawner", ->
+  if CurTime! >= EVIL_NEXT_TREE
+    EVIL_NEXT_TREE = CurTime! + EVIL_TREE_DELAY + math.random(EVIL_TREE_DELAY)
+    trees = ents.FindByClass"tree"
+    if #trees < EVIL_TREE_MAX
+      positions = EVIL_TREE_POSITIONS[game.GetMap!]
+      pos = positions[math.random(#positions)]
+      tree = ents.Create"tree"
+      with tree
+        \SetPos pos
+        \Spawn!
+        \Activate!      
+        \GetPhysicsObject!\EnableMotion false
+  return
