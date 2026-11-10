@@ -55,18 +55,10 @@ function surface.PrecacheArc(cx,cy,radius,thickness,startang,endang,roughness)
       })
    end	
    
-   -- Triangulize the points.
-   for tri=1,#inner*2 do -- twice as many triangles as there are degrees.
-      local p1,p2,p3
-      p1 = outer[math.floor(tri/2)+1]
-      p3 = inner[math.floor((tri+1)/2)+1]
-      if tri%2 == 0 then --if the number is even use outer.
-	 p2 = outer[math.floor((tri+1)/2)]
-      else
-	 p2 = inner[math.floor((tri+1)/2)]
-      end
-      
-      table.insert(triarc, {p1,p2,p3})
+   -- script was 
+   for i=1,#inner-1 do
+      table.insert(triarc, {outer[i], inner[i], inner[i+1]})
+      table.insert(triarc, {outer[i+1], outer[i], inner[i+1]})
    end
    
    -- Return a table of triangles to draw.
