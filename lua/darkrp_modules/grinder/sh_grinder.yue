@@ -1,7 +1,7 @@
 noise = Material"models/props_lab/eyescanner_disp"
 screen = Material"glass/glasswindow017a"
 
-class Refinery extends ENTITY
+class Grinder extends ENTITY
   Base: "base_anim"
   Type: "anim"
   PrintName: "Grinder"

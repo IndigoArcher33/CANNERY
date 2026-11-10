@@ -9,11 +9,12 @@ is_door = function(ent) -- 5
 		return true -- 8
 	else -- 10
 		return false -- 10
-	end -- 6
+	end -- 10
 end -- 5
 local sin, abs = math.sin, math.abs -- 12
 local portal -- 14
-local next_portal_check = CurTime() -- 15
+local next_portal_check -- 15
+next_portal_check = CurTime() -- 15
 local draw_cross_texts -- 17
 draw_cross_texts = function() -- 17
 	local ply = LocalPlayer() -- 18
@@ -34,7 +35,7 @@ draw_cross_texts = function() -- 17
 					found = ent -- 32
 					break -- 33
 				end -- 31
-			end -- 30
+			end -- 33
 			if found and IsValid(found) then -- 34
 				portal = found -- 35
 			else -- 37
@@ -90,7 +91,7 @@ draw_cross_texts = function() -- 17
 				txt_obj:Draw(x, y, cross_text_alpha, TEXT_ALIGN_CENTER) -- 81
 				y = y + (txt_h * cross_prog) -- 83
 			end -- 60
-		end -- 58
+		end -- 83
 	elseif cross_text_alpha < 0.1 then -- 84
 		cross_prog = 0 -- 86
 	end -- 52

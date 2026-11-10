@@ -4,17 +4,17 @@ do -- 1
 	local _class_0 -- 1
 	local _parent_0 = MUTATOR -- 1
 	local _base_0 = { -- 1
-		name = "Chromophobia", -- 2
-		description = "Everyone is colorblind today." -- 3
+		name = "Chromophobia", -- 3
+		description = "Everyone is colorblind today." -- 1
 	} -- 1
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 1
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 3
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 1
 			_base_0[_key_0] = _val_0 -- 1
 		end -- 1
-	end -- 1
+	end -- 3
 	if _base_0.__index == nil then -- 1
 		_base_0.__index = _base_0 -- 1
-	end -- 1
+	end -- 3
 	setmetatable(_base_0, _parent_0.__base) -- 1
 	_class_0 = setmetatable({ -- 1
 		__init = function(self, ...) -- 1
@@ -46,24 +46,24 @@ do -- 1
 		_parent_0.__inherited(_parent_0, _class_0) -- 1
 	end -- 1
 	Chromophobia = _class_0 -- 1
-end -- 1
+end -- 3
 MUTATOR_CHROMOPHOBIA = Chromophobia.index -- 4
 local EerieSilence -- 6
 do -- 6
 	local _class_0 -- 6
 	local _parent_0 = MUTATOR -- 6
 	local _base_0 = { -- 6
-		name = "Eerie Silence", -- 7
-		description = "Something's not there that should be...?" -- 8
+		name = "Eerie Silence", -- 8
+		description = "Something's not there that should be...?" -- 6
 	} -- 6
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 6
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 8
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 6
 			_base_0[_key_0] = _val_0 -- 6
 		end -- 6
-	end -- 6
+	end -- 8
 	if _base_0.__index == nil then -- 6
 		_base_0.__index = _base_0 -- 6
-	end -- 6
+	end -- 8
 	setmetatable(_base_0, _parent_0.__base) -- 6
 	_class_0 = setmetatable({ -- 6
 		__init = function(self, ...) -- 6
@@ -95,5 +95,5 @@ do -- 6
 		_parent_0.__inherited(_parent_0, _class_0) -- 6
 	end -- 6
 	EerieSilence = _class_0 -- 6
-end -- 6
+end -- 8
 MUTATOR_EERIESILENCE = EerieSilence.index -- 9

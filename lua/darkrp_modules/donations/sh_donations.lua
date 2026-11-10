@@ -18,8 +18,10 @@ meta.AddDonation = function(self, donation, dont_save) -- 9
 		return -- 10
 	end -- 10
 	if not table.HasValue(self.donations, donation) then -- 11
-		local _obj_0 = self.donations -- 11
-		_obj_0[#_obj_0 + 1] = donation -- 11
+		do -- 11
+			local _obj_0 = self.donations -- 11
+			_obj_0[#_obj_0 + 1] = donation -- 11
+		end -- 11
 	end -- 11
 	if not dont_save then -- 12
 		return self:SaveDonations() -- 12
@@ -50,7 +52,7 @@ if SERVER then -- 21
 				local d = _list_0[_index_0] -- 28
 				i = i + 1 -- 29
 				ply:SendChat("GENERIC", "<f=Spleen_Chat_Small>* <rgb=" .. tostring(i * 5) .. ",1,30>" .. tostring(d)) -- 30
-			end -- 28
+			end -- 30
 		end -- 23
 		if ply:IsAdmin() then -- 31
 			return ply:SendChat("GENERIC", "<f=Spleen_Chat_Small>(As an 'administrator', you have every donation reward by default.)") -- 32
@@ -117,10 +119,10 @@ rainbow_knighthood_think = function() -- 44
 				ply:SetWeaponColor(Vector(r, g, b)) -- 77
 			end -- 73
 			_continue_0 = true -- 47
-		until true -- 47
-		if not _continue_0 then -- 47
-			break -- 47
-		end -- 47
-	end -- 46
+		until true -- 77
+		if not _continue_0 then -- 77
+			break -- 77
+		end -- 77
+	end -- 77
 end -- 44
 return hook.Add("Think", "evilrp_rainbow_donation", rainbow_knighthood_think) -- 78

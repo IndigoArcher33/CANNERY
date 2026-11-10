@@ -51,7 +51,7 @@ draw_ammo = function() -- 1
 			for i = 1, n do -- 58
 				height = i == n and partial and 6 or 12 -- 59
 				draw.RoundedBox(0, barx, bary + (i - 1) * bargap, 8, height, ammoColor) -- 60
-			end -- 58
+			end -- 61
 		end -- 11
 	end -- 10
 end -- 1

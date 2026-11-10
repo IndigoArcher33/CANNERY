@@ -1,0 +1,117 @@
+noise = Material"models/props_lab/eyescanner_disp"
+screen = Material"glass/glasswindow017a"
+
+class Bbarrel extends ENTITY
+  Base: "base_anim"
+  Type: "anim"
+  PrintName: "Booze Barrel"
+  Interesting: true
+  Category: "EvilRP: Booze"
+  Spawnable: true
+  AdminSpawnable: true
+
+  Pocketable: false
+
+  SetupDataTables: =>
+    @NetworkVar "String", "Producing"
+    @NetworkVar "Int", "ProductionStart"
+    @NetworkVar "Int", "ProductionEnd"
+    @NetworkVar "Int", "SoundLoop"
+    @NetworkVar "Int", "Hunger"
+    @NetworkVar "Int", "Precursor#{name}"
+    @NetworkVar "Entity", "Worker"
+    
+    
+
+  Initialize: =>
+    return if CLIENT
+    @SetUseType SIMPLE_USE
+    @SetModel"models/props_c17/oildrum001.mdl"
+    @PhysicsInit SOLID_VPHYSICS
+    @PhysWake!
+    @SetHunger 0
+
+  Think: =>
+    return if CLIENT
+    pend = @GetProductionEnd!
+    ct = CurTime!
+    hunger = @GetHunger!
+    if pend > 0 and ct >= pend
+      prod = scripted_ents.Get(@GetProducing!).Brewing
+      @SetHunger math.min(0, hunger + (prod.hunger or prod.time)) -- a negative number reduces the hunger, and positive adds hunger just a note for myself later
+      @SetHunger math.min(100, hunger + (prod.hunger or prod.time))
+      @EmitSound"buttons/lever6.wav"
+      @StopLoopingSound @GetSoundLoop!
+      worker = @GetWorker!
+      if worker and IsValid worker
+        start = @GetPos!
+        endpos = start + (@GetUp! * 128) + (@GetForward! * 24)
+        tr = util.TraceLine{
+          :start
+          :endpos
+          filter: @
+          mask: MASK_NPCWORLDSTATIC
+        }
+        if @GetHunger! < 0 
+         ply = worker
+         ply\TakeDamage math.random(6,12)
+         ply\Notify"<c=250,0,0>The YEAST spores you inhaled attack your insides.."
+         net.Start"evilrp_jumpscare"
+         net.Send ply
+         prod.result = nil
+         @SetWorker nil
+         @SetHunger(0)
+        if prod.result 
+         sp = ents.Create prod.result
+         with sp
+           \SetPos tr.HitPos - (@GetUp! * 86) - (@GetForward! * 38) - (@GetRight! * 8)
+           \Spawn!
+           \Activate!
+        @SetWorker nil
+      @SetProducing""
+      @SetProductionStart 0
+      @SetProductionEnd 0
+    -- implement heat increasing and lowering here
+
+  Touch: (what) =>
+    if SERVER
+      return if @GetProductionEnd! > 0
+      return unless what.Brewing
+      prod = what.Brewing
+      submitter = what\GetNWEntity("evilrp_submitter")
+      return unless submitter and IsValid(submitter)
+      return if what.Processed
+      what.Processed = true
+      what\Submitted! if what.Submitted
+      what\EmitSound what.SubmitSound if what.SubmitSound
+      @SetProducing what\GetClass!
+      ct = CurTime!
+      @SetProductionStart ct
+      wait = prod.time * (3 - (@GetHunger! / 100))
+      @SetProductionEnd ct + wait
+      @SetWorker submitter
+      @EmitSound"npc/antlion_guard/antlion_guard_shellcrack1.wav"
+      @SetSoundLoop @StartLoopingSound"ambient/weather/water_run1.wav"
+      ed = EffectData!
+      with ed
+        \SetStart @GetPos!
+        \SetOrigin @GetPos!
+        \SetScale 2
+      util.Effect "StunstickImpact", ed, true, rue
+      what\Remove!
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    ct[] = {
+      text: "A barrel infected with some sentient yeast, you definitely inhaled their spores.\n they'll make booze for you, if you provide them with some tasty sugar."
+      font: "Spleen_Label_Small"
+    }
+    hunger = @GetHunger!
+    ct[] = {
+      text: "our stomach is #{hunger}% filled."
+      font: "Spleen_Label_Small"
+    }
+    return ct
+
+  

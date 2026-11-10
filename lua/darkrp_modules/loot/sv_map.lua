@@ -52,7 +52,7 @@ create_loot = function() -- 31
 		if not lootable.leave_alone then -- 34
 			lootable:Remove() -- 34
 		end -- 34
-	end -- 33
+	end -- 34
 	if EVIL_LOOT_POSITIONS[map] then -- 35
 		local _list_1 = EVIL_LOOT_POSITIONS[map] -- 36
 		for _index_0 = 1, #_list_1 do -- 36
@@ -63,7 +63,7 @@ create_loot = function() -- 31
 			sp:Spawn() -- 41
 			sp:Activate() -- 42
 			sp:GetPhysicsObject():EnableMotion(false) -- 43
-		end -- 36
+		end -- 43
 	end -- 35
 	if EVIL_LOOT_REPLACEMENTS[map] then -- 44
 		local _list_1 = ents.FindByClass("prop_dynamic") -- 45
@@ -80,7 +80,7 @@ create_loot = function() -- 31
 				sp:GetPhysicsObject():EnableMotion(false) -- 55
 				sp.leave_alone = true -- 56
 			end -- 47
-		end -- 45
+		end -- 56
 	end -- 44
 	return -- 57
 end -- 31

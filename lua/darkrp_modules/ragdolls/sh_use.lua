@@ -12,16 +12,16 @@ do -- 1
 				_len_0 = _len_0 + 1 -- 2
 			end -- 2
 			return _accum_0 -- 2
-		end)() -- 2
+		end)() -- 1
 	} -- 1
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 1
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 2
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 1
 			_base_0[_key_0] = _val_0 -- 1
 		end -- 1
-	end -- 1
+	end -- 2
 	if _base_0.__index == nil then -- 1
 		_base_0.__index = _base_0 -- 1
-	end -- 1
+	end -- 2
 	setmetatable(_base_0, _parent_0.__base) -- 1
 	_class_0 = setmetatable({ -- 1
 		__init = function(self, ...) -- 1
@@ -53,7 +53,7 @@ do -- 1
 		_parent_0.__inherited(_parent_0, _class_0) -- 1
 	end -- 1
 	Cannibalism = _class_0 -- 1
-end -- 1
+end -- 2
 local gibs = { -- 4
 	"models/gibs/humans/mgib_01.mdl", -- 4
 	"models/gibs/humans/mgib_02.mdl", -- 5
@@ -74,7 +74,7 @@ create_gibs = function(pos) -- 12
 		gib:SetMoveType(MOVETYPE_VPHYSICS) -- 20
 		gib:Spawn() -- 21
 		SafeRemoveEntityDelayed(gib, math.random(5, 10)) -- 22
-	end -- 14
+	end -- 22
 	local ed = EffectData() -- 23
 	ed:SetOrigin(pos) -- 25
 	ed:SetScale(0.4) -- 26
@@ -171,7 +171,7 @@ cannibalism = function(ply, key) -- 42
 		dmg:SetInflictor(rag) -- 86
 		dmg:SetDamage(10 + math.random(5, 15)) -- 87
 		return ply:TakeDamageInfo(dmg) -- 88
-	end -- 71
+	end -- 89
 end -- 42
 hook.Add("KeyPress", "evilrp_cannibalism", cannibalism) -- 90
 local Necromance -- 92
@@ -187,16 +187,16 @@ do -- 92
 				_len_0 = _len_0 + 1 -- 93
 			end -- 93
 			return _accum_0 -- 93
-		end)() -- 93
+		end)() -- 92
 	} -- 92
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 92
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 93
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 92
 			_base_0[_key_0] = _val_0 -- 92
 		end -- 92
-	end -- 92
+	end -- 93
 	if _base_0.__index == nil then -- 92
 		_base_0.__index = _base_0 -- 92
-	end -- 92
+	end -- 93
 	setmetatable(_base_0, _parent_0.__base) -- 92
 	_class_0 = setmetatable({ -- 92
 		__init = function(self, ...) -- 92
@@ -228,7 +228,7 @@ do -- 92
 		_parent_0.__inherited(_parent_0, _class_0) -- 92
 	end -- 92
 	Necromance = _class_0 -- 92
-end -- 92
+end -- 93
 local necrophilia -- 95
 necrophilia = function(ply, key) -- 95
 	if not (key == IN_USE) then -- 96
@@ -327,10 +327,10 @@ necrophilia = function(ply, key) -- 95
 			p:SendChat("GENERIC", "<c=200,0,0>" .. tostring(text)) -- 153
 			p:AddDespair(desp) -- 154
 			_continue_0 = true -- 147
-		until true -- 147
-		if not _continue_0 then -- 147
-			break -- 147
-		end -- 147
-	end -- 146
+		until true -- 154
+		if not _continue_0 then -- 154
+			break -- 154
+		end -- 154
+	end -- 154
 end -- 95
 return hook.Add("KeyPress", "evilrp_necrophilia", necrophilia) -- 156

@@ -23,16 +23,16 @@ do -- 10
 			"physics/cardboard/cardboard_box_break1.wav", -- 18
 			"physics/cardboard/cardboard_box_break2.wav", -- 19
 			"physics/cardboard/cardboard_box_break3.wav" -- 20
-		} -- 11
+		} -- 10
 	} -- 10
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 10
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 21
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 10
 			_base_0[_key_0] = _val_0 -- 10
 		end -- 10
-	end -- 10
+	end -- 21
 	if _base_0.__index == nil then -- 10
 		_base_0.__index = _base_0 -- 10
-	end -- 10
+	end -- 21
 	setmetatable(_base_0, _parent_0.__base) -- 10
 	_class_0 = setmetatable({ -- 10
 		__init = function(self, ...) -- 10
@@ -64,17 +64,17 @@ do -- 10
 		_parent_0.__inherited(_parent_0, _class_0) -- 10
 	end -- 10
 	LootSound = _class_0 -- 10
-end -- 10
+end -- 21
 local Lootable -- 23
 do -- 23
 	local _class_0 -- 23
 	local _parent_0 = ENTITY_LONGUSE -- 23
 	local _base_0 = { -- 23
-		PrintName = "Lootable", -- 26
-		Spawnable = true, -- 28
-		AdminSpawnable = true, -- 29
-		Interesting = true, -- 31
-		Category = "EvilRP: Lootables", -- 33
+		PrintName = "Lootable", -- 28
+		Spawnable = true, -- 29
+		AdminSpawnable = true, -- 31
+		Interesting = true, -- 33
+		Category = "EvilRP: Lootables", -- 35
 		UseText = { -- 36
 			"goes dumpster diving.", -- 36
 			"scrapes the trash.", -- 37
@@ -85,20 +85,20 @@ do -- 23
 			"hunts for treasure.", -- 42
 			"makes a mess.", -- 43
 			"sticks both hands in the junk." -- 44
-		}, -- 35
+		}, -- 46
 		LootTable = { -- 47
 			"item/food/slopskull", -- 47
 			"item/food/ribbone", -- 48
 			"item/food/paper" -- 49
-		}, -- 46
-		LootMax = 8, -- 51
-		AccumulateInterval = 60, -- 53
-		TimeToUse = 5, -- 55
+		}, -- 51
+		LootMax = 8, -- 53
+		AccumulateInterval = 60, -- 55
+		TimeToUse = 5, -- 57
 		SetupDataTables = function(self) -- 57
 			_class_0.__parent.__base.SetupDataTables(self) -- 58
 			self:NetworkVar("Int", "Remaining") -- 59
 			return self:NetworkVar("String", "LootName") -- 60
-		end, -- 57
+		end, -- 62
 		Initialize = function(self) -- 62
 			if CLIENT then -- 63
 				return -- 63
@@ -111,7 +111,7 @@ do -- 23
 				phys:Wake() -- 68
 			end -- 68
 			return self:SetRemaining(self.LootMax) -- 69
-		end, -- 62
+		end, -- 71
 		LootMessages = { -- 72
 			success = { -- 73
 				"I found something.", -- 73
@@ -151,7 +151,7 @@ do -- 23
 				"I have better things to do.", -- 104
 				"I'm dealing with enough as it is." -- 105
 			} -- 101
-		}, -- 71
+		}, -- 107
 		OnUseStart = function(self, ply) -- 107
 			local desp = ply:GetDespair() -- 108
 			if desp > 80 then -- 109
@@ -161,7 +161,7 @@ do -- 23
 				net.Send(ply) -- 113
 				return false -- 114
 			end -- 109
-		end, -- 107
+		end, -- 116
 		AttemptLoot = function(self, ply) -- 116
 			if not SERVER then -- 117
 				return -- 117
@@ -202,7 +202,7 @@ do -- 23
 				self:SetUser(NULL) -- 147
 				self:SetEndTime(0) -- 148
 				self.PartialUse = 0 -- 149
-			end -- 124
+			end -- 149
 			ply:PlaySignal(ACT_GMOD_GESTURE_RANGE_FRENZY, true) -- 150
 			self:EmitSound("LootSound") -- 151
 			ply:Notify(tostring(tags) .. "<c=" .. tostring(col) .. ">" .. tostring(msgs[math.random(#msgs)])) -- 152
@@ -212,7 +212,7 @@ do -- 23
 				self:SetEndTime(0) -- 156
 				self.PartialUse = 0 -- 157
 			end -- 153
-		end, -- 116
+		end, -- 159
 		Loot = function(self, ply) -- 159
 			if not SERVER then -- 160
 				return -- 160
@@ -229,7 +229,7 @@ do -- 23
 			loot:Activate() -- 171
 			DarkRP.placeEntity(loot, tr, ply) -- 172
 			return self:SetRemaining(self:GetRemaining() - 1) -- 173
-		end, -- 159
+		end, -- 175
 		PartialUses = { -- 176
 			{ -- 176
 				prog = 20, -- 176
@@ -261,7 +261,7 @@ do -- 23
 					return self:AttemptLoot(ply) -- 185
 				end -- 185
 			} -- 184
-		}, -- 175
+		}, -- 187
 		Think = function(self) -- 187
 			_class_0.__parent.__base.Think(self) -- 188
 			local ct = CurTime() -- 189
@@ -273,10 +273,10 @@ do -- 23
 					return self:SetRemaining(remaining + 1) -- 194
 				end -- 194
 			end -- 191
-		end, -- 187
+		end, -- 196
 		Draw = function(self) -- 196
 			return self:DrawModel() -- 196
-		end, -- 196
+		end, -- 198
 		HUDRender = function(self) -- 198
 			local ct = { } -- 199
 			ct[#ct + 1] = self.PrintName -- 200
@@ -292,24 +292,24 @@ do -- 23
 				} -- 204
 			end -- 201
 			return ct -- 205
-		end, -- 198
+		end, -- 207
 		Interactions = { -- 208
 			{ -- 208
 				desc = "Huh?", -- 208
 				func = (function() -- 208
-					return lp:SendChat("GENERIC", "This is a source of mysterious, replenishing treasure.\n<f=Spleen_Chat_Small>Hold the USE key to search for goodies.\nIt might hurt your hand, though.") -- 208
+					return lp:SendChat("GENERIC", "This is a source of mysterious, replenishing treasure.\n<f=Spleen_Chat_Small>Hold the USE key to search for goodies.\nIt might hurt your hand, though.") -- 210
 				end) -- 208
 			} -- 208
-		} -- 207
+		} -- 23
 	} -- 23
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 23
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 210
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 23
 			_base_0[_key_0] = _val_0 -- 23
 		end -- 23
-	end -- 23
+	end -- 210
 	if _base_0.__index == nil then -- 23
 		_base_0.__index = _base_0 -- 23
-	end -- 23
+	end -- 210
 	setmetatable(_base_0, _parent_0.__base) -- 23
 	_class_0 = setmetatable({ -- 23
 		__init = function(self, ...) -- 23
@@ -343,15 +343,15 @@ do -- 23
 		_parent_0.__inherited(_parent_0, _class_0) -- 23
 	end -- 23
 	Lootable = _class_0 -- 23
-end -- 23
+end -- 210
 local Dumpster -- 212
 do -- 212
 	local _class_0 -- 212
 	local _parent_0 = Lootable -- 212
 	local _base_0 = { -- 212
-		PrintName = "Dumpster", -- 213
-		Description = "It's metal, it's green, and it reeks.", -- 215
-		Model = "models/props_junk/TrashDumpster01a.mdl", -- 217
+		PrintName = "Dumpster", -- 215
+		Description = "It's metal, it's green, and it reeks.", -- 217
+		Model = "models/props_junk/TrashDumpster01a.mdl", -- 219
 		LootTable = { -- 220
 			"item/food/slopskull", -- 220
 			"item/food/slopskull", -- 221
@@ -398,16 +398,16 @@ do -- 212
 			"trash/inhaler", -- 262
 			"trash/inhaler", -- 263
 			"trash/inhaler" -- 264
-		} -- 219
+		} -- 212
 	} -- 212
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 212
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 264
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 212
 			_base_0[_key_0] = _val_0 -- 212
 		end -- 212
-	end -- 212
+	end -- 264
 	if _base_0.__index == nil then -- 212
 		_base_0.__index = _base_0 -- 212
-	end -- 212
+	end -- 264
 	setmetatable(_base_0, _parent_0.__base) -- 212
 	_class_0 = setmetatable({ -- 212
 		__init = function(self, ...) -- 212
@@ -439,99 +439,101 @@ do -- 212
 		_parent_0.__inherited(_parent_0, _class_0) -- 212
 	end -- 212
 	Dumpster = _class_0 -- 212
-end -- 212
+end -- 264
 local Nest -- 266
-local _class_0 -- 266
-local _parent_0 = Lootable -- 266
-local _base_0 = { -- 266
-	PrintName = "Bug Nest", -- 267
-	Description = "A reliable source of protein, just don't get bit.", -- 269
-	Model = "models/props_junk/TrashDumpster01a.mdl", -- 271
-	LootTable = { -- 274
-		"item/food/slopskull", -- 274
-		"item/food/slopskull", -- 275
-		"item/food/slopskull", -- 276
-		"item/food/slopskull", -- 277
-		"item/food/slopskull", -- 278
-		"item/food/slopskull", -- 279
-		"item/food/ribbone", -- 280
-		"item/food/ribbone", -- 281
-		"item/food/ribbone", -- 282
-		"item/food/ribbone", -- 283
-		"item/food/paper", -- 284
-		"item/food/paper", -- 285
-		"item/food/paper", -- 286
-		"item/food/paper", -- 287
-		"item/food/boot", -- 288
-		"item/food/boot", -- 289
-		"item/food/boot", -- 290
-		"item/food/boot", -- 291
-		"item/food/abortion", -- 292
-		"item/food/abortion", -- 293
-		"item/food/abortion", -- 294
-		"item/food/abortion", -- 295
-		"item/food/abortion", -- 296
-		"item/food/drink/fearbeer", -- 297
-		"item/food/drink/smearbeer", -- 298
-		"trash/bottle", -- 299
-		"trash/bottle", -- 300
-		"trash/bottle", -- 301
-		"trash/bottle/fearbeer", -- 302
-		"trash/bottle/fearbeer", -- 303
-		"trash/bottle/fearbeer", -- 304
-		"trash/bottle/fearbeer", -- 305
-		"trash/plastic/shake", -- 306
-		"trash/plastic/shake", -- 307
-		"trash/plastic/shake", -- 308
-		"trash/plastic/shake", -- 309
-		"trash/plastic/pills", -- 310
-		"trash/plastic/pills", -- 311
-		"trash/plastic/pills", -- 312
-		"trash/plastic/bleach", -- 313
-		"trash/plastic/bleach", -- 314
-		"trash/plastic/bleach", -- 315
-		"trash/inhaler", -- 316
-		"trash/inhaler", -- 317
-		"trash/inhaler" -- 318
-	} -- 273
-} -- 266
-for _key_0, _val_0 in pairs(_parent_0.__base) do -- 266
-	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 266
-		_base_0[_key_0] = _val_0 -- 266
-	end -- 266
-end -- 266
-if _base_0.__index == nil then -- 266
-	_base_0.__index = _base_0 -- 266
-end -- 266
-setmetatable(_base_0, _parent_0.__base) -- 266
-_class_0 = setmetatable({ -- 266
-	__init = function(self, ...) -- 266
-		return _class_0.__parent.__init(self, ...) -- 266
-	end, -- 266
-	__base = _base_0, -- 266
-	__name = "Nest", -- 266
-	__parent = _parent_0 -- 266
-}, { -- 266
-	__index = function(cls, name) -- 266
-		local val = rawget(_base_0, name) -- 266
-		if val == nil then -- 266
-			local parent = rawget(cls, "__parent") -- 266
-			if parent then -- 266
-				return parent[name] -- 266
-			end -- 266
-		else -- 266
-			return val -- 266
+do -- 266
+	local _class_0 -- 266
+	local _parent_0 = Lootable -- 266
+	local _base_0 = { -- 266
+		PrintName = "Bug Nest", -- 269
+		Description = "A reliable source of protein, just don't get bit.", -- 271
+		Model = "models/props_junk/TrashDumpster01a.mdl", -- 273
+		LootTable = { -- 274
+			"item/food/slopskull", -- 274
+			"item/food/slopskull", -- 275
+			"item/food/slopskull", -- 276
+			"item/food/slopskull", -- 277
+			"item/food/slopskull", -- 278
+			"item/food/slopskull", -- 279
+			"item/food/ribbone", -- 280
+			"item/food/ribbone", -- 281
+			"item/food/ribbone", -- 282
+			"item/food/ribbone", -- 283
+			"item/food/paper", -- 284
+			"item/food/paper", -- 285
+			"item/food/paper", -- 286
+			"item/food/paper", -- 287
+			"item/food/boot", -- 288
+			"item/food/boot", -- 289
+			"item/food/boot", -- 290
+			"item/food/boot", -- 291
+			"item/food/abortion", -- 292
+			"item/food/abortion", -- 293
+			"item/food/abortion", -- 294
+			"item/food/abortion", -- 295
+			"item/food/abortion", -- 296
+			"item/food/drink/fearbeer", -- 297
+			"item/food/drink/smearbeer", -- 298
+			"trash/bottle", -- 299
+			"trash/bottle", -- 300
+			"trash/bottle", -- 301
+			"trash/bottle/fearbeer", -- 302
+			"trash/bottle/fearbeer", -- 303
+			"trash/bottle/fearbeer", -- 304
+			"trash/bottle/fearbeer", -- 305
+			"trash/plastic/shake", -- 306
+			"trash/plastic/shake", -- 307
+			"trash/plastic/shake", -- 308
+			"trash/plastic/shake", -- 309
+			"trash/plastic/pills", -- 310
+			"trash/plastic/pills", -- 311
+			"trash/plastic/pills", -- 312
+			"trash/plastic/bleach", -- 313
+			"trash/plastic/bleach", -- 314
+			"trash/plastic/bleach", -- 315
+			"trash/inhaler", -- 316
+			"trash/inhaler", -- 317
+			"trash/inhaler" -- 318
+		} -- 266
+	} -- 266
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 318
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 266
+			_base_0[_key_0] = _val_0 -- 266
 		end -- 266
-	end, -- 266
-	__call = function(cls, ...) -- 266
-		local _self_0 = setmetatable({ }, _base_0) -- 266
-		cls.__init(_self_0, ...) -- 266
-		return _self_0 -- 266
+	end -- 318
+	if _base_0.__index == nil then -- 266
+		_base_0.__index = _base_0 -- 266
+	end -- 318
+	setmetatable(_base_0, _parent_0.__base) -- 266
+	_class_0 = setmetatable({ -- 266
+		__init = function(self, ...) -- 266
+			return _class_0.__parent.__init(self, ...) -- 266
+		end, -- 266
+		__base = _base_0, -- 266
+		__name = "Nest", -- 266
+		__parent = _parent_0 -- 266
+	}, { -- 266
+		__index = function(cls, name) -- 266
+			local val = rawget(_base_0, name) -- 266
+			if val == nil then -- 266
+				local parent = rawget(cls, "__parent") -- 266
+				if parent then -- 266
+					return parent[name] -- 266
+				end -- 266
+			else -- 266
+				return val -- 266
+			end -- 266
+		end, -- 266
+		__call = function(cls, ...) -- 266
+			local _self_0 = setmetatable({ }, _base_0) -- 266
+			cls.__init(_self_0, ...) -- 266
+			return _self_0 -- 266
+		end -- 266
+	}) -- 266
+	_base_0.__class = _class_0 -- 266
+	if _parent_0.__inherited then -- 266
+		_parent_0.__inherited(_parent_0, _class_0) -- 266
 	end -- 266
-}) -- 266
-_base_0.__class = _class_0 -- 266
-if _parent_0.__inherited then -- 266
-	_parent_0.__inherited(_parent_0, _class_0) -- 266
-end -- 266
-Nest = _class_0 -- 266
-return _class_0 -- 266
+	Nest = _class_0 -- 266
+	return _class_0 -- 318
+end -- 318

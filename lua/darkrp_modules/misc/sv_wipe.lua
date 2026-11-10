@@ -16,7 +16,7 @@ wipe = function(ply, cmd, args) -- 1
 	for _index_0 = 1, #_list_0 do -- 7
 		local need = _list_0[_index_0] -- 7
 		sql.Query("UPDATE evilrp_needs SET " .. tostring(need) .. " = '0'") -- 8
-	end -- 7
+	end -- 8
 	MsgC(Color(200, 0, 0), "ALL PLAYER NEEDS WERE FULLY EMPTIED.\n") -- 9
 	sql.Query("DELETE FROM playerpdata") -- 11
 	MsgC(Color(200, 0, 0), "ALL PLAYER INVENTORIES WERE FULLY EMPTIED.\n") -- 12

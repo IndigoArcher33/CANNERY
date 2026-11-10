@@ -12,16 +12,16 @@ do -- 1
 				_len_0 = _len_0 + 1 -- 2
 			end -- 2
 			return _accum_0 -- 2
-		end)() -- 2
+		end)() -- 1
 	} -- 1
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 1
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 2
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 1
 			_base_0[_key_0] = _val_0 -- 1
 		end -- 1
-	end -- 1
+	end -- 2
 	if _base_0.__index == nil then -- 1
 		_base_0.__index = _base_0 -- 1
-	end -- 1
+	end -- 2
 	setmetatable(_base_0, _parent_0.__base) -- 1
 	_class_0 = setmetatable({ -- 1
 		__init = function(self, ...) -- 1
@@ -53,7 +53,7 @@ do -- 1
 		_parent_0.__inherited(_parent_0, _class_0) -- 1
 	end -- 1
 	Hand_Break = _class_0 -- 1
-end -- 1
+end -- 2
 local select_hands -- 4
 select_hands = function(ply) -- 4
 	timer.Simple(0.1, function() -- 5
@@ -69,19 +69,19 @@ do -- 11
 	local _class_0 -- 11
 	local _parent_0 = EvilRP_Melee -- 11
 	local _base_0 = { -- 11
-		PrintName = "Hands", -- 12
-		Description = "", -- 13
-		Slot = 0, -- 15
-		Spawnable = true, -- 17
-		UseHands = true, -- 18
-		ViewModelFOV = 54, -- 20
-		ViewModel = Model("models/weapons/c_arms.mdl"), -- 22
-		WorldModel = "", -- 23
-		DrawWorldModel = function(self) end, -- 25
-		HoldType = "fist", -- 27
-		LowerHoldType = "normal", -- 28
-		DrawAnim = "fists_draw", -- 30
-		HolsterAnim = "fists_holster", -- 31
+		PrintName = "Hands", -- 13
+		Description = "", -- 15
+		Slot = 0, -- 17
+		Spawnable = true, -- 18
+		UseHands = true, -- 20
+		ViewModelFOV = 54, -- 22
+		ViewModel = Model("models/weapons/c_arms.mdl"), -- 23
+		WorldModel = "", -- 25
+		DrawWorldModel = function(self) end, -- 27
+		HoldType = "fist", -- 28
+		LowerHoldType = "normal", -- 30
+		DrawAnim = "fists_draw", -- 31
+		HolsterAnim = "fists_holster", -- 33
 		DoPickup = function(self, ent) -- 33
 			if ent:IsPlayerHolding() then -- 34
 				return -- 34
@@ -102,8 +102,8 @@ do -- 11
 				self.Owner:PickupObject(ent) -- 43
 				self.Owner:EmitSound("physics/body/body_medium_impact_soft" .. tostring(math.random(1, 3)) .. ".wav") -- 44
 				return ent:SetNWEntity("evilrp_submitter", self.Owner) -- 45
-			end) -- 39
-		end, -- 33
+			end) -- 45
+		end, -- 47
 		AltFire = function(self) -- 47
 			if not SERVER then -- 48
 				return -- 48
@@ -125,7 +125,7 @@ do -- 11
 					self.held_entity = nil -- 60
 				end -- 56
 			end -- 55
-		end, -- 47
+		end, -- 62
 		Primary = { -- 63
 			ChargeTime = 0.4, -- 63
 			Light = { -- 66
@@ -153,11 +153,11 @@ do -- 11
 					"npc/vort/claw_swing1.wav" -- 86
 				} -- 86
 			} -- 77
-		}, -- 62
+		}, -- 90
 		ChargeOffset = { -- 91
 			Pos = Vector(0, 0, -0), -- 91
 			Ang = Angle(10, 0, 0) -- 92
-		}, -- 90
+		}, -- 95
 		GenericAttack = function(self, heavy) -- 95
 			local hit, trace = _class_0.__parent.__base.GenericAttack(self, heavy) -- 96
 			local vm = self.Owner:GetViewModel() -- 97
@@ -184,32 +184,34 @@ do -- 11
 			local anim = anims[math.random(1, #anims)] -- 106
 			vm:SendViewModelMatchingSequence(vm:LookupSequence(anim[1])) -- 107
 			if trace.Hit then -- 108
-				local _exp_0 = trace.MatType -- 109
-				if MAT_FLESH == _exp_0 or MAT_BLOODYFLESH == _exp_0 or MAT_ALIENFLESH == _exp_0 then -- 110
-				else -- 113
-					if SERVER then -- 114
-						local dmg = DamageInfo() -- 115
-						dmg:SetDamageType(DMG_CLUB) -- 117
-						dmg:SetDamagePosition(trace.HitPos) -- 118
-						dmg:SetAttacker(self.Owner) -- 119
-						dmg:SetInflictor(self) -- 120
-						dmg:SetDamage(5) -- 121
-						self.Owner:TakeDamageInfo(dmg) -- 122
-					end -- 114
-					self.Owner:EmitSound("Hand_Break") -- 123
-				end -- 109
+				do -- 109
+					local _exp_0 = trace.MatType -- 109
+					if MAT_FLESH == _exp_0 or MAT_BLOODYFLESH == _exp_0 or MAT_ALIENFLESH == _exp_0 then -- 110
+					else -- 113
+						if SERVER then -- 114
+							local dmg = DamageInfo() -- 115
+							dmg:SetDamageType(DMG_CLUB) -- 117
+							dmg:SetDamagePosition(trace.HitPos) -- 118
+							dmg:SetAttacker(self.Owner) -- 119
+							dmg:SetInflictor(self) -- 120
+							dmg:SetDamage(5) -- 121
+							self.Owner:TakeDamageInfo(dmg) -- 122
+						end -- 114
+						self.Owner:EmitSound("Hand_Break") -- 123
+					end -- 123
+				end -- 123
 			end -- 108
 			return hit, trace -- 124
-		end -- 95
+		end -- 11
 	} -- 11
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 11
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 124
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 11
 			_base_0[_key_0] = _val_0 -- 11
 		end -- 11
-	end -- 11
+	end -- 124
 	if _base_0.__index == nil then -- 11
 		_base_0.__index = _base_0 -- 11
-	end -- 11
+	end -- 124
 	setmetatable(_base_0, _parent_0.__base) -- 11
 	_class_0 = setmetatable({ -- 11
 		__init = function(self, ...) -- 11
@@ -241,7 +243,7 @@ do -- 11
 		_parent_0.__inherited(_parent_0, _class_0) -- 11
 	end -- 11
 	Hands = _class_0 -- 11
-end -- 11
+end -- 124
 local BoneclawsHit_Light -- 127
 do -- 127
 	local _class_0 -- 127
@@ -255,20 +257,20 @@ do -- 127
 				_len_0 = _len_0 + 1 -- 128
 			end -- 128
 			return _accum_0 -- 128
-		end)(), -- 128
+		end)(), -- 129
 		pitch = { -- 129
 			100, -- 129
 			120 -- 129
-		} -- 129
+		} -- 127
 	} -- 127
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 127
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 129
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 127
 			_base_0[_key_0] = _val_0 -- 127
 		end -- 127
-	end -- 127
+	end -- 129
 	if _base_0.__index == nil then -- 127
 		_base_0.__index = _base_0 -- 127
-	end -- 127
+	end -- 129
 	setmetatable(_base_0, _parent_0.__base) -- 127
 	_class_0 = setmetatable({ -- 127
 		__init = function(self, ...) -- 127
@@ -300,7 +302,7 @@ do -- 127
 		_parent_0.__inherited(_parent_0, _class_0) -- 127
 	end -- 127
 	BoneclawsHit_Light = _class_0 -- 127
-end -- 127
+end -- 129
 local BoneclawsHit_Heavy -- 131
 do -- 131
 	local _class_0 -- 131
@@ -314,20 +316,20 @@ do -- 131
 				_len_0 = _len_0 + 1 -- 132
 			end -- 132
 			return _accum_0 -- 132
-		end)(), -- 132
+		end)(), -- 133
 		pitch = { -- 133
 			60, -- 133
 			80 -- 133
-		} -- 133
+		} -- 131
 	} -- 131
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 131
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 133
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 131
 			_base_0[_key_0] = _val_0 -- 131
 		end -- 131
-	end -- 131
+	end -- 133
 	if _base_0.__index == nil then -- 131
 		_base_0.__index = _base_0 -- 131
-	end -- 131
+	end -- 133
 	setmetatable(_base_0, _parent_0.__base) -- 131
 	_class_0 = setmetatable({ -- 131
 		__init = function(self, ...) -- 131
@@ -359,85 +361,87 @@ do -- 131
 		_parent_0.__inherited(_parent_0, _class_0) -- 131
 	end -- 131
 	BoneclawsHit_Heavy = _class_0 -- 131
-end -- 131
+end -- 133
 local Boneclaws -- 135
-local _class_0 -- 135
-local _parent_0 = Hands -- 135
-local _base_0 = { -- 135
-	PrintName = "Bone Claws", -- 136
-	CanLower = function(self) -- 137
-		return false -- 137
-	end, -- 137
-	Primary = { -- 139
-		ChargeTime = 0.4, -- 139
-		Light = { -- 142
-			Damage = 10, -- 142
-			DamageType = DMG_CLUB, -- 143
-			Range = 50, -- 145
-			Delay = 0.3, -- 146
-			Act = { -- 148
-				ACT_VM_HITCENTER, -- 148
-				ACT_VM_MISSCENTER -- 148
-			}, -- 148
-			Sound = { -- 150
-				"BoneclawsHit_Light", -- 150
-				"npc/vort/claw_swing1.wav" -- 150
-			} -- 150
-		}, -- 141
-		Heavy = { -- 154
-			Damage = 20, -- 154
-			DamageType = DMG_CLUB, -- 155
-			Range = 70, -- 157
-			Delay = 1, -- 158
-			Act = ACT_VM_MISSCENTER, -- 160
-			Sound = { -- 162
-				"BoneclawsHit_Heavy", -- 162
-				"npc/vort/claw_swing1.wav" -- 162
-			} -- 162
-		} -- 153
-	}, -- 138
-	GenericAttack = function(self, ...) -- 165
-		_class_0.__parent.__base.GenericAttack(self, ...) -- 166
-		return self:GetOwner():DoAnimationEvent(ACT_GMOD_GESTURE_RANGE_FRENZY) -- 167
-	end -- 165
-} -- 135
-for _key_0, _val_0 in pairs(_parent_0.__base) do -- 135
-	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 135
-		_base_0[_key_0] = _val_0 -- 135
-	end -- 135
-end -- 135
-if _base_0.__index == nil then -- 135
-	_base_0.__index = _base_0 -- 135
-end -- 135
-setmetatable(_base_0, _parent_0.__base) -- 135
-_class_0 = setmetatable({ -- 135
-	__init = function(self, ...) -- 135
-		return _class_0.__parent.__init(self, ...) -- 135
-	end, -- 135
-	__base = _base_0, -- 135
-	__name = "Boneclaws", -- 135
-	__parent = _parent_0 -- 135
-}, { -- 135
-	__index = function(cls, name) -- 135
-		local val = rawget(_base_0, name) -- 135
-		if val == nil then -- 135
-			local parent = rawget(cls, "__parent") -- 135
-			if parent then -- 135
-				return parent[name] -- 135
-			end -- 135
-		else -- 135
-			return val -- 135
+do -- 135
+	local _class_0 -- 135
+	local _parent_0 = Hands -- 135
+	local _base_0 = { -- 135
+		PrintName = "Bone Claws", -- 137
+		CanLower = function(self) -- 137
+			return false -- 137
+		end, -- 138
+		Primary = { -- 139
+			ChargeTime = 0.4, -- 139
+			Light = { -- 142
+				Damage = 10, -- 142
+				DamageType = DMG_CLUB, -- 143
+				Range = 50, -- 145
+				Delay = 0.3, -- 146
+				Act = { -- 148
+					ACT_VM_HITCENTER, -- 148
+					ACT_VM_MISSCENTER -- 148
+				}, -- 148
+				Sound = { -- 150
+					"BoneclawsHit_Light", -- 150
+					"npc/vort/claw_swing1.wav" -- 150
+				} -- 150
+			}, -- 141
+			Heavy = { -- 154
+				Damage = 20, -- 154
+				DamageType = DMG_CLUB, -- 155
+				Range = 70, -- 157
+				Delay = 1, -- 158
+				Act = ACT_VM_MISSCENTER, -- 160
+				Sound = { -- 162
+					"BoneclawsHit_Heavy", -- 162
+					"npc/vort/claw_swing1.wav" -- 162
+				} -- 162
+			} -- 153
+		}, -- 165
+		GenericAttack = function(self, ...) -- 165
+			_class_0.__parent.__base.GenericAttack(self, ...) -- 166
+			return self:GetOwner():DoAnimationEvent(ACT_GMOD_GESTURE_RANGE_FRENZY) -- 167
 		end -- 135
-	end, -- 135
-	__call = function(cls, ...) -- 135
-		local _self_0 = setmetatable({ }, _base_0) -- 135
-		cls.__init(_self_0, ...) -- 135
-		return _self_0 -- 135
+	} -- 135
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 167
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 135
+			_base_0[_key_0] = _val_0 -- 135
+		end -- 135
+	end -- 167
+	if _base_0.__index == nil then -- 135
+		_base_0.__index = _base_0 -- 135
+	end -- 167
+	setmetatable(_base_0, _parent_0.__base) -- 135
+	_class_0 = setmetatable({ -- 135
+		__init = function(self, ...) -- 135
+			return _class_0.__parent.__init(self, ...) -- 135
+		end, -- 135
+		__base = _base_0, -- 135
+		__name = "Boneclaws", -- 135
+		__parent = _parent_0 -- 135
+	}, { -- 135
+		__index = function(cls, name) -- 135
+			local val = rawget(_base_0, name) -- 135
+			if val == nil then -- 135
+				local parent = rawget(cls, "__parent") -- 135
+				if parent then -- 135
+					return parent[name] -- 135
+				end -- 135
+			else -- 135
+				return val -- 135
+			end -- 135
+		end, -- 135
+		__call = function(cls, ...) -- 135
+			local _self_0 = setmetatable({ }, _base_0) -- 135
+			cls.__init(_self_0, ...) -- 135
+			return _self_0 -- 135
+		end -- 135
+	}) -- 135
+	_base_0.__class = _class_0 -- 135
+	if _parent_0.__inherited then -- 135
+		_parent_0.__inherited(_parent_0, _class_0) -- 135
 	end -- 135
-}) -- 135
-_base_0.__class = _class_0 -- 135
-if _parent_0.__inherited then -- 135
-	_parent_0.__inherited(_parent_0, _class_0) -- 135
-end -- 135
-Boneclaws = _class_0 -- 135
-return _class_0 -- 135
+	Boneclaws = _class_0 -- 135
+	return _class_0 -- 167
+end -- 167

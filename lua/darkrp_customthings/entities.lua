@@ -33,5 +33,5 @@ if not DarkRP.disabledDefaults["modules"]["hungermod"] then -- 29
 		max = 1, -- 34
 		cmd = "buymicrowave", -- 35
 		allowed = TEAM_COOK -- 36
-	}) -- 30
+	}) -- 37
 end -- 29

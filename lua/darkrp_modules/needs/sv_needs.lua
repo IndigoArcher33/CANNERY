@@ -13,4 +13,4 @@ return hook.Add("PlayerInitialSpawn", "evilrp_setup_player_needs", function(ply)
 	ply:SetNWFloat("evilrp_needs_hunger", tonumber(ply.evilrp_needs.Hunger or 0)) -- 10
 	ply:SetNWFloat("evilrp_needs_thirst", tonumber(ply.evilrp_needs.Thirst or 0)) -- 11
 	return ply:SetNWFloat("evilrp_needs_despair", tonumber(ply.evilrp_needs.Despair or 0)) -- 12
-end) -- 5
+end) -- 12

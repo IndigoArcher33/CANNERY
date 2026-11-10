@@ -1,0 +1,110 @@
+-- stolen from trash.yue 
+class Packet extends ENTITY
+  Base: "base_anim"
+  Type: "anim"
+
+  Spawnable: true
+  AdminSpawnable: true
+  
+  Category: "EvilRP: Booze"
+    
+  Interesting: true
+  
+    
+  Description: "Some mostly empty flavor packets, but hopefully it'll make something greater."
+
+  OnTakeDamage: (dmg) =>
+    @TakePhysicsDamage dmg
+
+  PhysicsCollide: (data, physobj) =>
+    prop1 = util.GetSurfaceData(data.OurSurfaceProps)
+    prop2 = util.GetSurfaceData(data.TheirSurfaceProps)
+    if data.Speed >= 75 and ((@LastImpact or 0) + 0.1 < CurTime!)
+      @LastImpact = CurTime!
+      snd = switch type(@ImpactSound)
+        when "table"
+          @ImpactSound.hard
+        when "string"
+          @ImpactSound
+        when "nil"
+          prop1.impactHardSound
+      @EmitSound snd
+      -- @SetCollisionGroup COLLISION_GROUP_WEAPON if @SizeClass <= SIZE_SMALL
+    elseif data.Speed >= 25 and ((@LastImpact or 0) + 0.1 < CurTime!)
+      @LastImpact = CurTime!
+      snd = switch type(@ImpactSound)
+        when "table"
+          @ImpactSound.soft
+        when "string"
+          @ImpactSound
+        when "nil"
+          prop1.impactSoftSound
+      @EmitSound snd
+      -- @SetCollisionGroup COLLISION_GROUP_WEAPON if @SizeClass <= SIZE_SMALL
+  SubmitSound: "Trash_Cardboard"
+
+  Initialize: =>
+    @SetModel @Model
+    if SERVER
+      @PhysicsInit SOLID_VPHYSICS
+      @SetMoveType MOVETYPE_VPHYSICS
+      @SetSolid SOLID_VPHYSICS
+      @SetUseType SIMPLE_USE
+      @PhysWake!
+
+  Use: (ply) =>
+    if @IsPlayerHolding! and ply == @ply
+      ply\DropObject!
+    else
+      @ply = ply
+      ply\PickupObject(@)
+      @SetNWEntity("evilrp_submitter", ply)
+  
+  PMRender: (item) ->
+    ct = {}
+    wt = scripted_ents.Get item.class
+    ct[] = wt.PrintName
+    if wt.Description
+      ct[] = ""
+      ct[] = { text: wt.Description, font: "Spleen_Label_Small" }
+    return ct
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    if @Description
+      ct[] = ""
+      ct[] = { text: @Description, font: "Spleen_Label_Small" }
+    return ct
+
+  Interactions: (ply) =>
+    actions = {}
+    if (@Pocketable ~= false)
+      actions[] = { desc: "Pocket", func: (-> netstream.Send("PocketItem", @) ) }
+    return actions
+
+
+class Eyeight extends Packet
+  PrintName: "Eyeight"
+
+  Model: Model"models/props_junk/garbage_bag001a.mdl"
+  Description: "This cheap lil' packet is infected with.. eyes? \n It'll take a chunk of nutrients for a booze barrel to ferment this.."
+  SubmitSound: "Trash_Metal"
+
+  Brewing: 
+    result: "item/booze/eyeshine"
+    time: 1
+    hunger: -25
+
+class Biougar extends Packet
+  PrintName: "Biougar"
+
+  Model: Model"models/props_junk/garbage_plasticbottle002a.mdl"
+  Description: "Cheap sugar made out of grinded up remains of.. bugs and corpses."
+  SubmitSound: "Trash_Metal"
+
+  Brewing: 
+    result: nil
+    time: 0
+    hunger: 25
+

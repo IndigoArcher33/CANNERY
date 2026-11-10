@@ -29,11 +29,11 @@ GAMEMODE.AddStock = function(self, item) -- 3
 			end -- 14
 			p:SendChat("NOTICE", "[+STOCK] " .. tostring(name) .. ": " .. tostring(self.Stocks[item])) -- 15
 			_continue_0 = true -- 13
-		until true -- 13
-		if not _continue_0 then -- 13
-			break -- 13
-		end -- 13
-	end -- 12
+		until true -- 15
+		if not _continue_0 then -- 15
+			break -- 15
+		end -- 15
+	end -- 15
 	net.Start("evilrp_receive_stocks") -- 16
 	net.WriteTable(self.Stocks) -- 17
 	return net.Broadcast() -- 18

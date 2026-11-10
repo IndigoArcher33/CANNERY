@@ -16,4 +16,4 @@ end -- 1
 return hook.Add("Think", "evilrp_emitter_think", function() -- 14
 	GAMEMODE:CreateParticleEmitters() -- 15
 	return -- 16
-end) -- 14
+end) -- 16

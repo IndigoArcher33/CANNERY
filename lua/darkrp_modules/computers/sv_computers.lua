@@ -6,7 +6,7 @@ local _list_0 = { -- 2
 	"evilrp_terminal_addline", -- 5
 	"evilrp_terminal_endtyping" -- 6
 } -- 1
-for _index_0 = 1, #_list_0 do -- 1
+for _index_0 = 1, #_list_0 do -- 7
 	local msg = _list_0[_index_0] -- 1
 	util.AddNetworkString(msg) -- 1
 end -- 1
@@ -15,22 +15,22 @@ do -- 9
 	local _class_0 -- 9
 	local _parent_0 = SOUND -- 9
 	local _base_0 = { -- 9
-		sound = "hl1/ambience/computalk2.wav", -- 10
+		sound = "hl1/ambience/computalk2.wav", -- 11
 		pitch = { -- 11
 			150, -- 11
 			200 -- 11
-		}, -- 11
-		volume = 0.2, -- 12
-		level = SNDLVL_40DB -- 13
+		}, -- 12
+		volume = 0.2, -- 13
+		level = SNDLVL_40DB -- 9
 	} -- 9
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 9
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 13
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 9
 			_base_0[_key_0] = _val_0 -- 9
 		end -- 9
-	end -- 9
+	end -- 13
 	if _base_0.__index == nil then -- 9
 		_base_0.__index = _base_0 -- 9
-	end -- 9
+	end -- 13
 	setmetatable(_base_0, _parent_0.__base) -- 9
 	_class_0 = setmetatable({ -- 9
 		__init = function(self, ...) -- 9
@@ -62,28 +62,28 @@ do -- 9
 		_parent_0.__inherited(_parent_0, _class_0) -- 9
 	end -- 9
 	TerminalPowered = _class_0 -- 9
-end -- 9
+end -- 13
 local TerminalDead -- 15
 do -- 15
 	local _class_0 -- 15
 	local _parent_0 = SOUND -- 15
 	local _base_0 = { -- 15
-		sound = "hl1/ambience/deadsignal2.wav", -- 16
+		sound = "hl1/ambience/deadsignal2.wav", -- 17
 		pitch = { -- 17
 			150, -- 17
 			200 -- 17
-		}, -- 17
-		volume = 0.2, -- 18
-		level = SNDLVL_40DB -- 19
+		}, -- 18
+		volume = 0.2, -- 19
+		level = SNDLVL_40DB -- 15
 	} -- 15
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 15
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 19
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 15
 			_base_0[_key_0] = _val_0 -- 15
 		end -- 15
-	end -- 15
+	end -- 19
 	if _base_0.__index == nil then -- 15
 		_base_0.__index = _base_0 -- 15
-	end -- 15
+	end -- 19
 	setmetatable(_base_0, _parent_0.__base) -- 15
 	_class_0 = setmetatable({ -- 15
 		__init = function(self, ...) -- 15
@@ -115,28 +115,28 @@ do -- 15
 		_parent_0.__inherited(_parent_0, _class_0) -- 15
 	end -- 15
 	TerminalDead = _class_0 -- 15
-end -- 15
+end -- 19
 local TerminalDeath -- 21
 do -- 21
 	local _class_0 -- 21
 	local _parent_0 = SOUND -- 21
 	local _base_0 = { -- 21
-		sound = "kidneydagger/printer_death.wav", -- 22
+		sound = "kidneydagger/printer_death.wav", -- 23
 		pitch = { -- 23
 			150, -- 23
 			200 -- 23
-		}, -- 23
-		volume = 0.2, -- 24
-		level = SNDLVL_40DB -- 25
+		}, -- 24
+		volume = 0.2, -- 25
+		level = SNDLVL_40DB -- 21
 	} -- 21
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 21
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 25
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 21
 			_base_0[_key_0] = _val_0 -- 21
 		end -- 21
-	end -- 21
+	end -- 25
 	if _base_0.__index == nil then -- 21
 		_base_0.__index = _base_0 -- 21
-	end -- 21
+	end -- 25
 	setmetatable(_base_0, _parent_0.__base) -- 21
 	_class_0 = setmetatable({ -- 21
 		__init = function(self, ...) -- 21
@@ -168,27 +168,27 @@ do -- 21
 		_parent_0.__inherited(_parent_0, _class_0) -- 21
 	end -- 21
 	TerminalDeath = _class_0 -- 21
-end -- 21
+end -- 25
 local XOMBOTAX -- 27
 do -- 27
 	local _class_0 -- 27
 	local _parent_0 = SOUND -- 27
 	local _base_0 = { -- 27
-		sound = "dysphoria/xombocom/kommandantenbefehlen.ogg", -- 28
+		sound = "dysphoria/xombocom/kommandantenbefehlen.ogg", -- 29
 		pitch = { -- 29
 			80, -- 29
 			110 -- 29
-		}, -- 29
-		level = SNDLVL_NONE -- 30
+		}, -- 30
+		level = SNDLVL_NONE -- 27
 	} -- 27
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 27
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 30
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 27
 			_base_0[_key_0] = _val_0 -- 27
 		end -- 27
-	end -- 27
+	end -- 30
 	if _base_0.__index == nil then -- 27
 		_base_0.__index = _base_0 -- 27
-	end -- 27
+	end -- 30
 	setmetatable(_base_0, _parent_0.__base) -- 27
 	_class_0 = setmetatable({ -- 27
 		__init = function(self, ...) -- 27
@@ -220,7 +220,7 @@ do -- 27
 		_parent_0.__inherited(_parent_0, _class_0) -- 27
 	end -- 27
 	XOMBOTAX = _class_0 -- 27
-end -- 27
+end -- 30
 GT_COL_NIL = 0 -- 32
 GT_COL_MSG = 1 -- 33
 GT_COL_WRN = 2 -- 34
@@ -244,7 +244,7 @@ gterm.Broadcast = function(self, ent, text, color_type, pos) -- 44
 		local expected = math.floor(string.len(text) / ent.max_chars) -- 50
 		for i = 0, expected do -- 51
 			output[i + 1] = string.sub(text, i * ent.max_chars, (i * ent.max_chars) + (ent.max_chars - 1)) -- 52
-		end -- 51
+		end -- 52
 	end -- 48
 	if output then -- 53
 		for k, v in ipairs(output) do -- 54
@@ -258,7 +258,7 @@ gterm.Broadcast = function(self, ent, text, color_type, pos) -- 44
 				net.WriteInt(-1, 16) -- 62
 			end -- 59
 			net.Broadcast() -- 63
-		end -- 54
+		end -- 63
 	else -- 65
 		net.Start("evilrp_terminal_addline") -- 65
 		net.WriteUInt(idx, 16) -- 66
@@ -277,20 +277,20 @@ do -- 76
 	local _class_0 -- 76
 	local _parent_0 = SOUND -- 76
 	local _base_0 = { -- 76
-		sound = "buttons/blip1.wav", -- 77
+		sound = "buttons/blip1.wav", -- 78
 		pitch = { -- 78
 			60, -- 78
 			75 -- 78
-		} -- 78
+		} -- 76
 	} -- 76
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 76
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 78
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 76
 			_base_0[_key_0] = _val_0 -- 76
 		end -- 76
-	end -- 76
+	end -- 78
 	if _base_0.__index == nil then -- 76
 		_base_0.__index = _base_0 -- 76
-	end -- 76
+	end -- 78
 	setmetatable(_base_0, _parent_0.__base) -- 76
 	_class_0 = setmetatable({ -- 76
 		__init = function(self, ...) -- 76
@@ -322,19 +322,19 @@ do -- 76
 		_parent_0.__inherited(_parent_0, _class_0) -- 76
 	end -- 76
 	TerminalEngage = _class_0 -- 76
-end -- 76
+end -- 78
 do -- 80
 	local _class_0 -- 80
 	local _base_0 = { -- 80
-		commands = { }, -- 97
+		commands = { }, -- 99
 		GetCommands = function(self) -- 99
 			return self.commands -- 99
-		end, -- 99
-		name = "OS", -- 101
+		end, -- 101
+		name = "OS", -- 103
 		GetName = function(self) -- 103
 			return self.name -- 103
-		end, -- 103
-		greeting = "I don't like how you're looking at me.", -- 105
+		end, -- 105
+		greeting = "I don't like how you're looking at me.", -- 107
 		GetWarmUpText = function(self) -- 107
 			local text = self.greeting -- 108
 			if isstring(text) then -- 109
@@ -343,17 +343,17 @@ do -- 80
 				} -- 109
 			end -- 109
 			return text -- 110
-		end, -- 107
+		end, -- 112
 		GetUniqueID = function(self) -- 112
 			return self.unique_id -- 112
-		end, -- 112
+		end, -- 114
 		UserInit = function(self, term, ply) -- 114
 			return term:EmitSound("TerminalEngage") -- 115
-		end, -- 114
+		end, -- 117
 		Initialized = function(self, term) -- 117
 			gterm[term:EntIndex()] = { } -- 118
 			return term:SetSoundLoop(term:StartLoopingSound("TerminalPowered")) -- 119
-		end, -- 117
+		end, -- 121
 		ShutDown = function(self, term) -- 121
 			if not term:GetActive() then -- 122
 				return -- 122
@@ -365,11 +365,11 @@ do -- 80
 			term:EmitSound("TerminalDeath") -- 125
 			term:SetActive(false) -- 126
 			gterm[term:EntIndex()] = { } -- 127
-		end -- 121
+		end -- 80
 	} -- 80
 	if _base_0.__index == nil then -- 80
 		_base_0.__index = _base_0 -- 80
-	end -- 80
+	end -- 127
 	_class_0 = setmetatable({ -- 80
 		__init = function() end, -- 80
 		__base = _base_0, -- 80
@@ -409,7 +409,7 @@ do -- 80
 		self.distros[child.unique_id] = child -- 95
 	end -- 93
 	OS = _class_0 -- 80
-end -- 80
+end -- 127
 gterm.OS = OS -- 129
 local Basic -- 131
 do -- 131
@@ -420,7 +420,7 @@ do -- 131
 			"BOOT SEQUENCE NOW", -- 133
 			"FINALIZING BASIC SYSTEM", -- 134
 			"GIVE ME PURPOSE" -- 135
-		}, -- 132
+		}, -- 138
 		commands = { -- 139
 			[":help"] = { -- 140
 				Callback = function(self, ply, term, args) -- 140
@@ -430,7 +430,7 @@ do -- 131
 					for k, v in SortedPairs(self:GetCommands()) do -- 146
 						_with_0:Broadcast(term, "  * " .. tostring(k), GT_COL_INFO) -- 147
 						_with_0:Broadcast(term, "    " .. tostring(v.help)) -- 148
-					end -- 146
+					end -- 148
 					_with_0:Broadcast(term, "  end list", GT_COL_INTL) -- 149
 					return _with_0 -- 141
 				end, -- 140
@@ -445,7 +445,7 @@ do -- 131
 								return gterm:Broadcast(term, "", MSG_COL_NIL, i) -- 157
 							end -- 157
 						end) -- 156
-					end -- 154
+					end -- 157
 					return -- 158
 				end, -- 153
 				help = "Clear the screen." -- 159
@@ -510,7 +510,7 @@ do -- 131
 												if IsValid(term) then -- 211
 													gterm:Broadcast(term, "", nil, i) -- 211
 												end -- 211
-											end -- 210
+											end -- 211
 											gterm:Broadcast(term, "SHUTTING DOWN, PLEASE RESTART TERMINAL", GT_COL_INTL, 1) -- 212
 											return timer.Simple(math.Rand(1, 3), function() -- 213
 												if IsValid(term) then -- 214
@@ -519,12 +519,12 @@ do -- 131
 													term.locked = false -- 218
 													return term -- 215
 												end -- 214
-											end) -- 213
+											end) -- 218
 										end -- 209
 									end -- 205
 								end) -- 204
-							end -- 202
-						end) -- 179
+							end -- 218
+						end) -- 218
 					elseif "list" == cmd then -- 219
 						local info = args[2] -- 220
 						gterm:Broadcast(term, "AVAILABLE OS PACKAGES:", GT_COL_INFO) -- 221
@@ -535,7 +535,7 @@ do -- 131
 								count = count + 1 -- 226
 								gterm:Broadcast(term, "     " .. tostring(count) .. ": " .. tostring(v:GetUniqueID()) .. " (" .. tostring(v:GetName()) .. ")") -- 227
 							end -- 225
-						end -- 224
+						end -- 227
 					else -- 229
 						local _with_0 = gterm -- 229
 						_with_0:Broadcast(term, "OPERATING SYSTEM CONFIG", GT_COL_INFO) -- 230
@@ -545,7 +545,7 @@ do -- 131
 						_with_0:Broadcast(term, "    :os install - install operating system package") -- 234
 						_with_0:Broadcast(term, "    :os list - list available operating system packages") -- 235
 						return _with_0 -- 229
-					end -- 164
+					end -- 235
 				end, -- 162
 				help = "Operating system configuration." -- 236
 			}, -- 161
@@ -558,23 +558,23 @@ do -- 131
 								if IsValid(term) then -- 244
 									gterm:Broadcast(term, "", nil, i) -- 244
 								end -- 244
-							end -- 243
+							end -- 244
 							return gterm.OS:Call(term, "ShutDown") -- 245
 						end -- 242
-					end) -- 241
+					end) -- 245
 				end, -- 239
 				help = "Turn the computer off." -- 246
 			} -- 238
-		} -- 138
+		} -- 131
 	} -- 131
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 131
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 247
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 131
 			_base_0[_key_0] = _val_0 -- 131
 		end -- 131
-	end -- 131
+	end -- 247
 	if _base_0.__index == nil then -- 131
 		_base_0.__index = _base_0 -- 131
-	end -- 131
+	end -- 247
 	setmetatable(_base_0, _parent_0.__base) -- 131
 	_class_0 = setmetatable({ -- 131
 		__init = function(self, ...) -- 131
@@ -606,19 +606,19 @@ do -- 131
 		_parent_0.__inherited(_parent_0, _class_0) -- 131
 	end -- 131
 	Basic = _class_0 -- 131
-end -- 131
+end -- 247
 local Tyrant -- 249
 do -- 249
 	local _class_0 -- 249
 	local _parent_0 = OS -- 249
 	local _base_0 = { -- 249
-		name = "TYRANT SYSTEM 0.6.66", -- 250
+		name = "TYRANT SYSTEM 0.6.66", -- 252
 		greeting = { -- 253
 			"boot sequence now", -- 253
 			"loading tyrant system 0.6.66", -- 254
 			"tyrant system loaded. greetings kommandant", -- 255
 			"LIVER FAILURE FOREVER" -- 256
-		}, -- 252
+		}, -- 259
 		commands = { -- 260
 			[":help"] = { -- 261
 				Callback = function(self, ply, term, args) -- 261
@@ -632,7 +632,7 @@ do -- 249
 					for k, v in SortedPairs(self:GetCommands()) do -- 270
 						_with_0:Broadcast(term, "  * " .. tostring(k), GT_COL_INFO) -- 271
 						_with_0:Broadcast(term, "    " .. tostring(v.help)) -- 272
-					end -- 270
+					end -- 272
 					_with_0:Broadcast(term, "  end list") -- 273
 					return _with_0 -- 265
 				end, -- 261
@@ -665,19 +665,21 @@ do -- 249
 								_continue_0 = true -- 288
 								break -- 288
 							end -- 288
-							local _exp_0 = term:GetOS() -- 289
-							if "public" == _exp_0 then -- 290
-								net.Start("evilrp_terminal_flicker") -- 291
-								net.WriteUInt(16, term:EntIndex()) -- 292
-								net.Broadcast() -- 293
-								gterm:Broadcast(term, text, GT_COL_ERR) -- 294
-							end -- 289
+							do -- 289
+								local _exp_0 = term:GetOS() -- 289
+								if "public" == _exp_0 then -- 290
+									net.Start("evilrp_terminal_flicker") -- 291
+									net.WriteUInt(16, term:EntIndex()) -- 292
+									net.Broadcast() -- 293
+									gterm:Broadcast(term, text, GT_COL_ERR) -- 294
+								end -- 294
+							end -- 294
 							_continue_0 = true -- 288
-						until true -- 288
-						if not _continue_0 then -- 288
-							break -- 288
-						end -- 288
-					end -- 287
+						until true -- 294
+						if not _continue_0 then -- 294
+							break -- 294
+						end -- 294
+					end -- 294
 				end, -- 277
 				help = "Demand of your people with the XOMBOKOM." -- 295
 			}, -- 276
@@ -694,7 +696,7 @@ do -- 249
 						for k, v in pairs(taxes) do -- 307
 							gterm:Broadcast(term, "  " .. tostring(k) .. " tax is " .. tostring(v) .. "%", GT_COL_SUCC) -- 308
 							gterm:Broadcast(term, "    (" .. tostring(GAMEMODE.taxes_stored[k]) .. " bones gathered)", GT_COL_SUCC) -- 309
-						end -- 307
+						end -- 309
 						return gterm:Broadcast(term, "end list", GT_COL_INTL) -- 310
 					elseif "set" == cmd then -- 311
 						local tax = args[2] -- 312
@@ -728,19 +730,21 @@ do -- 249
 									_continue_0 = true -- 335
 									break -- 335
 								end -- 335
-								local _exp_0 = term:GetOS() -- 336
-								if "public" == _exp_0 then -- 337
-									net.Start("evilrp_terminal_flicker") -- 338
-									net.WriteUInt(16, term:EntIndex()) -- 339
-									net.Broadcast() -- 340
-									gterm:Broadcast(term, text, GT_COL_SUCC) -- 341
-								end -- 336
+								do -- 336
+									local _exp_0 = term:GetOS() -- 336
+									if "public" == _exp_0 then -- 337
+										net.Start("evilrp_terminal_flicker") -- 338
+										net.WriteUInt(16, term:EntIndex()) -- 339
+										net.Broadcast() -- 340
+										gterm:Broadcast(term, text, GT_COL_SUCC) -- 341
+									end -- 341
+								end -- 341
 								_continue_0 = true -- 335
-							until true -- 335
-							if not _continue_0 then -- 335
-								break -- 335
-							end -- 335
-						end -- 334
+							until true -- 341
+							if not _continue_0 then -- 341
+								break -- 341
+							end -- 341
+						end -- 341
 					elseif "collect" == cmd then -- 342
 						local tax = args[2] -- 343
 						local reward = GAMEMODE.taxes_stored[tax] -- 344
@@ -765,7 +769,7 @@ do -- 249
 						_with_0:Broadcast(term, "    :tax set NAME 0-100 - alter the taxes") -- 361
 						_with_0:Broadcast(term, "    :tax collect NAME - the best part of this") -- 362
 						return _with_0 -- 355
-					end -- 304
+					end -- 362
 				end, -- 298
 				help = "The reward for your fantastic service." -- 363
 			}, -- 297
@@ -782,7 +786,7 @@ do -- 249
 								return gterm:Broadcast(term, "", MSG_COL_NIL, i) -- 373
 							end -- 373
 						end) -- 372
-					end -- 370
+					end -- 373
 					return -- 374
 				end, -- 366
 				help = "Clear the screen." -- 375
@@ -800,11 +804,11 @@ do -- 249
 								if IsValid(term) then -- 386
 									gterm:Broadcast(term, "", nil, i) -- 386
 								end -- 386
-							end -- 385
+							end -- 386
 							term:SetActive(false) -- 387
 							return gterm.OS:Call(term, "ShutDown") -- 388
 						end -- 384
-					end) -- 383
+					end) -- 388
 				end, -- 378
 				help = "Turn the computer off." -- 389
 			}, -- 377
@@ -853,7 +857,7 @@ do -- 249
 							end -- 421
 							local law = table.remove(GAMEMODE.laws, num - #GAMEMODE.default_laws) -- 428
 							return gterm:Broadcast(term, "deleted law " .. tostring(num) .. ": \"" .. tostring(law) .. "\"", GT_COL_ERR) -- 429
-						end -- 416
+						end -- 429
 					elseif "rotate" == cmd then -- 430
 						if #args < 3 then -- 431
 							gterm:Broadcast(term, "invalid arguments?", GT_COL_ERR) -- 432
@@ -889,20 +893,20 @@ do -- 249
 						_with_0:Broadcast(term, "    :law remove # - remove a law by its number") -- 461
 						_with_0:Broadcast(term, "    :law rotate #1 #2 - two laws switch places") -- 462
 						return _with_0 -- 454
-					end -- 398
+					end -- 462
 				end, -- 392
 				help = "View and manipulate the laws of this land." -- 463
 			} -- 391
-		} -- 259
+		} -- 249
 	} -- 249
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 249
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 464
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 249
 			_base_0[_key_0] = _val_0 -- 249
 		end -- 249
-	end -- 249
+	end -- 464
 	if _base_0.__index == nil then -- 249
 		_base_0.__index = _base_0 -- 249
-	end -- 249
+	end -- 464
 	setmetatable(_base_0, _parent_0.__base) -- 249
 	_class_0 = setmetatable({ -- 249
 		__init = function(self, ...) -- 249
@@ -934,7 +938,7 @@ do -- 249
 		_parent_0.__inherited(_parent_0, _class_0) -- 249
 	end -- 249
 	Tyrant = _class_0 -- 249
-end -- 249
+end -- 464
 local Public -- 466
 do -- 466
 	local _class_0 -- 466
@@ -945,7 +949,7 @@ do -- 466
 			"finalizing public system", -- 469
 			"greetings citizen", -- 470
 			"LIVER FAILURE FOREVER." -- 471
-		}, -- 467
+		}, -- 474
 		advice = { -- 475
 			"One corpse's trash is another corpse's treasure.", -- 475
 			"Bottles are useful. Don't smash them.", -- 476
@@ -990,7 +994,7 @@ do -- 466
 			"What's a little brawl between friends?", -- 515
 			"It's too late now.", -- 516
 			"you work to rent a bed so can rest for work tomorrow" -- 517
-		}, -- 474
+		}, -- 520
 		commands = { -- 521
 			[":help"] = { -- 522
 				Callback = function(self, ply, term, args) -- 522
@@ -999,7 +1003,7 @@ do -- 466
 					for k, v in SortedPairs(self:GetCommands()) do -- 527
 						_with_0:Broadcast(term, "  * " .. tostring(k), GT_COL_INFO) -- 528
 						_with_0:Broadcast(term, "    " .. tostring(v.help)) -- 529
-					end -- 527
+					end -- 529
 					_with_0:Broadcast(term, "  end list", GT_COL_INTL) -- 530
 					return _with_0 -- 523
 				end, -- 522
@@ -1014,7 +1018,7 @@ do -- 466
 								return gterm:Broadcast(term, "", MSG_COL_NIL, i) -- 538
 							end -- 538
 						end) -- 537
-					end -- 535
+					end -- 538
 					return -- 539
 				end, -- 534
 				help = "Clear the screen." -- 540
@@ -1057,16 +1061,16 @@ do -- 466
 				end, -- 565
 				help = "View social information." -- 568
 			} -- 564
-		}, -- 520
-		lifetime = 60 * 3, -- 571
+		}, -- 571
+		lifetime = 60 * 3, -- 572
 		Initialized = function(self, term) -- 572
 			_class_0.__parent.__base.Initialized(self, term) -- 573
 			term.live_until = CurTime() + self.lifetime -- 574
 			return gterm:Broadcast(term, "DEATH when idle time exceeds " .. tostring(string.NiceTime(self.lifetime)), GT_COL_INFO) -- 575
-		end, -- 572
+		end, -- 576
 		ReceiveInput = function(self, term, ply) -- 576
 			term.live_until = CurTime() + self.lifetime -- 577
-		end, -- 576
+		end, -- 578
 		Think = function(self, term) -- 578
 			local ct = CurTime() -- 579
 			if not term:GetActive() then -- 580
@@ -1088,24 +1092,24 @@ do -- 466
 								if IsValid(term) then -- 590
 									gterm:Broadcast(term, "", nil, i) -- 590
 								end -- 590
-							end -- 589
+							end -- 590
 							return gterm.OS:Call(term, "ShutDown") -- 591
 						end -- 588
-					end) -- 587
+					end) -- 591
 				else -- 593
 					return gterm:Broadcast(term, "DEATH in " .. tostring(string.NiceTime(time_left)), GT_COL_INFO) -- 593
 				end -- 585
 			end -- 584
-		end -- 578
+		end -- 466
 	} -- 466
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 466
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 594
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 466
 			_base_0[_key_0] = _val_0 -- 466
 		end -- 466
-	end -- 466
+	end -- 594
 	if _base_0.__index == nil then -- 466
 		_base_0.__index = _base_0 -- 466
-	end -- 466
+	end -- 594
 	setmetatable(_base_0, _parent_0.__base) -- 466
 	_class_0 = setmetatable({ -- 466
 		__init = function(self, ...) -- 466
@@ -1137,7 +1141,7 @@ do -- 466
 		_parent_0.__inherited(_parent_0, _class_0) -- 466
 	end -- 466
 	Public = _class_0 -- 466
-end -- 466
+end -- 594
 net.Receive("evilrp_terminal_endconsole", function(len, ply) -- 595
 	local idx = net.ReadUInt(16) -- 596
 	local term = Entity(idx) -- 597
@@ -1184,7 +1188,7 @@ net.Receive("evilrp_terminal_endconsole", function(len, ply) -- 595
 								args[#args + 1] = chunk -- 630
 							end -- 630
 						end -- 627
-					end -- 625
+					end -- 630
 					local success, value = pcall(v.Callback, sys, ply, term, args) -- 631
 					if success then -- 632
 						gterm:Broadcast(term, text, GT_COL_CMD) -- 633
@@ -1193,7 +1197,7 @@ net.Receive("evilrp_terminal_endconsole", function(len, ply) -- 595
 					end -- 632
 					return -- 636
 				end -- 621
-			end -- 619
+			end -- 636
 			text = tostring(string.sub(text, 2)) .. ": command not found" -- 637
 			gterm:Broadcast(term, text, GT_COL_ERR) -- 638
 			return -- 639
@@ -1212,7 +1216,7 @@ net.Receive("evilrp_terminal_endconsole", function(len, ply) -- 595
 						args[#args + 1] = chunk -- 652
 					end -- 652
 				end -- 649
-			end -- 647
+			end -- 652
 			local callback = term.input_callback -- 653
 			if callback and args then -- 654
 				callback(ply, args) -- 654

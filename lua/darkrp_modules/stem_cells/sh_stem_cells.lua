@@ -1,6 +1,6 @@
 -- [yue]: darkrp_modules\stem_cells\sh_stem_cells.yue
 local meta = FindMetaTable("Player") -- 1
-for k, v in pairs({ -- 3
+for k, v in pairs({ -- 4
 	AddStemCells = function(self, amt) -- 4
 		local c = self:GetStemCells() -- 5
 		c = math.Clamp(c + amt, 0, 666) -- 6
@@ -34,6 +34,6 @@ for k, v in pairs({ -- 3
 			return self:GetNWFloat("evilrp_stem_cells", 0) -- 27
 		end -- 24
 	end -- 23
-}) do -- 2
+}) do -- 28
 	meta[k] = v -- 2
 end -- 2

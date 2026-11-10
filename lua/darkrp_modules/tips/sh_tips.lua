@@ -50,7 +50,7 @@ hook.Add("PlayerSpawn", "evilrp_hints", function(ply) -- 33
 			ply:SendChat("GENERIC", "<f=Spleen_Chat_Small><c=0,100,100>[ <c=0,200,200>You can change whether you receive these hints with console variable <c=0,200,0>lfr_hints<c=0,200,200>. <c=0,100,100>]") -- 42
 			return ply:SendChat("GENERIC", "<f=Spleen_Chat_Small><c=0,100,100>[ <c=0,200,200>While a ghost, you can press F1 to take another hint. <c=0,100,100>]") -- 43
 		end -- 40
-	end) -- 35
+	end) -- 43
 end) -- 33
 return hook.Add("ShowHelp", "evilrp_hints", function(ply) -- 45
 	if not SERVER then -- 46
@@ -63,4 +63,4 @@ return hook.Add("ShowHelp", "evilrp_hints", function(ply) -- 45
 		return -- 48
 	end -- 48
 	return ply:TakeAHint() -- 49
-end) -- 45
+end) -- 49

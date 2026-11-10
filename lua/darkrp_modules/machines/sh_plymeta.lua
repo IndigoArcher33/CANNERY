@@ -4,6 +4,6 @@ for k, v in pairs({ -- 3
 	CanUseMachines = function(self) -- 3
 		return true -- 4
 	end -- 3
-}) do -- 2
+}) do -- 5
 	meta[k] = v -- 2
 end -- 2

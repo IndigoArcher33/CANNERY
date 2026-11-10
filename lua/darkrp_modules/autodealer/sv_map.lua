@@ -32,7 +32,7 @@ create_autodealers = function() -- 1
 			sp:Spawn() -- 20
 			sp:Activate() -- 21
 			sp:GetPhysicsObject():EnableMotion(false) -- 22
-		end -- 15
+		end -- 22
 	end -- 14
 	return -- 23
 end -- 1

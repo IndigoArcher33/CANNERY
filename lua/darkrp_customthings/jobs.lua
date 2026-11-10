@@ -46,8 +46,8 @@ TEAM_GHOST = DarkRP.createJob("Ghost", { -- 29
 				text = "Evil spirits wander!\n<wiggle>Not on my shift." -- 43
 			elseif TEAM_GHOST == _exp_0 then -- 44
 				text = "We're the same,\nyou and I." -- 45
-			end -- 41
-		end -- 41
+			end -- 45
+		end -- 45
 		return { -- 46
 			text = text, -- 46
 			font = "Spleen_Label_Small" -- 46
@@ -78,7 +78,7 @@ TEAM_GHOST = DarkRP.createJob("Ghost", { -- 29
 				found = ent -- 58
 				break -- 59
 			end -- 57
-		end -- 56
+		end -- 59
 		if not (found and IsValid(found)) then -- 60
 			if CLIENT then -- 61
 				return GAMEMODE:Frighten() -- 62
@@ -115,20 +115,20 @@ do -- 87
 	local _class_0 -- 87
 	local _parent_0 = SOUND -- 87
 	local _base_0 = { -- 87
-		sound = "placenta/bonehead_aggrod4.wav", -- 88
+		sound = "placenta/bonehead_aggrod4.wav", -- 89
 		pitch = { -- 89
 			200, -- 89
 			250 -- 89
-		} -- 89
+		} -- 87
 	} -- 87
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 87
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 89
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 87
 			_base_0[_key_0] = _val_0 -- 87
 		end -- 87
-	end -- 87
+	end -- 89
 	if _base_0.__index == nil then -- 87
 		_base_0.__index = _base_0 -- 87
-	end -- 87
+	end -- 89
 	setmetatable(_base_0, _parent_0.__base) -- 87
 	_class_0 = setmetatable({ -- 87
 		__init = function(self, ...) -- 87
@@ -160,7 +160,7 @@ do -- 87
 		_parent_0.__inherited(_parent_0, _class_0) -- 87
 	end -- 87
 	SpeechBonehead = _class_0 -- 87
-end -- 87
+end -- 89
 TEAM_BONEHEAD = DarkRP.createJob("Bonehead", { -- 92
 	color = Color(150, 150, 150), -- 92
 	model = "models/splinks/thug2/skaters/phil.mdl", -- 93
@@ -204,8 +204,8 @@ TEAM_BONEHEAD = DarkRP.createJob("Bonehead", { -- 92
 				text = "Lookin' good." -- 114
 			elseif TEAM_BONEHEAD == _exp_0 then -- 115
 				text = "THERE'S ANOTHER ONE." -- 116
-			end -- 104
-		end -- 104
+			end -- 116
+		end -- 116
 		return { -- 117
 			text = text, -- 117
 			font = "Spleen_Label_Small" -- 117
@@ -286,47 +286,57 @@ TEAM_KONVICT = DarkRP.createJob("Konvict", { -- 158
 		do -- 172
 			local _exp_0 = ply:GetModel() -- 172
 			if "models/skum/player/scurvy.mdl" == _exp_0 then -- 173
-				local _accum_0 = { } -- 174
-				local _len_0 = 1 -- 174
-				for i = 1, 3 do -- 174
-					_accum_0[_len_0] = "placenta/speech/prole" .. tostring(i) .. ".wav" -- 174
-					_len_0 = _len_0 + 1 -- 174
+				do -- 174
+					local _accum_0 = { } -- 174
+					local _len_0 = 1 -- 174
+					for i = 1, 3 do -- 174
+						_accum_0[_len_0] = "placenta/speech/prole" .. tostring(i) .. ".wav" -- 174
+						_len_0 = _len_0 + 1 -- 174
+					end -- 174
+					sounds = _accum_0 -- 174
 				end -- 174
-				sounds = _accum_0 -- 174
 			elseif "models/skum/player/dementia.mdl" == _exp_0 then -- 175
-				local _accum_0 = { } -- 176
-				local _len_0 = 1 -- 176
-				for i = 1, 4 do -- 176
-					_accum_0[_len_0] = "placenta/speech/sentinel" .. tostring(i) .. ".wav" -- 176
-					_len_0 = _len_0 + 1 -- 176
+				do -- 176
+					local _accum_0 = { } -- 176
+					local _len_0 = 1 -- 176
+					for i = 1, 4 do -- 176
+						_accum_0[_len_0] = "placenta/speech/sentinel" .. tostring(i) .. ".wav" -- 176
+						_len_0 = _len_0 + 1 -- 176
+					end -- 176
+					sounds = _accum_0 -- 176
 				end -- 176
-				sounds = _accum_0 -- 176
 			elseif "models/skum/player/leprosy.mdl" == _exp_0 then -- 177
-				local _accum_0 = { } -- 178
-				local _len_0 = 1 -- 178
-				for i = 1, 3 do -- 178
-					_accum_0[_len_0] = "placenta/speech/dealer" .. tostring(i) .. ".wav" -- 178
-					_len_0 = _len_0 + 1 -- 178
+				do -- 178
+					local _accum_0 = { } -- 178
+					local _len_0 = 1 -- 178
+					for i = 1, 3 do -- 178
+						_accum_0[_len_0] = "placenta/speech/dealer" .. tostring(i) .. ".wav" -- 178
+						_len_0 = _len_0 + 1 -- 178
+					end -- 178
+					sounds = _accum_0 -- 178
 				end -- 178
-				sounds = _accum_0 -- 178
 			elseif "models/skum/player/cirrhosis.mdl" == _exp_0 then -- 179
-				local _accum_0 = { } -- 180
-				local _len_0 = 1 -- 180
-				for i = 1, 4 do -- 180
-					_accum_0[_len_0] = "placenta/speech/prisoner" .. tostring(i) .. ".wav" -- 180
-					_len_0 = _len_0 + 1 -- 180
+				do -- 180
+					local _accum_0 = { } -- 180
+					local _len_0 = 1 -- 180
+					for i = 1, 4 do -- 180
+						_accum_0[_len_0] = "placenta/speech/prisoner" .. tostring(i) .. ".wav" -- 180
+						_len_0 = _len_0 + 1 -- 180
+					end -- 180
+					sounds = _accum_0 -- 180
 				end -- 180
-				sounds = _accum_0 -- 180
 			else -- 182
-				local _accum_0 = { } -- 182
-				local _len_0 = 1 -- 182
-				for i = 1, 3 do -- 182
-					_accum_0[_len_0] = "npc/stalker/stalker_pain" .. tostring(i) .. ".wav" -- 182
-					_len_0 = _len_0 + 1 -- 182
+				do -- 182
+					local _accum_0 = { } -- 182
+					local _len_0 = 1 -- 182
+					for i = 1, 3 do -- 182
+						_accum_0[_len_0] = "npc/stalker/stalker_pain" .. tostring(i) .. ".wav" -- 182
+						_len_0 = _len_0 + 1 -- 182
+					end -- 182
+					sounds = _accum_0 -- 182
 				end -- 182
-				sounds = _accum_0 -- 182
-			end -- 172
-		end -- 172
+			end -- 183
+		end -- 183
 		return sounds[math.random(1, #sounds)] -- 184
 	end, -- 171
 	hurt_sounds = (function() -- 185
@@ -372,8 +382,8 @@ TEAM_KONVICT = DarkRP.createJob("Konvict", { -- 158
 				text = "Sad, but funny." -- 200
 			elseif TEAM_BONEHEAD == _exp_0 then -- 201
 				text = "SKIN...!" -- 202
-			end -- 190
-		end -- 190
+			end -- 202
+		end -- 202
 		return { -- 203
 			text = text, -- 203
 			font = "Spleen_Label_Small" -- 203
@@ -499,7 +509,7 @@ TEAM_KONVICT = DarkRP.createJob("Konvict", { -- 158
 		end -- 213
 		ply:ClearPersonas() -- 215
 		ply:AddPersona(PERSONA.list[math.random(#PERSONA.list)]) -- 216
-		for slot, val in pairs({ -- 218
+		for slot, val in pairs({ -- 219
 			[0] = 0, -- 219
 			[1] = 0, -- 221
 			[2] = 0, -- 223
@@ -522,7 +532,7 @@ TEAM_KONVICT = DarkRP.createJob("Konvict", { -- 158
 				5 -- 235
 			}, -- 235
 			[9] = 0 -- 237
-		}) do -- 217
+		}) do -- 238
 			set_bodygroup(ply, slot, val) -- 217
 		end -- 217
 		local skins = { -- 239
@@ -600,8 +610,8 @@ TEAM_SOCIOSEC = DarkRP.createJob("SocioSec", { -- 244
 				text = "Evil, stupid,\n maybe both." -- 270
 			elseif TEAM_BONEHEAD == _exp_0 then -- 271
 				text = "DANGER." -- 272
-			end -- 260
-		end -- 260
+			end -- 272
+		end -- 272
 		return { -- 273
 			text = text, -- 273
 			font = "Spleen_Label_Small" -- 273
@@ -645,7 +655,7 @@ TEAM_SOCIOSEC = DarkRP.createJob("SocioSec", { -- 244
 		if ply:HasOddity(ODDITY_SKUMBORN) then -- 292
 			ply:SetModel("models/skum/player/sepsis.mdl") -- 293
 		end -- 292
-		for slot, val in pairs({ -- 295
+		for slot, val in pairs({ -- 296
 			[0] = 0, -- 296
 			[1] = 2, -- 298
 			[2] = 11, -- 300
@@ -662,7 +672,7 @@ TEAM_SOCIOSEC = DarkRP.createJob("SocioSec", { -- 244
 				1, -- 314
 				2 -- 314
 			} -- 314
-		}) do -- 294
+		}) do -- 315
 			set_bodygroup(ply, slot, val) -- 294
 		end -- 294
 		ply:SetSkin(4) -- 316
@@ -741,7 +751,7 @@ TEAM_DEALER = DarkRP.createJob("Urchin", { -- 321
 		if ply:HasOddity(ODDITY_SKUMBORN) then -- 344
 			ply:SetModel("models/skum/player/sepsis.mdl") -- 345
 		end -- 344
-		for slot, val in pairs({ -- 347
+		for slot, val in pairs({ -- 348
 			[0] = 0, -- 348
 			[1] = 0, -- 350
 			[2] = { -- 352
@@ -763,7 +773,7 @@ TEAM_DEALER = DarkRP.createJob("Urchin", { -- 321
 				5 -- 364
 			}, -- 364
 			[9] = 0 -- 366
-		}) do -- 346
+		}) do -- 367
 			set_bodygroup(ply, slot, val) -- 346
 		end -- 346
 		local skins = { -- 368
@@ -839,8 +849,8 @@ TEAM_SURGEON = DarkRP.createJob("Surgeon", { -- 373
 				text = "A respectable mortal." -- 400
 			elseif TEAM_BONEHEAD == _exp_0 then -- 401
 				text = "CONFUSING." -- 402
-			end -- 390
-		end -- 390
+			end -- 402
+		end -- 402
 		return { -- 403
 			text = text, -- 403
 			font = "Spleen_Label_Small" -- 403
@@ -895,7 +905,7 @@ TEAM_SURGEON = DarkRP.createJob("Surgeon", { -- 373
 			ply:SetModel("models/skum/player/sepsis.mdl") -- 416
 		end -- 415
 		ply:SetSkin(4) -- 417
-		for slot, val in pairs({ -- 419
+		for slot, val in pairs({ -- 420
 			[0] = 0, -- 420
 			[1] = 0, -- 422
 			[2] = { -- 424
@@ -911,7 +921,7 @@ TEAM_SURGEON = DarkRP.createJob("Surgeon", { -- 373
 			[7] = 2, -- 434
 			[8] = 0, -- 436
 			[9] = 2 -- 438
-		}) do -- 418
+		}) do -- 439
 			set_bodygroup(ply, slot, val) -- 418
 		end -- 418
 		return false -- 440
@@ -959,8 +969,8 @@ TEAM_WARDEN = DarkRP.createJob("Warden", { -- 443
 				text = "So full of lies." -- 468
 			elseif TEAM_BONEHEAD == _exp_0 then -- 469
 				text = "THERE HE IS!!" -- 470
-			end -- 458
-		end -- 458
+			end -- 470
+		end -- 470
 		return { -- 471
 			text = text, -- 471
 			font = "Spleen_Label_Small" -- 471
@@ -989,7 +999,7 @@ TEAM_WARDEN = DarkRP.createJob("Warden", { -- 443
 			oddities = _accum_0 -- 481
 		end -- 481
 		ply:AddOddity(oddities[math.random(#oddities)]) -- 482
-		for slot, val in pairs({ -- 484
+		for slot, val in pairs({ -- 485
 			[0] = 0, -- 485
 			[1] = 3, -- 487
 			[2] = 21, -- 489
@@ -1000,7 +1010,7 @@ TEAM_WARDEN = DarkRP.createJob("Warden", { -- 443
 			[7] = 0, -- 499
 			[8] = 0, -- 501
 			[9] = 2 -- 503
-		}) do -- 483
+		}) do -- 504
 			set_bodygroup(ply, slot, val) -- 483
 		end -- 483
 		ply:SetNWInt("evilrp_gasmask", 4) -- 505

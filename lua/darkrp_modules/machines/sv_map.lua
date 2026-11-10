@@ -183,7 +183,7 @@ create_machines_and_otherwise = function() -- 41
 	for _index_0 = 1, #_list_0 do -- 112
 		local gen = _list_0[_index_0] -- 112
 		gen:Remove() -- 113
-	end -- 112
+	end -- 113
 	if EVIL_GENERATOR_POSITIONS[map] then -- 114
 		local _list_1 = EVIL_GENERATOR_POSITIONS[map] -- 115
 		for _index_0 = 1, #_list_1 do -- 115
@@ -196,47 +196,51 @@ create_machines_and_otherwise = function() -- 41
 			sp:Activate() -- 122
 			sp:GetPhysicsObject():EnableMotion(false) -- 123
 			MsgC(Color(0, 200, 0), tostring(sp) .. " spawned with factory identifier '", Color(200, 200, 200), v.id, Color(0, 200, 0), "'.\n") -- 124
-		end -- 115
+		end -- 129
 		local _list_2 = ents.FindByClass("machine/*") -- 135
 		for _index_0 = 1, #_list_2 do -- 135
 			local mach = _list_2[_index_0] -- 135
 			mach:Remove() -- 136
-		end -- 135
+		end -- 136
 		local _list_3 = ents.FindByClass("refinery") -- 137
 		for _index_0 = 1, #_list_3 do -- 137
 			local ref = _list_3[_index_0] -- 137
 			ref:Remove() -- 138
-		end -- 137
+		end -- 138
 		return timer.Simple(1, function() -- 139
 			if EVIL_MACHINE_POSITIONS[map] then -- 140
 				local _list_4 = EVIL_MACHINE_POSITIONS[map] -- 141
 				for _index_0 = 1, #_list_4 do -- 141
 					local v = _list_4[_index_0] -- 141
 					local sp = ents.Create(v.cls) -- 142
-					sp:SetPos(v.pos) -- 144
-					sp:SetAngles(v.ang) -- 145
-					sp:Spawn() -- 146
-					sp:Activate() -- 147
-					local phys = sp:GetPhysicsObject() -- 148
-					if IsValid(phys) then -- 149
-						phys:EnableMotion(false) -- 149
-					end -- 149
-					MsgC(Color(0, 200, 0), tostring(sp) .. " spawned.\n") -- 150
-				end -- 141
+					do -- 143
+						sp:SetPos(v.pos) -- 144
+						sp:SetAngles(v.ang) -- 145
+						sp:Spawn() -- 146
+						sp:Activate() -- 147
+						local phys = sp:GetPhysicsObject() -- 148
+						if IsValid(phys) then -- 149
+							phys:EnableMotion(false) -- 149
+						end -- 149
+						MsgC(Color(0, 200, 0), tostring(sp) .. " spawned.\n") -- 150
+					end -- 143
+				end -- 151
 			end -- 140
 			if EVIL_MACHINE_POSITIONS_CURSED[map] then -- 152
 				local sp = ents.Create("machine/evil") -- 153
-				sp:Spawn() -- 155
-				sp:Activate() -- 156
-				local phys = sp:GetPhysicsObject() -- 157
-				if IsValid(phys) then -- 158
-					phys:EnableMotion(false) -- 158
-				end -- 158
-				MsgC(Color(200, 0, 0), tostring(sp) .. " SPAWNED.\n") -- 159
-				sp:Shift() -- 161
+				do -- 154
+					sp:Spawn() -- 155
+					sp:Activate() -- 156
+					local phys = sp:GetPhysicsObject() -- 157
+					if IsValid(phys) then -- 158
+						phys:EnableMotion(false) -- 158
+					end -- 158
+					MsgC(Color(200, 0, 0), tostring(sp) .. " SPAWNED.\n") -- 159
+					sp:Shift() -- 161
+				end -- 154
 			end -- 152
 			return -- 162
-		end) -- 139
+		end) -- 162
 	end -- 114
 end -- 41
 return hook.Add("InitPostEntity", "evilrp_create_machines_and_otherwise", create_machines_and_otherwise) -- 164

@@ -99,11 +99,11 @@ ghosts_frighten_cotards = function(ply, mv) -- 58
 			scared = true -- 69
 			ply:AddDespair(5) -- 70
 			_continue_0 = true -- 67
-		until true -- 67
-		if not _continue_0 then -- 67
-			break -- 67
-		end -- 67
-	end -- 66
+		until true -- 70
+		if not _continue_0 then -- 70
+			break -- 70
+		end -- 70
+	end -- 70
 	if scared then -- 71
 		ply:SendChat("GENERIC", "<c=200,0,0>" .. tostring(msgs[math.random(#msgs)])) -- 72
 		ply:EmitSound("Startled") -- 73

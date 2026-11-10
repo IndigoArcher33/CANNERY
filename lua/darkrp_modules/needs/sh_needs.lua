@@ -18,7 +18,7 @@ else -- 12
 	util.AddNetworkString("evilrp_starvation") -- 14
 end -- 1
 local meta = FindMetaTable("Player") -- 16
-for k, v in pairs({ -- 18
+for k, v in pairs({ -- 19
 	AddHunger = function(self, amt) -- 19
 		local jt = self:getJobTable() -- 20
 		if jt.no_needs then -- 21
@@ -34,7 +34,7 @@ for k, v in pairs({ -- 18
 			return timer.Simple(3, function() -- 29
 				self:Kill() -- 30
 				return self:SetHunger(60) -- 31
-			end) -- 29
+			end) -- 31
 		else -- 33
 			local max = self:GetMaxHealth() -- 33
 			local hp_add = 2 -- 34
@@ -73,7 +73,7 @@ for k, v in pairs({ -- 18
 				self.death_by_neglect = true -- 58
 				self:Kill() -- 59
 				return self:SetThirst(60) -- 60
-			end) -- 57
+			end) -- 60
 		else -- 62
 			local max = self:GetMaxHealth() -- 62
 			local hp_add = 2 -- 63
@@ -111,7 +111,7 @@ for k, v in pairs({ -- 18
 			return timer.Simple(3, function() -- 86
 				self:Kill() -- 87
 				return self:SetDespair(60) -- 88
-			end) -- 86
+			end) -- 88
 		end -- 82
 	end, -- 76
 	SetDespair = function(self, amt) -- 89
@@ -130,7 +130,7 @@ for k, v in pairs({ -- 18
 			return self:GetNWFloat("evilrp_needs_despair", 0) -- 98
 		end -- 95
 	end -- 93
-}) do -- 17
+}) do -- 99
 	meta[k] = v -- 17
 end -- 17
 local is_moving -- 101
@@ -191,11 +191,11 @@ return hook.Add("Think", "evilrp_needs", function() -- 127
 				need_think_thirst(ply) -- 133
 				need_think_despair(ply) -- 134
 				_continue_0 = true -- 130
-			until true -- 130
-			if not _continue_0 then -- 130
-				break -- 130
-			end -- 130
-		end -- 129
+			until true -- 134
+			if not _continue_0 then -- 134
+				break -- 134
+			end -- 134
+		end -- 134
 	end -- 128
 	return -- 135
-end) -- 127
+end) -- 135

@@ -20,7 +20,7 @@ for k, v in pairs({ -- 9
 		end -- 13
 		return GAMEMODE.pocket -- 14
 	end -- 12
-}) do -- 8
+}) do -- 15
 	meta[k] = v -- 8
 end -- 8
 GAMEMODE.PMUpdateInventory = function(self) -- 17
@@ -38,7 +38,7 @@ GAMEMODE.PMUpdateInventory = function(self) -- 17
 					if s[1]:IsValid() then -- 23
 						s[1]:Remove() -- 23
 					end -- 23
-				end -- 22
+				end -- 23
 			end -- 21
 			if i:IsValid() then -- 24
 				i:Remove() -- 24
@@ -46,7 +46,7 @@ GAMEMODE.PMUpdateInventory = function(self) -- 17
 			if i.Label and i.Label:IsValid() then -- 25
 				i.Label:Remove() -- 25
 			end -- 25
-		end -- 20
+		end -- 25
 	end -- 19
 	local items = GAMEMODE.pocket -- 27
 	local ct = CurTime() -- 28
@@ -124,12 +124,14 @@ GAMEMODE.PMUpdateInventory = function(self) -- 17
 							txt_obj:Draw(x, y, 1, TEXT_ALIGN_CENTER) -- 103
 							y = y + txt_h -- 105
 						end -- 82
-					end -- 81
+					end -- 105
 				end -- 73
 			end -- 71
 			icon.item = item -- 107
 		end -- 37
-		local _obj_0 = ECP.pmenu.icons -- 109
-		_obj_0[#_obj_0 + 1] = icon -- 109
-	end -- 33
+		do -- 109
+			local _obj_0 = ECP.pmenu.icons -- 109
+			_obj_0[#_obj_0 + 1] = icon -- 109
+		end -- 109
+	end -- 109
 end -- 17

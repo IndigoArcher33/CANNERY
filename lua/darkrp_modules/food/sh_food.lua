@@ -1,4 +1,4 @@
--- [yue]: /home/amanita/dev/gmod/darkrpmodification/lua/darkrp_modules/food/sh_food.yue
+-- [yue]: darkrp_modules\food\sh_food.yue
 local FoodRot -- 1
 do -- 1
 	local _class_0 -- 1
@@ -889,15 +889,17 @@ do -- 241
 			if data.Speed > self.ImpactThreshold then -- 279
 				if data.HitEntity and IsValid(data.HitEntity) then -- 280
 					local attacker = self:GetNWEntity("evilrp_submitter") -- 281
-					local dmg = DamageInfo() -- 282
-					dmg:SetDamage(25) -- 283
-					if IsValid(attacker) then -- 284
-						dmg:SetAttacker(attacker) -- 284
-					end -- 284
-					dmg:SetInflictor(self) -- 285
-					dmg:SetDamageType(DMG_SLASH) -- 286
-					dmg:SetDamagePosition(data.HitPos) -- 287
-					data.HitEntity:TakeDamageInfo(dmg) -- 288
+					do -- 282
+						local dmg = DamageInfo() -- 282
+						dmg:SetDamage(25) -- 283
+						if IsValid(attacker) then -- 284
+							dmg:SetAttacker(attacker) -- 284
+						end -- 284
+						dmg:SetInflictor(self) -- 285
+						dmg:SetDamageType(DMG_SLASH) -- 286
+						dmg:SetDamagePosition(data.HitPos) -- 287
+						data.HitEntity:TakeDamageInfo(dmg) -- 288
+					end -- 282
 				end -- 280
 				local force = data.OurNewVelocity -- 289
 				return self:Shatter(force) -- 290
@@ -1027,15 +1029,17 @@ do -- 309
 			if data.Speed > self.ImpactThreshold then -- 347
 				if data.HitEntity and IsValid(data.HitEntity) then -- 348
 					local attacker = self:GetNWEntity("evilrp_submitter") -- 349
-					local dmg = DamageInfo() -- 350
-					dmg:SetDamage(25) -- 351
-					if IsValid(attacker) then -- 352
-						dmg:SetAttacker(attacker) -- 352
-					end -- 352
-					dmg:SetInflictor(self) -- 353
-					dmg:SetDamageType(DMG_SLASH) -- 354
-					dmg:SetDamagePosition(data.HitPos) -- 355
-					data.HitEntity:TakeDamageInfo(dmg) -- 356
+					do -- 350
+						local dmg = DamageInfo() -- 350
+						dmg:SetDamage(25) -- 351
+						if IsValid(attacker) then -- 352
+							dmg:SetAttacker(attacker) -- 352
+						end -- 352
+						dmg:SetInflictor(self) -- 353
+						dmg:SetDamageType(DMG_SLASH) -- 354
+						dmg:SetDamagePosition(data.HitPos) -- 355
+						data.HitEntity:TakeDamageInfo(dmg) -- 356
+					end -- 350
 				end -- 348
 				local force = data.OurNewVelocity -- 357
 				return self:Shatter(force) -- 358
@@ -1502,65 +1506,67 @@ do -- 453
 	TimeGas = _class_0 -- 453
 end -- 477
 local Bleach -- 479
-local _class_0 -- 479
-local _parent_0 = Medicine -- 479
-local _base_0 = { -- 479
-	PrintName = "Chlorine", -- 481
-	Model = Model("models/props_junk/garbage_plasticbottle002a"), -- 482
-	Sound = "DrinkFluid", -- 483
-	AddHealth = function(self) -- 483
-		return math.random(75, 99) -- 483
-	end, -- 484
-	Hunger = 70, -- 485
-	Thirst = 70, -- 486
-	Despair = 70, -- 488
-	Description = "A jug full of bleach.", -- 490
-	Price = 100, -- 492
-	TrashClass = "trash/plastic/bleach", -- 494
-	UseText = { -- 495
-		"drinks bleach.", -- 495
-		"chugs an entire fucking jug of chlorine.", -- 496
-		"unscrews a jug of bleach and pours it down the hatch.", -- 497
-		"chokes down gulp after gulp of chlorine bleach." -- 498
+do -- 479
+	local _class_0 -- 479
+	local _parent_0 = Medicine -- 479
+	local _base_0 = { -- 479
+		PrintName = "Chlorine", -- 481
+		Model = Model("models/props_junk/garbage_plasticbottle002a"), -- 482
+		Sound = "DrinkFluid", -- 483
+		AddHealth = function(self) -- 483
+			return math.random(75, 99) -- 483
+		end, -- 484
+		Hunger = 70, -- 485
+		Thirst = 70, -- 486
+		Despair = 70, -- 488
+		Description = "A jug full of bleach.", -- 490
+		Price = 100, -- 492
+		TrashClass = "trash/plastic/bleach", -- 494
+		UseText = { -- 495
+			"drinks bleach.", -- 495
+			"chugs an entire fucking jug of chlorine.", -- 496
+			"unscrews a jug of bleach and pours it down the hatch.", -- 497
+			"chokes down gulp after gulp of chlorine bleach." -- 498
+		} -- 479
 	} -- 479
-} -- 479
-for _key_0, _val_0 in pairs(_parent_0.__base) do -- 499
-	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 479
-		_base_0[_key_0] = _val_0 -- 479
-	end -- 479
-end -- 499
-if _base_0.__index == nil then -- 479
-	_base_0.__index = _base_0 -- 479
-end -- 499
-setmetatable(_base_0, _parent_0.__base) -- 479
-_class_0 = setmetatable({ -- 479
-	__init = function(self, ...) -- 479
-		return _class_0.__parent.__init(self, ...) -- 479
-	end, -- 479
-	__base = _base_0, -- 479
-	__name = "Bleach", -- 479
-	__parent = _parent_0 -- 479
-}, { -- 479
-	__index = function(cls, name) -- 479
-		local val = rawget(_base_0, name) -- 479
-		if val == nil then -- 479
-			local parent = rawget(cls, "__parent") -- 479
-			if parent then -- 479
-				return parent[name] -- 479
-			end -- 479
-		else -- 479
-			return val -- 479
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 499
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 479
+			_base_0[_key_0] = _val_0 -- 479
 		end -- 479
-	end, -- 479
-	__call = function(cls, ...) -- 479
-		local _self_0 = setmetatable({ }, _base_0) -- 479
-		cls.__init(_self_0, ...) -- 479
-		return _self_0 -- 479
+	end -- 499
+	if _base_0.__index == nil then -- 479
+		_base_0.__index = _base_0 -- 479
+	end -- 499
+	setmetatable(_base_0, _parent_0.__base) -- 479
+	_class_0 = setmetatable({ -- 479
+		__init = function(self, ...) -- 479
+			return _class_0.__parent.__init(self, ...) -- 479
+		end, -- 479
+		__base = _base_0, -- 479
+		__name = "Bleach", -- 479
+		__parent = _parent_0 -- 479
+	}, { -- 479
+		__index = function(cls, name) -- 479
+			local val = rawget(_base_0, name) -- 479
+			if val == nil then -- 479
+				local parent = rawget(cls, "__parent") -- 479
+				if parent then -- 479
+					return parent[name] -- 479
+				end -- 479
+			else -- 479
+				return val -- 479
+			end -- 479
+		end, -- 479
+		__call = function(cls, ...) -- 479
+			local _self_0 = setmetatable({ }, _base_0) -- 479
+			cls.__init(_self_0, ...) -- 479
+			return _self_0 -- 479
+		end -- 479
+	}) -- 479
+	_base_0.__class = _class_0 -- 479
+	if _parent_0.__inherited then -- 479
+		_parent_0.__inherited(_parent_0, _class_0) -- 479
 	end -- 479
-}) -- 479
-_base_0.__class = _class_0 -- 479
-if _parent_0.__inherited then -- 479
-	_parent_0.__inherited(_parent_0, _class_0) -- 479
-end -- 479
-Bleach = _class_0 -- 479
-return _class_0 -- 499
+	Bleach = _class_0 -- 479
+	return _class_0 -- 499
+end -- 499

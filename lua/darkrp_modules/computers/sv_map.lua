@@ -145,7 +145,7 @@ create_computers = function() -- 1
 	for _index_0 = 1, #_list_0 do -- 87
 		local computer = _list_0[_index_0] -- 87
 		computer:Remove() -- 88
-	end -- 87
+	end -- 88
 	if EVIL_COMPUTER_POSITIONS[map] then -- 89
 		local _list_1 = EVIL_COMPUTER_POSITIONS[map] -- 90
 		for _index_0 = 1, #_list_1 do -- 90
@@ -157,7 +157,7 @@ create_computers = function() -- 1
 			sp:Activate() -- 96
 			sp:GetPhysicsObject():EnableMotion(false) -- 97
 			MsgC(Color(0, 200, 200), tostring(sp) .. " created.\n") -- 98
-		end -- 90
+		end -- 99
 	end -- 89
 	return -- 100
 end -- 1

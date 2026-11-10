@@ -20,16 +20,16 @@ do -- 11
 	local _class_0 -- 11
 	local _parent_0 = SOUND -- 11
 	local _base_0 = { -- 11
-		sound = "ambient/levels/labs/coinslot1.wav" -- 12
+		sound = "ambient/levels/labs/coinslot1.wav" -- 11
 	} -- 11
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 11
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 12
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 11
 			_base_0[_key_0] = _val_0 -- 11
 		end -- 11
-	end -- 11
+	end -- 12
 	if _base_0.__index == nil then -- 11
 		_base_0.__index = _base_0 -- 11
-	end -- 11
+	end -- 12
 	setmetatable(_base_0, _parent_0.__base) -- 11
 	_class_0 = setmetatable({ -- 11
 		__init = function(self, ...) -- 11
@@ -61,7 +61,7 @@ do -- 11
 		_parent_0.__inherited(_parent_0, _class_0) -- 11
 	end -- 11
 	GiveMoney = _class_0 -- 11
-end -- 11
+end -- 12
 if SERVER then -- 14
 	netstream.Hook("BeginPaying", function(ply) -- 15
 		local paying = ply:GetNWBool("evilrp_paying") -- 16
@@ -123,8 +123,8 @@ if SERVER then -- 14
 				return -- 57
 			end -- 57
 			ply.cant_pay = false -- 58
-		end) -- 56
-	end) -- 21
+		end) -- 58
+	end) -- 58
 else -- 60
 	local drop_or_give_money -- 60
 	drop_or_give_money = function(ply, bind, pressed) -- 60

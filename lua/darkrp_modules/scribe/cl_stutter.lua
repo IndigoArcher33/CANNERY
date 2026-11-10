@@ -40,7 +40,7 @@ local COMPONENT = { -- 13
 			if math.Maybe(1 + 5 * (desp / 23)) then -- 30
 				str[index] = table.Random(text_effects)(char) -- 31
 			end -- 30
-		end -- 29
+		end -- 31
 		return table.concat(str) -- 32
 	end -- 26
 } -- 12

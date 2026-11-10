@@ -1,4 +1,4 @@
--- [yue]: /home/amanita/dev/gmod/darkrpmodification/lua/darkrp_modules/playermenu/cl_playermenu.yue
+-- [yue]: darkrp_modules\playermenu\cl_playermenu.yue
 if not ECP then -- 2
 	ECP = { } -- 2
 end -- 2

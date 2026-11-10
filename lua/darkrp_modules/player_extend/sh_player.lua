@@ -24,7 +24,7 @@ GAMEMODE.FindPlayer = function(self, str) -- 1
 		if string.find(lower_steam, lower_str, 1, true) ~= nil then -- 13
 			return ply -- 13
 		end -- 13
-	end -- 5
+	end -- 13
 	return nil -- 14
 end -- 1
 local meta = FindMetaTable("Player") -- 16
@@ -115,6 +115,6 @@ for k, v in pairs({ -- 18
 		end -- 68
 		return pos, ang -- 82
 	end -- 62
-}) do -- 17
+}) do -- 83
 	meta[k] = v -- 17
 end -- 17

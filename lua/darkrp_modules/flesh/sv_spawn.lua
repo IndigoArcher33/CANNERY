@@ -93,4 +93,4 @@ return hook.Add("Think", "evilrp_capsule_spawner", function() -- 81
 		end -- 85
 	end -- 82
 	return -- 97
-end) -- 81
+end) -- 97

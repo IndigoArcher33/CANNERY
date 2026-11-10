@@ -1,4 +1,4 @@
--- [yue]: /home/amanita/dev/gmod/darkrpmodification/lua/darkrp_modules/trash/sh_trash.yue
+-- [yue]: darkrp_modules\trash\sh_trash.yue
 local Trash_Cardboard -- 1
 do -- 1
 	local _class_0 -- 1
@@ -562,15 +562,17 @@ do -- 124
 			if data.Speed > self.ImpactThreshold then -- 155
 				if data.HitEntity and IsValid(data.HitEntity) then -- 156
 					local attacker = self:GetNWEntity("evilrp_submitter") -- 157
-					local dmg = DamageInfo() -- 158
-					dmg:SetDamage(25) -- 159
-					if IsValid(attacker) then -- 160
-						dmg:SetAttacker(attacker) -- 160
-					end -- 160
-					dmg:SetInflictor(self) -- 161
-					dmg:SetDamageType(DMG_SLASH) -- 162
-					dmg:SetDamagePosition(data.HitPos) -- 163
-					data.HitEntity:TakeDamageInfo(dmg) -- 164
+					do -- 158
+						local dmg = DamageInfo() -- 158
+						dmg:SetDamage(25) -- 159
+						if IsValid(attacker) then -- 160
+							dmg:SetAttacker(attacker) -- 160
+						end -- 160
+						dmg:SetInflictor(self) -- 161
+						dmg:SetDamageType(DMG_SLASH) -- 162
+						dmg:SetDamagePosition(data.HitPos) -- 163
+						data.HitEntity:TakeDamageInfo(dmg) -- 164
+					end -- 158
 				end -- 156
 				local force = data.OurNewVelocity -- 165
 				return self:Shatter(force) -- 166
@@ -657,12 +659,12 @@ do -- 124
 	end -- 124
 	Bottle = _class_0 -- 124
 end -- 184
-local FearBeer -- 185
+local Eyeshine -- 185
 do -- 185
 	local _class_0 -- 185
 	local _parent_0 = Bottle -- 185
 	local _base_0 = { -- 185
-		Model = Model("models/props_junk/garbage_glassbottle001a.mdl") -- 185
+		Model = Model("models/props_junk/glassjug01.mdl") -- 185
 	} -- 185
 	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 186
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 185
@@ -678,7 +680,7 @@ do -- 185
 			return _class_0.__parent.__init(self, ...) -- 185
 		end, -- 185
 		__base = _base_0, -- 185
-		__name = "FearBeer", -- 185
+		__name = "Eyeshine", -- 185
 		__parent = _parent_0 -- 185
 	}, { -- 185
 		__index = function(cls, name) -- 185
@@ -702,37 +704,30 @@ do -- 185
 	if _parent_0.__inherited then -- 185
 		_parent_0.__inherited(_parent_0, _class_0) -- 185
 	end -- 185
-	FearBeer = _class_0 -- 185
+	Eyeshine = _class_0 -- 185
 end -- 186
-local Plastic -- 188
+local FearBeer -- 188
 do -- 188
 	local _class_0 -- 188
-	local _parent_0 = Trash -- 188
+	local _parent_0 = Bottle -- 188
 	local _base_0 = { -- 188
-		PrintName = "Macroplastics", -- 191
-		Model = Model("models/props_junk/garbage_bag001a"), -- 193
-		Description = "Plastic waste, dead to the world.\nRecycle in a refinery, or dispose of it properly in a nearby river.", -- 195
-		SubmitSound = "Trash_Plastic", -- 197
-		Refinement = { -- 198
-			time = 2, -- 198
-			rust = 1 -- 199
-		} -- 188
+		Model = Model("models/props_junk/garbage_glassbottle001a.mdl") -- 188
 	} -- 188
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 199
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 189
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 188
 			_base_0[_key_0] = _val_0 -- 188
 		end -- 188
-	end -- 199
+	end -- 189
 	if _base_0.__index == nil then -- 188
 		_base_0.__index = _base_0 -- 188
-	end -- 199
+	end -- 189
 	setmetatable(_base_0, _parent_0.__base) -- 188
 	_class_0 = setmetatable({ -- 188
 		__init = function(self, ...) -- 188
 			return _class_0.__parent.__init(self, ...) -- 188
 		end, -- 188
 		__base = _base_0, -- 188
-		__name = "Plastic", -- 188
+		__name = "FearBeer", -- 188
 		__parent = _parent_0 -- 188
 	}, { -- 188
 		__index = function(cls, name) -- 188
@@ -756,61 +751,68 @@ do -- 188
 	if _parent_0.__inherited then -- 188
 		_parent_0.__inherited(_parent_0, _class_0) -- 188
 	end -- 188
-	Plastic = _class_0 -- 188
-end -- 199
-local Twitchel -- 201
-do -- 201
-	local _class_0 -- 201
-	local _parent_0 = Plastic -- 201
-	local _base_0 = { -- 201
-		Model = Model("models/props_junk/garbage_plasticbottle003a.mdl") -- 201
-	} -- 201
+	FearBeer = _class_0 -- 188
+end -- 189
+local Plastic -- 191
+do -- 191
+	local _class_0 -- 191
+	local _parent_0 = Trash -- 191
+	local _base_0 = { -- 191
+		PrintName = "Macroplastics", -- 194
+		Model = Model("models/props_junk/garbage_bag001a"), -- 196
+		Description = "Plastic waste, dead to the world.\nRecycle in a refinery, or dispose of it properly in a nearby river.", -- 198
+		SubmitSound = "Trash_Plastic", -- 200
+		Refinement = { -- 201
+			time = 2, -- 201
+			rust = 1 -- 202
+		} -- 191
+	} -- 191
 	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 202
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 201
-			_base_0[_key_0] = _val_0 -- 201
-		end -- 201
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 191
+			_base_0[_key_0] = _val_0 -- 191
+		end -- 191
 	end -- 202
-	if _base_0.__index == nil then -- 201
-		_base_0.__index = _base_0 -- 201
+	if _base_0.__index == nil then -- 191
+		_base_0.__index = _base_0 -- 191
 	end -- 202
-	setmetatable(_base_0, _parent_0.__base) -- 201
-	_class_0 = setmetatable({ -- 201
-		__init = function(self, ...) -- 201
-			return _class_0.__parent.__init(self, ...) -- 201
-		end, -- 201
-		__base = _base_0, -- 201
-		__name = "Twitchel", -- 201
-		__parent = _parent_0 -- 201
-	}, { -- 201
-		__index = function(cls, name) -- 201
-			local val = rawget(_base_0, name) -- 201
-			if val == nil then -- 201
-				local parent = rawget(cls, "__parent") -- 201
-				if parent then -- 201
-					return parent[name] -- 201
-				end -- 201
-			else -- 201
-				return val -- 201
-			end -- 201
-		end, -- 201
-		__call = function(cls, ...) -- 201
-			local _self_0 = setmetatable({ }, _base_0) -- 201
-			cls.__init(_self_0, ...) -- 201
-			return _self_0 -- 201
-		end -- 201
-	}) -- 201
-	_base_0.__class = _class_0 -- 201
-	if _parent_0.__inherited then -- 201
-		_parent_0.__inherited(_parent_0, _class_0) -- 201
-	end -- 201
-	Twitchel = _class_0 -- 201
+	setmetatable(_base_0, _parent_0.__base) -- 191
+	_class_0 = setmetatable({ -- 191
+		__init = function(self, ...) -- 191
+			return _class_0.__parent.__init(self, ...) -- 191
+		end, -- 191
+		__base = _base_0, -- 191
+		__name = "Plastic", -- 191
+		__parent = _parent_0 -- 191
+	}, { -- 191
+		__index = function(cls, name) -- 191
+			local val = rawget(_base_0, name) -- 191
+			if val == nil then -- 191
+				local parent = rawget(cls, "__parent") -- 191
+				if parent then -- 191
+					return parent[name] -- 191
+				end -- 191
+			else -- 191
+				return val -- 191
+			end -- 191
+		end, -- 191
+		__call = function(cls, ...) -- 191
+			local _self_0 = setmetatable({ }, _base_0) -- 191
+			cls.__init(_self_0, ...) -- 191
+			return _self_0 -- 191
+		end -- 191
+	}) -- 191
+	_base_0.__class = _class_0 -- 191
+	if _parent_0.__inherited then -- 191
+		_parent_0.__inherited(_parent_0, _class_0) -- 191
+	end -- 191
+	Plastic = _class_0 -- 191
 end -- 202
-local Shake -- 204
+local Twitchel -- 204
 do -- 204
 	local _class_0 -- 204
 	local _parent_0 = Plastic -- 204
 	local _base_0 = { -- 204
-		Model = Model("models/props_junk/garbage_milkcarton001a.mdl") -- 204
+		Model = Model("models/props_junk/garbage_plasticbottle003a.mdl") -- 204
 	} -- 204
 	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 205
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 204
@@ -826,7 +828,7 @@ do -- 204
 			return _class_0.__parent.__init(self, ...) -- 204
 		end, -- 204
 		__base = _base_0, -- 204
-		__name = "Shake", -- 204
+		__name = "Twitchel", -- 204
 		__parent = _parent_0 -- 204
 	}, { -- 204
 		__index = function(cls, name) -- 204
@@ -850,14 +852,14 @@ do -- 204
 	if _parent_0.__inherited then -- 204
 		_parent_0.__inherited(_parent_0, _class_0) -- 204
 	end -- 204
-	Shake = _class_0 -- 204
+	Twitchel = _class_0 -- 204
 end -- 205
-local Pills -- 207
+local Shake -- 207
 do -- 207
 	local _class_0 -- 207
 	local _parent_0 = Plastic -- 207
 	local _base_0 = { -- 207
-		Model = Model("models/props_lab/jar01b.mdl") -- 207
+		Model = Model("models/props_junk/garbage_milkcarton001a.mdl") -- 207
 	} -- 207
 	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 208
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 207
@@ -873,7 +875,7 @@ do -- 207
 			return _class_0.__parent.__init(self, ...) -- 207
 		end, -- 207
 		__base = _base_0, -- 207
-		__name = "Pills", -- 207
+		__name = "Shake", -- 207
 		__parent = _parent_0 -- 207
 	}, { -- 207
 		__index = function(cls, name) -- 207
@@ -897,51 +899,100 @@ do -- 207
 	if _parent_0.__inherited then -- 207
 		_parent_0.__inherited(_parent_0, _class_0) -- 207
 	end -- 207
-	Pills = _class_0 -- 207
+	Shake = _class_0 -- 207
 end -- 208
-local Bleach -- 210
-local _class_0 -- 210
-local _parent_0 = Plastic -- 210
-local _base_0 = { -- 210
-	Model = Model("models/props_junk/garbage_plasticbottle001a.mdl") -- 210
-} -- 210
-for _key_0, _val_0 in pairs(_parent_0.__base) do -- 211
-	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 210
-		_base_0[_key_0] = _val_0 -- 210
-	end -- 210
-end -- 211
-if _base_0.__index == nil then -- 210
-	_base_0.__index = _base_0 -- 210
-end -- 211
-setmetatable(_base_0, _parent_0.__base) -- 210
-_class_0 = setmetatable({ -- 210
-	__init = function(self, ...) -- 210
-		return _class_0.__parent.__init(self, ...) -- 210
-	end, -- 210
-	__base = _base_0, -- 210
-	__name = "Bleach", -- 210
-	__parent = _parent_0 -- 210
-}, { -- 210
-	__index = function(cls, name) -- 210
-		local val = rawget(_base_0, name) -- 210
-		if val == nil then -- 210
-			local parent = rawget(cls, "__parent") -- 210
-			if parent then -- 210
-				return parent[name] -- 210
-			end -- 210
-		else -- 210
-			return val -- 210
+local Pills -- 210
+do -- 210
+	local _class_0 -- 210
+	local _parent_0 = Plastic -- 210
+	local _base_0 = { -- 210
+		Model = Model("models/props_lab/jar01b.mdl") -- 210
+	} -- 210
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 211
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 210
+			_base_0[_key_0] = _val_0 -- 210
 		end -- 210
-	end, -- 210
-	__call = function(cls, ...) -- 210
-		local _self_0 = setmetatable({ }, _base_0) -- 210
-		cls.__init(_self_0, ...) -- 210
-		return _self_0 -- 210
+	end -- 211
+	if _base_0.__index == nil then -- 210
+		_base_0.__index = _base_0 -- 210
+	end -- 211
+	setmetatable(_base_0, _parent_0.__base) -- 210
+	_class_0 = setmetatable({ -- 210
+		__init = function(self, ...) -- 210
+			return _class_0.__parent.__init(self, ...) -- 210
+		end, -- 210
+		__base = _base_0, -- 210
+		__name = "Pills", -- 210
+		__parent = _parent_0 -- 210
+	}, { -- 210
+		__index = function(cls, name) -- 210
+			local val = rawget(_base_0, name) -- 210
+			if val == nil then -- 210
+				local parent = rawget(cls, "__parent") -- 210
+				if parent then -- 210
+					return parent[name] -- 210
+				end -- 210
+			else -- 210
+				return val -- 210
+			end -- 210
+		end, -- 210
+		__call = function(cls, ...) -- 210
+			local _self_0 = setmetatable({ }, _base_0) -- 210
+			cls.__init(_self_0, ...) -- 210
+			return _self_0 -- 210
+		end -- 210
+	}) -- 210
+	_base_0.__class = _class_0 -- 210
+	if _parent_0.__inherited then -- 210
+		_parent_0.__inherited(_parent_0, _class_0) -- 210
 	end -- 210
-}) -- 210
-_base_0.__class = _class_0 -- 210
-if _parent_0.__inherited then -- 210
-	_parent_0.__inherited(_parent_0, _class_0) -- 210
-end -- 210
-Bleach = _class_0 -- 210
-return _class_0 -- 211
+	Pills = _class_0 -- 210
+end -- 211
+local Bleach -- 213
+do -- 213
+	local _class_0 -- 213
+	local _parent_0 = Plastic -- 213
+	local _base_0 = { -- 213
+		Model = Model("models/props_junk/garbage_plasticbottle001a.mdl") -- 213
+	} -- 213
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 214
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 213
+			_base_0[_key_0] = _val_0 -- 213
+		end -- 213
+	end -- 214
+	if _base_0.__index == nil then -- 213
+		_base_0.__index = _base_0 -- 213
+	end -- 214
+	setmetatable(_base_0, _parent_0.__base) -- 213
+	_class_0 = setmetatable({ -- 213
+		__init = function(self, ...) -- 213
+			return _class_0.__parent.__init(self, ...) -- 213
+		end, -- 213
+		__base = _base_0, -- 213
+		__name = "Bleach", -- 213
+		__parent = _parent_0 -- 213
+	}, { -- 213
+		__index = function(cls, name) -- 213
+			local val = rawget(_base_0, name) -- 213
+			if val == nil then -- 213
+				local parent = rawget(cls, "__parent") -- 213
+				if parent then -- 213
+					return parent[name] -- 213
+				end -- 213
+			else -- 213
+				return val -- 213
+			end -- 213
+		end, -- 213
+		__call = function(cls, ...) -- 213
+			local _self_0 = setmetatable({ }, _base_0) -- 213
+			cls.__init(_self_0, ...) -- 213
+			return _self_0 -- 213
+		end -- 213
+	}) -- 213
+	_base_0.__class = _class_0 -- 213
+	if _parent_0.__inherited then -- 213
+		_parent_0.__inherited(_parent_0, _class_0) -- 213
+	end -- 213
+	Bleach = _class_0 -- 213
+	return _class_0 -- 214
+end -- 214

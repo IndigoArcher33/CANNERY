@@ -16,7 +16,7 @@ local PANEL = { -- 2
 		elseif KEY_UP == code or KEY_DOWN == code then -- 16
 			self:CycleChatHistory(code) -- 17
 			return true -- 18
-		end -- 12
+		end -- 18
 	end, -- 10
 	CycleChatHistory = function(self, code) -- 20
 		if code == KEY_UP and self.HistoryIndex == 1 then -- 21
@@ -85,7 +85,7 @@ local PANEL = { -- 2
 				acc = 0 -- 67
 			end -- 65
 			acc = acc + w -- 68
-		end -- 62
+		end -- 68
 		local target_height = math.max(lines * 20, 20) -- 69
 		if height ~= target_height then -- 70
 			return self:SetTall(target_height) -- 70

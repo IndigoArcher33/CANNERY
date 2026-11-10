@@ -26,6 +26,6 @@ gterm.ColorFromIndex = function(self, code) -- 13
 		col = Color(75, 255, 80) -- 28
 	else -- 30
 		col = Color(50, 50, 50) -- 30
-	end -- 14
+	end -- 30
 	return col -- 31
 end -- 13

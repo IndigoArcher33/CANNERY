@@ -182,6 +182,9 @@ class Bottle extends Trash
     @GibBreakServer force if force
     @Remove!
       
+class Eyeshine extends Bottle
+  Model: Model"models/props_junk/glassjug01.mdl"
+
 class FearBeer extends Bottle
   Model: Model"models/props_junk/garbage_glassbottle001a.mdl"
 

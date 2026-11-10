@@ -50,7 +50,7 @@ hud_render_ragdoll = function(self) -- 15
 			text = "<wiggle=1>Nothing remains of this one.", -- 34
 			font = "Spleen_Label_Small" -- 35
 		} -- 34
-	end -- 24
+	end -- 35
 	if self:GetNWBool("headless", false) == true then -- 37
 		ct[#ct + 1] = { -- 38
 			text = "What happened to its head?", -- 38
@@ -154,7 +154,7 @@ for k, v in pairs({ -- 65
 					gib:SetMoveType(MOVETYPE_VPHYSICS) -- 107
 					gib:Spawn() -- 108
 					SafeRemoveEntityDelayed(gib, math.random(5, 10)) -- 109
-				end -- 101
+				end -- 109
 			end -- 94
 			rag.Precursor = { -- 111
 				biomass = math.random(4, 7) -- 111
@@ -188,7 +188,7 @@ for k, v in pairs({ -- 65
 						end -- 130
 					end -- 124
 				end -- 121
-			end -- 117
+			end -- 133
 		end -- 82
 		self:SetNWEntity("ragdoll", rag) -- 134
 		netstream.Broadcast("RagdollAppearanceAltered", rag, self:BuildAppearance()) -- 135
@@ -213,9 +213,11 @@ for k, v in pairs({ -- 65
 			rag:SetNWInt("decomp_finish", CurTime() + 120) -- 150
 			rag:SetNWInt("decomp_stage", 1) -- 151
 			local jt = self:getJobTable() -- 152
-			local _obj_0 = jt.HandleRagdoll -- 153
-			if _obj_0 ~= nil then -- 153
-				_obj_0(rag, self) -- 153
+			do -- 153
+				local _obj_0 = jt.HandleRagdoll -- 153
+				if _obj_0 ~= nil then -- 153
+					_obj_0(rag, self) -- 153
+				end -- 153
 			end -- 153
 		end -- 146
 		if self:LastHitGroup() == HITGROUP_HEAD then -- 154
@@ -225,7 +227,7 @@ for k, v in pairs({ -- 65
 			end -- 156
 		end -- 154
 	end -- 142
-}) do -- 64
+}) do -- 158
 	pmeta[k] = v -- 64
 end -- 64
 if CLIENT then -- 160
@@ -240,7 +242,7 @@ if CLIENT then -- 160
 				part.Copy(ply, ent) -- 166
 				return timer.Remove("attempt_appearance_" .. tostring(ent:EntIndex())) -- 167
 			end -- 165
-		end) -- 163
+		end) -- 167
 	end -- 161
 	hook.Add("OnEntityCreated", "evilrp_ragdoll_created", ragdoll_created) -- 168
 	netstream.Hook("RagdollAppearanceAltered", function(rag, payload) -- 169
@@ -268,7 +270,7 @@ for k, v in pairs({ -- 174
 				for _index_0 = 1, #_list_0 do -- 181
 					local slot = _list_0[_index_0] -- 181
 					rag:SetBodygroup(slot, 0) -- 182
-				end -- 181
+				end -- 182
 			else -- 184
 				rag:ManipulateBoneScale(bidx, Vector(0, 0, 0)) -- 184
 			end -- 179
@@ -291,10 +293,10 @@ for k, v in pairs({ -- 174
 					phys:SetVelocity(Vector(math.Rand(-1, 1), math.Rand(-1, 1), math.Rand(-1, 1)) * math.random(100, 200)) -- 204
 				end -- 203
 				SafeRemoveEntityDelayed(gib, math.random(55, 65)) -- 206
-			end -- 193
+			end -- 206
 		end -- 175
 	end -- 174
-}) do -- 173
+}) do -- 208
 	GAMEMODE[k] = v -- 173
 end -- 173
 local do_player_death -- 210
@@ -325,7 +327,7 @@ do_player_death = function(ply, attacker, dmg) -- 210
 					phys:SetVelocity(vel) -- 234
 				end -- 234
 				SafeRemoveEntityDelayed(gib, math.random(55, 65)) -- 235
-			end -- 224
+			end -- 235
 			ply:changeTeam(TEAM_GHOST) -- 236
 			ply:Spawn() -- 237
 			return ply:SetPos(where) -- 238
@@ -347,16 +349,16 @@ do -- 242
 				_len_0 = _len_0 + 1 -- 243
 			end -- 243
 			return _accum_0 -- 243
-		end)() -- 243
+		end)() -- 242
 	} -- 242
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 242
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 243
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 242
 			_base_0[_key_0] = _val_0 -- 242
 		end -- 242
-	end -- 242
+	end -- 243
 	if _base_0.__index == nil then -- 242
 		_base_0.__index = _base_0 -- 242
-	end -- 242
+	end -- 243
 	setmetatable(_base_0, _parent_0.__base) -- 242
 	_class_0 = setmetatable({ -- 242
 		__init = function(self, ...) -- 242
@@ -388,7 +390,7 @@ do -- 242
 		_parent_0.__inherited(_parent_0, _class_0) -- 242
 	end -- 242
 	Skin_Corpse = _class_0 -- 242
-end -- 242
+end -- 243
 local entity_take_damage -- 245
 entity_take_damage = function(rag, dmg) -- 245
 	if not (rag:GetClass() == "prop_ragdoll") then -- 246
@@ -423,7 +425,7 @@ entity_take_damage = function(rag, dmg) -- 245
 				skin:SetPos(dpos) -- 269
 				skin:Spawn() -- 270
 				skin:Activate() -- 271
-			end -- 264
+			end -- 271
 			rag:SetNWInt("decomp_finish", ct) -- 272
 		end -- 262
 	end -- 259

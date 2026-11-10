@@ -54,7 +54,7 @@ calc_view = function(ply, pos, angles, fov, znear, zfar) -- 26
 		if bone then -- 47
 			body:ManipulateBoneScale(bone, val) -- 47
 		end -- 47
-	end -- 39
+	end -- 47
 	local attach = body:GetAttachment(body:LookupAttachment("eyes")) -- 48
 	if ply:Fallen() then -- 49
 		pos, angles = attach.Pos, attach.Ang -- 50

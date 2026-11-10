@@ -17,7 +17,7 @@ for k, v in pairs({ -- 4
 		end -- 13
 		return true -- 14
 	end -- 4
-}) do -- 3
+}) do -- 15
 	meta[k] = v -- 3
 end -- 3
 local gulp = Sound("npc/barnacle/barnacle_gulp2.wav") -- 17
@@ -46,6 +46,6 @@ drink_water = function(ply, key) -- 20
 			ply:TakeDamage(5) -- 39
 			return ply:EmitSound(gulp) -- 40
 		end -- 35
-	end -- 21
+	end -- 40
 end -- 20
 return hook.Add("KeyPress", "evilrp_drink_water", drink_water) -- 42

@@ -98,4 +98,4 @@ return hook.Add("Think", "evilrp_boulder_spawner", function() -- 85
 		end -- 89
 	end -- 86
 	return -- 101
-end) -- 85
+end) -- 101

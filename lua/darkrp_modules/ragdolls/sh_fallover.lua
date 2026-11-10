@@ -48,7 +48,7 @@ for k, v in pairs({ -- 7
 		end -- 36
 		return self:SnapFromRagdollClone() -- 38
 	end -- 30
-}) do -- 6
+}) do -- 39
 	meta[k] = v -- 6
 end -- 6
 local bind_fall_over -- 41
@@ -64,4 +64,3 @@ bind_fall_over = function(ply) -- 41
 	end -- 44
 	return ply:FallOver() -- 45
 end -- 41
-return Binds.Add("FallOver", "Fall Over", KEY_T, bind_fall_over, "Fall over.") -- 47

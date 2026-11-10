@@ -211,7 +211,7 @@ create_spawnpoints = function() -- 1
 	for _index_0 = 1, #_list_0 do -- 106
 		local portal = _list_0[_index_0] -- 106
 		portal:Remove() -- 107
-	end -- 106
+	end -- 107
 	MsgC(Color(200, 200, 0), "Preparing to create spawnpoints.\n") -- 108
 	local map = game.GetMap() -- 109
 	if EVIL_SPAWN_POSITIONS[map] then -- 110
@@ -225,7 +225,7 @@ create_spawnpoints = function() -- 1
 			sp:Activate() -- 117
 			sp:GetPhysicsObject():EnableMotion(false) -- 118
 			MsgC(Color(0, 200, 0), tostring(sp) .. " created for '", Color(200, 200, 200), RPExtraTeams[v.job].name, Color(0, 200, 0), "'.\n") -- 119
-		end -- 111
+		end -- 124
 	end -- 110
 	return -- 125
 end -- 1
