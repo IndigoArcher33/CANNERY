@@ -3,13 +3,13 @@ global EVIL_NEXT_CAPSULE = 0
 EVIL_CAPSULE_DELAY = 15
 EVIL_CAPSULE_MAX = 64
 EVIL_CAPSULE_POSITIONS = {
-  ["rp_downtown_re_braintrauma"]: {
-    Vector( -1287, 1871, -438 )
-    Vector( -980, 1859, -449 )
-    Vector( -650, 1858, -443 )
-    Vector( -133, 1855, -435 )
-    Vector( 160, 1857, -441 )
-    Vector( -1291, 1881, -460 )
+  ["rp_kommission"]: {
+    Vector( -1251, -476, 307 )
+    Vector( -1863, -648, 220 )
+    Vector( -721, -459, 426 )
+    Vector( 121, -503, 388 )
+    Vector( 141, -659, 388 )
+    Vector( -104, -723, 426 )
   }
   ["rp_sorelane"]: {
     Vector(3585, 4741, 487)

@@ -155,7 +155,7 @@ class Bottle extends Trash
     if data.Speed > @ImpactThreshold
       if data.HitEntity and IsValid(data.HitEntity)
         attacker = @GetNWEntity"evilrp_submitter"
-        with dmg = DamageInfo!
+        with dmg := DamageInfo!
           \SetDamage 25
           \SetAttacker attacker if IsValid(attacker)
           \SetInflictor @
@@ -173,7 +173,7 @@ class Bottle extends Trash
       continue unless ply\HasOddity(ODDITY_DELINQUENCY)
       if ply\CanSee(@) and ply\LookingInDirection(pos)
         ply\AddDespair(-math.random(2,4))
-    with ed = EffectData!
+    with ed := EffectData!
       \SetStart pos
       \SetOrigin pos
       \SetScale 8
@@ -209,3 +209,31 @@ class Pills extends Plastic
 
 class Bleach extends Plastic
   Model: Model"models/props_junk/garbage_plasticbottle001a.mdl"
+
+class Tech extends Trash
+  PrintName: "Tech Trash"
+
+  Model: Model"models/props_junk/garbage_bag001a"
+
+  Description: "E-waste, rusted and dead."
+
+  SubmitSound: "Trash_Metal"
+
+  Refinement:
+    time: 2
+    rust: 1
+
+class Reciever extends Tech
+  Model: Model"models/props_lab/reciever01d.mdl"
+
+class Reciever extends Tech
+  Model: Model"models/props_lab/reciever01d.mdl"
+
+class BlackBox extends Tech
+  Model: Model"models/props_lab/reciever01b.mdl"
+
+class Switchboard extends Tech
+  Model: Model"models/props_lab/reciever01a.mdl"
+
+class Monitor extends Tech
+  Model: Model"models/props_lab/monitor01b.mdl"

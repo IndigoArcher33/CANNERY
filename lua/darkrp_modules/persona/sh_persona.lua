@@ -6,17 +6,17 @@ do -- 4
 	local _class_0 -- 4
 	local _parent_0 = Persona -- 4
 	local _base_0 = { -- 4
-		name = "Mentat", -- 5
-		desc = "A human computer with a plan for everything." -- 6
+		name = "Mentat", -- 6
+		desc = "A human computer with a plan for everything." -- 4
 	} -- 4
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 4
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 6
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 4
 			_base_0[_key_0] = _val_0 -- 4
 		end -- 4
-	end -- 4
+	end -- 6
 	if _base_0.__index == nil then -- 4
 		_base_0.__index = _base_0 -- 4
-	end -- 4
+	end -- 6
 	setmetatable(_base_0, _parent_0.__base) -- 4
 	_class_0 = setmetatable({ -- 4
 		__init = function(self, ...) -- 4
@@ -48,24 +48,24 @@ do -- 4
 		_parent_0.__inherited(_parent_0, _class_0) -- 4
 	end -- 4
 	Mentat = _class_0 -- 4
-end -- 4
+end -- 6
 PERSONA_MENTAT = Mentat.index -- 7
 local Logikant -- 9
 do -- 9
 	local _class_0 -- 9
 	local _parent_0 = Persona -- 9
 	local _base_0 = { -- 9
-		name = "Logikant", -- 10
-		desc = "A tactician with a heroic past." -- 11
+		name = "Logikant", -- 11
+		desc = "A tactician with a heroic past." -- 9
 	} -- 9
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 9
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 11
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 9
 			_base_0[_key_0] = _val_0 -- 9
 		end -- 9
-	end -- 9
+	end -- 11
 	if _base_0.__index == nil then -- 9
 		_base_0.__index = _base_0 -- 9
-	end -- 9
+	end -- 11
 	setmetatable(_base_0, _parent_0.__base) -- 9
 	_class_0 = setmetatable({ -- 9
 		__init = function(self, ...) -- 9
@@ -97,24 +97,24 @@ do -- 9
 		_parent_0.__inherited(_parent_0, _class_0) -- 9
 	end -- 9
 	Logikant = _class_0 -- 9
-end -- 9
+end -- 11
 PERSONA_LOGIKANT = Logikant.index -- 12
 local Kommander -- 14
 do -- 14
 	local _class_0 -- 14
 	local _parent_0 = Persona -- 14
 	local _base_0 = { -- 14
-		name = "Kommander", -- 15
-		desc = "A leader with a bloody past." -- 16
+		name = "Kommander", -- 16
+		desc = "A leader with a bloody past." -- 14
 	} -- 14
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 14
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 16
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 14
 			_base_0[_key_0] = _val_0 -- 14
 		end -- 14
-	end -- 14
+	end -- 16
 	if _base_0.__index == nil then -- 14
 		_base_0.__index = _base_0 -- 14
-	end -- 14
+	end -- 16
 	setmetatable(_base_0, _parent_0.__base) -- 14
 	_class_0 = setmetatable({ -- 14
 		__init = function(self, ...) -- 14
@@ -146,24 +146,24 @@ do -- 14
 		_parent_0.__inherited(_parent_0, _class_0) -- 14
 	end -- 14
 	Kommander = _class_0 -- 14
-end -- 14
+end -- 16
 PERSONA_KOMMANDER = Kommander.index -- 17
 local Debatant -- 19
 do -- 19
 	local _class_0 -- 19
 	local _parent_0 = Persona -- 19
 	local _base_0 = { -- 19
-		name = "Debatant", -- 20
-		desc = "A quick-witted public speaker." -- 21
+		name = "Debatant", -- 21
+		desc = "A quick-witted public speaker." -- 19
 	} -- 19
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 19
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 21
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 19
 			_base_0[_key_0] = _val_0 -- 19
 		end -- 19
-	end -- 19
+	end -- 21
 	if _base_0.__index == nil then -- 19
 		_base_0.__index = _base_0 -- 19
-	end -- 19
+	end -- 21
 	setmetatable(_base_0, _parent_0.__base) -- 19
 	_class_0 = setmetatable({ -- 19
 		__init = function(self, ...) -- 19
@@ -195,24 +195,24 @@ do -- 19
 		_parent_0.__inherited(_parent_0, _class_0) -- 19
 	end -- 19
 	Debatant = _class_0 -- 19
-end -- 19
+end -- 21
 PERSONA_DEBATANT = Debatant.index -- 22
 local Idealist -- 24
 do -- 24
 	local _class_0 -- 24
 	local _parent_0 = Persona -- 24
 	local _base_0 = { -- 24
-		name = "Idealist", -- 25
-		desc = "A dreamer with a goal." -- 26
+		name = "Idealist", -- 26
+		desc = "A dreamer with a goal." -- 24
 	} -- 24
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 24
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 26
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 24
 			_base_0[_key_0] = _val_0 -- 24
 		end -- 24
-	end -- 24
+	end -- 26
 	if _base_0.__index == nil then -- 24
 		_base_0.__index = _base_0 -- 24
-	end -- 24
+	end -- 26
 	setmetatable(_base_0, _parent_0.__base) -- 24
 	_class_0 = setmetatable({ -- 24
 		__init = function(self, ...) -- 24
@@ -244,24 +244,24 @@ do -- 24
 		_parent_0.__inherited(_parent_0, _class_0) -- 24
 	end -- 24
 	Idealist = _class_0 -- 24
-end -- 24
+end -- 26
 PERSONA_IDEALIST = IDEALIST.index -- 27
 local Delusionist -- 29
 do -- 29
 	local _class_0 -- 29
 	local _parent_0 = Persona -- 29
 	local _base_0 = { -- 29
-		name = "Delusionist", -- 30
-		desc = "An expert at shattering dreams." -- 31
+		name = "Delusionist", -- 31
+		desc = "An expert at shattering dreams." -- 29
 	} -- 29
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 29
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 31
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 29
 			_base_0[_key_0] = _val_0 -- 29
 		end -- 29
-	end -- 29
+	end -- 31
 	if _base_0.__index == nil then -- 29
 		_base_0.__index = _base_0 -- 29
-	end -- 29
+	end -- 31
 	setmetatable(_base_0, _parent_0.__base) -- 29
 	_class_0 = setmetatable({ -- 29
 		__init = function(self, ...) -- 29
@@ -293,24 +293,24 @@ do -- 29
 		_parent_0.__inherited(_parent_0, _class_0) -- 29
 	end -- 29
 	Delusionist = _class_0 -- 29
-end -- 29
+end -- 31
 PERSONA_DELUSIONIST = Delusionist.index -- 32
 local Narcissist -- 34
 do -- 34
 	local _class_0 -- 34
 	local _parent_0 = Persona -- 34
 	local _base_0 = { -- 34
-		name = "Narcissist", -- 35
-		desc = "A god, a golden god." -- 36
+		name = "Narcissist", -- 36
+		desc = "A god, a golden god." -- 34
 	} -- 34
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 34
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 36
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 34
 			_base_0[_key_0] = _val_0 -- 34
 		end -- 34
-	end -- 34
+	end -- 36
 	if _base_0.__index == nil then -- 34
 		_base_0.__index = _base_0 -- 34
-	end -- 34
+	end -- 36
 	setmetatable(_base_0, _parent_0.__base) -- 34
 	_class_0 = setmetatable({ -- 34
 		__init = function(self, ...) -- 34
@@ -342,24 +342,24 @@ do -- 34
 		_parent_0.__inherited(_parent_0, _class_0) -- 34
 	end -- 34
 	Narcissist = _class_0 -- 34
-end -- 34
+end -- 36
 PERSONA_NARCISSIST = Narcissist.index -- 37
 local Politician -- 39
 do -- 39
 	local _class_0 -- 39
 	local _parent_0 = Persona -- 39
 	local _base_0 = { -- 39
-		name = "Politician", -- 40
-		desc = "A political figure with no power." -- 41
+		name = "Politician", -- 41
+		desc = "A political figure with no power." -- 39
 	} -- 39
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 39
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 41
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 39
 			_base_0[_key_0] = _val_0 -- 39
 		end -- 39
-	end -- 39
+	end -- 41
 	if _base_0.__index == nil then -- 39
 		_base_0.__index = _base_0 -- 39
-	end -- 39
+	end -- 41
 	setmetatable(_base_0, _parent_0.__base) -- 39
 	_class_0 = setmetatable({ -- 39
 		__init = function(self, ...) -- 39
@@ -391,24 +391,24 @@ do -- 39
 		_parent_0.__inherited(_parent_0, _class_0) -- 39
 	end -- 39
 	Politician = _class_0 -- 39
-end -- 39
+end -- 41
 PERSONA_POLITICIAN = Politician.index -- 42
 local Poindexter -- 44
 do -- 44
 	local _class_0 -- 44
 	local _parent_0 = Persona -- 44
 	local _base_0 = { -- 44
-		name = "Poindexter", -- 45
-		desc = "A shifty drifter with street smarts." -- 46
+		name = "Poindexter", -- 46
+		desc = "A shifty drifter with street smarts." -- 44
 	} -- 44
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 44
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 46
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 44
 			_base_0[_key_0] = _val_0 -- 44
 		end -- 44
-	end -- 44
+	end -- 46
 	if _base_0.__index == nil then -- 44
 		_base_0.__index = _base_0 -- 44
-	end -- 44
+	end -- 46
 	setmetatable(_base_0, _parent_0.__base) -- 44
 	_class_0 = setmetatable({ -- 44
 		__init = function(self, ...) -- 44
@@ -440,24 +440,24 @@ do -- 44
 		_parent_0.__inherited(_parent_0, _class_0) -- 44
 	end -- 44
 	Poindexter = _class_0 -- 44
-end -- 44
+end -- 46
 PERSONA_POINDEXTER = Poindexter.index -- 47
 local Altruist -- 49
 do -- 49
 	local _class_0 -- 49
 	local _parent_0 = Persona -- 49
 	local _base_0 = { -- 49
-		name = "Altruist", -- 50
-		desc = "A humanitarian willing to go do anything." -- 51
+		name = "Altruist", -- 51
+		desc = "A humanitarian willing to go do anything." -- 49
 	} -- 49
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 49
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 51
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 49
 			_base_0[_key_0] = _val_0 -- 49
 		end -- 49
-	end -- 49
+	end -- 51
 	if _base_0.__index == nil then -- 49
 		_base_0.__index = _base_0 -- 49
-	end -- 49
+	end -- 51
 	setmetatable(_base_0, _parent_0.__base) -- 49
 	_class_0 = setmetatable({ -- 49
 		__init = function(self, ...) -- 49
@@ -489,24 +489,24 @@ do -- 49
 		_parent_0.__inherited(_parent_0, _class_0) -- 49
 	end -- 49
 	Altruist = _class_0 -- 49
-end -- 49
+end -- 51
 PERSONA_ALTRUIST = Altruist.index -- 52
 local Grinder -- 54
 do -- 54
 	local _class_0 -- 54
 	local _parent_0 = Persona -- 54
 	local _base_0 = { -- 54
-		name = "Grinder", -- 55
-		desc = "A hard worker built for duty." -- 56
+		name = "Grinder", -- 56
+		desc = "A hard worker built for duty." -- 54
 	} -- 54
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 54
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 56
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 54
 			_base_0[_key_0] = _val_0 -- 54
 		end -- 54
-	end -- 54
+	end -- 56
 	if _base_0.__index == nil then -- 54
 		_base_0.__index = _base_0 -- 54
-	end -- 54
+	end -- 56
 	setmetatable(_base_0, _parent_0.__base) -- 54
 	_class_0 = setmetatable({ -- 54
 		__init = function(self, ...) -- 54
@@ -538,24 +538,24 @@ do -- 54
 		_parent_0.__inherited(_parent_0, _class_0) -- 54
 	end -- 54
 	Grinder = _class_0 -- 54
-end -- 54
+end -- 56
 PERSONA_GRINDER = Grinder.index -- 57
 local FamilyMan -- 59
 do -- 59
 	local _class_0 -- 59
 	local _parent_0 = Persona -- 59
 	local _base_0 = { -- 59
-		name = "Family Man", -- 60
-		desc = "A family man, a swingin' man." -- 61
+		name = "Family Man", -- 61
+		desc = "A family man, a swingin' man." -- 59
 	} -- 59
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 59
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 61
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 59
 			_base_0[_key_0] = _val_0 -- 59
 		end -- 59
-	end -- 59
+	end -- 61
 	if _base_0.__index == nil then -- 59
 		_base_0.__index = _base_0 -- 59
-	end -- 59
+	end -- 61
 	setmetatable(_base_0, _parent_0.__base) -- 59
 	_class_0 = setmetatable({ -- 59
 		__init = function(self, ...) -- 59
@@ -587,24 +587,24 @@ do -- 59
 		_parent_0.__inherited(_parent_0, _class_0) -- 59
 	end -- 59
 	FamilyMan = _class_0 -- 59
-end -- 59
+end -- 61
 PERSONA_FAMILYMAN = Familyman.index -- 62
 local Tinkerer -- 64
 do -- 64
 	local _class_0 -- 64
 	local _parent_0 = Persona -- 64
 	local _base_0 = { -- 64
-		name = "Tinkerer", -- 65
-		desc = "An engineer focused on innovation." -- 66
+		name = "Tinkerer", -- 66
+		desc = "An engineer focused on innovation." -- 64
 	} -- 64
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 64
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 66
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 64
 			_base_0[_key_0] = _val_0 -- 64
 		end -- 64
-	end -- 64
+	end -- 66
 	if _base_0.__index == nil then -- 64
 		_base_0.__index = _base_0 -- 64
-	end -- 64
+	end -- 66
 	setmetatable(_base_0, _parent_0.__base) -- 64
 	_class_0 = setmetatable({ -- 64
 		__init = function(self, ...) -- 64
@@ -636,24 +636,24 @@ do -- 64
 		_parent_0.__inherited(_parent_0, _class_0) -- 64
 	end -- 64
 	Tinkerer = _class_0 -- 64
-end -- 64
+end -- 66
 PERSONA_TINKERER = Tinkerer.index -- 67
 local Prospect -- 69
 do -- 69
 	local _class_0 -- 69
 	local _parent_0 = Persona -- 69
 	local _base_0 = { -- 69
-		name = "Prospect", -- 70
-		desc = "A blank canvas." -- 71
+		name = "Prospect", -- 71
+		desc = "A blank canvas." -- 69
 	} -- 69
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 69
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 71
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 69
 			_base_0[_key_0] = _val_0 -- 69
 		end -- 69
-	end -- 69
+	end -- 71
 	if _base_0.__index == nil then -- 69
 		_base_0.__index = _base_0 -- 69
-	end -- 69
+	end -- 71
 	setmetatable(_base_0, _parent_0.__base) -- 69
 	_class_0 = setmetatable({ -- 69
 		__init = function(self, ...) -- 69
@@ -685,24 +685,24 @@ do -- 69
 		_parent_0.__inherited(_parent_0, _class_0) -- 69
 	end -- 69
 	Prospect = _class_0 -- 69
-end -- 69
+end -- 71
 PERSONA_PROSPECT = Prospect.index -- 72
 local CEO -- 74
 do -- 74
 	local _class_0 -- 74
 	local _parent_0 = Persona -- 74
 	local _base_0 = { -- 74
-		name = "CEO", -- 75
-		desc = "An executive who rules with money." -- 76
+		name = "CEO", -- 76
+		desc = "An executive who rules with money." -- 74
 	} -- 74
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 74
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 76
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 74
 			_base_0[_key_0] = _val_0 -- 74
 		end -- 74
-	end -- 74
+	end -- 76
 	if _base_0.__index == nil then -- 74
 		_base_0.__index = _base_0 -- 74
-	end -- 74
+	end -- 76
 	setmetatable(_base_0, _parent_0.__base) -- 74
 	_class_0 = setmetatable({ -- 74
 		__init = function(self, ...) -- 74
@@ -734,24 +734,24 @@ do -- 74
 		_parent_0.__inherited(_parent_0, _class_0) -- 74
 	end -- 74
 	CEO = _class_0 -- 74
-end -- 74
+end -- 76
 PERSONA_CEO = CEO.index -- 77
 local Jester -- 79
 do -- 79
 	local _class_0 -- 79
 	local _parent_0 = Persona -- 79
 	local _base_0 = { -- 79
-		name = "Jester", -- 80
-		desc = "An entertainer who lives by Jester Law." -- 81
+		name = "Jester", -- 81
+		desc = "An entertainer who lives by Jester Law." -- 79
 	} -- 79
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 79
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 81
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 79
 			_base_0[_key_0] = _val_0 -- 79
 		end -- 79
-	end -- 79
+	end -- 81
 	if _base_0.__index == nil then -- 79
 		_base_0.__index = _base_0 -- 79
-	end -- 79
+	end -- 81
 	setmetatable(_base_0, _parent_0.__base) -- 79
 	_class_0 = setmetatable({ -- 79
 		__init = function(self, ...) -- 79
@@ -783,7 +783,7 @@ do -- 79
 		_parent_0.__inherited(_parent_0, _class_0) -- 79
 	end -- 79
 	Jester = _class_0 -- 79
-end -- 79
+end -- 81
 PERSONA_JESTER = Jester.index -- 82
 local meta = FindMetaTable("Player") -- 84
 for k, v in pairs({ -- 86
@@ -796,7 +796,7 @@ for k, v in pairs({ -- 86
 			if self:HasPersona(k) then -- 90
 				returns[#returns + 1] = v -- 90
 			end -- 90
-		end -- 89
+		end -- 90
 		return returns -- 91
 	end, -- 87
 	HasPersona = function(self, persona) -- 92
@@ -824,6 +824,6 @@ for k, v in pairs({ -- 86
 		self:SetNWInt("evilrp_personas", odds) -- 103
 		return odds -- 104
 	end -- 100
-}) do -- 85
+}) do -- 105
 	meta[k] = v -- 85
 end -- 85

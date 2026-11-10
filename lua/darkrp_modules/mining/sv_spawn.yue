@@ -2,11 +2,16 @@ global EVIL_NEXT_BOULDER = 0
 EVIL_BOULDER_DELAY = 15
 EVIL_BOULDER_MAX = 64
 EVIL_BOULDER_POSITIONS = {
-  ["rp_downtown_re_braintrauma"]: {
-    Vector(393, -1889, -174)
-    Vector(1488, -1893, -192)
-    Vector(-3452, -1915, -389)
-    Vector(907, -571, 652)
+  ["rp_kommission"]: {
+    Vector( -2792, -809, 372 )
+    Vector( -2894, -716, 400 )
+    Vector( -2689, -534, 381 )
+    Vector( -2684, -420, 381 )
+    Vector( -2722, 623, 361 )
+    Vector( -2927, 705, 386 )
+    Vector( -2772, 475, 347 )
+    Vector( -2900, 498, 395 )
+    Vector( -2890, 364, 392 )
   }
   ["rp_sorelane"]: {
     Vector(3585, 4741, 487)

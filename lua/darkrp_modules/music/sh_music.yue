@@ -27,9 +27,14 @@ global MUSIC =
         path: "dysphoria/music/idle/box/traipsing.ogg"
         duration: (60*2) + 26
     dead:
-      * name: "Demon Engine"
-        artist: "Ouroboros"
-        path: "dysphoria/music/spectre/demonengine.ogg"
+      * name: "Ghost"
+        artist: "Amanita"
+        path: "placenta/music/ghost.ogg"
+        duration: 114
+    menu:
+      * name: "Bleed Me An Ocean"
+        artist: "Acid Bath"
+        path: "dysphoria/music/bleedmeanocean_demo.wav"
         duration: 481
     autostitcher:
       * name: "White Awakening (Cable Hogue Soundtrack, #1)"
@@ -118,6 +123,13 @@ global MUSIC =
         duration: 482
 }
 
+  -- stop the current song and immediately pick a new one for the current state
+  Reset: =>
+    AMBIENCE\Stop! if IsValid AMBIENCE
+    AMBIENCE = nil
+    AMBIENCE_COOLDOWN = CurTime! + 10
+    @CreateAmbient!
+
   CreateAmbient: =>
     vol = 0.666
     songs = @songs.living
@@ -128,6 +140,8 @@ global MUSIC =
       songs = @songs.autostitcher
     if (not lp.Team) or lp\Team! == TEAM_GHOST
       songs = @songs.dead
+    if lp.InMainMenu
+      songs = @songs.menu
 
     song = songs[math.random(1, #songs)]
     import path, duration from song

@@ -34,12 +34,14 @@ TEAM_GHOST = DarkRP.createJob "Ghost",
   command: "ghost"
   salary: 1
   max: 0
+  cost: 0
+  use_machines: false
   speech_sounds: {"ambient/voices/squeal1.wav"}
   crosstext: (ply) ->
     -- presumably, these only apply to cotards
     text = "OH SOTLA,\nTHE HORROR."
     switch lp\Team!
-      when TEAM_SURGEON
+      when TEAM_KORPSMAN
         text = "Evil spirits wander!\n<wiggle>Not on my shift."
       when TEAM_GHOST
         text = "We're the same,\nyou and I."
@@ -49,7 +51,7 @@ TEAM_GHOST = DarkRP.createJob "Ghost",
   -- special_name_chance: 10000
   ShowSpare1: (ply) ->
     if CLIENT
-      GAMEMODE\Frighten!
+      ply\Notify"<c=0,200,0>YOU HAVE #{ply\GetStemCells!} STEM CELLS."
   ShowSpare2: (ply) ->
     nearby = ents.FindInSphere(ply\GetPos!, 16)
     local found
@@ -171,11 +173,11 @@ TEAM_KONVICT = DarkRP.createJob "Konvict",
   speech_sounds: (ply) ->
     sounds = switch ply\GetModel!
       when "models/skum/player/scurvy.mdl"
-        ["placenta/speech/prole#{i}.wav" for i=1,3]
+        ["placenta/speech/korps#{i}.wav" for i=1,3]
       when "models/skum/player/dementia.mdl"
         ["placenta/speech/sentinel#{i}.wav" for i=1,4]
       when "models/skum/player/leprosy.mdl"
-        ["placenta/speech/dealer#{i}.wav" for i=1,3]
+        ["placenta/speech/cult#{i}.wav" for i=1,4]
       when "models/skum/player/cirrhosis.mdl"
         ["placenta/speech/prisoner#{i}.wav" for i=1,4]
       else
@@ -242,7 +244,10 @@ TEAM_KONVICT = DarkRP.createJob "Konvict",
 
 TEAM_SOCIOSEC = DarkRP.createJob "SocioSec",
   color: Color(25, 170, 0)
-  model: "models/liver_failure/liverish/liverish.mdl"
+  model: {"models/skum/player/scurvy.mdl",
+    "models/skum/player/dementia.mdl"
+    "models/skum/player/leprosy.mdl"
+    "models/skum/player/cirrhosis.mdl"}
   description: "The Kommission's security.\nPrevents social disorder,\ncompany property is above life."
   weapons: {"evilrp_weapon/pacifier", "simple_hl2_stunstick", "door_ram"}
   command: "ss"
@@ -252,7 +257,20 @@ TEAM_SOCIOSEC = DarkRP.createJob "SocioSec",
   ammo:
     pistol: 60
   category: "Kommission"
-  speech_sounds: ["placenta/speech/chatter#{i}.ogg" for i=1,15]
+  speech_sounds: (ply) ->
+    sounds = switch ply\GetModel!
+      when "models/skum/player/scurvy.mdl"
+        ["placenta/speech/korps#{i}.wav" for i=1,3]
+      when "models/skum/player/dementia.mdl"
+        ["placenta/speech/sentinel#{i}.wav" for i=1,4]
+      when "models/skum/player/leprosy.mdl"
+        ["placenta/speech/cult#{i}.wav" for i=1,4]
+      when "models/skum/player/cirrhosis.mdl"
+        ["placenta/speech/prisoner#{i}.wav" for i=1,4]
+      else
+        ["npc/stalker/stalker_pain#{i}.wav" for i=1,3]
+        
+    return sounds[math.random(1,#sounds)]
   hurt_sounds: ["placenta/pain/sanitar#{i}.wav" for i=1,4]
   become_sounds: ["ambient/levels/prison/radio_random#{i}.wav" for i=1, 15]
   crosstext: (ply) ->
@@ -319,17 +337,29 @@ TEAM_SOCIOSEC = DarkRP.createJob "SocioSec",
 
 TEAM_DEALER = DarkRP.createJob "Urchin",
   color: Color(255, 140, 0)
-  model: {"models/liver_failure/liverish/liverish.mdl",
-    "models/liver_failure/kidneystani/kidneystani.mdl"
-    "models/liver_failure/arrythmian/arrythmian.mdl"}
+  model: {"models/skum/player/scurvy.mdl",
+    "models/skum/player/dementia.mdl"
+    "models/skum/player/leprosy.mdl"
+    "models/skum/player/cirrhosis.mdl"}
   description: "A Kommission-sponsored merchant.\nControl them through their money."
   weapons: {}
   command: "urchin"
   salary: 1
-  max: 2
+  max: 4
   hasLicense: false
   category: "Indebted Inmates"
-  speech_sounds: ["placenta/speech/dealer#{i}.wav" for i=1,3]
+  speech_sounds: (ply) ->
+    sounds = switch ply\GetModel!
+      when "models/skum/player/scurvy.mdl"
+        ["placenta/speech/korps#{i}.wav" for i=1,3]
+      when "models/skum/player/dementia.mdl"
+        ["placenta/speech/sentinel#{i}.wav" for i=1,4]
+      when "models/skum/player/leprosy.mdl"
+        ["placenta/speech/cult#{i}.wav" for i=1,4]
+      when "models/skum/player/cirrhosis.mdl"
+        ["placenta/speech/prisoner#{i}.wav" for i=1,4]
+      else
+        ["npc/stalker/stalker_pain#{i}.wav" for i=1,3]
   first_names: { "Kanan", "Merce", "Ameel", "Otis", "Cedric", "Edwin", "Floy", "Benjamin", "Fortune", "William", "Thomas", "Dean", "Aurum", "Klep" }
   last_names: { "Chapman", "Merchant", "Cash", "Keeper", "Bones", "Ryker", "Plutarch", "Nasir", "Greenback", "Grocer", "Flanders", "Hooper", "Watto", "Loman", "Stehlen", "Reichmann", "Kaufmann" } 
   special_name: "Unfortunate Shopkeep"
@@ -371,9 +401,10 @@ TEAM_DEALER = DarkRP.createJob "Urchin",
 
 TEAM_SURGEON = DarkRP.createJob "Surgeon",
   color: Color(79, 150, 150)
-  model: {"models/liver_failure/liverish/liverish.mdl",
-    "models/liver_failure/kidneystani/kidneystani.mdl"
-    "models/liver_failure/arrythmian/arrythmian.mdl"}
+  model: {"models/skum/player/scurvy.mdl",
+    "models/skum/player/dementia.mdl"
+    "models/skum/player/leprosy.mdl"
+    "models/skum/player/cirrhosis.mdl"}
   description: "You keep people alive in this prison.\nYou're still an inmate, self-preservation above all."
   weapons: {"evilrp/medkit"}
   command: "medic"
@@ -382,7 +413,18 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
   hasLicense: false
   medic: true
   category: "Indebted Inmates"
-  speech_sounds: ["placenta/speech/korps#{i}.wav" for i=1,4]
+  speech_sounds: (ply) ->
+    sounds = switch ply\GetModel!
+      when "models/skum/player/scurvy.mdl"
+        ["placenta/speech/korps#{i}.wav" for i=1,3]
+      when "models/skum/player/dementia.mdl"
+        ["placenta/speech/sentinel#{i}.wav" for i=1,4]
+      when "models/skum/player/leprosy.mdl"
+        ["placenta/speech/cult#{i}.wav" for i=1,4]
+      when "models/skum/player/cirrhosis.mdl"
+        ["placenta/speech/prisoner#{i}.wav" for i=1,4]
+      else
+        ["npc/stalker/stalker_pain#{i}.wav" for i=1,3]
   hurt_sounds: ["placenta/pain/sanitar#{i}.wav" for i=1,4]
   become_sounds: {"items/suitchargeok1.wav"}
   crosstext: (ply) ->
@@ -441,7 +483,10 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
 
 TEAM_WARDEN = DarkRP.createJob "Warden",
   color: Color(150, 20, 20)
-  model: "models/liver_failure/liverish/liverish.mdl"
+  model: {"models/skum/player/scurvy.mdl",
+    "models/skum/player/dementia.mdl"
+    "models/skum/player/leprosy.mdl"
+    "models/skum/player/cirrhosis.mdl"}
   description: "Rule with an iron fist."
   command: "Warden"
   salary: 1

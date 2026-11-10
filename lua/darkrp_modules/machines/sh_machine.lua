@@ -25,21 +25,21 @@ do -- 14
 			"buttons/button16.wav", -- 21
 			"buttons/button17.wav", -- 22
 			"buttons/button18.wav" -- 23
-		}, -- 15
+		}, -- 24
 		pitch = { -- 24
 			75, -- 24
 			95 -- 24
-		}, -- 24
-		level = SNDLVL_75DB -- 25
+		}, -- 25
+		level = SNDLVL_75DB -- 14
 	} -- 14
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 14
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 25
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 14
 			_base_0[_key_0] = _val_0 -- 14
 		end -- 14
-	end -- 14
+	end -- 25
 	if _base_0.__index == nil then -- 14
 		_base_0.__index = _base_0 -- 14
-	end -- 14
+	end -- 25
 	setmetatable(_base_0, _parent_0.__base) -- 14
 	_class_0 = setmetatable({ -- 14
 		__init = function(self, ...) -- 14
@@ -71,7 +71,7 @@ do -- 14
 		_parent_0.__inherited(_parent_0, _class_0) -- 14
 	end -- 14
 	MachineDing = _class_0 -- 14
-end -- 14
+end -- 25
 local MachineBite -- 27
 do -- 27
 	local _class_0 -- 27
@@ -86,20 +86,20 @@ do -- 27
 			"npc/headcrab_fast/headbite.wav", -- 33
 			"npc/barnacle/barnacle_crunch2.wav", -- 34
 			"npc/barnacle/barnacle_crunch3.wav" -- 35
-		}, -- 28
+		}, -- 36
 		pitch = { -- 36
 			75, -- 36
 			90 -- 36
-		} -- 36
+		} -- 27
 	} -- 27
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 27
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 36
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 27
 			_base_0[_key_0] = _val_0 -- 27
 		end -- 27
-	end -- 27
+	end -- 36
 	if _base_0.__index == nil then -- 27
 		_base_0.__index = _base_0 -- 27
-	end -- 27
+	end -- 36
 	setmetatable(_base_0, _parent_0.__base) -- 27
 	_class_0 = setmetatable({ -- 27
 		__init = function(self, ...) -- 27
@@ -131,7 +131,7 @@ do -- 27
 		_parent_0.__inherited(_parent_0, _class_0) -- 27
 	end -- 27
 	MachineBite = _class_0 -- 27
-end -- 27
+end -- 36
 local noise = Material("effects/tvscreen_noise001a") -- 38
 local screen = Material("glass/glasswindow017a") -- 39
 if CLIENT then -- 41
@@ -148,16 +148,16 @@ do -- 49
 	local _class_0 -- 49
 	local _parent_0 = ENTITY -- 49
 	local _base_0 = { -- 49
-		Base = "base_anim", -- 50
-		Type = "anim", -- 51
-		PrintName = "Machine", -- 52
-		Category = "EvilRP: Machines", -- 53
-		Spawnable = true, -- 54
-		AdminSpawnable = true, -- 55
-		Interesting = true, -- 56
-		Pocketable = false, -- 58
-		Precursors = { }, -- 60
-		FactoryIdentifier = "", -- 61
+		Base = "base_anim", -- 51
+		Type = "anim", -- 52
+		PrintName = "Machine", -- 53
+		Category = "EvilRP: Machines", -- 54
+		Spawnable = true, -- 55
+		AdminSpawnable = true, -- 56
+		Interesting = true, -- 58
+		Pocketable = false, -- 60
+		Precursors = { }, -- 61
+		FactoryIdentifier = "", -- 63
 		SetupDataTables = function(self) -- 63
 			self:NetworkVar("String", "Producing") -- 64
 			self:NetworkVar("String", "Selection") -- 65
@@ -170,17 +170,17 @@ do -- 49
 			for i = 1, 8 do -- 73
 				self:NetworkVar("Int", 8 + i, "Button" .. i) -- 74
 				self["SetButton" .. i](self, math.random(1, 3)) -- 75
-			end -- 73
+			end -- 75
 			local _list_0 = self.Precursors -- 77
 			for _index_0 = 1, #_list_0 do -- 77
 				local p = _list_0[_index_0] -- 77
 				local name = p.name -- 78
 				name = tostring(name:sub(1, 1):upper()) .. tostring(name:sub(2, -1)) -- 79
 				self:NetworkVar("Int", "Precursor" .. tostring(name)) -- 80
-			end -- 77
+			end -- 80
 			self:NetworkVar("Entity", "Worker") -- 82
 			return self:NetworkVar("Entity", "Generator") -- 83
-		end, -- 63
+		end, -- 85
 		RefreshPrecursor = function(self) -- 85
 			local gen = self:GetGenerator() -- 86
 			if gen and IsValid(gen) then -- 87
@@ -190,9 +190,9 @@ do -- 49
 					local name = p.name -- 89
 					name = tostring(name:sub(1, 1):upper()) .. tostring(name:sub(2, -1)) -- 90
 					self["SetPrecursor" .. tostring(name)](self, gen.precursor_storage[name:lower()] or 0) -- 91
-				end -- 88
+				end -- 91
 			end -- 87
-		end, -- 85
+		end, -- 93
 		Initialize = function(self) -- 93
 			self:PositionButtons() -- 94
 			if CLIENT then -- 95
@@ -206,7 +206,7 @@ do -- 49
 					MsgC(Color(0, 200, 0), tostring(self) .. " attached to " .. tostring(gen) .. ".\n") -- 102
 					break -- 103
 				end -- 100
-			end -- 99
+			end -- 103
 			local gen = self:GetGenerator() -- 104
 			if not (gen and IsValid(gen)) then -- 105
 				return -- 105
@@ -219,7 +219,7 @@ do -- 49
 			self:PhysicsInit(SOLID_VPHYSICS) -- 109
 			self:PhysWake() -- 110
 			return self:NewLight() -- 111
-		end, -- 93
+		end, -- 113
 		PositionButtons = function(self) -- 113
 			local pos = self:GetPos() -- 114
 			local f = self:GetForward() -- 115
@@ -251,7 +251,7 @@ do -- 49
 					pos + u * 18 + f * 13 + r * -15 -- 126
 				} -- 126
 			} -- 118
-		end, -- 113
+		end, -- 129
 		Think = function(self) -- 129
 			if CLIENT then -- 130
 				return -- 130
@@ -293,7 +293,7 @@ do -- 49
 									nope = true -- 152
 									break -- 153
 								end -- 151
-							end -- 149
+							end -- 153
 							if nope then -- 154
 								_continue_0 = true -- 154
 								break -- 154
@@ -303,11 +303,11 @@ do -- 49
 							break -- 157
 						end -- 141
 						_continue_0 = true -- 141
-					until true -- 141
-					if not _continue_0 then -- 141
-						break -- 141
-					end -- 141
-				end -- 140
+					until true -- 157
+					if not _continue_0 then -- 157
+						break -- 157
+					end -- 157
+				end -- 157
 				if not found then -- 158
 					self:SetQueuedItems(0) -- 159
 					util.ScreenShake(self:GetPos(), 25, 150, 1, 750) -- 160
@@ -335,7 +335,7 @@ do -- 49
 					self:SetProducing(found) -- 184
 					for t, amt in pairs(self.Products[found].precursors) do -- 185
 						self:GetGenerator():AddPrecursor(t, -amt) -- 186
-					end -- 185
+					end -- 186
 					self:SetProductionStart(CurTime()) -- 187
 					self:SetProductionEnd(CurTime() + self.Products[found].time) -- 188
 				end -- 158
@@ -349,10 +349,10 @@ do -- 49
 				self:SetProductionStart(0) -- 195
 				return self:SetProductionEnd(0) -- 196
 			end -- 189
-		end, -- 129
+		end, -- 198
 		ProduceItem = function(self, item) -- 198
 			return GAMEMODE:AddStock(item) -- 200
-		end, -- 198
+		end, -- 202
 		Touch = function(self, what) -- 202
 			if SERVER then -- 203
 				if not what.Precursor then -- 204
@@ -371,8 +371,8 @@ do -- 49
 							end -- 211
 							break -- 212
 						end -- 208
-					end -- 207
-				end -- 206
+					end -- 212
+				end -- 212
 				if not (pre and amt) then -- 213
 					return -- 213
 				end -- 213
@@ -416,7 +416,7 @@ do -- 49
 					end -- 232
 				end -- 216
 			end -- 203
-		end, -- 202
+		end, -- 241
 		Draw = function(self) -- 241
 			self:DrawModel() -- 242
 			local gen = self:GetGenerator() -- 243
@@ -467,7 +467,7 @@ do -- 49
 				else -- 269
 					render.DrawSprite(light[1], 4, 4, col) -- 269
 				end -- 265
-			end -- 260
+			end -- 269
 			for k, v in ipairs(self.buttons) do -- 270
 				idx = self["GetButton" .. tostring(k)](self) -- 271
 				local mats = { -- 272
@@ -495,9 +495,9 @@ do -- 49
 					end -- 280
 				end -- 274
 				render.DrawSprite(v[1], 4, 4, col) -- 290
-			end -- 270
+			end -- 290
 			return self:Render3D2D() -- 291
-		end, -- 241
+		end, -- 293
 		OnTakeDamage = function(self, dmg) -- 293
 			local attacker = dmg:GetAttacker() -- 294
 			if attacker and IsValid(attacker) then -- 295
@@ -510,10 +510,10 @@ do -- 49
 						if reward > 0 then -- 302
 							return attacker:AddMoney(reward, "The Cleansing") -- 303
 						end -- 302
-					end -- 297
+					end -- 303
 				end -- 296
 			end -- 295
-		end, -- 293
+		end, -- 305
 		Use = function(self, ply) -- 305
 			local gen = self:GetGenerator() -- 308
 			if gen and not gen:GetOn() then -- 309
@@ -572,7 +572,7 @@ do -- 49
 							dmg:SetInflictor(self) -- 363
 							dmg:SetDamagePosition(ply:EyePos()) -- 364
 							return ply:TakeDamageInfo(dmg) -- 365
-						end) -- 350
+						end) -- 365
 					elseif idx == 0 then -- 366
 						return self:EmitSound("buttons/button2.wav", 75, math.random(75, 95)) -- 367
 					else -- 369
@@ -583,7 +583,7 @@ do -- 49
 							if self["GetButton" .. tostring(k)](self) == idx then -- 373
 								left = true -- 373
 							end -- 373
-						end -- 372
+						end -- 373
 						local reward = 5 -- 374
 						local rate = GAMEMODE.taxes.labor / 100 -- 375
 						local taxed = math.floor(reward * rate) -- 376
@@ -624,7 +624,7 @@ do -- 49
 					end -- 348
 				end -- 346
 			end -- 345
-		end, -- 305
+		end, -- 406
 		GetNearestButton = function(self, who) -- 406
 			if (not who or not IsValid(who)) then -- 407
 				who = LocalPlayer() -- 407
@@ -643,10 +643,10 @@ do -- 49
 						if (v[1]:Distance(HitPos) <= 2) then -- 419
 							return k -- 419
 						end -- 419
-					end -- 418
+					end -- 419
 				end -- 417
 			end -- 408
-		end, -- 406
+		end, -- 421
 		NewLight = function(self, ply) -- 421
 			local olight = self:GetCorrectLight() -- 422
 			local set = { -- 423
@@ -668,7 +668,7 @@ do -- 49
 						table.RemoveByValue(forbidden, idx) -- 430
 					end -- 430
 				end -- 428
-			end -- 426
+			end -- 430
 			for k, v in ipairs(forbidden) do -- 431
 				table.RemoveByValue(set, v) -- 431
 			end -- 431
@@ -685,7 +685,7 @@ do -- 49
 				self:EmitSound("ambient/tones/elev1.wav", 75, math.random(75, 95)) -- 440
 				return self:SetCorrectLight(nlight) -- 441
 			end -- 433
-		end, -- 421
+		end, -- 443
 		Render3D2D = function(self) -- 443
 			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 444
 			if not (dist_sqr < 128 ^ 2) then -- 445
@@ -727,11 +727,12 @@ do -- 49
 				name = tostring(name:sub(1, 1):upper()) .. tostring(name:sub(2, -1)) -- 482
 				local pre_amt = self["GetPrecursor" .. tostring(name)](self) -- 483
 				txt = tostring(pre_amt) .. " " .. tostring(p.name) -- 484
-				local font = "Spleen_Autodealer" -- 485
+				local font -- 485
+				font = "Spleen_Autodealer" -- 485
 				txt_obj = scribe.Parse("<stutter><rgb=1,1,60><wiggle=" .. tostring(5 * desp) .. "," .. tostring(15 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(3 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 487
 				txt_obj:Draw(75, py, 1, TEXT_ALIGN_CENTER) -- 488
 				py = py + txt_obj:GetTall() -- 489
-			end -- 480
+			end -- 489
 			cam.End3D2D() -- 490
 			font = "Spleen_Label_Small" -- 492
 			pos = self:GetPos() + self:GetUp() * 10.7 + self:GetForward() * 13 + self:GetRight() * 6.15 -- 493
@@ -748,7 +749,7 @@ do -- 49
 					empty = false -- 502
 					break -- 503
 				end -- 501
-			end -- 497
+			end -- 503
 			txt = "i'm " .. tostring(rust) .. "% rusted" -- 504
 			if rust < 1 then -- 505
 				txt = "give me purpose" -- 505
@@ -783,16 +784,16 @@ do -- 49
 			txt_obj = scribe.Parse("<stutter><wiggle=" .. tostring(2 * desp) .. "," .. tostring(20 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(5 * desp) .. "," .. tostring(0.666 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 532
 			txt_obj:Draw(105, 16, 1, TEXT_ALIGN_CENTER) -- 533
 			return cam.End3D2D() -- 534
-		end -- 443
+		end -- 49
 	} -- 49
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 49
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 537
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 49
 			_base_0[_key_0] = _val_0 -- 49
 		end -- 49
-	end -- 49
+	end -- 537
 	if _base_0.__index == nil then -- 49
 		_base_0.__index = _base_0 -- 49
-	end -- 49
+	end -- 537
 	setmetatable(_base_0, _parent_0.__base) -- 49
 	_class_0 = setmetatable({ -- 49
 		__init = function(self, ...) -- 49
@@ -824,13 +825,13 @@ do -- 49
 		_parent_0.__inherited(_parent_0, _class_0) -- 49
 	end -- 49
 	Machine = _class_0 -- 49
-end -- 49
+end -- 537
 local Tools -- 539
 do -- 539
 	local _class_0 -- 539
 	local _parent_0 = Machine -- 539
 	local _base_0 = { -- 539
-		PrintName = "Tool Machine", -- 540
+		PrintName = "Tool Machine", -- 541
 		Precursors = { -- 542
 			{ -- 542
 				name = "metal" -- 542
@@ -838,7 +839,7 @@ do -- 539
 			{ -- 543
 				name = "wood" -- 543
 			} -- 543
-		}, -- 541
+		}, -- 544
 		Products = { -- 545
 			["evilrp_melee/crowbar"] = { -- 546
 				precursors = { -- 547
@@ -876,17 +877,17 @@ do -- 539
 				}, -- 566
 				time = 10 -- 568
 			} -- 565
-		}, -- 544
-		FactoryIdentifier = "tools" -- 569
+		}, -- 569
+		FactoryIdentifier = "tools" -- 539
 	} -- 539
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 539
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 569
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 539
 			_base_0[_key_0] = _val_0 -- 539
 		end -- 539
-	end -- 539
+	end -- 569
 	if _base_0.__index == nil then -- 539
 		_base_0.__index = _base_0 -- 539
-	end -- 539
+	end -- 569
 	setmetatable(_base_0, _parent_0.__base) -- 539
 	_class_0 = setmetatable({ -- 539
 		__init = function(self, ...) -- 539
@@ -918,13 +919,13 @@ do -- 539
 		_parent_0.__inherited(_parent_0, _class_0) -- 539
 	end -- 539
 	Tools = _class_0 -- 539
-end -- 539
+end -- 569
 local Food -- 570
 do -- 570
 	local _class_0 -- 570
 	local _parent_0 = Machine -- 570
 	local _base_0 = { -- 570
-		PrintName = "Food Machine", -- 571
+		PrintName = "Food Machine", -- 572
 		Precursors = { -- 573
 			{ -- 573
 				name = "biomass" -- 573
@@ -932,7 +933,7 @@ do -- 570
 			{ -- 574
 				name = "fluid" -- 574
 			} -- 574
-		}, -- 572
+		}, -- 575
 		Products = { -- 576
 			["item/food/soyloaf"] = { -- 577
 				precursors = { -- 578
@@ -970,17 +971,17 @@ do -- 570
 				}, -- 597
 				time = 2 -- 599
 			} -- 596
-		}, -- 575
-		FactoryIdentifier = "food" -- 600
+		}, -- 600
+		FactoryIdentifier = "food" -- 570
 	} -- 570
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 570
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 600
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 570
 			_base_0[_key_0] = _val_0 -- 570
 		end -- 570
-	end -- 570
+	end -- 600
 	if _base_0.__index == nil then -- 570
 		_base_0.__index = _base_0 -- 570
-	end -- 570
+	end -- 600
 	setmetatable(_base_0, _parent_0.__base) -- 570
 	_class_0 = setmetatable({ -- 570
 		__init = function(self, ...) -- 570
@@ -1012,18 +1013,18 @@ do -- 570
 		_parent_0.__inherited(_parent_0, _class_0) -- 570
 	end -- 570
 	Food = _class_0 -- 570
-end -- 570
+end -- 600
 local Weapons -- 601
 do -- 601
 	local _class_0 -- 601
 	local _parent_0 = Machine -- 601
 	local _base_0 = { -- 601
-		PrintName = "Weapons Machine", -- 602
+		PrintName = "Weapons Machine", -- 603
 		Precursors = { -- 604
 			{ -- 604
 				name = "metal" -- 604
 			} -- 604
-		}, -- 603
+		}, -- 605
 		Products = { -- 606
 			["evilrp_weapon/bodyguard"] = { -- 607
 				precursors = { -- 608
@@ -1043,17 +1044,17 @@ do -- 601
 				}, -- 615
 				time = 20 -- 617
 			} -- 614
-		}, -- 605
-		FactoryIdentifier = "weapons" -- 619
+		}, -- 619
+		FactoryIdentifier = "weapons" -- 601
 	} -- 601
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 601
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 619
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 601
 			_base_0[_key_0] = _val_0 -- 601
 		end -- 601
-	end -- 601
+	end -- 619
 	if _base_0.__index == nil then -- 601
 		_base_0.__index = _base_0 -- 601
-	end -- 601
+	end -- 619
 	setmetatable(_base_0, _parent_0.__base) -- 601
 	_class_0 = setmetatable({ -- 601
 		__init = function(self, ...) -- 601
@@ -1085,13 +1086,13 @@ do -- 601
 		_parent_0.__inherited(_parent_0, _class_0) -- 601
 	end -- 601
 	Weapons = _class_0 -- 601
-end -- 601
+end -- 619
 local Medicine -- 620
 do -- 620
 	local _class_0 -- 620
 	local _parent_0 = Machine -- 620
 	local _base_0 = { -- 620
-		PrintName = "Medicine Machine", -- 621
+		PrintName = "Medicine Machine", -- 622
 		Precursors = { -- 623
 			{ -- 623
 				name = "biomass" -- 623
@@ -1099,7 +1100,7 @@ do -- 620
 			{ -- 624
 				name = "metal" -- 624
 			} -- 624
-		}, -- 622
+		}, -- 625
 		Products = { -- 626
 			["item/food/medicine/pills"] = { -- 627
 				precursors = { -- 628
@@ -1120,17 +1121,17 @@ do -- 620
 					metal = 1 -- 638
 				} -- 636
 			} -- 635
-		}, -- 625
-		FactoryIdentifier = "medicine" -- 640
+		}, -- 640
+		FactoryIdentifier = "medicine" -- 620
 	} -- 620
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 620
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 640
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 620
 			_base_0[_key_0] = _val_0 -- 620
 		end -- 620
-	end -- 620
+	end -- 640
 	if _base_0.__index == nil then -- 620
 		_base_0.__index = _base_0 -- 620
-	end -- 620
+	end -- 640
 	setmetatable(_base_0, _parent_0.__base) -- 620
 	_class_0 = setmetatable({ -- 620
 		__init = function(self, ...) -- 620
@@ -1162,7 +1163,7 @@ do -- 620
 		_parent_0.__inherited(_parent_0, _class_0) -- 620
 	end -- 620
 	Medicine = _class_0 -- 620
-end -- 620
+end -- 640
 local Evil_Squeal -- 642
 do -- 642
 	local _class_0 -- 642
@@ -1176,21 +1177,21 @@ do -- 642
 				_len_0 = _len_0 + 1 -- 643
 			end -- 643
 			return _accum_0 -- 643
-		end)(), -- 643
-		level = SNDLVL_70DB, -- 644
+		end)(), -- 644
+		level = SNDLVL_70DB, -- 645
 		pitch = { -- 645
 			70, -- 645
 			85 -- 645
-		} -- 645
+		} -- 642
 	} -- 642
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 642
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 645
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 642
 			_base_0[_key_0] = _val_0 -- 642
 		end -- 642
-	end -- 642
+	end -- 645
 	if _base_0.__index == nil then -- 642
 		_base_0.__index = _base_0 -- 642
-	end -- 642
+	end -- 645
 	setmetatable(_base_0, _parent_0.__base) -- 642
 	_class_0 = setmetatable({ -- 642
 		__init = function(self, ...) -- 642
@@ -1222,185 +1223,187 @@ do -- 642
 		_parent_0.__inherited(_parent_0, _class_0) -- 642
 	end -- 642
 	Evil_Squeal = _class_0 -- 642
-end -- 642
+end -- 645
 local Evil -- 647
-local _class_0 -- 647
-local _parent_0 = Machine -- 647
-local _base_0 = { -- 647
-	PrintName = "Evil Machine", -- 648
-	Precursors = { -- 650
-		{ -- 650
-			name = "metal" -- 650
-		}, -- 650
-		{ -- 651
-			name = "wood" -- 651
-		} -- 651
-	}, -- 649
-	Products = { -- 653
-		["evilrp_weapon/mark"] = { -- 654
-			precursors = { -- 655
-				metal = 6 -- 655
-			}, -- 654
-			time = 20 -- 656
-		}, -- 653
-		["evilrp_weapon/coach"] = { -- 658
-			precursors = { -- 659
-				metal = 10, -- 659
-				wood = 5 -- 660
-			}, -- 658
-			time = 30 -- 661
-		}, -- 657
-		["evilrp_weapon/obrez"] = { -- 663
-			precursors = { -- 664
-				metal = 5, -- 664
-				wood = 3 -- 665
-			}, -- 663
-			time = 30 -- 666
-		}, -- 662
-		["evilrp_weapon/greaser"] = { -- 668
-			precursors = { -- 669
-				metal = 14 -- 669
-			}, -- 668
-			time = 35 -- 670
-		}, -- 667
-		["evilrp_weapon/owler"] = { -- 672
-			precursors = { -- 673
-				metal = 7, -- 673
-				wood = 3 -- 674
-			}, -- 672
-			time = 30 -- 675
-		}, -- 671
-		["evilrp_weapon/prettyboy"] = { -- 677
-			precursors = { -- 678
-				metal = 7, -- 678
-				wood = 2 -- 679
-			}, -- 677
-			time = 30 -- 680
-		} -- 676
-	}, -- 652
-	ProduceItem = function(self, item) -- 682
-		local etab = scripted_ents.Get(item) -- 684
-		local weapon -- 685
-		if not etab then -- 686
-			etab = weapons.Get(item) -- 688
-			weapon = true -- 689
-		end -- 686
-		local product -- 690
-		if weapon then -- 691
-			product = ents.Create("evilrp/spawned/weapon") -- 692
-			product:SetModel(etab.WorldModel) -- 694
-			product:SetWeaponClass(item) -- 695
-		else -- 697
-			product = ents.Create(item) -- 697
-		end -- 691
-		product:SetPos(self:GetPos() + Vector(0, 0, -12) + (self:GetForward() * 8)) -- 698
-		product:Spawn() -- 699
-		product:Activate() -- 700
-		self:EmitSound("Evil_Squeal") -- 701
-		return product -- 702
-	end, -- 682
-	Shift = function(self) -- 704
-		if not SERVER then -- 705
-			return -- 705
-		end -- 705
-		local map = game.GetMap() -- 706
-		if not EVIL_MACHINE_POSITIONS_CURSED[map] then -- 707
-			return -- 707
-		end -- 707
-		local positions_all -- 708
-		do -- 708
-			local _tab_0 = { } -- 708
-			local _obj_0 = EVIL_MACHINE_POSITIONS_CURSED[map] -- 708
-			local _idx_0 = 1 -- 708
-			for _key_0, _value_0 in pairs(_obj_0) do -- 708
-				if _idx_0 == _key_0 then -- 708
-					_tab_0[#_tab_0 + 1] = _value_0 -- 708
-					_idx_0 = _idx_0 + 1 -- 708
-				else -- 708
-					_tab_0[_key_0] = _value_0 -- 708
+do -- 647
+	local _class_0 -- 647
+	local _parent_0 = Machine -- 647
+	local _base_0 = { -- 647
+		PrintName = "Evil Machine", -- 649
+		Precursors = { -- 650
+			{ -- 650
+				name = "metal" -- 650
+			}, -- 650
+			{ -- 651
+				name = "wood" -- 651
+			} -- 651
+		}, -- 652
+		Products = { -- 653
+			["evilrp_weapon/mark"] = { -- 654
+				precursors = { -- 655
+					metal = 6 -- 655
+				}, -- 654
+				time = 20 -- 656
+			}, -- 653
+			["evilrp_weapon/coach"] = { -- 658
+				precursors = { -- 659
+					metal = 10, -- 659
+					wood = 5 -- 660
+				}, -- 658
+				time = 30 -- 661
+			}, -- 657
+			["evilrp_weapon/obrez"] = { -- 663
+				precursors = { -- 664
+					metal = 5, -- 664
+					wood = 3 -- 665
+				}, -- 663
+				time = 30 -- 666
+			}, -- 662
+			["evilrp_weapon/greaser"] = { -- 668
+				precursors = { -- 669
+					metal = 14 -- 669
+				}, -- 668
+				time = 35 -- 670
+			}, -- 667
+			["evilrp_weapon/owler"] = { -- 672
+				precursors = { -- 673
+					metal = 7, -- 673
+					wood = 3 -- 674
+				}, -- 672
+				time = 30 -- 675
+			}, -- 671
+			["evilrp_weapon/prettyboy"] = { -- 677
+				precursors = { -- 678
+					metal = 7, -- 678
+					wood = 2 -- 679
+				}, -- 677
+				time = 30 -- 680
+			} -- 676
+		}, -- 682
+		ProduceItem = function(self, item) -- 682
+			local etab = scripted_ents.Get(item) -- 684
+			local weapon -- 685
+			if not etab then -- 686
+				etab = weapons.Get(item) -- 688
+				weapon = true -- 689
+			end -- 686
+			local product -- 690
+			if weapon then -- 691
+				product = ents.Create("evilrp/spawned/weapon") -- 692
+				product:SetModel(etab.WorldModel) -- 694
+				product:SetWeaponClass(item) -- 695
+			else -- 697
+				product = ents.Create(item) -- 697
+			end -- 691
+			product:SetPos(self:GetPos() + Vector(0, 0, -12) + (self:GetForward() * 8)) -- 698
+			product:Spawn() -- 699
+			product:Activate() -- 700
+			self:EmitSound("Evil_Squeal") -- 701
+			return product -- 702
+		end, -- 704
+		Shift = function(self) -- 704
+			if not SERVER then -- 705
+				return -- 705
+			end -- 705
+			local map = game.GetMap() -- 706
+			if not EVIL_MACHINE_POSITIONS_CURSED[map] then -- 707
+				return -- 707
+			end -- 707
+			local positions_all -- 708
+			do -- 708
+				local _tab_0 = { } -- 708
+				local _obj_0 = EVIL_MACHINE_POSITIONS_CURSED[map] -- 708
+				local _idx_0 = 1 -- 708
+				for _key_0, _value_0 in pairs(_obj_0) do -- 708
+					if _idx_0 == _key_0 then -- 708
+						_tab_0[#_tab_0 + 1] = _value_0 -- 708
+						_idx_0 = _idx_0 + 1 -- 708
+					else -- 708
+						_tab_0[_key_0] = _value_0 -- 708
+					end -- 708
 				end -- 708
+				positions_all = _tab_0 -- 708
 			end -- 708
-			positions_all = _tab_0 -- 708
-		end -- 708
-		local positions = { } -- 709
-		local our_pos = self:GetPos() -- 711
-		for k, v in pairs(positions_all) do -- 712
-			if not (our_pos == v.machine.pos) then -- 713
-				positions[#positions + 1] = v -- 714
-			end -- 713
-		end -- 712
-		local where = positions[math.random(#positions)] -- 715
-		local where_mach = where.machine -- 716
-		local where_gen = where.generator -- 717
-		self:EmitSound("Evil_Squeal") -- 718
-		self:SetPos(where_mach.pos) -- 719
-		self:SetAngles(where_mach.ang) -- 720
-		local gen = self:GetGenerator() -- 721
-		gen:SetPos(where_gen.pos) -- 723
-		gen:SetAngles(where_gen.ang) -- 724
-		gen:SetRust(0) -- 725
-		gen:SetFuel(0) -- 726
-		if gen:GetOn() then -- 727
-			gen:SetOn(false) -- 728
-			gen:StopLoopingSound(gen:GetSoundLoop()) -- 729
-			gen.Overload = false -- 730
-		end -- 727
-		self:PositionButtons() -- 731
-		self:SetRust(0) -- 732
-		return MsgC(Color(200, 0, 0), "The evil machine shifted.\n") -- 733
-	end, -- 704
-	Think = function(self) -- 735
-		_class_0.__parent.__base.Think(self) -- 736
-		local ct = CurTime() -- 737
-		if not self.next_shift then -- 738
-			self.next_shift = ct + 5 -- 738
-		end -- 738
-		if ct >= self.next_shift then -- 739
-			if self:GetProducing() == "" then -- 740
-				self.next_shift = ct + math.random(300, 900) -- 741
-				return self:Shift() -- 742
-			end -- 740
-		end -- 739
-	end, -- 735
-	FactoryIdentifier = "evil" -- 744
-} -- 647
-for _key_0, _val_0 in pairs(_parent_0.__base) do -- 647
-	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 647
-		_base_0[_key_0] = _val_0 -- 647
-	end -- 647
-end -- 647
-if _base_0.__index == nil then -- 647
-	_base_0.__index = _base_0 -- 647
-end -- 647
-setmetatable(_base_0, _parent_0.__base) -- 647
-_class_0 = setmetatable({ -- 647
-	__init = function(self, ...) -- 647
-		return _class_0.__parent.__init(self, ...) -- 647
-	end, -- 647
-	__base = _base_0, -- 647
-	__name = "Evil", -- 647
-	__parent = _parent_0 -- 647
-}, { -- 647
-	__index = function(cls, name) -- 647
-		local val = rawget(_base_0, name) -- 647
-		if val == nil then -- 647
-			local parent = rawget(cls, "__parent") -- 647
-			if parent then -- 647
-				return parent[name] -- 647
-			end -- 647
-		else -- 647
-			return val -- 647
+			local positions = { } -- 709
+			local our_pos = self:GetPos() -- 711
+			for k, v in pairs(positions_all) do -- 712
+				if not (our_pos == v.machine.pos) then -- 713
+					positions[#positions + 1] = v -- 714
+				end -- 713
+			end -- 714
+			local where = positions[math.random(#positions)] -- 715
+			local where_mach = where.machine -- 716
+			local where_gen = where.generator -- 717
+			self:EmitSound("Evil_Squeal") -- 718
+			self:SetPos(where_mach.pos) -- 719
+			self:SetAngles(where_mach.ang) -- 720
+			local gen = self:GetGenerator() -- 721
+			gen:SetPos(where_gen.pos) -- 723
+			gen:SetAngles(where_gen.ang) -- 724
+			gen:SetRust(0) -- 725
+			gen:SetFuel(0) -- 726
+			if gen:GetOn() then -- 727
+				gen:SetOn(false) -- 728
+				gen:StopLoopingSound(gen:GetSoundLoop()) -- 729
+				gen.Overload = false -- 730
+			end -- 727
+			self:PositionButtons() -- 731
+			self:SetRust(0) -- 732
+			return MsgC(Color(200, 0, 0), "The evil machine shifted.\n") -- 733
+		end, -- 735
+		Think = function(self) -- 735
+			_class_0.__parent.__base.Think(self) -- 736
+			local ct = CurTime() -- 737
+			if not self.next_shift then -- 738
+				self.next_shift = ct + 5 -- 738
+			end -- 738
+			if ct >= self.next_shift then -- 739
+				if self:GetProducing() == "" then -- 740
+					self.next_shift = ct + math.random(300, 900) -- 741
+					return self:Shift() -- 742
+				end -- 740
+			end -- 739
+		end, -- 744
+		FactoryIdentifier = "evil" -- 647
+	} -- 647
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 744
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 647
+			_base_0[_key_0] = _val_0 -- 647
 		end -- 647
-	end, -- 647
-	__call = function(cls, ...) -- 647
-		local _self_0 = setmetatable({ }, _base_0) -- 647
-		cls.__init(_self_0, ...) -- 647
-		return _self_0 -- 647
+	end -- 744
+	if _base_0.__index == nil then -- 647
+		_base_0.__index = _base_0 -- 647
+	end -- 744
+	setmetatable(_base_0, _parent_0.__base) -- 647
+	_class_0 = setmetatable({ -- 647
+		__init = function(self, ...) -- 647
+			return _class_0.__parent.__init(self, ...) -- 647
+		end, -- 647
+		__base = _base_0, -- 647
+		__name = "Evil", -- 647
+		__parent = _parent_0 -- 647
+	}, { -- 647
+		__index = function(cls, name) -- 647
+			local val = rawget(_base_0, name) -- 647
+			if val == nil then -- 647
+				local parent = rawget(cls, "__parent") -- 647
+				if parent then -- 647
+					return parent[name] -- 647
+				end -- 647
+			else -- 647
+				return val -- 647
+			end -- 647
+		end, -- 647
+		__call = function(cls, ...) -- 647
+			local _self_0 = setmetatable({ }, _base_0) -- 647
+			cls.__init(_self_0, ...) -- 647
+			return _self_0 -- 647
+		end -- 647
+	}) -- 647
+	_base_0.__class = _class_0 -- 647
+	if _parent_0.__inherited then -- 647
+		_parent_0.__inherited(_parent_0, _class_0) -- 647
 	end -- 647
-}) -- 647
-_base_0.__class = _class_0 -- 647
-if _parent_0.__inherited then -- 647
-	_parent_0.__inherited(_parent_0, _class_0) -- 647
-end -- 647
-Evil = _class_0 -- 647
-return _class_0 -- 647
+	Evil = _class_0 -- 647
+	return _class_0 -- 744
+end -- 744

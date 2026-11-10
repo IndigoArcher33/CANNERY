@@ -20,10 +20,10 @@ create_autostitchers = function() -- 1
 				ang = Angle(-90, 0, 180) -- 11
 			}, -- 10
 			{ -- 12
-				pos = Vector(-1426, 1919, -72) -- 12
+				pos = Vector(-1426, 1919, -72), -- 12
+				ang = Angle(0, 0, 0) -- 13
 			} -- 12
-		}, -- 3
-		ang = Angle(0, 0, 0) -- 13
+		} -- 3
 	} -- 2
 	local map = game.GetMap() -- 15
 	if EVIL_AUTOSTITCHER_POSITIONS[map] then -- 16
@@ -36,7 +36,7 @@ create_autostitchers = function() -- 1
 			sp:Spawn() -- 22
 			sp:Activate() -- 23
 			sp:GetPhysicsObject():EnableMotion(false) -- 24
-		end -- 17
+		end -- 24
 	end -- 16
 	return -- 25
 end -- 1

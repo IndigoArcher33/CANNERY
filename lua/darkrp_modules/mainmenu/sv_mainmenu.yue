@@ -1,0 +1,20 @@
+if CLIENT
+  return
+
+util.AddNetworkString "MainMenu_RequestSpawn"
+
+hook.Add "PlayerInitialSpawn", "MainMenu_Hold", (ply) ->
+  ply.InMainMenu = true
+  return
+
+hook.Add "PlayerSpawn", "MainMenu_HoldSpawn", (ply) ->
+  if ply.InMainMenu
+    ply\Spectate OBS_MODE_ROAMING
+  return
+
+net.Receive "MainMenu_RequestSpawn", (_, ply) ->
+  unless ply.InMainMenu -- stops spam / exploiting
+    return
+  ply.InMainMenu = false
+  ply\UnSpectate()
+  ply\Spawn()

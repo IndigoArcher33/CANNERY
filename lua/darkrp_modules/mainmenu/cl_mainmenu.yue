@@ -1,0 +1,158 @@
+if SERVER
+  return
+
+-- CONFIG: edit these when we update
+GAME_TITLE = "CANNERY"
+
+LORE_TITLE = "YOUR SENTENCE."
+LORE_TEXT = [[
+Welcome to Kant Station.
+
+You are an EMPLOYEE of the Kommission. Due to your transgressions against the Kommission, you have been incarcerated and deemed a KONVICT.
+To leave, you must purchase your freedom. Allocate your skills where they will be best utilized and work hard.
+]]
+
+UPDATE_TITLE = "Update 0.0.1"
+UPDATE_TEXT = [[
+- added recycling plant
+- added cannery
+- begun playtest
+]]
+
+
+surface.CreateFont "MM_Title", {font: "HorrorScribbles", size: ScreenScale(28), weight: 800}
+surface.CreateFont "MM_Button", {font: "Smash Regular", size: ScreenScale(11), weight: 600}
+surface.CreateFont "MM_Header", {font: "Smash Regular", size: ScreenScale(14), weight: 700}
+surface.CreateFont "MM_Body", {font: "Smash Regular", size: ScreenScale(8), weight: 400}
+
+BUTTON_SHAKE = ScreenScale(0.6) -- max pixels the text jitters while hovered
+
+MakeButton = (parent, text, onClick, hoverMat) ->
+  if isstring hoverMat
+    hoverMat = Material hoverMat, "smooth mips"
+
+  with vgui.Create "DButton", parent
+    \SetText ""
+    \Dock TOP
+    \SetTall ScrH() * 0.07
+    \DockMargin 0, 0, 0, ScrH() * 0.015
+
+    .hoverAlpha = 0
+    .Paint = (w, h) =>
+      target = @\IsHovered() and 1 or 0
+      @hoverAlpha = Lerp FrameTime() * 12, @hoverAlpha, target
+
+      draw.RoundedBox 6, 0, 0, w, h, Color(20, 20, 20, 200)
+      draw.RoundedBox 6, 0, 0, w * (0.02 + 0.98 * @hoverAlpha), h,
+        Color(65, 158, 89, 120 + 100 * @hoverAlpha)
+
+      if hoverMat and not hoverMat\IsError() and @hoverAlpha > 0.01
+        size = h * 0.8
+        surface.SetMaterial hoverMat
+        surface.SetDrawColor 255, 255, 255, 255 * @hoverAlpha
+        surface.DrawTexturedRect w - size - h * 0.1, (h - size) / 2, size, size
+
+      shake = BUTTON_SHAKE * @hoverAlpha
+      ox, oy = math.Rand(-shake, shake), math.Rand(-shake, shake)
+      draw.SimpleText text, "MM_Button", w * 0.08 + ox, h / 2 + oy,
+        color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER
+      return
+
+    .OnCursorEntered = ->
+      surface.PlaySound "placenta/ui/menu_hover.wav"
+      return
+
+    .DoClick = ->
+      surface.PlaySound "placenta/ui/menu_open.wav"
+      onClick()
+      return
+
+
+OpenMainMenu = ->
+  if IsValid menuFrame
+    menuFrame\Remove()
+
+  LocalPlayer!.InMainMenu = true
+
+  sw, sh = ScrW(), ScrH()
+
+  menuFrame = vgui.Create "DFrame"
+  menuFrame\SetSize sw, sh
+  menuFrame\SetPos 0, 0
+  menuFrame\SetTitle ""
+  menuFrame\ShowCloseButton false
+  menuFrame\SetDraggable false
+  menuFrame\MakePopup()
+  menuFrame\SetKeyboardInputEnabled false
+  menuFrame.Paint = (w, h) =>
+    surface.SetDrawColor 49, 74, 56, 240
+    surface.DrawRect 0, 0, w, h
+    draw.SimpleText GAME_TITLE, "MM_Title", w * 0.06, h * 0.12,
+      color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER
+    return
+
+  -- buttons
+  buttonPanel = vgui.Create "DPanel", menuFrame
+  buttonPanel\SetPos sw * 0.06, sh * 0.25
+  buttonPanel\SetSize sw * 0.25, sh * 0.5
+  buttonPanel.Paint = nil
+
+  -- right side for content area for notes
+  content = vgui.Create "DPanel", menuFrame
+  content\SetPos sw * 0.38, sh * 0.2
+  content\SetSize sw * 0.55, sh * 0.65
+  content\SetVisible false
+  content.Paint = (w, h) =>
+    draw.RoundedBox 8, 0, 0, w, h, Color(0, 0, 0, 190)
+    return
+
+  currentTab = nil
+  ShowText = (tabName, title, body) ->
+    -- Clicking the same button again closes the panel
+    if currentTab == tabName and content\IsVisible()
+      content\SetVisible false
+      currentTab = nil
+      return
+    currentTab = tabName
+
+    content\Clear()
+    content\SetVisible true
+
+    header = vgui.Create "DLabel", content
+    header\Dock TOP
+    header\DockMargin 24, 20, 24, 10
+    header\SetFont "MM_Header"
+    header\SetText title
+    header\SetTextColor Color(220, 60, 60)
+    header\SizeToContents()
+
+    scroll = vgui.Create "DScrollPanel", content
+    scroll\Dock FILL
+    scroll\DockMargin 24, 0, 24, 20
+
+    label = vgui.Create "DLabel", scroll
+    label\Dock TOP
+    label\SetFont "MM_Body"
+    label\SetText body
+    label\SetTextColor color_white
+    label\SetWrap true
+    label\SetAutoStretchVertical true
+
+  onConviction = ->
+    net.Start "MainMenu_RequestSpawn"
+    net.SendToServer()
+    LocalPlayer!.InMainMenu = false
+    MUSIC\Reset! if MUSIC
+    menuFrame\AlphaTo 0, 0.4, 0, ->
+      if IsValid menuFrame
+        menuFrame\Remove()
+
+  MakeButton buttonPanel, "CONVICTION", onConviction, "gamepadui/achievements/hl2_escape_apartmentraid"
+  MakeButton buttonPanel, "SENTENCE", (-> ShowText "lore", LORE_TITLE, LORE_TEXT), "gamepadui/achievements/hl2_beat_plazastandoff"
+  MakeButton buttonPanel, "UPDATE", (-> ShowText "update", UPDATE_TITLE, UPDATE_TEXT), "gamepadui/achievements/hl2_break_miniteleporter"
+
+-- open when the player finishes loading in
+hook.Add "InitPostEntity", "MainMenu_Open", OpenMainMenu
+
+-- command for opening the menu whenever
+concommand.Add "mainmenu_open", OpenMainMenu

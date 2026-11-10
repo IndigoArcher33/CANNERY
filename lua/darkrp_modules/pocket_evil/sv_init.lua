@@ -23,12 +23,12 @@ for k, v in pairs({ -- 17
 				r.wepcls = v.DT.WeaponClass -- 25
 			end -- 25
 			res[k] = r -- 26
-		end -- 20
+		end -- 26
 		return res -- 27
 	end -- 17
-}) do -- 16
+}) do -- 28
 	meta[k] = v -- 16
-end -- 16
+end -- 14
 net.Receive("EvilRP_spawnPocket", function(len, ply) -- 30
 	local item = net.ReadFloat() -- 31
 	local use = net.ReadBool() -- 32
@@ -55,7 +55,7 @@ net.Receive("EvilRP_spawnPocket", function(len, ply) -- 30
 				dropped:SetNWBool("usefail", false) -- 46
 				return ply:addPocketItem(dropped) -- 47
 			end -- 45
-		end) -- 42
+		end) -- 47
 	else -- 49
 		return dropped:SetNWEntity("evilrp_submitter", ply) -- 49
 	end -- 41
@@ -78,11 +78,11 @@ drop_pocket_item = function(ply) -- 51
 			end -- 56
 			max_k = k -- 57
 			_continue_0 = true -- 56
-		until true -- 56
-		if not _continue_0 then -- 56
-			break -- 56
-		end -- 56
-	end -- 55
+		until true -- 57
+		if not _continue_0 then -- 57
+			break -- 57
+		end -- 57
+	end -- 57
 	if max_k > 0 then -- 58
 		local item = ply:dropPocketItem(max_k) -- 59
 		return timer.Simple(0.0666, function() -- 60

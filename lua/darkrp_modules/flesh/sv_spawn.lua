@@ -3,13 +3,13 @@ EVIL_NEXT_CAPSULE = 0 -- 2
 local EVIL_CAPSULE_DELAY = 15 -- 3
 local EVIL_CAPSULE_MAX = 64 -- 4
 local EVIL_CAPSULE_POSITIONS = { -- 6
-	["rp_downtown_re_braintrauma"] = { -- 7
-		Vector(-1287, 1871, -438), -- 7
-		Vector(-980, 1859, -449), -- 8
-		Vector(-650, 1858, -443), -- 9
-		Vector(-133, 1855, -435), -- 10
-		Vector(160, 1857, -441), -- 11
-		Vector(-1291, 1881, -460) -- 12
+	["rp_kommission"] = { -- 7
+		Vector(-1251, -476, 307), -- 7
+		Vector(-1863, -648, 220), -- 8
+		Vector(-721, -459, 426), -- 9
+		Vector(121, -503, 388), -- 10
+		Vector(141, -659, 388), -- 11
+		Vector(-104, -723, 426) -- 12
 	}, -- 6
 	["rp_sorelane"] = { -- 15
 		Vector(3585, 4741, 487), -- 15
@@ -93,4 +93,4 @@ return hook.Add("Think", "evilrp_capsule_spawner", function() -- 81
 		end -- 85
 	end -- 82
 	return -- 97
-end) -- 81
+end) -- 97

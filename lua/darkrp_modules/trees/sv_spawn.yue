@@ -3,17 +3,15 @@ EVIL_TREE_DELAY = 15
 EVIL_TREE_MAX = 5
 global EVIL_TREES = {}
 EVIL_TREE_POSITIONS = {
-  ["rp_liverfailure_kidneydagger"]: {
-    Vector(2549, -349, 72)
-    Vector(2600, -119, 72)
-    Vector(1528, 1183, -143)
-    Vector(2768, 2075, -143)
-    Vector(2090, 2067, -143)
+  ["rp_kommission"]: {
+    Vector( 913, -388, 63 )
+    Vector( 943, -706, 63 )
+    Vector( 606, -739, 63 )
+    Vector( 524, -454, 63 )
+    Vector( 678, -537, 63 )
     Vector(1540, 776, -143)
-    Vector(255, 3507, 49)
-    Vector(95, 3403, 49)
-    Vector(3, 3538, 49)
-    Vector(-154, 3459, 49)
+    Vector( -221, -417, 58 )
+    Vector( -115, -362, 58 )
   }
 }
 

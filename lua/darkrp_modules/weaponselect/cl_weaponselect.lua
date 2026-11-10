@@ -86,7 +86,7 @@ hook.Add("HUDPaint", "evilrp_weapon_select", function() -- 21
 				cam.PushModelMatrix(matrix) -- 85
 				txt_obj:Draw(64, 0, alpha_delta, TEXT_ALIGN_LEFT) -- 86
 				cam.PopModelMatrix() -- 87
-			end -- 61
+			end -- 87
 			if fade_time < ct and alpha > 0 then -- 88
 				alpha = 0 -- 88
 			end -- 88
@@ -127,7 +127,7 @@ hook.Add("PlayerBindPress", "evilrp_weapon_select", function(ply, bind, pressed)
 		if "gmod_tool" == wep_cls then -- 111
 			local tool = ply:GetTool() -- 112
 			btool = tool and (tool.Scroll ~= nil) -- 113
-		end -- 110
+		end -- 113
 	end -- 109
 	if paying then -- 114
 		ply.payment_amount = ply.payment_amount or 0 -- 115
@@ -187,4 +187,4 @@ return hook.Add("Think", "evilrp_weapon_select", function() -- 152
 		alpha = 0 -- 160
 	end -- 155
 	return -- 161
-end) -- 152
+end) -- 161

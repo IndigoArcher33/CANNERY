@@ -1,4 +1,4 @@
--- [yue]: /home/amanita/dev/gmod/darkrpmodification/lua/darkrp_modules/music/sh_music.yue
+-- [yue]: darkrp_modules\music\sh_music.yue
 AMBIENCE_COOLDOWN = AMBIENCE_COOLDOWN or 0 -- 2
 MUSIC = { -- 6
 	songs = { -- 7
@@ -36,204 +36,223 @@ MUSIC = { -- 6
 		}, -- 7
 		dead = { -- 30
 			{ -- 30
-				name = "Demon Engine", -- 30
-				artist = "Ouroboros", -- 31
-				path = "dysphoria/music/spectre/demonengine.ogg", -- 32
-				duration = 481 -- 33
+				name = "Ghost", -- 30
+				artist = "Amanita", -- 31
+				path = "placenta/music/ghost.ogg", -- 32
+				duration = 114 -- 33
 			} -- 30
 		}, -- 29
-		autostitcher = { -- 35
+		menu = { -- 35
 			{ -- 35
-				name = "White Awakening (Cable Hogue Soundtrack, #1)", -- 35
-				artist = "Les Rallizes Dénudés", -- 36
-				path = "dysphoria/music/whitewaking/cablehogue1.ogg", -- 37
-				duration = 319 -- 38
-			}, -- 35
-			{ -- 39
-				name = "White Awakening (Cable Hogue Soundtrack, #2)", -- 39
-				artist = "Les Rallizes Dénudés", -- 40
-				path = "dysphoria/music/whitewaking/cablehogue2.ogg", -- 41
-				duration = 400 -- 42
-			}, -- 39
-			{ -- 43
-				name = "White Awakening (December's Black Children)", -- 43
-				artist = "Les Rallizes Dénudés", -- 44
-				path = "dysphoria/music/whitewaking/december.ogg", -- 45
-				duration = 297 -- 46
-			}, -- 43
-			{ -- 47
-				name = "White Awakening (Double Heads, Live)", -- 47
-				artist = "Les Rallizes Dénudés", -- 48
-				path = "dysphoria/music/whitewaking/doubleheads.ogg", -- 49
-				duration = 382 -- 50
-			}, -- 47
-			{ -- 51
-				name = "White Awakening (Great White Wonder)", -- 51
-				artist = "Les Rallizes Dénudés", -- 52
-				path = "dysphoria/music/whitewaking/greatwhitewonder.ogg", -- 53
-				duration = 335 -- 54
-			}, -- 51
-			{ -- 55
-				name = "White Awakening (Live at Housei University)", -- 55
-				artist = "Les Rallizes Dénudés", -- 56
-				path = "dysphoria/music/whitewaking/housei.ogg", -- 57
-				duration = 502 -- 58
-			}, -- 55
-			{ -- 59
-				name = "White Awakening (Live 1972)", -- 59
-				artist = "Les Rallizes Dénudés", -- 60
-				path = "dysphoria/music/whitewaking/live72.ogg", -- 61
-				duration = 388 -- 62
-			}, -- 59
-			{ -- 63
-				name = "White Awakening (Double Heads, Mars Studio)", -- 63
-				artist = "Les Rallizes Dénudés", -- 64
-				path = "dysphoria/music/whitewaking/marsstudiodoubleheads.ogg", -- 65
-				duration = 398 -- 66
-			}, -- 63
-			{ -- 67
-				name = "White Awakening (Naked Diza Star)", -- 67
-				artist = "Les Rallizes Dénudés", -- 68
-				path = "dysphoria/music/whitewaking/nakeddizastar.ogg", -- 69
-				duration = 353 -- 70
-			}, -- 67
-			{ -- 71
-				name = "White Awakening (Live at Meguro Rokumeikan, 1983)", -- 71
-				artist = "Les Rallizes Dénudés", -- 72
-				path = "dysphoria/music/whitewaking/rokumeikan83.ogg", -- 73
-				duration = 661 -- 74
-			}, -- 71
-			{ -- 75
-				name = "White Awakening (Live at Meguro Rokumeikan, Aug. 1984)", -- 75
-				artist = "Les Rallizes Dénudés", -- 76
-				path = "dysphoria/music/whitewaking/rokumeikan84.ogg", -- 77
-				duration = 653 -- 78
-			}, -- 75
-			{ -- 79
-				name = "White Awakening (Live at Meguro Rokumeikan, Apr. 1984)", -- 79
-				artist = "Les Rallizes Dénudés", -- 80
-				path = "dysphoria/music/whitewaking/rokumeikan84april.ogg", -- 81
-				duration = 610 -- 82
-			}, -- 79
-			{ -- 83
-				name = "White Awakening (Live at Meguro Rokumeikan, 1987)", -- 83
-				artist = "Les Rallizes Dénudés", -- 84
-				path = "dysphoria/music/whitewaking/rokumeikan87.ogg", -- 85
-				duration = 437 -- 86
-			}, -- 83
-			{ -- 87
-				name = "White Awakening (Studio and Soundboard, '73-77)", -- 87
-				artist = "Les Rallizes Dénudés", -- 88
-				path = "dysphoria/music/whitewaking/soundboard7377.ogg", -- 89
-				duration = 301 -- 90
-			}, -- 87
-			{ -- 91
-				name = "White Awakening (The OZ Tapes)", -- 91
-				artist = "Les Rallizes Dénudés", -- 92
-				path = "dysphoria/music/whitewaking/theoztapes.ogg", -- 93
-				duration = 231 -- 94
-			}, -- 91
-			{ -- 95
-				name = "White Awakening (Christmas Eve, 1994)", -- 95
-				artist = "Les Rallizes Dénudés", -- 96
-				path = "dysphoria/music/whitewaking/xmaseve94.ogg", -- 97
-				duration = 584 -- 98
-			}, -- 95
-			{ -- 99
-				name = "White Awakening (Live at Yaneura Shibuya, 1976)", -- 99
-				artist = "Les Rallizes Dénudés", -- 100
-				path = "dysphoria/music/whitewaking/yaneura76.ogg", -- 101
-				duration = 283 -- 102
-			}, -- 99
-			{ -- 103
-				name = "White Awakening (Live at Yaneura Shibuya, June 1979)", -- 103
-				artist = "Les Rallizes Dénudés", -- 104
-				path = "dysphoria/music/whitewaking/yaneura79.ogg", -- 105
-				duration = 293 -- 106
-			}, -- 103
-			{ -- 107
-				name = "White Awakening (Live at Yaneura Shibuya, April 1979)", -- 107
-				artist = "Les Rallizes Dénudés", -- 108
-				path = "dysphoria/music/whitewaking/yaneura79april.ogg", -- 109
-				duration = 284 -- 110
-			}, -- 107
-			{ -- 111
-				name = "White Awakening (Live at Yaneura Shibuya, 1980)", -- 111
-				artist = "Les Rallizes Dénudés", -- 112
-				path = "dysphoria/music/whitewaking/yaneura80.ogg", -- 113
-				duration = 515 -- 114
-			}, -- 111
-			{ -- 115
-				name = "White Awakening/Enter The Mirror (Live at Yaneura Shibuya, 1981)", -- 115
-				artist = "Les Rallizes Dénudés", -- 116
-				path = "dysphoria/music/whitewaking/yaneura81.ogg", -- 117
-				duration = 482 -- 118
-			} -- 115
-		} -- 34
+				name = "Bleed Me An Ocean", -- 35
+				artist = "Acid Bath", -- 36
+				path = "dysphoria/music/bleedmeanocean_demo.wav", -- 37
+				duration = 481 -- 38
+			} -- 35
+		}, -- 34
+		autostitcher = { -- 40
+			{ -- 40
+				name = "White Awakening (Cable Hogue Soundtrack, #1)", -- 40
+				artist = "Les Rallizes Dénudés", -- 41
+				path = "dysphoria/music/whitewaking/cablehogue1.ogg", -- 42
+				duration = 319 -- 43
+			}, -- 40
+			{ -- 44
+				name = "White Awakening (Cable Hogue Soundtrack, #2)", -- 44
+				artist = "Les Rallizes Dénudés", -- 45
+				path = "dysphoria/music/whitewaking/cablehogue2.ogg", -- 46
+				duration = 400 -- 47
+			}, -- 44
+			{ -- 48
+				name = "White Awakening (December's Black Children)", -- 48
+				artist = "Les Rallizes Dénudés", -- 49
+				path = "dysphoria/music/whitewaking/december.ogg", -- 50
+				duration = 297 -- 51
+			}, -- 48
+			{ -- 52
+				name = "White Awakening (Double Heads, Live)", -- 52
+				artist = "Les Rallizes Dénudés", -- 53
+				path = "dysphoria/music/whitewaking/doubleheads.ogg", -- 54
+				duration = 382 -- 55
+			}, -- 52
+			{ -- 56
+				name = "White Awakening (Great White Wonder)", -- 56
+				artist = "Les Rallizes Dénudés", -- 57
+				path = "dysphoria/music/whitewaking/greatwhitewonder.ogg", -- 58
+				duration = 335 -- 59
+			}, -- 56
+			{ -- 60
+				name = "White Awakening (Live at Housei University)", -- 60
+				artist = "Les Rallizes Dénudés", -- 61
+				path = "dysphoria/music/whitewaking/housei.ogg", -- 62
+				duration = 502 -- 63
+			}, -- 60
+			{ -- 64
+				name = "White Awakening (Live 1972)", -- 64
+				artist = "Les Rallizes Dénudés", -- 65
+				path = "dysphoria/music/whitewaking/live72.ogg", -- 66
+				duration = 388 -- 67
+			}, -- 64
+			{ -- 68
+				name = "White Awakening (Double Heads, Mars Studio)", -- 68
+				artist = "Les Rallizes Dénudés", -- 69
+				path = "dysphoria/music/whitewaking/marsstudiodoubleheads.ogg", -- 70
+				duration = 398 -- 71
+			}, -- 68
+			{ -- 72
+				name = "White Awakening (Naked Diza Star)", -- 72
+				artist = "Les Rallizes Dénudés", -- 73
+				path = "dysphoria/music/whitewaking/nakeddizastar.ogg", -- 74
+				duration = 353 -- 75
+			}, -- 72
+			{ -- 76
+				name = "White Awakening (Live at Meguro Rokumeikan, 1983)", -- 76
+				artist = "Les Rallizes Dénudés", -- 77
+				path = "dysphoria/music/whitewaking/rokumeikan83.ogg", -- 78
+				duration = 661 -- 79
+			}, -- 76
+			{ -- 80
+				name = "White Awakening (Live at Meguro Rokumeikan, Aug. 1984)", -- 80
+				artist = "Les Rallizes Dénudés", -- 81
+				path = "dysphoria/music/whitewaking/rokumeikan84.ogg", -- 82
+				duration = 653 -- 83
+			}, -- 80
+			{ -- 84
+				name = "White Awakening (Live at Meguro Rokumeikan, Apr. 1984)", -- 84
+				artist = "Les Rallizes Dénudés", -- 85
+				path = "dysphoria/music/whitewaking/rokumeikan84april.ogg", -- 86
+				duration = 610 -- 87
+			}, -- 84
+			{ -- 88
+				name = "White Awakening (Live at Meguro Rokumeikan, 1987)", -- 88
+				artist = "Les Rallizes Dénudés", -- 89
+				path = "dysphoria/music/whitewaking/rokumeikan87.ogg", -- 90
+				duration = 437 -- 91
+			}, -- 88
+			{ -- 92
+				name = "White Awakening (Studio and Soundboard, '73-77)", -- 92
+				artist = "Les Rallizes Dénudés", -- 93
+				path = "dysphoria/music/whitewaking/soundboard7377.ogg", -- 94
+				duration = 301 -- 95
+			}, -- 92
+			{ -- 96
+				name = "White Awakening (The OZ Tapes)", -- 96
+				artist = "Les Rallizes Dénudés", -- 97
+				path = "dysphoria/music/whitewaking/theoztapes.ogg", -- 98
+				duration = 231 -- 99
+			}, -- 96
+			{ -- 100
+				name = "White Awakening (Christmas Eve, 1994)", -- 100
+				artist = "Les Rallizes Dénudés", -- 101
+				path = "dysphoria/music/whitewaking/xmaseve94.ogg", -- 102
+				duration = 584 -- 103
+			}, -- 100
+			{ -- 104
+				name = "White Awakening (Live at Yaneura Shibuya, 1976)", -- 104
+				artist = "Les Rallizes Dénudés", -- 105
+				path = "dysphoria/music/whitewaking/yaneura76.ogg", -- 106
+				duration = 283 -- 107
+			}, -- 104
+			{ -- 108
+				name = "White Awakening (Live at Yaneura Shibuya, June 1979)", -- 108
+				artist = "Les Rallizes Dénudés", -- 109
+				path = "dysphoria/music/whitewaking/yaneura79.ogg", -- 110
+				duration = 293 -- 111
+			}, -- 108
+			{ -- 112
+				name = "White Awakening (Live at Yaneura Shibuya, April 1979)", -- 112
+				artist = "Les Rallizes Dénudés", -- 113
+				path = "dysphoria/music/whitewaking/yaneura79april.ogg", -- 114
+				duration = 284 -- 115
+			}, -- 112
+			{ -- 116
+				name = "White Awakening (Live at Yaneura Shibuya, 1980)", -- 116
+				artist = "Les Rallizes Dénudés", -- 117
+				path = "dysphoria/music/whitewaking/yaneura80.ogg", -- 118
+				duration = 515 -- 119
+			}, -- 116
+			{ -- 120
+				name = "White Awakening/Enter The Mirror (Live at Yaneura Shibuya, 1981)", -- 120
+				artist = "Les Rallizes Dénudés", -- 121
+				path = "dysphoria/music/whitewaking/yaneura81.ogg", -- 122
+				duration = 482 -- 123
+			} -- 120
+		} -- 39
 	}, -- 6
-	CreateAmbient = function(self) -- 121
-		local vol = 0.666 -- 122
-		local songs = self.songs.living -- 123
-		local lp = LocalPlayer() -- 124
-		if not IsValid(lp) then -- 125
-			return -- 125
-		end -- 125
-		local autostitcher = lp:GetNWEntity("evilrp_autostitcher", NULL) -- 126
-		if IsValid(autostitcher) and autostitcher:GetPatient() == lp then -- 127
-			songs = self.songs.autostitcher -- 128
-		end -- 127
-		if (not lp.Team) or lp:Team() == TEAM_GHOST then -- 129
-			songs = self.songs.dead -- 130
-		end -- 129
-		local song = songs[math.random(1, #songs)] -- 132
-		local path, duration = song.path, song.duration -- 133
-		return sound.PlayFile("sound/" .. tostring(song.path), "noblock", function(amb) -- 134
-			if IsValid(amb) then -- 135
-				if IsValid(AMBIENCE) then -- 136
-					AMBIENCE:Stop() -- 136
-				end -- 136
-				amb:SetVolume(vol) -- 138
-				amb:Play() -- 139
-				AMBIENCE = amb -- 140
-				MsgC(Color(150, 150, 150), "Now playing ", Color(150, 220, 0), song.name, Color(150, 150, 150), ", by ", Color(150, 0, 150), song.artist, Color(150, 150, 150), "...\n") -- 142
-				AMBIENCE_COOLDOWN = CurTime() + duration + math.random(6, 666) -- 153
-			end -- 135
-		end) -- 153
-	end -- 121
+	Reset = function(self) -- 127
+		if IsValid(AMBIENCE) then -- 128
+			AMBIENCE:Stop() -- 128
+		end -- 128
+		AMBIENCE = nil -- 129
+		AMBIENCE_COOLDOWN = CurTime() + 10 -- 130
+		return self:CreateAmbient() -- 131
+	end, -- 127
+	CreateAmbient = function(self) -- 133
+		local vol = 0.666 -- 134
+		local songs = self.songs.living -- 135
+		local lp = LocalPlayer() -- 136
+		if not IsValid(lp) then -- 137
+			return -- 137
+		end -- 137
+		local autostitcher = lp:GetNWEntity("evilrp_autostitcher", NULL) -- 138
+		if IsValid(autostitcher) and autostitcher:GetPatient() == lp then -- 139
+			songs = self.songs.autostitcher -- 140
+		end -- 139
+		if (not lp.Team) or lp:Team() == TEAM_GHOST then -- 141
+			songs = self.songs.dead -- 142
+		end -- 141
+		if lp.InMainMenu then -- 143
+			songs = self.songs.menu -- 144
+		end -- 143
+		local song = songs[math.random(1, #songs)] -- 146
+		local path, duration = song.path, song.duration -- 147
+		return sound.PlayFile("sound/" .. tostring(song.path), "noblock", function(amb) -- 148
+			if IsValid(amb) then -- 149
+				if IsValid(AMBIENCE) then -- 150
+					AMBIENCE:Stop() -- 150
+				end -- 150
+				amb:SetVolume(vol) -- 152
+				amb:Play() -- 153
+				AMBIENCE = amb -- 154
+				MsgC(Color(150, 150, 150), "Now playing ", Color(150, 220, 0), song.name, Color(150, 150, 150), ", by ", Color(150, 0, 150), song.artist, Color(150, 150, 150), "...\n") -- 156
+				AMBIENCE_COOLDOWN = CurTime() + duration + math.random(6, 666) -- 167
+			end -- 149
+		end) -- 167
+	end -- 133
 } -- 5
-if SERVER then -- 155
-	util.AddNetworkString("evilrp_music_start") -- 156
-	hook.Add("PlayerSpawn", "evilrp_music", function(ply) -- 157
-		net.Start("evilrp_music_start") -- 158
-		return net.Send(ply) -- 159
-	end) -- 157
-else -- 161
-	net.Receive("evilrp_music_start", function(len, ply) -- 161
-		if not timer.Exists("evilrp_ambient_music") then -- 162
-			return timer.Create("evilrp_ambient_music", 5, 0, function() -- 163
-				if AMBIENCE_COOLDOWN > CurTime() then -- 164
-					return -- 164
-				end -- 164
-				return MUSIC:CreateAmbient() -- 165
-			end) -- 165
-		end -- 162
-	end) -- 161
-end -- 155
-if CLIENT then -- 167
-	if not table.IsEmpty(MUSIC.songs) then -- 168
-		local _list_0 = MUSIC.songs -- 169
-		for _index_0 = 1, #_list_0 do -- 169
-			local data = _list_0[_index_0] -- 169
-			util.PrecacheSound(data.path) -- 169
-		end -- 169
-	end -- 168
-	local reset_music -- 170
-	reset_music = function(ply) -- 170
-		if IsValid(AMBIENCE) then -- 171
-			AMBIENCE:Stop() -- 171
-		end -- 171
-		AMBIENCE_COOLDOWN = CurTime() -- 172
-		return -- 173
-	end -- 170
-	return hook.Add("OnPlayerChangedTeam", "evilrp_reset_music", reset_music) -- 174
-end -- 167
+if SERVER then -- 169
+	util.AddNetworkString("evilrp_music_start") -- 170
+	hook.Add("PlayerSpawn", "evilrp_music", function(ply) -- 171
+		net.Start("evilrp_music_start") -- 172
+		return net.Send(ply) -- 173
+	end) -- 171
+else -- 175
+	net.Receive("evilrp_music_start", function(len, ply) -- 175
+		if not timer.Exists("evilrp_ambient_music") then -- 176
+			return timer.Create("evilrp_ambient_music", 5, 0, function() -- 177
+				if AMBIENCE_COOLDOWN > CurTime() then -- 178
+					return -- 178
+				end -- 178
+				return MUSIC:CreateAmbient() -- 179
+			end) -- 179
+		end -- 176
+	end) -- 175
+end -- 169
+if CLIENT then -- 181
+	if not table.IsEmpty(MUSIC.songs) then -- 182
+		local _list_0 = MUSIC.songs -- 183
+		for _index_0 = 1, #_list_0 do -- 183
+			local data = _list_0[_index_0] -- 183
+			util.PrecacheSound(data.path) -- 183
+		end -- 183
+	end -- 182
+	local reset_music -- 184
+	reset_music = function(ply) -- 184
+		if IsValid(AMBIENCE) then -- 185
+			AMBIENCE:Stop() -- 185
+		end -- 185
+		AMBIENCE_COOLDOWN = CurTime() -- 186
+		return -- 187
+	end -- 184
+	return hook.Add("OnPlayerChangedTeam", "evilrp_reset_music", reset_music) -- 188
+end -- 181

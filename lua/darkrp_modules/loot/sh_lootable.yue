@@ -19,6 +19,19 @@ class LootSound extends SOUND
     "physics/cardboard/cardboard_box_break2.wav"
     "physics/cardboard/cardboard_box_break3.wav"
   }
+
+class BugSound extends SOUND
+  sound: {
+    "npc/antlion/antlion_shoot1.wav"
+    "npc/antlion/antlion_shoot2.wav"
+    "npc/antlion/antlion_shoot3.wav"
+    "npc/antlion_grub/squashed.wav"
+    "npc/antlion_guard/antlion_guard_shellcrack1.wav"
+    "npc/antlion_guard/antlion_guard_shellcrack2.wav"
+    "npc/antlion_grub/agrub_squish1.wav"
+    "npc/antlion_grub/agrub_squish2.wav"
+    "npc/antlion_grub/agrub_squish3.wav"
+  }
     
 class Lootable extends ENTITY_LONGUSE
   @__entity: "lootable"
@@ -268,7 +281,7 @@ class Nest extends Lootable
 
   Description: "A reliable source of protein, just don't get bit."
 
-  Model: "models/props_junk/TrashDumpster01a.mdl"
+  Model: "models/props_hive/nest_sm_flat.mdl"
 
   LootTable:
     * "item/food/slopskull"
