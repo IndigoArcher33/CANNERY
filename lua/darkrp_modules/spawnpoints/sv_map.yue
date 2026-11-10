@@ -28,6 +28,9 @@ create_spawnpoints = ->
   map = game.GetMap!
   if EVIL_SPAWN_POSITIONS[map]
     for v in *EVIL_SPAWN_POSITIONS[map]
+      unless v.job and RPExtraTeams[v.job]
+        MsgC Color(200, 0, 0), "Skipping spawnpoint at #{v.pos}: its job is undefined (check the TEAM_ name).\n"
+        continue
       sp = ents.Create v.cls or "portal/spawn"
       with sp
         \SetPos v.pos

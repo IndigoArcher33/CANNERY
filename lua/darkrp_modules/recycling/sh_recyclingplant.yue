@@ -1,0 +1,122 @@
+import random from math
+
+class DropperSound extends SOUND
+  sound: {
+    "physics/metal/metal_barrel_impact_hard1.wav"
+    "physics/metal/metal_solid_impact_hard1.wav"
+    "ambient/machines/thumper_hit.wav"
+  }
+
+class Dropper extends ENTITY
+  @__entity: "dropper"
+
+  Base: "base_anim"
+  Type: "anim"
+  
+  PrintName: "Dropper"
+
+  Spawnable: true
+  AdminSpawnable: true
+
+  Interesting: true
+
+  Category: "EvilRP: Droppers"
+
+  Model: "models/props_junk/Shoe001a.mdl"
+
+  MinInterval: 5
+  MaxInterval: 10
+
+  DropMin: 3
+  DropMax: 15
+
+  DropDelay: 0.6
+
+  DropTable:
+    * "trash/bottle"
+    * "trash/plastic"
+
+  Initialize: =>
+    return if CLIENT
+    @SetModel @Model
+    @SetUseType SIMPLE_USE
+    @PhysicsInit SOLID_VPHYSICS
+    phys = @GetPhysicsObject!
+    phys\Wake! if phys and phys\IsValid!
+
+  SpawnDrop: =>
+    return unless SERVER
+    cls = @DropTable[random 1, #@DropTable]
+    drop = ents.Create cls
+    return unless IsValid drop
+    with drop
+      \SetPos @LocalToWorld(Vector(random(-15, 15), random(-15, 15), 50))
+      \SetAngles Angle(random(0, 360), random(0, 360), random(0, 360))
+      \Spawn!
+      \Activate!
+    phys = drop\GetPhysicsObject!
+    if phys and phys\IsValid!
+      phys\Wake!
+      phys\SetVelocity VectorRand! * 150 + Vector(0, 0, 100)
+
+  Drop: =>
+    return unless SERVER
+    @EmitSound"DropperSound"
+    count = random @DropMin, @DropMax
+    timer.Simple @DropDelay, ->
+      return unless IsValid @
+      @SpawnDrop! for i = 1, count
+
+  Think: =>
+    return if CLIENT
+    ct = CurTime!
+    @next_drop or= ct + random(@MinInterval, @MaxInterval)
+    if ct >= @next_drop
+      @next_drop = ct + random(@MinInterval, @MaxInterval)
+      @Drop!
+    @NextThink ct + 0.25
+    return true
+
+  Draw: => @DrawModel!
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    if @Description
+      ct[] = ""
+      ct[] = { text: @Description, font: "Spleen_Label_Small" }
+      ct[] = { text: "It rattles every now and then.", font: "Spleen_Label_Small" }
+    return ct
+
+  Interactions:
+    * { desc: "Huh?", func: (-> lp\SendChat("GENERIC", "This is a source of endless, unwanted garbage.
+<f=Spleen_Chat_Small>Stand back when it starts rattling.")) }
+
+class Bin extends Dropper
+  PrintName: "Recycling Plant"
+
+  Description: "Something in there keeps making trash."
+
+  Model: "models/props_junk/Shoe001a.mdl"
+
+  DropTable:
+    * "trash/plastic/twitchel"
+    * "trash/plastic/twitchel"
+    * "trash/plastic/shake"
+    * "trash/plastic/shake"
+    * "trash/plastic/pills"
+    * "trash/plastic/pills"
+    * "trash/plastic/bleach"
+    * "trash/plastic/bleach"
+    * "trash/fuel"
+    * "trash/tech/switchboard"
+    * "trash/tech/reciever"
+    * "trash/tech/monitor"
+    * "trash/tech/blackbox"
+    * "item/food/ribbone"
+    * "item/food/ribbone"
+    * "item/food/ribbone"
+    * "item/food/boot"
+    * "item/food/boot"
+    * "item/food/skin"
+    * "item/food/skin"

@@ -56,15 +56,27 @@ create_spawnpoints = function() -- 1
 		local _list_1 = EVIL_SPAWN_POSITIONS[map] -- 30
 		for _index_0 = 1, #_list_1 do -- 30
 			local v = _list_1[_index_0] -- 30
-			local sp = ents.Create(v.cls or "portal/spawn") -- 31
-			sp:SetPos(v.pos) -- 33
-			sp:SetFate(v.job) -- 34
-			sp:Spawn() -- 35
-			sp:Activate() -- 36
-			sp:GetPhysicsObject():EnableMotion(false) -- 37
-			MsgC(Color(0, 200, 0), tostring(sp) .. " created for '", Color(200, 200, 200), RPExtraTeams[v.job].name, Color(0, 200, 0), "'.\n") -- 38
-		end -- 43
+			local _continue_0 = false -- 31
+			repeat -- 31
+				if not (v.job and RPExtraTeams[v.job]) then -- 31
+					MsgC(Color(200, 0, 0), "Skipping spawnpoint at " .. tostring(v.pos) .. ": its job is undefined (check the TEAM_ name).\n") -- 32
+					_continue_0 = true -- 33
+					break -- 33
+				end -- 31
+				local sp = ents.Create(v.cls or "portal/spawn") -- 34
+				sp:SetPos(v.pos) -- 36
+				sp:SetFate(v.job) -- 37
+				sp:Spawn() -- 38
+				sp:Activate() -- 39
+				sp:GetPhysicsObject():EnableMotion(false) -- 40
+				MsgC(Color(0, 200, 0), tostring(sp) .. " created for '", Color(200, 200, 200), RPExtraTeams[v.job].name, Color(0, 200, 0), "'.\n") -- 41
+				_continue_0 = true -- 31
+			until true -- 46
+			if not _continue_0 then -- 46
+				break -- 46
+			end -- 46
+		end -- 46
 	end -- 29
-	return -- 44
+	return -- 47
 end -- 1
-return hook.Add("InitPostEntity", "evilrp_create_spawnpoints", create_spawnpoints) -- 46
+return hook.Add("InitPostEntity", "evilrp_create_spawnpoints", create_spawnpoints) -- 49

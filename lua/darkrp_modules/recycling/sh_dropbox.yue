@@ -1,0 +1,112 @@
+noise = Material("effects/tvscreen_noise001a")
+
+class Dropbox extends ENTITY
+  Base: "base_anim"
+  Type: "anim"
+  PrintName: "Dropbox"
+  Category: "EvilRP: Dropboxes"
+  Spawnable: false
+  AdminSpawnable: false
+  Interesting: true
+
+  Pocketable: false
+
+  Model: "models/props_junk/TrashDumpster01a.mdl"
+
+  -- entity class for the dropbox
+  Accepts: {}
+
+  -- Money paid per deposited item
+  Rate: 1
+
+  AcceptsClass: (cls) =>
+    for prefix in *@Accepts
+      return true if cls == prefix or cls\sub(1, #prefix + 1) == "#{prefix}/"
+    false
+
+  ValueOf: (what) =>
+    val = what.RecycleValue
+    val = val(what, @) if isfunction(val)
+    val or @Rate
+
+  Initialize: =>
+    @SetModel @Model
+    return if CLIENT
+    @SetUseType SIMPLE_USE
+    @PhysicsInit SOLID_VPHYSICS
+    @PhysWake!
+
+  Touch: (what) =>
+    return if CLIENT
+    return unless IsValid(what) and @AcceptsClass(what\GetClass!)
+    return if what.Processed
+    what.Processed = true
+    what\EmitSound what.SubmitSound if what.SubmitSound
+    what\Submitted! if what.Submitted
+    reward = @ValueOf(what)
+    rate = GAMEMODE.taxes.labor / 100
+    taxed = math.floor(reward * rate)
+    reward = math.ceil(reward - taxed)
+    GAMEMODE.taxes_stored.labor += taxed if taxed > 0
+    submitter = what\GetNWEntity "evilrp_submitter", NULL
+    if IsValid(submitter) and submitter\IsPlayer! and submitter\Alive!
+      submitter\AddMoney reward, "The Operation" if reward > 0
+    elseif reward > 0
+      GAMEMODE.taxes_stored.labor += reward
+    what\Remove!
+
+  Draw: =>
+    @DrawModel!
+    @Render3D2D!
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    if @Description
+      ct[] = { text: @Description, font: "Spleen_Label_Small" }
+    ct[] = { text: "Pays $#{@Rate} per item, minus labor tax.", font: "Spleen_Label_Small" }
+    return ct
+
+  Render3D2D: =>
+    lp = LocalPlayer!
+    return unless @GetPos!\DistToSqr(lp\GetPos!) < 128^2
+    ct = CurTime!
+    pos = @GetPos! + @GetUp! * 13 + @GetForward! * 22 + @GetRight! * 12
+    ang = @GetAngles!
+    with ang
+      \RotateAroundAxis \Up!, -90
+      \RotateAroundAxis \Forward!, 90
+      \RotateAroundAxis \Right!, -180
+    desp = (lp\GetDespair! * 0.01)
+    font = "Spleen_Label"
+    cam.Start3D2D pos, ang, 0.1
+    surface.SetDrawColor 255, 255, 255, 255
+    surface.SetMaterial noise
+    surface.DrawTexturedRect 0, 0, 236, 78
+    txt_obj = scribe.Parse "<stutter><rgb=1,1,30><wiggle=#{8 * desp},#{10 * desp}><f=#{font}><wave=#{6 * desp},#{0.38 * desp},2><ol=2>#{@PrintName}"
+    txt_obj\Draw 118, 24, 1, TEXT_ALIGN_CENTER
+    cam.End3D2D!
+
+class Plastic extends Dropbox
+  PrintName: "Plastic Waste"
+  Description: "Feed me soulless plastic."
+  Spawnable: true
+  AdminSpawnable: true
+  Accepts: { "trash/plastic" }
+  Rate: 2
+
+class Glass extends Dropbox
+  PrintName: "Biowaste"
+  Description: "Feed me remnants of life."
+  Spawnable: true
+  AdminSpawnable: true
+  Accepts: { "item/food" }
+  Rate: 6
+
+class Tech extends Dropbox
+  PrintName: "Tech Trash"
+  Description: "Feed me rotting technology."
+  Spawnable: true
+  AdminSpawnable: true
+  Accepts: { "trash/tech" }
+  Rate: 18

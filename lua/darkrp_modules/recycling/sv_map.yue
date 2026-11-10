@@ -1,0 +1,46 @@
+global EVIL_RECYCLING_POSITIONS = {
+    ["rp_kommission"]:
+      * pos: Vector(-2533, 1191, 90)
+        ang: Angle(0, 0, 0)
+        cls: "dropbox/plastic"
+      * pos: Vector(-2533, 1058, 90)
+        ang: Angle(0, 0, 0)
+        cls: "dropbox/glass"
+      * pos: Vector(-2533, 937, 90)
+        ang: Angle(0, 0, 0)
+        cls: "dropbox/tech"
+      * pos: Vector( -1151, 1342, 739 )
+        ang: Angle(0, 0, 0)
+        cls: "dropper/bin"
+}
+
+is_recycling_ent = (e) ->
+  cls = e\GetClass!
+  cls\sub(1, 8) == "dropbox/" or cls == "dropper" or cls\sub(1, 8) == "dropper/"
+
+create_recycling = ->
+  for e in *ents.GetAll!
+    e\Remove! if IsValid(e) and is_recycling_ent(e)
+  positions = EVIL_RECYCLING_POSITIONS[game.GetMap!]
+  return unless positions
+  for v in *positions
+    sp = ents.Create v.cls
+    unless IsValid sp
+      MsgC Color(200, 0, 0), "recycling: couldn't create '#{v.cls}'.\n"
+      continue
+    with sp
+      \SetPos v.pos
+      \SetAngles v.ang
+      \Spawn!
+      \Activate!
+      phys = \GetPhysicsObject!
+      phys\EnableMotion false if IsValid(phys)
+    MsgC Color(0, 200, 0), "#{sp} spawned.\n"
+  return
+
+hook.Add "InitPostEntity", "evilrp_create_recycling", ->
+  global EVIL_RECYCLING_READY = true
+  create_recycling!
+hook.Add "PostCleanupMap", "evilrp_create_recycling", create_recycling
+
+create_recycling! if EVIL_RECYCLING_READY
