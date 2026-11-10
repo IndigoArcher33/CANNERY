@@ -11,7 +11,7 @@ GAMEMODE.AddStock = (item) =>
   name = etab.PrintName
   for p in *player.GetAll!
     continue unless p\Alive!
-    continue unless p\Team! == TEAM_DEALER
+    continue unless p\Team! == TEAM_URCHIN
     p\SendChat "NOTICE", "[+STOCK] #{name}: #{@Stocks[item]}"
   net.Start"evilrp_receive_stocks"
   net.WriteTable @Stocks

@@ -736,7 +736,7 @@ TEAM_SOCIOSEC = DarkRP.createJob("SocioSec", { -- 246
 		return false -- 336
 	end -- 307
 }) -- 245
-TEAM_DEALER = DarkRP.createJob("Urchin", { -- 339
+TEAM_URCHIN = DarkRP.createJob("Urchin", { -- 339
 	color = Color(255, 140, 0), -- 339
 	model = { -- 340
 		"models/skum/player/scurvy.mdl", -- 340
@@ -962,12 +962,12 @@ TEAM_SURGEON = DarkRP.createJob("Surgeon", { -- 403
 					end -- 425
 					sounds = _accum_0 -- 425
 				end -- 425
-			else -- 427
+			elseif "models/skum/player/sepsis.mdl" == _exp_0 then -- 426
 				do -- 427
 					local _accum_0 = { } -- 427
 					local _len_0 = 1 -- 427
-					for i = 1, 3 do -- 427
-						_accum_0[_len_0] = "npc/stalker/stalker_pain" .. tostring(i) .. ".wav" -- 427
+					for i = 1, 4 do -- 427
+						_accum_0[_len_0] = "placenta/speech/kommissar" .. tostring(i) .. ".wav" -- 427
 						_len_0 = _len_0 + 1 -- 427
 					end -- 427
 					sounds = _accum_0 -- 427

@@ -23,7 +23,7 @@ GAMEMODE.AddStock = function(self, item) -- 3
 				_continue_0 = true -- 13
 				break -- 13
 			end -- 13
-			if not (p:Team() == TEAM_DEALER) then -- 14
+			if not (p:Team() == TEAM_URCHIN) then -- 14
 				_continue_0 = true -- 14
 				break -- 14
 			end -- 14
