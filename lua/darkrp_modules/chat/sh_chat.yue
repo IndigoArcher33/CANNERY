@@ -80,6 +80,29 @@ Chat.Autopretty = (ply, text) ->
       text ..= "."
   return text
 
+-- skumborn speech: all lowercase, no punctuation, words swapped from Chat.SkumAccent
+Chat.SkumSpeak = (ply, text) ->
+  text = string.lower text
+  text = string.gsub text, "%p", ""
+  text = string.Trim (string.gsub(text, "%s+", " "))
+  for k, v in pairs Chat.SkumAccent
+    st_start, st_end = string.find(text, " #{k} ", 1, true)
+    if st_start
+      text = "#{string.sub(text, 1, st_start - 1)} #{v} #{string.sub text, st_end + 1}"
+    st_beginning = string.sub(text, 1, string.len(k) + 1)
+    if st_beginning == ("#{k} ") or text == k
+      text = "#{v}#{string.sub(text, string.len(k) + 1)}"
+    st_ending = string.sub(text, string.len(text) - string.len(" #{k}") + 1)
+    if st_ending == (" #{k}")
+      text = string.sub(text, 1, string.len(text) - string.len(" #{k}")) .. " #{v}"
+  return text
+
+-- picks the skum accent when needed
+Chat.Speech = (ply, text) ->
+  if ply\HasOddity ODDITY_SKUMBORN
+    return Chat.SkumSpeak ply, text
+  return Chat.Autopretty ply, text
+
 Chat.ThoughtPolice = (ply, text) ->
   for bad in *Chat.BadWords
     if string.find(text\lower!, bad)
@@ -246,14 +269,35 @@ Chat.StupidMistakes = {
    ["could of"]: "could've"
    ["alot"]: "a lot"
    ["mb"]: "my bad"
-   ["turkey"]: "yurkey"
-   ["holy shit"]: "holy heart failure"
-   ["jesus christ"]: "Sotla eternal"
-   ["jesus fucking christ"]: "Sotla's fucking eye"
-   ["jesus"]: "Sotla"
-   ["mother of god"]: "mother of Sotla"
-   ["brother in christ"]: "brother in Sotla"
-   ["mfer"]: "friend of mine"
+   ["mfer"]: "motherfucker"
+}
+
+Chat.SkumAccent = {
+   ["kommission"]: "BIG K"
+   ["urchin"]: "money man"
+   ["konvict"]: "wage slave"
+   ["gun"]: "whizbang"
+   ["guns"]: "whizbangz"
+   ["security"]: "soldier boyz"
+   ["sociosec"]: "soldier boyz"
+   ["cannery"]: "can place"
+   ["recycling plant"]: "trash place"
+   ["scum"]: "sckum"
+   ["skum"]: "sckum"
+   ["crap"]: "pooh"
+   ["shit"]: "shiet"
+   ["bitch"]: "b wurd"
+   ["asshole"]: "pooh hole"
+   ["fuck"]: "fawk"
+   ["motherfucker"]: "mutherfawkah"
+   ["slop skull"]: "big head"
+   ["slop skulls"]: "big heads"
+   ["eyeshine"]: "eyeballshine"
+   ["booze barrel"]: "beer buckit"
+   ["money"]: "kash"
+   ["rat"]: "fuzzfawk"
+   ["rats"]: "fuzzfawks"
+   ["factory"]: "place"
 }
 
 Chat.BadWords = { "nigger", "tranny", "nigga", "kike", "autism", "autistic", "autist", "trannies", "faggot", "fag", "fgt", "libtard", "retard", "gmyza", "poggers", "pogchamp", "prole gaming", "omegalol", "kekw", "trihard7", "ur mom", "ur mum", "bri-ish", "bri'ish", "nword", "rdm", "nlr", "failrp", "chad", "hoes mad", "yeet", "corpsed", "kek", "chungus", "pog", "fortnite", "skinwalk", "skinshift", "skin walk", "skin shift", "unbindall", "white walking", "weeb", "weeaboo", "amogus", "amog us", "pretty cringe", "that's cringe", "redpilled", "tradcath", "zoomer", "boomer", "doomer", "groyper", "bluepill", "redpill", "tradwife", "blackpill", "big chungus", "spongebob", "impostor among us", "imposter among us", "ligma", "trolled", "deez", "swag", "font", "bussin", "sussy", "bussy", "meme", "koom", "niglet", "stem cell meat", "make me butcher", "nlgger", "nlgga", "nlg", "bruh", "allah", "akbar", "alahu", "ackbar", "lifeweb", "cuck", "coom", "tryhard", "morbius", "morbin", "/advert", "skibidi", "rizz", "gyatt", "solta" }
@@ -329,7 +373,7 @@ class Say extends CHAT_CMD_IC
   color: Color(91, 166, 221)
   color_lang: Color(255, 167, 73)
 
-  Process: (ply, text) => Chat.Autopretty ply, text
+  Process: (ply, text) => Chat.Speech ply, text
 
 if CLIENT
   Say.OnReceive = (data) => "<font=#{@font}><c=#{data.name_color}>#{data.name} <c=#{Color(255,255,255)}>#{@tense}, <c=#{@color}>\"#{data.text}\""
@@ -383,6 +427,8 @@ class Yell extends Say
 
   Process: (ply, text) =>
     text = super ply, text
+    -- skumborn stay lowercase with no punctuation, even when yelling
+    return "<wiggle=2>#{text}</wiggle>" if ply\HasOddity ODDITY_SKUMBORN
     text = string.upper text
     punc = string.sub(text, string.len(text))
     switch punc

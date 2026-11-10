@@ -67,15 +67,17 @@ meta[k] = v for k, v in pairs{
   PlaySpeechSound: (text, lvl=SNDLVL_65DB) =>
     jt = @getJobTable!
     local snd
-    if jt.speech_sounds
-      sounds = jt.speech_sounds
+    sounds = jt.speech_sounds
+    -- skumborn override whatever their job sounds like
+    if @HasOddity ODDITY_SKUMBORN
+      sounds = ["npc/stalker/stalker_pain#{i}.wav" for i=1,3]
+    if sounds
+      sounds = sounds @ if type(sounds) == "function"
       switch type(sounds)
         when "string"
           snd = sounds
         when "table"
           snd = sounds[math.random(1, #sounds)]
-        when "function"
-          snd = sounds @
     @SpeechGesture!
     @speech_sound = CreateSound @, snd
     with @speech_sound

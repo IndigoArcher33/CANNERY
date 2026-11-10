@@ -78,40 +78,52 @@ for k, v in pairs({ -- 53
 		end -- 67
 		local jt = self:getJobTable() -- 68
 		local snd -- 69
-		if jt.speech_sounds then -- 70
-			local sounds = jt.speech_sounds -- 71
-			do -- 72
-				local _exp_0 = type(sounds) -- 72
-				if "string" == _exp_0 then -- 73
-					snd = sounds -- 74
-				elseif "table" == _exp_0 then -- 75
-					snd = sounds[math.random(1, #sounds)] -- 76
-				elseif "function" == _exp_0 then -- 77
-					snd = sounds(self) -- 78
-				end -- 78
-			end -- 78
-		end -- 70
-		self:SpeechGesture() -- 79
-		self.speech_sound = CreateSound(self, snd) -- 80
-		local _with_0 = self.speech_sound -- 81
-		local pitch -- 82
-		if jt.speech_pitch then -- 83
-			do -- 84
-				local _exp_0 = type(jt.speech_pitch) -- 84
-				if "table" == _exp_0 then -- 85
-					pitch = math.random(jt.speech_pitch[1], jt.speech_pitch[2]) -- 86
-				elseif "number" == _exp_0 then -- 87
-					pitch = jt.speech_pitch -- 88
-				else -- 90
-					pitch = math.random(85, 115) -- 90
-				end -- 90
-			end -- 90
-		else -- 92
-			pitch = math.random(85, 115) -- 92
-		end -- 83
-		_with_0:PlayEx(0.8, pitch) -- 93
-		return _with_0 -- 81
+		local sounds = jt.speech_sounds -- 70
+		if self:HasOddity(ODDITY_SKUMBORN) then -- 72
+			do -- 73
+				local _accum_0 = { } -- 73
+				local _len_0 = 1 -- 73
+				for i = 1, 3 do -- 73
+					_accum_0[_len_0] = "npc/stalker/stalker_pain" .. tostring(i) .. ".wav" -- 73
+					_len_0 = _len_0 + 1 -- 73
+				end -- 73
+				sounds = _accum_0 -- 73
+			end -- 73
+		end -- 72
+		if sounds then -- 74
+			if type(sounds) == "function" then -- 75
+				sounds = sounds(self) -- 75
+			end -- 75
+			do -- 76
+				local _exp_0 = type(sounds) -- 76
+				if "string" == _exp_0 then -- 77
+					snd = sounds -- 78
+				elseif "table" == _exp_0 then -- 79
+					snd = sounds[math.random(1, #sounds)] -- 80
+				end -- 80
+			end -- 80
+		end -- 74
+		self:SpeechGesture() -- 81
+		self.speech_sound = CreateSound(self, snd) -- 82
+		local _with_0 = self.speech_sound -- 83
+		local pitch -- 84
+		if jt.speech_pitch then -- 85
+			do -- 86
+				local _exp_0 = type(jt.speech_pitch) -- 86
+				if "table" == _exp_0 then -- 87
+					pitch = math.random(jt.speech_pitch[1], jt.speech_pitch[2]) -- 88
+				elseif "number" == _exp_0 then -- 89
+					pitch = jt.speech_pitch -- 90
+				else -- 92
+					pitch = math.random(85, 115) -- 92
+				end -- 92
+			end -- 92
+		else -- 94
+			pitch = math.random(85, 115) -- 94
+		end -- 85
+		_with_0:PlayEx(0.8, pitch) -- 95
+		return _with_0 -- 83
 	end -- 67
-}) do -- 94
+}) do -- 96
 	meta[k] = v -- 52
 end -- 52
