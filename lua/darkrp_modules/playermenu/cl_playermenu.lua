@@ -235,10 +235,10 @@ GAMEMODE.CreatePlayerMenu = function(self) -- 31
 		local txt_w = txt_obj:GetWide() -- 188
 		local txt_h = txt_obj:GetTall() -- 189
 		txt_obj:Draw(x, y, alpha, TEXT_ALIGN_CENTER) -- 191
-		local list = lp:OddityList() -- 194
-		if #list > 0 then -- 195
-			x = (self:GetWide() / 4) * 3.25 -- 196
-			y = (self:GetTall() * .2) + (12 * math.cos(ct)) -- 197
+		x = (self:GetWide() / 4) * 3.25 -- 194
+		y = (self:GetTall() * .2) + (12 * math.cos(ct)) -- 195
+		local list = lp:OddityList() -- 196
+		if #list > 0 then -- 197
 			txt = "i have problems such as" -- 198
 			txt_obj = scribe.Parse("<stutter><rgb=0,10><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 199
 			txt_obj:Draw(x, y, alpha, TEXT_ALIGN_CENTER) -- 200
@@ -254,104 +254,123 @@ GAMEMODE.CreatePlayerMenu = function(self) -- 31
 				txt_h = txt_obj:GetTall() -- 209
 				y = y + txt_h -- 210
 			end -- 210
-		end -- 195
-		local money = lp:getDarkRPVar("money") -- 212
-		txt = "i have " .. tostring(money) .. " Bones in my body" -- 213
-		txt_obj = scribe.Parse("<stutter><col=0,200,0><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 215
-		txt_w = txt_obj:GetWide() -- 216
-		txt_h = txt_obj:GetTall() -- 217
-		x = (self:GetWide() / 2) + (30 * math.cos(ct)) -- 219
-		y = self:GetTall() * .725 -- 220
-		txt_obj:Draw(x, y, alpha, TEXT_ALIGN_CENTER) -- 221
-		local cells = lp:GetStemCells() -- 223
-		txt = "i have " .. tostring(cells) .. " Stem Cells in my brain" -- 224
-		txt_obj = scribe.Parse("<stutter><col=0,200,0><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 226
-		txt_w = txt_obj:GetWide() -- 227
-		txt_h = txt_obj:GetTall() -- 228
-		x = (self:GetWide() / 2) + (30 * math.cos(ct)) -- 230
-		y = self:GetTall() * .75 -- 231
-		return txt_obj:Draw(x, y, alpha, TEXT_ALIGN_CENTER) -- 232
+		end -- 197
+		local personas = lp:PersonaList() -- 212
+		if #personas > 0 then -- 213
+			y = y + (txt_h or 0) -- 214
+			txt = "my persona is" -- 215
+			txt_obj = scribe.Parse("<stutter><rgb=0,10><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 216
+			txt_obj:Draw(x, y, alpha, TEXT_ALIGN_CENTER) -- 217
+			txt_h = txt_obj:GetTall() -- 218
+			y = y + txt_h -- 219
+			local idx = 0 -- 220
+			for _index_0 = 1, #personas do -- 221
+				local persona = personas[_index_0] -- 221
+				idx = idx + 1 -- 222
+				txt = persona.name -- 223
+				txt_obj = scribe.Parse("<stutter><rgb=0," .. tostring(15 * idx) .. "><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 224
+				txt_obj:Draw(x, y, alpha, TEXT_ALIGN_CENTER) -- 225
+				txt_h = txt_obj:GetTall() -- 226
+				y = y + txt_h -- 227
+			end -- 227
+		end -- 213
+		local money = lp:getDarkRPVar("money") -- 229
+		txt = "i have " .. tostring(money) .. " Bones in my body" -- 230
+		txt_obj = scribe.Parse("<stutter><col=0,200,0><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 232
+		txt_w = txt_obj:GetWide() -- 233
+		txt_h = txt_obj:GetTall() -- 234
+		x = (self:GetWide() / 2) + (30 * math.cos(ct)) -- 236
+		y = self:GetTall() * .725 -- 237
+		txt_obj:Draw(x, y, alpha, TEXT_ALIGN_CENTER) -- 238
+		local cells = lp:GetStemCells() -- 240
+		txt = "i have " .. tostring(cells) .. " Stem Cells in my brain" -- 241
+		txt_obj = scribe.Parse("<stutter><col=0,200,0><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 243
+		txt_w = txt_obj:GetWide() -- 244
+		txt_h = txt_obj:GetTall() -- 245
+		x = (self:GetWide() / 2) + (30 * math.cos(ct)) -- 247
+		y = self:GetTall() * .75 -- 248
+		return txt_obj:Draw(x, y, alpha, TEXT_ALIGN_CENTER) -- 249
 	end -- 175
-	ECP.pmenu.KILL = function(self) -- 234
-		self:Remove() -- 235
-		self:OnClose() -- 236
-		self = nil -- 237
-		return gui.HideGameUI() -- 238
-	end -- 234
-	local rotspeed = 0.25 -- 240
-	local rotating = true -- 241
-	local rotime = 0 -- 242
-	ECP.pmenu.Think = function(self) -- 244
-		if not moused then -- 245
-			rotime = rotime + FrameTime() -- 245
-		end -- 245
-		if self.icons then -- 246
-			local angle = rotime * rotspeed % (2 * math.pi) -- 247
-			local offset = ((2 * math.pi) / #table.GetKeys(self.icons)) -- 248
-			local idx = 0 -- 249
-			for k, v in pairs(self.icons) do -- 250
-				local offset_angle = angle + (offset * (k - 1)) -- 251
-				local hx = math.cos(offset_angle) * (ScrW() * 0.2) -- 252
-				local hy = math.sin(offset_angle) * (ScrH() * 0.35) -- 253
-				local item = v.item -- 254
-				if not moused then -- 255
-					v:SetPos((self:GetWide() / 2.05) - hx, (self:GetTall() / 2.15) - hy) -- 256
-				end -- 255
-			end -- 256
-		end -- 246
-		local ct = CurTime() -- 257
-		if not self.TryClose then -- 258
-			self.TryClose = ct + 0.2 -- 258
-		end -- 258
-		if ct >= self.TryClose then -- 259
-			if not lp:Alive() then -- 260
-				self:KILL() -- 260
-			end -- 260
-			if input.IsKeyDown(KEY_ESCAPE) then -- 261
-				self:KILL() -- 261
-			end -- 261
-			if input.IsKeyDown(KEY_F3) then -- 262
-				self:KILL() -- 262
-			end -- 262
-			if input.IsKeyDown(KEY_R) then -- 263
-				self:KILL() -- 263
-			end -- 263
-			local gx = gui.MouseX() -- 264
-			local gy = gui.MouseY() -- 265
-			sw = ScrW() -- 266
-			sh = ScrH() -- 267
-			if gx < (sw * .2) then -- 268
-				self:KILL() -- 268
-			end -- 268
-			if gy < (sh * .1) then -- 269
-				self:KILL() -- 269
-			end -- 269
-			if gx > (sw * .8) then -- 270
-				self:KILL() -- 270
-			end -- 270
-			if gy > (sh * .9) then -- 271
-				return self:KILL() -- 271
-			end -- 271
-		end -- 259
-	end -- 244
-	return self:PMUpdateInventory() -- 272
+	ECP.pmenu.KILL = function(self) -- 251
+		self:Remove() -- 252
+		self:OnClose() -- 253
+		self = nil -- 254
+		return gui.HideGameUI() -- 255
+	end -- 251
+	local rotspeed = 0.25 -- 257
+	local rotating = true -- 258
+	local rotime = 0 -- 259
+	ECP.pmenu.Think = function(self) -- 261
+		if not moused then -- 262
+			rotime = rotime + FrameTime() -- 262
+		end -- 262
+		if self.icons then -- 263
+			local angle = rotime * rotspeed % (2 * math.pi) -- 264
+			local offset = ((2 * math.pi) / #table.GetKeys(self.icons)) -- 265
+			local idx = 0 -- 266
+			for k, v in pairs(self.icons) do -- 267
+				local offset_angle = angle + (offset * (k - 1)) -- 268
+				local hx = math.cos(offset_angle) * (ScrW() * 0.2) -- 269
+				local hy = math.sin(offset_angle) * (ScrH() * 0.35) -- 270
+				local item = v.item -- 271
+				if not moused then -- 272
+					v:SetPos((self:GetWide() / 2.05) - hx, (self:GetTall() / 2.15) - hy) -- 273
+				end -- 272
+			end -- 273
+		end -- 263
+		local ct = CurTime() -- 274
+		if not self.TryClose then -- 275
+			self.TryClose = ct + 0.2 -- 275
+		end -- 275
+		if ct >= self.TryClose then -- 276
+			if not lp:Alive() then -- 277
+				self:KILL() -- 277
+			end -- 277
+			if input.IsKeyDown(KEY_ESCAPE) then -- 278
+				self:KILL() -- 278
+			end -- 278
+			if input.IsKeyDown(KEY_F3) then -- 279
+				self:KILL() -- 279
+			end -- 279
+			if input.IsKeyDown(KEY_R) then -- 280
+				self:KILL() -- 280
+			end -- 280
+			local gx = gui.MouseX() -- 281
+			local gy = gui.MouseY() -- 282
+			sw = ScrW() -- 283
+			sh = ScrH() -- 284
+			if gx < (sw * .2) then -- 285
+				self:KILL() -- 285
+			end -- 285
+			if gy < (sh * .1) then -- 286
+				self:KILL() -- 286
+			end -- 286
+			if gx > (sw * .8) then -- 287
+				self:KILL() -- 287
+			end -- 287
+			if gy > (sh * .9) then -- 288
+				return self:KILL() -- 288
+			end -- 288
+		end -- 276
+	end -- 261
+	return self:PMUpdateInventory() -- 289
 end -- 31
-hook.Add("HUDPaint", "evilrp_blur_playermenu", function() -- 274
-	if ECP.pmenu and ECP.pmenu:IsValid() then -- 275
-		draw.DrawBackgroundBlur(1) -- 276
-	end -- 275
-	return -- 277
-end) -- 274
-GAMEMODE.CreateEquipmentMenu = function(self) -- 279
-	local lp = LocalPlayer() -- 280
-	local frame = vgui.Create("DFrame") -- 281
-	frame:SetSize(400, 200) -- 283
-	frame:Center() -- 284
-	frame:SetTitle("Yeah, take 'em off") -- 285
-	frame:MakePopup() -- 286
-	frame:SetSkin("EvilRP") -- 287
-	for i = 1, 4 do -- 288
-		local checkbox = vgui.Create("DCheckBox", frame) -- 289
-		checkbox:SetPos(8, 16 + i * 24) -- 291
-	end -- 291
-end -- 279
+hook.Add("HUDPaint", "evilrp_blur_playermenu", function() -- 291
+	if ECP.pmenu and ECP.pmenu:IsValid() then -- 292
+		draw.DrawBackgroundBlur(1) -- 293
+	end -- 292
+	return -- 294
+end) -- 291
+GAMEMODE.CreateEquipmentMenu = function(self) -- 296
+	local lp = LocalPlayer() -- 297
+	local frame = vgui.Create("DFrame") -- 298
+	frame:SetSize(400, 200) -- 300
+	frame:Center() -- 301
+	frame:SetTitle("Yeah, take 'em off") -- 302
+	frame:MakePopup() -- 303
+	frame:SetSkin("EvilRP") -- 304
+	for i = 1, 4 do -- 305
+		local checkbox = vgui.Create("DCheckBox", frame) -- 306
+		checkbox:SetPos(8, 16 + i * 24) -- 308
+	end -- 308
+end -- 296

@@ -4,7 +4,7 @@ PERSONA.list = { } -- 2
 local Mentat -- 4
 do -- 4
 	local _class_0 -- 4
-	local _parent_0 = Persona -- 4
+	local _parent_0 = PERSONA -- 4
 	local _base_0 = { -- 4
 		name = "Mentat", -- 6
 		desc = "A human computer with a plan for everything." -- 4
@@ -53,7 +53,7 @@ PERSONA_MENTAT = Mentat.index -- 7
 local Logikant -- 9
 do -- 9
 	local _class_0 -- 9
-	local _parent_0 = Persona -- 9
+	local _parent_0 = PERSONA -- 9
 	local _base_0 = { -- 9
 		name = "Logikant", -- 11
 		desc = "A tactician with a heroic past." -- 9
@@ -102,7 +102,7 @@ PERSONA_LOGIKANT = Logikant.index -- 12
 local Kommander -- 14
 do -- 14
 	local _class_0 -- 14
-	local _parent_0 = Persona -- 14
+	local _parent_0 = PERSONA -- 14
 	local _base_0 = { -- 14
 		name = "Kommander", -- 16
 		desc = "A leader with a bloody past." -- 14
@@ -151,7 +151,7 @@ PERSONA_KOMMANDER = Kommander.index -- 17
 local Debatant -- 19
 do -- 19
 	local _class_0 -- 19
-	local _parent_0 = Persona -- 19
+	local _parent_0 = PERSONA -- 19
 	local _base_0 = { -- 19
 		name = "Debatant", -- 21
 		desc = "A quick-witted public speaker." -- 19
@@ -200,7 +200,7 @@ PERSONA_DEBATANT = Debatant.index -- 22
 local Idealist -- 24
 do -- 24
 	local _class_0 -- 24
-	local _parent_0 = Persona -- 24
+	local _parent_0 = PERSONA -- 24
 	local _base_0 = { -- 24
 		name = "Idealist", -- 26
 		desc = "A dreamer with a goal." -- 24
@@ -245,11 +245,11 @@ do -- 24
 	end -- 24
 	Idealist = _class_0 -- 24
 end -- 26
-PERSONA_IDEALIST = IDEALIST.index -- 27
+PERSONA_IDEALIST = Idealist.index -- 27
 local Delusionist -- 29
 do -- 29
 	local _class_0 -- 29
-	local _parent_0 = Persona -- 29
+	local _parent_0 = PERSONA -- 29
 	local _base_0 = { -- 29
 		name = "Delusionist", -- 31
 		desc = "An expert at shattering dreams." -- 29
@@ -298,7 +298,7 @@ PERSONA_DELUSIONIST = Delusionist.index -- 32
 local Narcissist -- 34
 do -- 34
 	local _class_0 -- 34
-	local _parent_0 = Persona -- 34
+	local _parent_0 = PERSONA -- 34
 	local _base_0 = { -- 34
 		name = "Narcissist", -- 36
 		desc = "A god, a golden god." -- 34
@@ -347,7 +347,7 @@ PERSONA_NARCISSIST = Narcissist.index -- 37
 local Politician -- 39
 do -- 39
 	local _class_0 -- 39
-	local _parent_0 = Persona -- 39
+	local _parent_0 = PERSONA -- 39
 	local _base_0 = { -- 39
 		name = "Politician", -- 41
 		desc = "A political figure with no power." -- 39
@@ -396,7 +396,7 @@ PERSONA_POLITICIAN = Politician.index -- 42
 local Poindexter -- 44
 do -- 44
 	local _class_0 -- 44
-	local _parent_0 = Persona -- 44
+	local _parent_0 = PERSONA -- 44
 	local _base_0 = { -- 44
 		name = "Poindexter", -- 46
 		desc = "A shifty drifter with street smarts." -- 44
@@ -445,7 +445,7 @@ PERSONA_POINDEXTER = Poindexter.index -- 47
 local Altruist -- 49
 do -- 49
 	local _class_0 -- 49
-	local _parent_0 = Persona -- 49
+	local _parent_0 = PERSONA -- 49
 	local _base_0 = { -- 49
 		name = "Altruist", -- 51
 		desc = "A humanitarian willing to go do anything." -- 49
@@ -494,7 +494,7 @@ PERSONA_ALTRUIST = Altruist.index -- 52
 local Grinder -- 54
 do -- 54
 	local _class_0 -- 54
-	local _parent_0 = Persona -- 54
+	local _parent_0 = PERSONA -- 54
 	local _base_0 = { -- 54
 		name = "Grinder", -- 56
 		desc = "A hard worker built for duty." -- 54
@@ -543,7 +543,7 @@ PERSONA_GRINDER = Grinder.index -- 57
 local FamilyMan -- 59
 do -- 59
 	local _class_0 -- 59
-	local _parent_0 = Persona -- 59
+	local _parent_0 = PERSONA -- 59
 	local _base_0 = { -- 59
 		name = "Family Man", -- 61
 		desc = "A family man, a swingin' man." -- 59
@@ -588,11 +588,11 @@ do -- 59
 	end -- 59
 	FamilyMan = _class_0 -- 59
 end -- 61
-PERSONA_FAMILYMAN = Familyman.index -- 62
+PERSONA_FAMILYMAN = FamilyMan.index -- 62
 local Tinkerer -- 64
 do -- 64
 	local _class_0 -- 64
-	local _parent_0 = Persona -- 64
+	local _parent_0 = PERSONA -- 64
 	local _base_0 = { -- 64
 		name = "Tinkerer", -- 66
 		desc = "An engineer focused on innovation." -- 64
@@ -641,7 +641,7 @@ PERSONA_TINKERER = Tinkerer.index -- 67
 local Prospect -- 69
 do -- 69
 	local _class_0 -- 69
-	local _parent_0 = Persona -- 69
+	local _parent_0 = PERSONA -- 69
 	local _base_0 = { -- 69
 		name = "Prospect", -- 71
 		desc = "A blank canvas." -- 69
@@ -690,7 +690,7 @@ PERSONA_PROSPECT = Prospect.index -- 72
 local CEO -- 74
 do -- 74
 	local _class_0 -- 74
-	local _parent_0 = Persona -- 74
+	local _parent_0 = PERSONA -- 74
 	local _base_0 = { -- 74
 		name = "CEO", -- 76
 		desc = "An executive who rules with money." -- 74
@@ -739,7 +739,7 @@ PERSONA_CEO = CEO.index -- 77
 local Jester -- 79
 do -- 79
 	local _class_0 -- 79
-	local _parent_0 = Persona -- 79
+	local _parent_0 = PERSONA -- 79
 	local _base_0 = { -- 79
 		name = "Jester", -- 81
 		desc = "An entertainer who lives by Jester Law." -- 79

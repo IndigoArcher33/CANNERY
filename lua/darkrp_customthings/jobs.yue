@@ -212,10 +212,10 @@ TEAM_KONVICT = DarkRP.createJob "Konvict",
   PlayerLoadout: (ply) ->
     ply\ClearOddities!
     ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
-    if ply\HasOddity(ODDITY_SKUMBORN)
-     ply\SetModel "models/skum/player/sepsis.mdl"
     ply\ClearPersonas!
     ply\AddPersona PERSONA.list[math.random(#PERSONA.list)]
+    if ply\HasOddity(ODDITY_SKUMBORN)
+     ply\SetModel "models/skum/player/sepsis.mdl"
     set_bodygroup(ply, slot, val) for slot, val in pairs {
       -- head
       [0]: 0

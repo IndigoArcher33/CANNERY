@@ -191,10 +191,10 @@ GAMEMODE.CreatePlayerMenu = =>
     txt_obj\Draw x, y, alpha, TEXT_ALIGN_CENTER
     -- display oddities
     -- there's gotta be a better way to do this
+    x = (@GetWide! / 4)*3.25
+    y = (@GetTall! * .2) + (12 * math.cos(ct))
     list = lp\OddityList!
     if #list > 0
-      x = (@GetWide! / 4)*3.25
-      y = (@GetTall! * .2) + (12 * math.cos(ct))
       txt = "i have problems such as"
       txt_obj = scribe.Parse "<stutter><rgb=0,10><wiggle=#{5 * desp},#{10 * desp}><f=#{font}><wave=#{6 * desp},#{0.38 * desp},2><ol=2>#{txt}", nil
       txt_obj\Draw x, y, alpha, TEXT_ALIGN_CENTER
@@ -204,6 +204,23 @@ GAMEMODE.CreatePlayerMenu = =>
       for oddity in *list
         idx += 1
         txt = oddity.name
+        txt_obj = scribe.Parse "<stutter><rgb=0,#{15*idx}><wiggle=#{5 * desp},#{10 * desp}><f=#{font}><wave=#{6 * desp},#{0.38 * desp},2><ol=2>#{txt}", nil
+        txt_obj\Draw x, y, alpha, TEXT_ALIGN_CENTER
+        txt_h = txt_obj\GetTall!
+        y += txt_h
+    -- display persona (under the oddities)
+    personas = lp\PersonaList!
+    if #personas > 0
+      y += txt_h or 0
+      txt = "my persona is"
+      txt_obj = scribe.Parse "<stutter><rgb=0,10><wiggle=#{5 * desp},#{10 * desp}><f=#{font}><wave=#{6 * desp},#{0.38 * desp},2><ol=2>#{txt}", nil
+      txt_obj\Draw x, y, alpha, TEXT_ALIGN_CENTER
+      txt_h = txt_obj\GetTall!
+      y += txt_h
+      idx = 0
+      for persona in *personas
+        idx += 1
+        txt = persona.name
         txt_obj = scribe.Parse "<stutter><rgb=0,#{15*idx}><wiggle=#{5 * desp},#{10 * desp}><f=#{font}><wave=#{6 * desp},#{0.38 * desp},2><ol=2>#{txt}", nil
         txt_obj\Draw x, y, alpha, TEXT_ALIGN_CENTER
         txt_h = txt_obj\GetTall!
