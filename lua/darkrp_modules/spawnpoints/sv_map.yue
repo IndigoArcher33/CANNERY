@@ -1,107 +1,26 @@
 create_spawnpoints = ->
   EVIL_SPAWN_POSITIONS = {
-    ["rp_genova_redux_v1"]:
-      * pos: Vector( -10975, 13801, 37 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -10104, 13626, 32 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -15602, 13375, 32 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -12185, 12728, 31 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -11905, 14180, 32 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -10123, 14088, 47 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -11755, 15068, 32 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -11520, 13095, 34 )
-        job: TEAM_SANITAR
-      * pos: Vector( -14845, 13353, 32 )
-        job: TEAM_KORPSMAN
+    ["rp_kommission"]:
+      * pos: Vector( 192, 1311, 82 )
+        job: TEAM_KONVICT
+      * pos: Vector( -762, 895, 75 )
+        job: TEAM_KONVICT
+      * pos: Vector( -78, -1723, 90 )
+        job: TEAM_KONVICT
+      * pos: Vector( -1556, -801, 121 )
+        job: TEAM_KONVICT
+      * pos: Vector( 151, -981, 87 )
+        job: TEAM_URCHIN
+      * pos: Vector( 181, 642, 41 )
+        job: TEAM_URCHIN
+      * pos: Vector( -664, -1839, 87 )
+        job: TEAM_SOCIOSEC
+      * pos: Vector( -1730, 521, 56 )
+        job: TEAM_SOCIOSEC
+      * pos: Vector( 671, -139, 94 )
+        job: TEAM_SURGEON
       * pos: Vector( -10868, 13022, 194 )
-        job: TEAM_KOMMANDANT
-    ["rp_slumtown"]:
-      * pos: Vector( 251, 47, 137 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -865, 193, 1 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( 541, -65, 1 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -138, 627, 1 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -807, 1577, 129 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -629, 774, 1 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( 551, 168, 137 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( 385, 423, 1 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -773, -417, 129 )
-        job: TEAM_SANITAR
-      * pos: Vector( -773, -446, 1 )
-        job: TEAM_SANITAR
-    ["rp_district_slums_v2"]:
-      * pos: Vector(3414, 1980, 193)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(4923, 5067, 161)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(8573, -1276, 177)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(7629, 2628, 193)
-        job: TEAM_PROLETARIAT
-    ["rp_beta17"]:
-      * pos: Vector( -3172, -406, 17 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -92, -179, 1 )
-        job: TEAM_PROLETARIAT
-      * pos: Vector( -92, -273, 1 )
-        job: TEAM_PROLETARIAT
-    ["rp_central17_v4"]:
-      * pos: Vector( -1182, 859, -1064 )
-        job: TEAM_PROLETARIAT
-    ["rp_liverfailure_kidneydagger"]:
-      * pos: Vector(5724, 1175, 256)
-        job: TEAM_KOMMANDANT
-      * pos: Vector(3768, 4313, 100)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(3555, 2199, 100)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(-386, 1735, 100)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(2182, 909, 40)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(4398, 383, 100)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(5818, 3053, 100)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(295, -498, 100)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(2918, 464, 360)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(1100, -474, 100)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(3442, 2813, 100)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(5975, 2071, 65)
-        job: TEAM_PROLETARIAT
-      * pos: Vector(4353, 2742, 100)
-        job: TEAM_SANITAR
-      * pos: Vector(4851, 340, 100)
-        job: TEAM_SANITAR
-      * pos: Vector(4479, 1016, 105)
-        job: TEAM_SANITAR
-      * pos: Vector(4597, 1219, 369)
-        job: TEAM_SANITAR
-      * pos: Vector(2517, 1668, 321)
-        job: TEAM_SANITAR
-      * pos: Vector(-1302, 1944, -100)
-        job: TEAM_KORPSMAN
-      * pos: Vector(2848, 2097, 150)
-        job: TEAM_KORPSMAN
-      * pos: Vector(5568, 1969, 264)
-        job: TEAM_KORPSMAN
+        job: TEAM_WARDEN
   }
   for portal in *ents.FindByClass"portal/spawn"
     portal\Remove!
