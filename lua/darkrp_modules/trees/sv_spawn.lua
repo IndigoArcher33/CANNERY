@@ -4,32 +4,30 @@ local EVIL_TREE_DELAY = 15 -- 2
 local EVIL_TREE_MAX = 5 -- 3
 EVIL_TREES = { } -- 4
 local EVIL_TREE_POSITIONS = { -- 6
-	["rp_liverfailure_kidneydagger"] = { -- 7
-		Vector(2549, -349, 72), -- 7
-		Vector(2600, -119, 72), -- 8
-		Vector(1528, 1183, -143), -- 9
-		Vector(2768, 2075, -143), -- 10
-		Vector(2090, 2067, -143), -- 11
+	["rp_kommission"] = { -- 7
+		Vector(913, -388, 63), -- 7
+		Vector(943, -706, 63), -- 8
+		Vector(606, -739, 63), -- 9
+		Vector(524, -454, 63), -- 10
+		Vector(678, -537, 63), -- 11
 		Vector(1540, 776, -143), -- 12
-		Vector(255, 3507, 49), -- 13
-		Vector(95, 3403, 49), -- 14
-		Vector(3, 3538, 49), -- 15
-		Vector(-154, 3459, 49) -- 16
+		Vector(-221, -417, 58), -- 13
+		Vector(-115, -362, 58) -- 14
 	} -- 6
 } -- 5
-return hook.Add("Think", "evilrp_tree_spawner", function() -- 20
-	if CurTime() >= EVIL_NEXT_TREE then -- 21
-		EVIL_NEXT_TREE = CurTime() + EVIL_TREE_DELAY + math.random(EVIL_TREE_DELAY) -- 22
-		local trees = ents.FindByClass("tree") -- 23
-		if #trees < EVIL_TREE_MAX then -- 24
-			local positions = EVIL_TREE_POSITIONS[game.GetMap()] -- 25
-			local pos = positions[math.random(#positions)] -- 26
-			local tree = ents.Create("tree") -- 27
-			tree:SetPos(pos) -- 29
-			tree:Spawn() -- 30
-			tree:Activate() -- 31
-			tree:GetPhysicsObject():EnableMotion(false) -- 32
-		end -- 24
-	end -- 21
-	return -- 33
-end) -- 33
+return hook.Add("Think", "evilrp_tree_spawner", function() -- 18
+	if CurTime() >= EVIL_NEXT_TREE then -- 19
+		EVIL_NEXT_TREE = CurTime() + EVIL_TREE_DELAY + math.random(EVIL_TREE_DELAY) -- 20
+		local trees = ents.FindByClass("tree") -- 21
+		if #trees < EVIL_TREE_MAX then -- 22
+			local positions = EVIL_TREE_POSITIONS[game.GetMap()] -- 23
+			local pos = positions[math.random(#positions)] -- 24
+			local tree = ents.Create("tree") -- 25
+			tree:SetPos(pos) -- 27
+			tree:Spawn() -- 28
+			tree:Activate() -- 29
+			tree:GetPhysicsObject():EnableMotion(false) -- 30
+		end -- 22
+	end -- 19
+	return -- 31
+end) -- 31
