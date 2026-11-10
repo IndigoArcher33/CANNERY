@@ -4,8 +4,8 @@ local CRIME -- 2
 do -- 2
 	local _class_0 -- 2
 	local _base_0 = { -- 2
-		name = "crime", -- 9
-		duration = 60, -- 10
+		name = "crime", -- 10
+		duration = 60, -- 12
 		CommittedBy = function(self, who) -- 12
 			local pos = who:EyePos() -- 13
 			local _list_0 = player.GetAll() -- 14
@@ -27,16 +27,16 @@ do -- 2
 						return true -- 20
 					end -- 18
 					_continue_0 = true -- 15
-				until true -- 15
-				if not _continue_0 then -- 15
-					break -- 15
-				end -- 15
-			end -- 14
-		end -- 12
+				until true -- 20
+				if not _continue_0 then -- 20
+					break -- 20
+				end -- 20
+			end -- 20
+		end -- 2
 	} -- 2
 	if _base_0.__index == nil then -- 2
 		_base_0.__index = _base_0 -- 2
-	end -- 2
+	end -- 20
 	_class_0 = setmetatable({ -- 2
 		__init = function() end, -- 2
 		__base = _base_0, -- 2
@@ -58,29 +58,29 @@ do -- 2
 		child.index = self.index -- 7
 	end -- 4
 	CRIME = _class_0 -- 2
-end -- 2
+end -- 20
 local Thought -- 22
 do -- 22
 	local _class_0 -- 22
 	local _parent_0 = CRIME -- 22
 	local _base_0 = { -- 22
-		name = "thoughtcrime", -- 23
-		duration = 60, -- 24
+		name = "thoughtcrime", -- 24
+		duration = 60, -- 25
 		CommittedBy = function(self, who) -- 25
 			local made_wanted = _class_0.__parent.__base.CommittedBy(self, who) -- 26
 			if not made_wanted then -- 27
 				return GAMEMODE:LightningPunish(who) -- 27
 			end -- 27
-		end -- 25
+		end -- 22
 	} -- 22
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 22
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 28
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 22
 			_base_0[_key_0] = _val_0 -- 22
 		end -- 22
-	end -- 22
+	end -- 28
 	if _base_0.__index == nil then -- 22
 		_base_0.__index = _base_0 -- 22
-	end -- 22
+	end -- 28
 	setmetatable(_base_0, _parent_0.__base) -- 22
 	_class_0 = setmetatable({ -- 22
 		__init = function(self, ...) -- 22
@@ -112,29 +112,29 @@ do -- 22
 		_parent_0.__inherited(_parent_0, _class_0) -- 22
 	end -- 22
 	Thought = _class_0 -- 22
-end -- 22
+end -- 28
 local Assault -- 29
 do -- 29
 	local _class_0 -- 29
 	local _parent_0 = CRIME -- 29
 	local _base_0 = { -- 29
-		name = "assault", -- 30
-		duration = 90, -- 31
+		name = "assault", -- 31
+		duration = 90, -- 32
 		CommittedBy = function(self, who, victim) -- 32
 			if who == victim then -- 33
 				return -- 33
 			end -- 33
 			return _class_0.__parent.__base.CommittedBy(self, who) -- 34
-		end -- 32
+		end -- 29
 	} -- 29
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 29
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 34
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 29
 			_base_0[_key_0] = _val_0 -- 29
 		end -- 29
-	end -- 29
+	end -- 34
 	if _base_0.__index == nil then -- 29
 		_base_0.__index = _base_0 -- 29
-	end -- 29
+	end -- 34
 	setmetatable(_base_0, _parent_0.__base) -- 29
 	_class_0 = setmetatable({ -- 29
 		__init = function(self, ...) -- 29
@@ -166,51 +166,53 @@ do -- 29
 		_parent_0.__inherited(_parent_0, _class_0) -- 29
 	end -- 29
 	Assault = _class_0 -- 29
-end -- 29
+end -- 34
 local Murder -- 36
-local _class_0 -- 36
-local _parent_0 = CRIME -- 36
-local _base_0 = { -- 36
-	name = "murder", -- 37
-	duration = 300 -- 38
-} -- 36
-for _key_0, _val_0 in pairs(_parent_0.__base) do -- 36
-	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 36
-		_base_0[_key_0] = _val_0 -- 36
-	end -- 36
-end -- 36
-if _base_0.__index == nil then -- 36
-	_base_0.__index = _base_0 -- 36
-end -- 36
-setmetatable(_base_0, _parent_0.__base) -- 36
-_class_0 = setmetatable({ -- 36
-	__init = function(self, ...) -- 36
-		return _class_0.__parent.__init(self, ...) -- 36
-	end, -- 36
-	__base = _base_0, -- 36
-	__name = "Murder", -- 36
-	__parent = _parent_0 -- 36
-}, { -- 36
-	__index = function(cls, name) -- 36
-		local val = rawget(_base_0, name) -- 36
-		if val == nil then -- 36
-			local parent = rawget(cls, "__parent") -- 36
-			if parent then -- 36
-				return parent[name] -- 36
-			end -- 36
-		else -- 36
-			return val -- 36
+do -- 36
+	local _class_0 -- 36
+	local _parent_0 = CRIME -- 36
+	local _base_0 = { -- 36
+		name = "murder", -- 38
+		duration = 300 -- 36
+	} -- 36
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 38
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 36
+			_base_0[_key_0] = _val_0 -- 36
 		end -- 36
-	end, -- 36
-	__call = function(cls, ...) -- 36
-		local _self_0 = setmetatable({ }, _base_0) -- 36
-		cls.__init(_self_0, ...) -- 36
-		return _self_0 -- 36
+	end -- 38
+	if _base_0.__index == nil then -- 36
+		_base_0.__index = _base_0 -- 36
+	end -- 38
+	setmetatable(_base_0, _parent_0.__base) -- 36
+	_class_0 = setmetatable({ -- 36
+		__init = function(self, ...) -- 36
+			return _class_0.__parent.__init(self, ...) -- 36
+		end, -- 36
+		__base = _base_0, -- 36
+		__name = "Murder", -- 36
+		__parent = _parent_0 -- 36
+	}, { -- 36
+		__index = function(cls, name) -- 36
+			local val = rawget(_base_0, name) -- 36
+			if val == nil then -- 36
+				local parent = rawget(cls, "__parent") -- 36
+				if parent then -- 36
+					return parent[name] -- 36
+				end -- 36
+			else -- 36
+				return val -- 36
+			end -- 36
+		end, -- 36
+		__call = function(cls, ...) -- 36
+			local _self_0 = setmetatable({ }, _base_0) -- 36
+			cls.__init(_self_0, ...) -- 36
+			return _self_0 -- 36
+		end -- 36
+	}) -- 36
+	_base_0.__class = _class_0 -- 36
+	if _parent_0.__inherited then -- 36
+		_parent_0.__inherited(_parent_0, _class_0) -- 36
 	end -- 36
-}) -- 36
-_base_0.__class = _class_0 -- 36
-if _parent_0.__inherited then -- 36
-	_parent_0.__inherited(_parent_0, _class_0) -- 36
-end -- 36
-Murder = _class_0 -- 36
-return _class_0 -- 36
+	Murder = _class_0 -- 36
+	return _class_0 -- 38
+end -- 38

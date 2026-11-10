@@ -44,4 +44,3 @@ bind_fall_over = (ply) ->
   return if ply\Fallen!
   ply\FallOver!
 
-Binds.Add("FallOver", "Fall Over", KEY_T, bind_fall_over, "Fall over.")

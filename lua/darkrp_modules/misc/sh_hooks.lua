@@ -25,7 +25,7 @@ hook.Add("PlayerSetHandsModel", "evilrp_corpse_fingers", function(ply, ent) -- 7
 					return ent:SetBodygroup(1, 1) -- 21
 				else -- 23
 					return ent:SetBodygroup(1, 0) -- 23
-				end -- 19
+				end -- 23
 			end -- 18
 		end) -- 17
 	end -- 8
@@ -40,14 +40,14 @@ if SERVER then -- 26
 			if portal:IsOnFire() then -- 33
 				portal:Extinguish() -- 33
 			end -- 33
-		end -- 32
+		end -- 33
 		local _list_1 = player.GetAll() -- 34
 		for _index_0 = 1, #_list_1 do -- 34
 			local ply = _list_1[_index_0] -- 34
 			if ply:WaterLevel() > 0 and ply:IsOnFire() then -- 35
 				ply:Extinguish() -- 35
 			end -- 35
-		end -- 34
+		end -- 35
 		return -- 36
 	end -- 31
 	hook.Add("Think", "evilrp_extinguish_things", extinguish_things) -- 37
@@ -76,7 +76,7 @@ if SERVER then -- 50
 		for _index_0 = 1, #_list_0 do -- 52
 			local a = _list_0[_index_0] -- 52
 			a:SendChat("NOTICE", tostring(name) .. " has connected.") -- 53
-		end -- 52
+		end -- 53
 	end -- 51
 	hook.Add("PlayerConnect", "evilrp_connection", player_connect) -- 54
 	local player_disconnected -- 55
@@ -85,7 +85,7 @@ if SERVER then -- 50
 		for _index_0 = 1, #_list_0 do -- 56
 			local a = _list_0[_index_0] -- 56
 			a:SendChat("NOTICE", tostring(ply:SteamName()) .. " has disconnected.") -- 57
-		end -- 56
+		end -- 57
 	end -- 55
 	hook.Add("PlayerDisconnected", "evilrp_connection", player_disconnected) -- 58
 end -- 50
@@ -127,4 +127,4 @@ return hook.Add("CanProperty", "evilrp_dev_supremacy", function(ply, property, e
 	if ply:IsSuperAdmin() then -- 94
 		return true -- 94
 	end -- 94
-end) -- 93
+end) -- 94

@@ -30,7 +30,7 @@ for k, v in pairs({ -- 13
 		self:SetModel(ply:GetModel()) -- 28
 		for i = 0, 9 do -- 29
 			self.Entity:SetBodygroup(i, self.Player:GetBodygroup(i)) -- 30
-		end -- 29
+		end -- 30
 		self.Entity:SetSkin(self.Player:GetSkin()) -- 31
 		self.Entity.GetPlayerColor = function() -- 32
 			return self.Player:GetPlayerColor() -- 32
@@ -115,7 +115,7 @@ for k, v in pairs({ -- 13
 		self:MouseCapture(false) -- 104
 		self.Dragging = false -- 105
 	end -- 103
-}) do -- 12
+}) do -- 106
 	PANEL[k] = v -- 12
 end -- 12
 return derma.DefineControl("EvilRP_CharacterModel", "", PANEL, "DModelPanel") -- 108

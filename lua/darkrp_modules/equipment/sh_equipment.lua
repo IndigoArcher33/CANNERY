@@ -12,7 +12,7 @@ dequip = function(ply, cmd, args) -- 5
 			for _index_0 = 1, #_list_0 do -- 9
 				local slot = _list_0[_index_0] -- 9
 				MsgC(Color(0, 200, 0), tostring(slot) .. "\n") -- 10
-			end -- 9
+			end -- 10
 			return -- 11
 		end -- 7
 	else -- 13
@@ -56,17 +56,17 @@ do -- 42
 	local _class_0 -- 42
 	local _parent_0 = ITEM -- 42
 	local _base_0 = { -- 42
-		EquipSlot = "torso", -- 77
-		Sound = "placenta/ui/equip_clothes.wav", -- 79
+		EquipSlot = "torso", -- 79
+		Sound = "placenta/ui/equip_clothes.wav", -- 81
 		CanEquip = function(self, ply) -- 81
 			return true -- 81
-		end, -- 81
+		end, -- 83
 		CanUnequip = function(self, ply) -- 83
 			return true -- 83
-		end, -- 83
+		end, -- 85
 		OnRemove = function(self) -- 85
 			return EQUIPMENT:Unequip(self) -- 85
-		end, -- 85
+		end, -- 87
 		OnUseFinish = function(self, ply) -- 87
 			if not (IsValid(ply) and ply:IsPlayer()) then -- 88
 				return -- 88
@@ -90,28 +90,28 @@ do -- 42
 			EQUIPMENT:Equip(ply, self) -- 99
 			self.inventory_use = nil -- 100
 			return _class_0.__parent.__base.OnUseFinish(self, ply) -- 101
-		end, -- 87
+		end, -- 103
 		OnEquip = function(self, ply) -- 103
 			self.StoreData = { } -- 104
 			ply:UpdateAppearance() -- 105
 			return ply:SetupHands() -- 106
-		end, -- 103
+		end, -- 111
 		OnUnequip = function(self, ply) -- 111
 			local data = self.StoreData -- 112
 			return ply:UpdateAppearance() -- 113
-		end, -- 111
-		SetupModel = function(self, ply) end, -- 117
-		RenderScreenspaceEffects = function(self) end, -- 119
-		HUDPaint = function(self) end -- 121
+		end, -- 117
+		SetupModel = function(self, ply) end, -- 119
+		RenderScreenspaceEffects = function(self) end, -- 121
+		HUDPaint = function(self) end -- 42
 	} -- 42
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 42
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 121
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 42
 			_base_0[_key_0] = _val_0 -- 42
 		end -- 42
-	end -- 42
+	end -- 121
 	if _base_0.__index == nil then -- 42
 		_base_0.__index = _base_0 -- 42
-	end -- 42
+	end -- 121
 	setmetatable(_base_0, _parent_0.__base) -- 42
 	_class_0 = setmetatable({ -- 42
 		__init = function(self, ...) -- 42
@@ -188,7 +188,7 @@ do -- 42
 		_parent_0.__inherited(_parent_0, _class_0) -- 42
 	end -- 42
 	EQUIPMENT = _class_0 -- 42
-end -- 42
+end -- 121
 local meta = FindMetaTable("Player") -- 123
 meta.GetAllEquipment = function(self) -- 124
 	local equipment = { } -- 125
@@ -199,7 +199,7 @@ meta.GetAllEquipment = function(self) -- 124
 		if IsValid(equipped) then -- 128
 			equipment[#equipment + 1] = equipped -- 129
 		end -- 128
-	end -- 126
+	end -- 129
 	return equipment -- 130
 end -- 124
 if CLIENT then -- 132
@@ -218,11 +218,11 @@ if CLIENT then -- 132
 				end -- 137
 				equipped:RenderScreenspaceEffects() -- 138
 				_continue_0 = true -- 136
-			until true -- 136
-			if not _continue_0 then -- 136
-				break -- 136
-			end -- 136
-		end -- 135
+			until true -- 138
+			if not _continue_0 then -- 138
+				break -- 138
+			end -- 138
+		end -- 138
 		return -- 139
 	end -- 133
 	hook.Add("RenderScreenspaceEffects", "evilrp_equipment", equipment_screenspace) -- 140
@@ -241,11 +241,11 @@ if CLIENT then -- 132
 				end -- 146
 				equipped:HUDPaint() -- 147
 				_continue_0 = true -- 145
-			until true -- 145
-			if not _continue_0 then -- 145
-				break -- 145
-			end -- 145
-		end -- 144
+			until true -- 147
+			if not _continue_0 then -- 147
+				break -- 147
+			end -- 147
+		end -- 147
 		return -- 148
 	end -- 142
 	hook.Add("HUDPaintBackground", "evilrp_equipment", equipment_hudpaint) -- 149
@@ -264,11 +264,11 @@ else -- 151
 				end -- 154
 				EQUIPMENT:Unequip(equipped) -- 155
 				_continue_0 = true -- 153
-			until true -- 153
-			if not _continue_0 then -- 153
-				break -- 153
-			end -- 153
-		end -- 152
+			until true -- 155
+			if not _continue_0 then -- 155
+				break -- 155
+			end -- 155
+		end -- 155
 		return -- 156
 	end -- 151
 	hook.Add("DoPlayerDeath", "evilrp_death_equipment", death_equipment_loss) -- 158
@@ -278,16 +278,16 @@ do -- 160
 	local _class_0 -- 160
 	local _parent_0 = EQUIPMENT -- 160
 	local _base_0 = { -- 160
-		EquipSlot = "mask" -- 161
+		EquipSlot = "mask" -- 160
 	} -- 160
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 160
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 161
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 160
 			_base_0[_key_0] = _val_0 -- 160
 		end -- 160
-	end -- 160
+	end -- 161
 	if _base_0.__index == nil then -- 160
 		_base_0.__index = _base_0 -- 160
-	end -- 160
+	end -- 161
 	setmetatable(_base_0, _parent_0.__base) -- 160
 	_class_0 = setmetatable({ -- 160
 		__init = function(self, ...) -- 160
@@ -319,14 +319,14 @@ do -- 160
 		_parent_0.__inherited(_parent_0, _class_0) -- 160
 	end -- 160
 	Mask = _class_0 -- 160
-end -- 160
+end -- 161
 local GasMask -- 163
 do -- 163
 	local _class_0 -- 163
 	local _parent_0 = Mask -- 163
 	local _base_0 = { -- 163
-		Model = Model("models/betaroyale/gasmask.mdl"), -- 164
-		OverlayMaterial = Material("placenta/respiratordmxmd"), -- 166
+		Model = Model("models/betaroyale/gasmask.mdl"), -- 166
+		OverlayMaterial = Material("placenta/respiratordmxmd"), -- 168
 		RenderScreenspaceEffects = function(self) -- 168
 			local abs, cos, sin = math.abs, math.cos, math.sin -- 169
 			local ct = CurTime() -- 170
@@ -349,7 +349,7 @@ do -- 163
 				["$pp_colour_mulb"] = 0 -- 183
 			} -- 174
 			return DrawColorModify(tab) -- 184
-		end, -- 168
+		end, -- 186
 		HUDPaint = function(self) -- 186
 			if not (lp:GetViewEntity() == lp) then -- 187
 				return -- 187
@@ -360,16 +360,16 @@ do -- 163
 			surface.SetMaterial(self.OverlayMaterial) -- 189
 			surface.SetDrawColor(255, 255, 255) -- 190
 			return surface.DrawTexturedRect(0, 0, ScrW(), ScrH()) -- 191
-		end -- 186
+		end -- 163
 	} -- 163
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 163
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 191
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 163
 			_base_0[_key_0] = _val_0 -- 163
 		end -- 163
-	end -- 163
+	end -- 191
 	if _base_0.__index == nil then -- 163
 		_base_0.__index = _base_0 -- 163
-	end -- 163
+	end -- 191
 	setmetatable(_base_0, _parent_0.__base) -- 163
 	_class_0 = setmetatable({ -- 163
 		__init = function(self, ...) -- 163
@@ -401,27 +401,27 @@ do -- 163
 		_parent_0.__inherited(_parent_0, _class_0) -- 163
 	end -- 163
 	GasMask = _class_0 -- 163
-end -- 163
+end -- 191
 local Worker -- 193
 do -- 193
 	local _class_0 -- 193
 	local _parent_0 = GasMask -- 193
 	local _base_0 = { -- 193
-		PrintName = "Industrial Gasmask", -- 194
-		Description = "Mask of the worker.\nNot everyone gets the privilege of clean air.", -- 196
+		PrintName = "Industrial Gasmask", -- 196
+		Description = "Mask of the worker.\nNot everyone gets the privilege of clean air.", -- 198
 		Appearance = { -- 199
 			Model = "models/toxidroma/shrouds/gasmask1.mdl" -- 199
-		}, -- 198
-		OverlayMaterial = Material("placenta/hardhatdmxmd") -- 201
+		}, -- 201
+		OverlayMaterial = Material("placenta/hardhatdmxmd") -- 193
 	} -- 193
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 193
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 201
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 193
 			_base_0[_key_0] = _val_0 -- 193
 		end -- 193
-	end -- 193
+	end -- 201
 	if _base_0.__index == nil then -- 193
 		_base_0.__index = _base_0 -- 193
-	end -- 193
+	end -- 201
 	setmetatable(_base_0, _parent_0.__base) -- 193
 	_class_0 = setmetatable({ -- 193
 		__init = function(self, ...) -- 193
@@ -453,25 +453,25 @@ do -- 193
 		_parent_0.__inherited(_parent_0, _class_0) -- 193
 	end -- 193
 	Worker = _class_0 -- 193
-end -- 193
+end -- 201
 local Sanitar -- 203
 do -- 203
 	local _class_0 -- 203
 	local _parent_0 = GasMask -- 203
 	local _base_0 = { -- 203
-		PrintName = "Sanitar Shroud", -- 204
-		Description = "Mask of the Pigs.\nEquipped with Nightmarevision.", -- 206
+		PrintName = "Sanitar Shroud", -- 206
+		Description = "Mask of the Pigs.\nEquipped with Nightmarevision.", -- 208
 		Appearance = { -- 209
 			Model = "models/toxidroma/shrouds/gasmask3.mdl" -- 209
-		}, -- 208
-		OverlayMaterial = Material("placenta/gasmaskdmxmd"), -- 211
+		}, -- 211
+		OverlayMaterial = Material("placenta/gasmaskdmxmd"), -- 213
 		UseText = { -- 214
 			"slips on the gasmask.", -- 214
 			"puts on his gasmask.", -- 215
 			"puts on the oppressor's face.", -- 216
 			"distances himself from those around him.", -- 217
 			"struggles on the gasmask." -- 218
-		}, -- 213
+		}, -- 221
 		RenderScreenspaceEffects = function(self) -- 221
 			local abs, cos, sin = math.abs, math.cos, math.sin -- 222
 			local ct = CurTime() -- 223
@@ -491,16 +491,16 @@ do -- 203
 				["$pp_colour_mulb"] = 0 -- 235
 			} -- 226
 			return DrawColorModify(tab) -- 236
-		end -- 221
+		end -- 203
 	} -- 203
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 203
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 236
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 203
 			_base_0[_key_0] = _val_0 -- 203
 		end -- 203
-	end -- 203
+	end -- 236
 	if _base_0.__index == nil then -- 203
 		_base_0.__index = _base_0 -- 203
-	end -- 203
+	end -- 236
 	setmetatable(_base_0, _parent_0.__base) -- 203
 	_class_0 = setmetatable({ -- 203
 		__init = function(self, ...) -- 203
@@ -532,55 +532,57 @@ do -- 203
 		_parent_0.__inherited(_parent_0, _class_0) -- 203
 	end -- 203
 	Sanitar = _class_0 -- 203
-end -- 203
+end -- 236
 local Evil -- 238
-local _class_0 -- 238
-local _parent_0 = GasMask -- 238
-local _base_0 = { -- 238
-	PrintName = "Outlander's Mask", -- 239
-	Description = "This looks evil.\nIt's hard to tell if it'll actually help.", -- 241
-	Appearance = { -- 244
-		Model = "models/toxidroma/shrouds/gasmask3.mdl" -- 244
-	}, -- 243
-	OverlayMaterial = Material("placenta/protectivedmxmd") -- 246
-} -- 238
-for _key_0, _val_0 in pairs(_parent_0.__base) do -- 238
-	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 238
-		_base_0[_key_0] = _val_0 -- 238
-	end -- 238
-end -- 238
-if _base_0.__index == nil then -- 238
-	_base_0.__index = _base_0 -- 238
-end -- 238
-setmetatable(_base_0, _parent_0.__base) -- 238
-_class_0 = setmetatable({ -- 238
-	__init = function(self, ...) -- 238
-		return _class_0.__parent.__init(self, ...) -- 238
-	end, -- 238
-	__base = _base_0, -- 238
-	__name = "Evil", -- 238
-	__parent = _parent_0 -- 238
-}, { -- 238
-	__index = function(cls, name) -- 238
-		local val = rawget(_base_0, name) -- 238
-		if val == nil then -- 238
-			local parent = rawget(cls, "__parent") -- 238
-			if parent then -- 238
-				return parent[name] -- 238
-			end -- 238
-		else -- 238
-			return val -- 238
+do -- 238
+	local _class_0 -- 238
+	local _parent_0 = GasMask -- 238
+	local _base_0 = { -- 238
+		PrintName = "Outlander's Mask", -- 241
+		Description = "This looks evil.\nIt's hard to tell if it'll actually help.", -- 243
+		Appearance = { -- 244
+			Model = "models/toxidroma/shrouds/gasmask3.mdl" -- 244
+		}, -- 246
+		OverlayMaterial = Material("placenta/protectivedmxmd") -- 238
+	} -- 238
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 246
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 238
+			_base_0[_key_0] = _val_0 -- 238
 		end -- 238
-	end, -- 238
-	__call = function(cls, ...) -- 238
-		local _self_0 = setmetatable({ }, _base_0) -- 238
-		cls.__init(_self_0, ...) -- 238
-		return _self_0 -- 238
+	end -- 246
+	if _base_0.__index == nil then -- 238
+		_base_0.__index = _base_0 -- 238
+	end -- 246
+	setmetatable(_base_0, _parent_0.__base) -- 238
+	_class_0 = setmetatable({ -- 238
+		__init = function(self, ...) -- 238
+			return _class_0.__parent.__init(self, ...) -- 238
+		end, -- 238
+		__base = _base_0, -- 238
+		__name = "Evil", -- 238
+		__parent = _parent_0 -- 238
+	}, { -- 238
+		__index = function(cls, name) -- 238
+			local val = rawget(_base_0, name) -- 238
+			if val == nil then -- 238
+				local parent = rawget(cls, "__parent") -- 238
+				if parent then -- 238
+					return parent[name] -- 238
+				end -- 238
+			else -- 238
+				return val -- 238
+			end -- 238
+		end, -- 238
+		__call = function(cls, ...) -- 238
+			local _self_0 = setmetatable({ }, _base_0) -- 238
+			cls.__init(_self_0, ...) -- 238
+			return _self_0 -- 238
+		end -- 238
+	}) -- 238
+	_base_0.__class = _class_0 -- 238
+	if _parent_0.__inherited then -- 238
+		_parent_0.__inherited(_parent_0, _class_0) -- 238
 	end -- 238
-}) -- 238
-_base_0.__class = _class_0 -- 238
-if _parent_0.__inherited then -- 238
-	_parent_0.__inherited(_parent_0, _class_0) -- 238
-end -- 238
-Evil = _class_0 -- 238
-return _class_0 -- 238
+	Evil = _class_0 -- 238
+	return _class_0 -- 246
+end -- 246

@@ -49,20 +49,20 @@ do -- 52
 	local _class_0 -- 52
 	local _parent_0 = SOUND -- 52
 	local _base_0 = { -- 52
-		sound = "placenta/crimevision/boot.ogg", -- 53
+		sound = "placenta/crimevision/boot.ogg", -- 54
 		pitch = { -- 54
 			110, -- 54
 			125 -- 54
-		} -- 54
+		} -- 52
 	} -- 52
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 52
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 54
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 52
 			_base_0[_key_0] = _val_0 -- 52
 		end -- 52
-	end -- 52
+	end -- 54
 	if _base_0.__index == nil then -- 52
 		_base_0.__index = _base_0 -- 52
-	end -- 52
+	end -- 54
 	setmetatable(_base_0, _parent_0.__base) -- 52
 	_class_0 = setmetatable({ -- 52
 		__init = function(self, ...) -- 52
@@ -94,35 +94,35 @@ do -- 52
 		_parent_0.__inherited(_parent_0, _class_0) -- 52
 	end -- 52
 	TerminalBoot = _class_0 -- 52
-end -- 52
+end -- 54
 local broken = Material("glass/reflectiveglass001") -- 56
 local Terminal -- 58
 do -- 58
 	local _class_0 -- 58
 	local _parent_0 = ENTITY -- 58
 	local _base_0 = { -- 58
-		Type = "anim", -- 59
-		Base = "base_anim", -- 60
-		PrintName = "Terminal", -- 62
-		Author = "Chessnut, Sotla", -- 63
-		Purpose = "Evil machine.", -- 64
-		Spawnable = true, -- 66
-		Category = "EvilRP: Devices", -- 67
-		Pocketable = false, -- 69
-		OnRemove = function(self) end, -- 71
+		Type = "anim", -- 60
+		Base = "base_anim", -- 62
+		PrintName = "Terminal", -- 63
+		Author = "Chessnut, Sotla", -- 64
+		Purpose = "Evil machine.", -- 66
+		Spawnable = true, -- 67
+		Category = "EvilRP: Devices", -- 69
+		Pocketable = false, -- 71
+		OnRemove = function(self) end, -- 73
 		SetupDataTables = function(self) -- 73
 			self:NetworkVar("Bool", "Active") -- 74
 			self:NetworkVar("Bool", "WarmingUp") -- 75
 			self:NetworkVar("Bool", "Broken") -- 76
 			self:NetworkVar("Entity", "User") -- 77
 			return self:NetworkVar("Int", "SoundLoop") -- 78
-		end, -- 73
+		end, -- 80
 		SetOS = function(self, name) -- 80
 			self.os = name -- 81
-		end, -- 80
+		end, -- 83
 		GetOS = function(self) -- 83
 			return self.os or "basic" -- 83
-		end, -- 83
+		end, -- 85
 		WarmUp = function(self) -- 85
 			self:EmitSound("TerminalBoot") -- 86
 			self.warm_up_text = gterm.OS:Call(self, "GetWarmUpText") -- 87
@@ -143,11 +143,11 @@ do -- 58
 										self:SetActive(true) -- 102
 										return self:SetWarmingUp(false) -- 103
 									end -- 97
-								end) -- 96
+								end) -- 103
 							end -- 95
 						end -- 93
 					end) -- 92
-				end -- 91
+				end -- 103
 			else -- 105
 				gterm:Broadcast(self, "TTY READY.") -- 105
 				gterm:Broadcast(self, "TYPE :help TO LIST COMMANDS") -- 106
@@ -155,7 +155,7 @@ do -- 58
 				self:SetActive(true) -- 108
 				return self:SetWarmingUp(false) -- 109
 			end -- 88
-		end, -- 85
+		end, -- 111
 		SpawnFunction = function(self, ply, trace) -- 111
 			if not trace.Hit then -- 112
 				return false -- 112
@@ -166,7 +166,7 @@ do -- 58
 			ent:Spawn() -- 117
 			ent:Activate() -- 118
 			return ent -- 119
-		end, -- 111
+		end, -- 121
 		Initialize = function(self) -- 121
 			if SERVER then -- 122
 				self:SetModel(self.Model) -- 123
@@ -183,30 +183,30 @@ do -- 58
 					return phys_obj:EnableMotion(true) -- 133
 				end -- 133
 			end -- 122
-		end, -- 121
-		Model = "models/props_lab/monitor01a.mdl", -- 135
-		scrW = 905, -- 137
-		scrH = 768, -- 138
-		max_chars = 65, -- 139
-		max_lines = 24, -- 140
-		line_height = 28.7, -- 141
-		trapping = false, -- 142
-		console_text = "", -- 143
-		next_blink = 0, -- 144
-		screensaver = Material("models/props_lab/warp_sheet"), -- 145
-		noise = Material("models/props_lab/projector_noise"), -- 146
+		end, -- 135
+		Model = "models/props_lab/monitor01a.mdl", -- 137
+		scrW = 905, -- 138
+		scrH = 768, -- 139
+		max_chars = 65, -- 140
+		max_lines = 24, -- 141
+		line_height = 28.7, -- 142
+		trapping = false, -- 143
+		console_text = "", -- 144
+		next_blink = 0, -- 145
+		screensaver = Material("models/props_lab/warp_sheet"), -- 146
+		noise = Material("models/props_lab/projector_noise"), -- 148
 		GetScreenPos = function(self) -- 148
 			local ang = self:GetAngles() -- 149
 			local offset = (ang:Up() * 11.8) + (ang:Forward() * 11.7) + (ang:Right() * 9.7) -- 150
 			return self:GetPos() + offset -- 151
-		end, -- 148
+		end, -- 153
 		GetScreenAngles = function(self) -- 153
 			local ang = self:GetAngles() -- 154
 			ang:RotateAroundAxis(ang:Forward(), 180) -- 156
 			ang:RotateAroundAxis(ang:Right(), 265.5) -- 157
 			ang:RotateAroundAxis(ang:Up(), 270) -- 158
 			return ang -- 159
-		end, -- 153
+		end, -- 161
 		Draw = function(self) -- 161
 			self:DrawModel() -- 162
 			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 163
@@ -249,7 +249,7 @@ do -- 58
 						local txt_obj = scribe.Parse("<stutter><wiggle=" .. tostring(20 * desp) .. "," .. tostring(20 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(7 * desp) .. "," .. tostring(3.66 * desp) .. ",2>" .. tostring(text), nil) -- 193
 						txt_obj:Draw(1, (self.line_height * i) - self.line_height, 1, TEXT_ALIGN_LEFT) -- 194
 					end -- 182
-				end -- 181
+				end -- 194
 				local y = (self.max_lines + 1) * self.line_height -- 195
 				surface.SetDrawColor(255, 255, 255, 15) -- 196
 				surface.DrawRect(1, y, self.scrW - 1, self.line_height) -- 197
@@ -335,11 +335,11 @@ do -- 58
 						surface.SetMaterial(n) -- 260
 						surface.DrawTexturedRect(0, 0, self.scrW, self.scrH) -- 261
 						_continue_0 = true -- 259
-					until true -- 259
-					if not _continue_0 then -- 259
-						break -- 259
-					end -- 259
-				end -- 258
+					until true -- 261
+					if not _continue_0 then -- 261
+						break -- 261
+					end -- 261
+				end -- 261
 			else -- 263
 				surface.SetMaterial(self.noise) -- 263
 				surface.DrawTexturedRect(0, 0, self.scrW, self.scrH) -- 264
@@ -348,7 +348,7 @@ do -- 58
 			render.OverrideDepthEnable(false) -- 266
 			render.OverrideAlphaWriteEnable(false) -- 267
 			return cam.End3D2D() -- 268
-		end, -- 161
+		end, -- 270
 		OnRemove = function(self) -- 270
 			if SERVER then -- 271
 				local _list_0 = player.GetAll() -- 272
@@ -363,7 +363,7 @@ do -- 58
 					gterm[self:EntIndex()] = nil -- 275
 				end -- 275
 			end -- 274
-		end, -- 270
+		end, -- 277
 		Use = function(self, activator, caller) -- 277
 			if self.locked then -- 278
 				return -- 278
@@ -379,7 +379,7 @@ do -- 58
 			elseif not self:GetWarmingUp() then -- 286
 				return self:WarmUp() -- 287
 			end -- 279
-		end, -- 277
+		end, -- 289
 		Think = function(self) -- 289
 			if not SERVER then -- 290
 				return -- 290
@@ -394,24 +394,24 @@ do -- 58
 				end -- 294
 			end -- 292
 			return gterm.OS:Call(self, "Think") -- 298
-		end, -- 289
+		end, -- 300
 		Interactions = { -- 301
 			{ -- 301
 				desc = "Huh?", -- 301
 				func = (function() -- 301
-					return lp:SendChat("GENERIC", "This is a command-based computer.<f=Spleen_Chat_Small>\nUSE to begin typing. Most systems have a <c=0,200,0>:help</c> command.\nThe ENTER key sends a written command.\nPressing ENTER with no text input will free you from this terrible thing.\nDespair makes it much harder to read the screen, and illiteracy makes it impossible.") -- 301
+					return lp:SendChat("GENERIC", "This is a command-based computer.<f=Spleen_Chat_Small>\nUSE to begin typing. Most systems have a <c=0,200,0>:help</c> command.\nThe ENTER key sends a written command.\nPressing ENTER with no text input will free you from this terrible thing.\nDespair makes it much harder to read the screen, and illiteracy makes it impossible.") -- 306
 				end) -- 301
 			} -- 301
-		} -- 300
+		} -- 58
 	} -- 58
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 58
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 306
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 58
 			_base_0[_key_0] = _val_0 -- 58
 		end -- 58
-	end -- 58
+	end -- 306
 	if _base_0.__index == nil then -- 58
 		_base_0.__index = _base_0 -- 58
-	end -- 58
+	end -- 306
 	setmetatable(_base_0, _parent_0.__base) -- 58
 	_class_0 = setmetatable({ -- 58
 		__init = function(self, ...) -- 58
@@ -443,44 +443,44 @@ do -- 58
 		_parent_0.__inherited(_parent_0, _class_0) -- 58
 	end -- 58
 	Terminal = _class_0 -- 58
-end -- 58
+end -- 306
 local Public -- 309
 do -- 309
 	local _class_0 -- 309
 	local _parent_0 = Terminal -- 309
 	local _base_0 = { -- 309
-		Model = Model("models/props_wasteland/controlroom_monitor001b.mdl"), -- 310
+		Model = Model("models/props_wasteland/controlroom_monitor001b.mdl"), -- 312
 		Initialize = function(self) -- 312
 			_class_0.__parent.__base.Initialize(self) -- 313
 			self.os = "public" -- 314
-		end, -- 312
+		end, -- 316
 		GetScreenPos = function(self) -- 316
 			local ang = self:GetAngles() -- 317
 			local offset = (ang:Up() * 1) + (ang:Forward() * 16.2) + (ang:Right() * 10) -- 318
 			return self:GetPos() + offset -- 319
-		end, -- 316
+		end, -- 321
 		GetScreenAngles = function(self) -- 321
 			local ang = self:GetAngles() -- 322
 			ang:RotateAroundAxis(ang:Forward(), 180) -- 324
 			ang:RotateAroundAxis(ang:Right(), 282) -- 325
 			ang:RotateAroundAxis(ang:Up(), 270) -- 326
 			return ang -- 327
-		end, -- 321
-		scrW = 960, -- 329
-		scrH = 820, -- 330
-		max_chars = 74, -- 331
-		max_lines = 26, -- 332
-		screensaver = Material("halflife/lab1_cmpm3000"), -- 333
-		noise = Material("effects/tvscreen_noise003a") -- 334
+		end, -- 329
+		scrW = 960, -- 330
+		scrH = 820, -- 331
+		max_chars = 74, -- 332
+		max_lines = 26, -- 333
+		screensaver = Material("halflife/lab1_cmpm3000"), -- 334
+		noise = Material("effects/tvscreen_noise003a") -- 309
 	} -- 309
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 309
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 334
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 309
 			_base_0[_key_0] = _val_0 -- 309
 		end -- 309
-	end -- 309
+	end -- 334
 	if _base_0.__index == nil then -- 309
 		_base_0.__index = _base_0 -- 309
-	end -- 309
+	end -- 334
 	setmetatable(_base_0, _parent_0.__base) -- 309
 	_class_0 = setmetatable({ -- 309
 		__init = function(self, ...) -- 309
@@ -512,72 +512,74 @@ do -- 309
 		_parent_0.__inherited(_parent_0, _class_0) -- 309
 	end -- 309
 	Public = _class_0 -- 309
-end -- 309
+end -- 334
 local Xombokom -- 335
-local _class_0 -- 335
-local _parent_0 = Terminal -- 335
-local _base_0 = { -- 335
-	Model = Model("models/props_lab/labmonitor002a.mdl"), -- 336
-	GetScreenPos = function(self) -- 337
-		local ang = self:GetAngles() -- 338
-		local offset = (ang:Up() * 5) + (ang:Forward() * 13) + (ang:Right() * 7.4) -- 339
-		return self:GetPos() + offset -- 340
-	end, -- 337
-	GetScreenAngles = function(self) -- 341
-		local ang = self:GetAngles() -- 342
-		ang:RotateAroundAxis(ang:Forward(), 180) -- 344
-		ang:RotateAroundAxis(ang:Right(), 270) -- 345
-		ang:RotateAroundAxis(ang:Up(), 270) -- 346
-		return ang -- 347
-	end, -- 341
-	Initialize = function(self) -- 348
-		_class_0.__parent.__base.Initialize(self) -- 349
-		self.os = "tyrant" -- 350
-	end, -- 348
-	scrW = 680, -- 352
-	scrH = 600, -- 353
-	max_lines = 18, -- 354
-	max_chars = 50, -- 355
-	screensaver = Material("models/props_lab/warp_sheet"), -- 356
-	noise = Material("models/spawn_effect2") -- 357
-} -- 335
-for _key_0, _val_0 in pairs(_parent_0.__base) do -- 335
-	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 335
-		_base_0[_key_0] = _val_0 -- 335
-	end -- 335
-end -- 335
-if _base_0.__index == nil then -- 335
-	_base_0.__index = _base_0 -- 335
-end -- 335
-setmetatable(_base_0, _parent_0.__base) -- 335
-_class_0 = setmetatable({ -- 335
-	__init = function(self, ...) -- 335
-		return _class_0.__parent.__init(self, ...) -- 335
-	end, -- 335
-	__base = _base_0, -- 335
-	__name = "Xombokom", -- 335
-	__parent = _parent_0 -- 335
-}, { -- 335
-	__index = function(cls, name) -- 335
-		local val = rawget(_base_0, name) -- 335
-		if val == nil then -- 335
-			local parent = rawget(cls, "__parent") -- 335
-			if parent then -- 335
-				return parent[name] -- 335
-			end -- 335
-		else -- 335
-			return val -- 335
+do -- 335
+	local _class_0 -- 335
+	local _parent_0 = Terminal -- 335
+	local _base_0 = { -- 335
+		Model = Model("models/props_lab/labmonitor002a.mdl"), -- 337
+		GetScreenPos = function(self) -- 337
+			local ang = self:GetAngles() -- 338
+			local offset = (ang:Up() * 5) + (ang:Forward() * 13) + (ang:Right() * 7.4) -- 339
+			return self:GetPos() + offset -- 340
+		end, -- 341
+		GetScreenAngles = function(self) -- 341
+			local ang = self:GetAngles() -- 342
+			ang:RotateAroundAxis(ang:Forward(), 180) -- 344
+			ang:RotateAroundAxis(ang:Right(), 270) -- 345
+			ang:RotateAroundAxis(ang:Up(), 270) -- 346
+			return ang -- 347
+		end, -- 348
+		Initialize = function(self) -- 348
+			_class_0.__parent.__base.Initialize(self) -- 349
+			self.os = "tyrant" -- 350
+		end, -- 352
+		scrW = 680, -- 353
+		scrH = 600, -- 354
+		max_lines = 18, -- 355
+		max_chars = 50, -- 356
+		screensaver = Material("models/props_lab/warp_sheet"), -- 357
+		noise = Material("models/spawn_effect2") -- 335
+	} -- 335
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 357
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 335
+			_base_0[_key_0] = _val_0 -- 335
 		end -- 335
-	end, -- 335
-	__call = function(cls, ...) -- 335
-		local _self_0 = setmetatable({ }, _base_0) -- 335
-		cls.__init(_self_0, ...) -- 335
-		return _self_0 -- 335
+	end -- 357
+	if _base_0.__index == nil then -- 335
+		_base_0.__index = _base_0 -- 335
+	end -- 357
+	setmetatable(_base_0, _parent_0.__base) -- 335
+	_class_0 = setmetatable({ -- 335
+		__init = function(self, ...) -- 335
+			return _class_0.__parent.__init(self, ...) -- 335
+		end, -- 335
+		__base = _base_0, -- 335
+		__name = "Xombokom", -- 335
+		__parent = _parent_0 -- 335
+	}, { -- 335
+		__index = function(cls, name) -- 335
+			local val = rawget(_base_0, name) -- 335
+			if val == nil then -- 335
+				local parent = rawget(cls, "__parent") -- 335
+				if parent then -- 335
+					return parent[name] -- 335
+				end -- 335
+			else -- 335
+				return val -- 335
+			end -- 335
+		end, -- 335
+		__call = function(cls, ...) -- 335
+			local _self_0 = setmetatable({ }, _base_0) -- 335
+			cls.__init(_self_0, ...) -- 335
+			return _self_0 -- 335
+		end -- 335
+	}) -- 335
+	_base_0.__class = _class_0 -- 335
+	if _parent_0.__inherited then -- 335
+		_parent_0.__inherited(_parent_0, _class_0) -- 335
 	end -- 335
-}) -- 335
-_base_0.__class = _class_0 -- 335
-if _parent_0.__inherited then -- 335
-	_parent_0.__inherited(_parent_0, _class_0) -- 335
-end -- 335
-Xombokom = _class_0 -- 335
-return _class_0 -- 335
+	Xombokom = _class_0 -- 335
+	return _class_0 -- 357
+end -- 357

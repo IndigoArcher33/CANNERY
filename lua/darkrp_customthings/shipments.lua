@@ -98,4 +98,4 @@ return DarkRP.createShipment("Painkiller", { -- 92
 		TEAM_DEALER -- 96
 	}, -- 96
 	category = "Pistols" -- 97
-}) -- 91
+}) -- 98

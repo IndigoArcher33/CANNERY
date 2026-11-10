@@ -20,7 +20,7 @@ net.Receive("evilrp_playsignal", function(len, ply) -- 5
 				if not (v == ply) then -- 17
 					rf[#rf + 1] = p -- 17
 				end -- 17
-			end -- 16
+			end -- 17
 			net.Start("evilrp_playsignal") -- 18
 			net.WriteBit(false) -- 19
 			net.WriteUInt(act, 16) -- 20
@@ -81,7 +81,7 @@ for k, v in pairs({ -- 42
 				if (p ~= self) or sendtoself then -- 63
 					rf[#rf + 1] = p -- 63
 				end -- 63
-			end -- 62
+			end -- 63
 			net.Start("evilrp_playsignal") -- 64
 			net.WriteBit(mode == 1) -- 65
 			if mode == 0 then -- 66
@@ -104,14 +104,14 @@ for k, v in pairs({ -- 42
 				if (v ~= self or send_to_self) then -- 78
 					rf[#rf + 1] = v -- 78
 				end -- 78
-			end -- 77
+			end -- 78
 			net.Start("evilrp_playvcd") -- 79
 			net.WriteEntity(self) -- 80
 			net.WriteString(seq) -- 81
 			return net.Send(rf) -- 82
 		end -- 73
 	end -- 72
-}) do -- 41
+}) do -- 83
 	pmeta[k] = v -- 41
 end -- 41
 local handle_player_jumping -- 85

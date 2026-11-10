@@ -4,18 +4,18 @@ do -- 1
 	local _class_0 -- 1
 	local _parent_0 = EvilRP_Weapon -- 1
 	local _base_0 = { -- 1
-		PrintName = "Bodyguard", -- 2
-		Description = "A simple revolver made for both enforcers and protectors alike. Ol' Reliable.", -- 3
-		Slot = 1, -- 5
-		Spawnable = true, -- 7
-		UseHands = true, -- 9
-		ViewModelTargetFOV = 54, -- 10
-		ViewModel = Model("models/weapons/c_bodyguard.mdl"), -- 11
-		WorldModel = Model("models/weapons/w_bodyguard.mdl"), -- 12
-		HoldType = "revolver", -- 14
-		LowerHoldType = "normal", -- 15
-		Price = 1873, -- 17
-		Firemode = 0, -- 19
+		PrintName = "Bodyguard", -- 3
+		Description = "A simple revolver made for both enforcers and protectors alike. Ol' Reliable.", -- 5
+		Slot = 1, -- 7
+		Spawnable = true, -- 9
+		UseHands = true, -- 10
+		ViewModelTargetFOV = 54, -- 11
+		ViewModel = Model("models/weapons/c_bodyguard.mdl"), -- 12
+		WorldModel = Model("models/weapons/w_bodyguard.mdl"), -- 14
+		HoldType = "revolver", -- 15
+		LowerHoldType = "normal", -- 17
+		Price = 1873, -- 19
+		Firemode = 0, -- 20
 		Primary = { -- 21
 			Ammo = "357", -- 21
 			ClipSize = 5, -- 23
@@ -36,16 +36,16 @@ do -- 1
 			}, -- 41
 			Sound = "tekka/weapons/weapon_canon.wav", -- 45
 			TracerName = "Tracer" -- 46
-		} -- 20
+		} -- 1
 	} -- 1
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 1
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 47
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 1
 			_base_0[_key_0] = _val_0 -- 1
 		end -- 1
-	end -- 1
+	end -- 47
 	if _base_0.__index == nil then -- 1
 		_base_0.__index = _base_0 -- 1
-	end -- 1
+	end -- 47
 	setmetatable(_base_0, _parent_0.__base) -- 1
 	_class_0 = setmetatable({ -- 1
 		__init = function(self, ...) -- 1
@@ -77,23 +77,23 @@ do -- 1
 		_parent_0.__inherited(_parent_0, _class_0) -- 1
 	end -- 1
 	Bodyguard = _class_0 -- 1
-end -- 1
+end -- 47
 local Brainpaster -- 49
 do -- 49
 	local _class_0 -- 49
 	local _parent_0 = EvilRP_Weapon -- 49
 	local _base_0 = { -- 49
-		PrintName = "Brainpaster", -- 50
-		Description = "Arrhythmia's number one wall painter.", -- 51
-		Slot = 1, -- 53
-		Spawnable = true, -- 55
-		UseHands = true, -- 57
-		ViewModelTargetFOV = 54, -- 58
-		ViewModel = Model("models/weapons/c_brainpaster.mdl"), -- 59
-		WorldModel = Model("models/weapons/w_brainpaster.mdl"), -- 60
-		HoldType = "revolver", -- 62
-		LowerHoldType = "normal", -- 63
-		Firemode = 0, -- 65
+		PrintName = "Brainpaster", -- 51
+		Description = "Arrhythmia's number one wall painter.", -- 53
+		Slot = 1, -- 55
+		Spawnable = true, -- 57
+		UseHands = true, -- 58
+		ViewModelTargetFOV = 54, -- 59
+		ViewModel = Model("models/weapons/c_brainpaster.mdl"), -- 60
+		WorldModel = Model("models/weapons/w_brainpaster.mdl"), -- 62
+		HoldType = "revolver", -- 63
+		LowerHoldType = "normal", -- 65
+		Firemode = 0, -- 66
 		Primary = { -- 67
 			Ammo = "357", -- 67
 			ClipSize = 5, -- 69
@@ -114,16 +114,16 @@ do -- 49
 			}, -- 87
 			Sound = "tekka/weapons/weapon_sniper.wav", -- 91
 			TracerName = "Tracer" -- 92
-		} -- 66
+		} -- 49
 	} -- 49
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 49
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 93
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 49
 			_base_0[_key_0] = _val_0 -- 49
 		end -- 49
-	end -- 49
+	end -- 93
 	if _base_0.__index == nil then -- 49
 		_base_0.__index = _base_0 -- 49
-	end -- 49
+	end -- 93
 	setmetatable(_base_0, _parent_0.__base) -- 49
 	_class_0 = setmetatable({ -- 49
 		__init = function(self, ...) -- 49
@@ -155,24 +155,24 @@ do -- 49
 		_parent_0.__inherited(_parent_0, _class_0) -- 49
 	end -- 49
 	Brainpaster = _class_0 -- 49
-end -- 49
+end -- 93
 local Coach -- 95
 do -- 95
 	local _class_0 -- 95
 	local _parent_0 = EvilRP_Weapon -- 95
 	local _base_0 = { -- 95
-		PrintName = "Coach", -- 96
-		Description = "A dead simple double-barreled shotgun.\nThe wood is full of splinters.", -- 97
-		Slot = 1, -- 99
-		Spawnable = true, -- 101
-		Price = 2468, -- 103
-		UseHands = true, -- 105
-		ViewModelTargetFOV = 54, -- 106
-		ViewModel = Model("models/weapons/c_coach.mdl"), -- 107
-		WorldModel = Model("models/weapons/w_coach.mdl"), -- 108
-		HoldType = "shotgun", -- 110
-		LowerHoldType = "passive", -- 111
-		Firemode = 0, -- 113
+		PrintName = "Coach", -- 97
+		Description = "A dead simple double-barreled shotgun.\nThe wood is full of splinters.", -- 99
+		Slot = 1, -- 101
+		Spawnable = true, -- 103
+		Price = 2468, -- 105
+		UseHands = true, -- 106
+		ViewModelTargetFOV = 54, -- 107
+		ViewModel = Model("models/weapons/c_coach.mdl"), -- 108
+		WorldModel = Model("models/weapons/w_coach.mdl"), -- 110
+		HoldType = "shotgun", -- 111
+		LowerHoldType = "passive", -- 113
+		Firemode = 0, -- 114
 		Primary = { -- 115
 			Ammo = "Buckshot", -- 115
 			ClipSize = 2, -- 117
@@ -194,16 +194,16 @@ do -- 95
 			}, -- 136
 			Sound = "weapons/shotgun/shotgun_dbl_fire.wav", -- 140
 			TracerName = "Tracer" -- 141
-		} -- 114
+		} -- 95
 	} -- 95
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 95
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 142
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 95
 			_base_0[_key_0] = _val_0 -- 95
 		end -- 95
-	end -- 95
+	end -- 142
 	if _base_0.__index == nil then -- 95
 		_base_0.__index = _base_0 -- 95
-	end -- 95
+	end -- 142
 	setmetatable(_base_0, _parent_0.__base) -- 95
 	_class_0 = setmetatable({ -- 95
 		__init = function(self, ...) -- 95
@@ -235,7 +235,7 @@ do -- 95
 		_parent_0.__inherited(_parent_0, _class_0) -- 95
 	end -- 95
 	Coach = _class_0 -- 95
-end -- 95
+end -- 142
 local Reload_Shell -- 144
 do -- 144
 	local _class_0 -- 144
@@ -249,16 +249,16 @@ do -- 144
 				_len_0 = _len_0 + 1 -- 145
 			end -- 145
 			return _accum_0 -- 145
-		end)() -- 145
+		end)() -- 144
 	} -- 144
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 144
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 145
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 144
 			_base_0[_key_0] = _val_0 -- 144
 		end -- 144
-	end -- 144
+	end -- 145
 	if _base_0.__index == nil then -- 144
 		_base_0.__index = _base_0 -- 144
-	end -- 144
+	end -- 145
 	setmetatable(_base_0, _parent_0.__base) -- 144
 	_class_0 = setmetatable({ -- 144
 		__init = function(self, ...) -- 144
@@ -290,23 +290,23 @@ do -- 144
 		_parent_0.__inherited(_parent_0, _class_0) -- 144
 	end -- 144
 	Reload_Shell = _class_0 -- 144
-end -- 144
+end -- 145
 local Candlewood_Fire -- 147
 do -- 147
 	local _class_0 -- 147
 	local _parent_0 = SOUND -- 147
 	local _base_0 = { -- 147
-		sound = "tekka/weapons/weapon_warhammer.wav", -- 148
-		chan = CHAN_WEAPON -- 149
+		sound = "tekka/weapons/weapon_warhammer.wav", -- 149
+		chan = CHAN_WEAPON -- 147
 	} -- 147
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 147
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 149
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 147
 			_base_0[_key_0] = _val_0 -- 147
 		end -- 147
-	end -- 147
+	end -- 149
 	if _base_0.__index == nil then -- 147
 		_base_0.__index = _base_0 -- 147
-	end -- 147
+	end -- 149
 	setmetatable(_base_0, _parent_0.__base) -- 147
 	_class_0 = setmetatable({ -- 147
 		__init = function(self, ...) -- 147
@@ -338,23 +338,23 @@ do -- 147
 		_parent_0.__inherited(_parent_0, _class_0) -- 147
 	end -- 147
 	Candlewood_Fire = _class_0 -- 147
-end -- 147
+end -- 149
 local Candlewood -- 151
 do -- 151
 	local _class_0 -- 151
 	local _parent_0 = EvilRP_Weapon -- 151
 	local _base_0 = { -- 151
-		PrintName = "Candlewood", -- 152
-		Description = "An unwieldy pump-action shotgun.\nRust is eating it alive.", -- 153
-		Slot = 1, -- 155
-		Spawnable = true, -- 157
-		UseHands = true, -- 159
-		ViewModelTargetFOV = 54, -- 160
-		ViewModel = Model("models/weapons/c_candlewood.mdl"), -- 161
-		WorldModel = Model("models/weapons/w_candlewood.mdl"), -- 162
-		HoldType = "shotgun", -- 164
-		LowerHoldType = "passive", -- 165
-		Firemode = 0, -- 167
+		PrintName = "Candlewood", -- 153
+		Description = "An unwieldy pump-action shotgun.\nRust is eating it alive.", -- 155
+		Slot = 1, -- 157
+		Spawnable = true, -- 159
+		UseHands = true, -- 160
+		ViewModelTargetFOV = 54, -- 161
+		ViewModel = Model("models/weapons/c_candlewood.mdl"), -- 162
+		WorldModel = Model("models/weapons/w_candlewood.mdl"), -- 164
+		HoldType = "shotgun", -- 165
+		LowerHoldType = "passive", -- 167
+		Firemode = 0, -- 168
 		Primary = { -- 169
 			Ammo = "Buckshot", -- 169
 			ClipSize = 4, -- 171
@@ -384,16 +384,16 @@ do -- 151
 			}, -- 197
 			Sound = "Candlewood_Fire", -- 203
 			TracerName = "Tracer" -- 204
-		} -- 168
+		} -- 151
 	} -- 151
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 151
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 205
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 151
 			_base_0[_key_0] = _val_0 -- 151
 		end -- 151
-	end -- 151
+	end -- 205
 	if _base_0.__index == nil then -- 151
 		_base_0.__index = _base_0 -- 151
-	end -- 151
+	end -- 205
 	setmetatable(_base_0, _parent_0.__base) -- 151
 	_class_0 = setmetatable({ -- 151
 		__init = function(self, ...) -- 151
@@ -425,23 +425,23 @@ do -- 151
 		_parent_0.__inherited(_parent_0, _class_0) -- 151
 	end -- 151
 	Candlewood = _class_0 -- 151
-end -- 151
+end -- 205
 local Enforcer -- 207
 do -- 207
 	local _class_0 -- 207
 	local _parent_0 = EvilRP_Weapon -- 207
 	local _base_0 = { -- 207
-		PrintName = "Enforcer", -- 208
-		Description = "They used to hunt people with these.", -- 209
-		Slot = 2, -- 211
-		Spawnable = true, -- 213
-		UseHands = true, -- 215
-		ViewModelTargetFOV = 54, -- 216
-		ViewModel = Model("models/weapons/c_livermann.mdl"), -- 217
-		WorldModel = Model("models/weapons/w_livermann.mdl"), -- 218
-		HoldType = "ar2", -- 220
-		LowerHoldType = "passive", -- 221
-		Firemode = 0, -- 223
+		PrintName = "Enforcer", -- 209
+		Description = "They used to hunt people with these.", -- 211
+		Slot = 2, -- 213
+		Spawnable = true, -- 215
+		UseHands = true, -- 216
+		ViewModelTargetFOV = 54, -- 217
+		ViewModel = Model("models/weapons/c_livermann.mdl"), -- 218
+		WorldModel = Model("models/weapons/w_livermann.mdl"), -- 220
+		HoldType = "ar2", -- 221
+		LowerHoldType = "passive", -- 223
+		Firemode = 0, -- 224
 		Primary = { -- 225
 			Ammo = "AR2", -- 225
 			ClipSize = 6, -- 227
@@ -465,16 +465,16 @@ do -- 207
 			}, -- 245
 			Sound = "placenta/weapons/enforcer.wav", -- 252
 			TracerName = "Tracer" -- 253
-		} -- 224
+		} -- 207
 	} -- 207
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 207
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 254
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 207
 			_base_0[_key_0] = _val_0 -- 207
 		end -- 207
-	end -- 207
+	end -- 254
 	if _base_0.__index == nil then -- 207
 		_base_0.__index = _base_0 -- 207
-	end -- 207
+	end -- 254
 	setmetatable(_base_0, _parent_0.__base) -- 207
 	_class_0 = setmetatable({ -- 207
 		__init = function(self, ...) -- 207
@@ -506,23 +506,23 @@ do -- 207
 		_parent_0.__inherited(_parent_0, _class_0) -- 207
 	end -- 207
 	Enforcer = _class_0 -- 207
-end -- 207
+end -- 254
 local Greaser -- 256
 do -- 256
 	local _class_0 -- 256
 	local _parent_0 = EvilRP_Weapon -- 256
 	local _base_0 = { -- 256
-		PrintName = "Greaser", -- 257
-		Description = "A shitty, greasy submachine gun.", -- 258
-		Slot = 3, -- 260
-		Spawnable = true, -- 262
-		UseHands = true, -- 264
-		ViewModelTargetFOV = 54, -- 265
-		ViewModel = Model("models/weapons/c_greaser.mdl"), -- 266
-		WorldModel = Model("models/weapons/w_greaser.mdl"), -- 267
-		HoldType = "pistol", -- 269
-		LowerHoldType = "normal", -- 270
-		Firemode = 5, -- 272
+		PrintName = "Greaser", -- 258
+		Description = "A shitty, greasy submachine gun.", -- 260
+		Slot = 3, -- 262
+		Spawnable = true, -- 264
+		UseHands = true, -- 265
+		ViewModelTargetFOV = 54, -- 266
+		ViewModel = Model("models/weapons/c_greaser.mdl"), -- 267
+		WorldModel = Model("models/weapons/w_greaser.mdl"), -- 269
+		HoldType = "pistol", -- 270
+		LowerHoldType = "normal", -- 272
+		Firemode = 5, -- 273
 		Primary = { -- 274
 			Ammo = "SMG1", -- 274
 			ClipSize = 16, -- 276
@@ -543,16 +543,16 @@ do -- 256
 			}, -- 294
 			Sound = "tekka/weapons/weapon_mg.wav", -- 298
 			TracerName = "Tracer" -- 299
-		} -- 273
+		} -- 256
 	} -- 256
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 256
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 300
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 256
 			_base_0[_key_0] = _val_0 -- 256
 		end -- 256
-	end -- 256
+	end -- 300
 	if _base_0.__index == nil then -- 256
 		_base_0.__index = _base_0 -- 256
-	end -- 256
+	end -- 300
 	setmetatable(_base_0, _parent_0.__base) -- 256
 	_class_0 = setmetatable({ -- 256
 		__init = function(self, ...) -- 256
@@ -584,23 +584,23 @@ do -- 256
 		_parent_0.__inherited(_parent_0, _class_0) -- 256
 	end -- 256
 	Greaser = _class_0 -- 256
-end -- 256
+end -- 300
 local Novoluger -- 302
 do -- 302
 	local _class_0 -- 302
 	local _parent_0 = EvilRP_Weapon -- 302
 	local _base_0 = { -- 302
-		PrintName = "Novoluger", -- 303
-		Description = "A well-made, well-kept pistol. It's associated with the great.", -- 304
-		Slot = 1, -- 306
-		Spawnable = true, -- 308
-		UseHands = true, -- 310
-		ViewModelTargetFOV = 54, -- 311
-		ViewModel = Model("models/weapons/c_novoluger.mdl"), -- 312
-		WorldModel = Model("models/weapons/w_novoluger.mdl"), -- 313
-		HoldType = "pistol", -- 315
-		LowerHoldType = "normal", -- 316
-		Firemode = 0, -- 318
+		PrintName = "Novoluger", -- 304
+		Description = "A well-made, well-kept pistol. It's associated with the great.", -- 306
+		Slot = 1, -- 308
+		Spawnable = true, -- 310
+		UseHands = true, -- 311
+		ViewModelTargetFOV = 54, -- 312
+		ViewModel = Model("models/weapons/c_novoluger.mdl"), -- 313
+		WorldModel = Model("models/weapons/w_novoluger.mdl"), -- 315
+		HoldType = "pistol", -- 316
+		LowerHoldType = "normal", -- 318
+		Firemode = 0, -- 319
 		Primary = { -- 320
 			Ammo = "Pistol", -- 320
 			ClipSize = 8, -- 322
@@ -621,16 +621,16 @@ do -- 302
 			}, -- 340
 			Sound = "tekka/weapons/weapon_m92.wav", -- 344
 			TracerName = "Tracer" -- 345
-		} -- 319
+		} -- 302
 	} -- 302
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 302
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 346
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 302
 			_base_0[_key_0] = _val_0 -- 302
 		end -- 302
-	end -- 302
+	end -- 346
 	if _base_0.__index == nil then -- 302
 		_base_0.__index = _base_0 -- 302
-	end -- 302
+	end -- 346
 	setmetatable(_base_0, _parent_0.__base) -- 302
 	_class_0 = setmetatable({ -- 302
 		__init = function(self, ...) -- 302
@@ -662,23 +662,23 @@ do -- 302
 		_parent_0.__inherited(_parent_0, _class_0) -- 302
 	end -- 302
 	Novoluger = _class_0 -- 302
-end -- 302
+end -- 346
 local Obrez -- 348
 do -- 348
 	local _class_0 -- 348
 	local _parent_0 = EvilRP_Weapon -- 348
 	local _base_0 = { -- 348
-		PrintName = "Obrez", -- 349
-		Description = "A mutilated rifle, ruined and barely functional.", -- 350
-		Slot = 2, -- 352
-		Spawnable = true, -- 354
-		UseHands = true, -- 356
-		ViewModelTargetFOV = 54, -- 357
-		ViewModel = Model("models/weapons/c_obrez.mdl"), -- 358
-		WorldModel = Model("models/weapons/w_obrez.mdl"), -- 359
-		HoldType = "ar2", -- 361
-		LowerHoldType = "passive", -- 362
-		Firemode = 0, -- 364
+		PrintName = "Obrez", -- 350
+		Description = "A mutilated rifle, ruined and barely functional.", -- 352
+		Slot = 2, -- 354
+		Spawnable = true, -- 356
+		UseHands = true, -- 357
+		ViewModelTargetFOV = 54, -- 358
+		ViewModel = Model("models/weapons/c_obrez.mdl"), -- 359
+		WorldModel = Model("models/weapons/w_obrez.mdl"), -- 361
+		HoldType = "ar2", -- 362
+		LowerHoldType = "passive", -- 364
+		Firemode = 0, -- 365
 		Primary = { -- 366
 			Ammo = "AR2", -- 366
 			ClipSize = 3, -- 368
@@ -699,16 +699,16 @@ do -- 348
 			}, -- 386
 			Sound = "tekka/weapons/weapon_western.wav", -- 390
 			TracerName = "Tracer" -- 391
-		} -- 365
+		} -- 348
 	} -- 348
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 348
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 392
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 348
 			_base_0[_key_0] = _val_0 -- 348
 		end -- 348
-	end -- 348
+	end -- 392
 	if _base_0.__index == nil then -- 348
 		_base_0.__index = _base_0 -- 348
-	end -- 348
+	end -- 392
 	setmetatable(_base_0, _parent_0.__base) -- 348
 	_class_0 = setmetatable({ -- 348
 		__init = function(self, ...) -- 348
@@ -740,23 +740,23 @@ do -- 348
 		_parent_0.__inherited(_parent_0, _class_0) -- 348
 	end -- 348
 	Obrez = _class_0 -- 348
-end -- 348
+end -- 392
 local Owler -- 394
 do -- 394
 	local _class_0 -- 394
 	local _parent_0 = EvilRP_Weapon -- 394
 	local _base_0 = { -- 394
-		PrintName = "Owler", -- 395
-		Description = "They all hate you.", -- 396
-		Slot = 2, -- 398
-		Spawnable = true, -- 400
-		UseHands = true, -- 402
-		ViewModelTargetFOV = 54, -- 403
-		ViewModel = Model("models/weapons/c_owler.mdl"), -- 404
-		WorldModel = Model("models/weapons/w_owler.mdl"), -- 405
-		HoldType = "pistol", -- 407
-		LowerHoldType = "normal", -- 408
-		Firemode = -1, -- 410
+		PrintName = "Owler", -- 396
+		Description = "They all hate you.", -- 398
+		Slot = 2, -- 400
+		Spawnable = true, -- 402
+		UseHands = true, -- 403
+		ViewModelTargetFOV = 54, -- 404
+		ViewModel = Model("models/weapons/c_owler.mdl"), -- 405
+		WorldModel = Model("models/weapons/w_owler.mdl"), -- 407
+		HoldType = "pistol", -- 408
+		LowerHoldType = "normal", -- 410
+		Firemode = -1, -- 411
 		Primary = { -- 412
 			Ammo = "SMG1", -- 412
 			ClipSize = 20, -- 414
@@ -777,16 +777,16 @@ do -- 394
 			}, -- 432
 			Sound = "tekka/weapons/weapon_mp40.wav", -- 436
 			TracerName = "Tracer" -- 437
-		} -- 411
+		} -- 394
 	} -- 394
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 394
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 438
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 394
 			_base_0[_key_0] = _val_0 -- 394
 		end -- 394
-	end -- 394
+	end -- 438
 	if _base_0.__index == nil then -- 394
 		_base_0.__index = _base_0 -- 394
-	end -- 394
+	end -- 438
 	setmetatable(_base_0, _parent_0.__base) -- 394
 	_class_0 = setmetatable({ -- 394
 		__init = function(self, ...) -- 394
@@ -818,23 +818,23 @@ do -- 394
 		_parent_0.__inherited(_parent_0, _class_0) -- 394
 	end -- 394
 	Owler = _class_0 -- 394
-end -- 394
+end -- 438
 local Pacifier -- 440
 do -- 440
 	local _class_0 -- 440
 	local _parent_0 = EvilRP_Weapon -- 440
 	local _base_0 = { -- 440
-		PrintName = "Pacifier", -- 441
-		Description = "The favourite pistol of the Sanitar Squad.", -- 442
-		Slot = 1, -- 444
-		Spawnable = true, -- 446
-		UseHands = true, -- 448
-		ViewModelTargetFOV = 54, -- 449
-		ViewModel = Model("models/weapons/c_pacifier.mdl"), -- 450
-		WorldModel = Model("models/weapons/w_pacifier.mdl"), -- 451
-		HoldType = "pistol", -- 453
-		LowerHoldType = "normal", -- 454
-		Firemode = 0, -- 456
+		PrintName = "Pacifier", -- 442
+		Description = "The favourite pistol of the Sanitar Squad.", -- 444
+		Slot = 1, -- 446
+		Spawnable = true, -- 448
+		UseHands = true, -- 449
+		ViewModelTargetFOV = 54, -- 450
+		ViewModel = Model("models/weapons/c_pacifier.mdl"), -- 451
+		WorldModel = Model("models/weapons/w_pacifier.mdl"), -- 453
+		HoldType = "pistol", -- 454
+		LowerHoldType = "normal", -- 456
+		Firemode = 0, -- 457
 		Primary = { -- 458
 			Ammo = "Pistol", -- 458
 			ClipSize = 15, -- 460
@@ -860,16 +860,16 @@ do -- 440
 				self:SetFiremode((self:GetFiremode() == 0) and 3 or 0) -- 487
 				return self:EmitSound("Weapon_SMG1.Special1") -- 488
 			end -- 485
-		} -- 457
+		} -- 440
 	} -- 440
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 440
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 489
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 440
 			_base_0[_key_0] = _val_0 -- 440
 		end -- 440
-	end -- 440
+	end -- 489
 	if _base_0.__index == nil then -- 440
 		_base_0.__index = _base_0 -- 440
-	end -- 440
+	end -- 489
 	setmetatable(_base_0, _parent_0.__base) -- 440
 	_class_0 = setmetatable({ -- 440
 		__init = function(self, ...) -- 440
@@ -901,23 +901,23 @@ do -- 440
 		_parent_0.__inherited(_parent_0, _class_0) -- 440
 	end -- 440
 	Pacifier = _class_0 -- 440
-end -- 440
+end -- 489
 local Painkiller -- 491
 do -- 491
 	local _class_0 -- 491
 	local _parent_0 = EvilRP_Weapon -- 491
 	local _base_0 = { -- 491
-		PrintName = "Painkiller", -- 492
-		Description = "The dead feel no pain.", -- 493
-		Slot = 1, -- 495
-		Spawnable = true, -- 497
-		UseHands = true, -- 499
-		ViewModelTargetFOV = 54, -- 500
-		ViewModel = Model("models/weapons/c_painkiller.mdl"), -- 501
-		WorldModel = Model("models/weapons/w_painkiller.mdl"), -- 502
-		HoldType = "pistol", -- 504
-		LowerHoldType = "normal", -- 505
-		Firemode = 0, -- 507
+		PrintName = "Painkiller", -- 493
+		Description = "The dead feel no pain.", -- 495
+		Slot = 1, -- 497
+		Spawnable = true, -- 499
+		UseHands = true, -- 500
+		ViewModelTargetFOV = 54, -- 501
+		ViewModel = Model("models/weapons/c_painkiller.mdl"), -- 502
+		WorldModel = Model("models/weapons/w_painkiller.mdl"), -- 504
+		HoldType = "pistol", -- 505
+		LowerHoldType = "normal", -- 507
+		Firemode = 0, -- 508
 		Primary = { -- 509
 			Ammo = "Pistol", -- 509
 			ClipSize = 5, -- 511
@@ -938,16 +938,16 @@ do -- 491
 			}, -- 529
 			Sound = "tekka/weapons/weapon_50cal.wav", -- 533
 			TracerName = "Tracer" -- 534
-		} -- 508
+		} -- 491
 	} -- 491
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 491
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 536
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 491
 			_base_0[_key_0] = _val_0 -- 491
 		end -- 491
-	end -- 491
+	end -- 536
 	if _base_0.__index == nil then -- 491
 		_base_0.__index = _base_0 -- 491
-	end -- 491
+	end -- 536
 	setmetatable(_base_0, _parent_0.__base) -- 491
 	_class_0 = setmetatable({ -- 491
 		__init = function(self, ...) -- 491
@@ -979,23 +979,23 @@ do -- 491
 		_parent_0.__inherited(_parent_0, _class_0) -- 491
 	end -- 491
 	Painkiller = _class_0 -- 491
-end -- 491
+end -- 536
 local Prettyboy -- 538
 do -- 538
 	local _class_0 -- 538
 	local _parent_0 = EvilRP_Weapon -- 538
 	local _base_0 = { -- 538
-		PrintName = "Pretty Boy", -- 539
-		Description = "It's named after its most common users.", -- 540
-		Slot = 1, -- 542
-		Spawnable = true, -- 544
-		UseHands = true, -- 546
-		ViewModelTargetFOV = 54, -- 547
-		ViewModel = Model("models/weapons/c_prettyboy.mdl"), -- 548
-		WorldModel = Model("models/weapons/w_prettyboy.mdl"), -- 549
-		HoldType = "pistol", -- 551
-		LowerHoldType = "normal", -- 552
-		Firemode = 0, -- 554
+		PrintName = "Pretty Boy", -- 540
+		Description = "It's named after its most common users.", -- 542
+		Slot = 1, -- 544
+		Spawnable = true, -- 546
+		UseHands = true, -- 547
+		ViewModelTargetFOV = 54, -- 548
+		ViewModel = Model("models/weapons/c_prettyboy.mdl"), -- 549
+		WorldModel = Model("models/weapons/w_prettyboy.mdl"), -- 551
+		HoldType = "pistol", -- 552
+		LowerHoldType = "normal", -- 554
+		Firemode = 0, -- 555
 		Primary = { -- 556
 			Ammo = "Pistol", -- 556
 			ClipSize = 7, -- 558
@@ -1016,16 +1016,16 @@ do -- 538
 			}, -- 576
 			Sound = "tekka/weapons/weapon_pistolsmall.wav", -- 580
 			TracerName = "Tracer" -- 581
-		} -- 555
+		} -- 538
 	} -- 538
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 538
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 583
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 538
 			_base_0[_key_0] = _val_0 -- 538
 		end -- 538
-	end -- 538
+	end -- 583
 	if _base_0.__index == nil then -- 538
 		_base_0.__index = _base_0 -- 538
-	end -- 538
+	end -- 583
 	setmetatable(_base_0, _parent_0.__base) -- 538
 	_class_0 = setmetatable({ -- 538
 		__init = function(self, ...) -- 538
@@ -1057,23 +1057,23 @@ do -- 538
 		_parent_0.__inherited(_parent_0, _class_0) -- 538
 	end -- 538
 	Prettyboy = _class_0 -- 538
-end -- 538
+end -- 583
 local Subjugator -- 585
 do -- 585
 	local _class_0 -- 585
 	local _parent_0 = EvilRP_Weapon -- 585
 	local _base_0 = { -- 585
-		PrintName = "Subjugator", -- 586
-		Description = "It'll subjugate the living and the dead.", -- 587
-		Slot = 2, -- 589
-		Spawnable = true, -- 591
-		UseHands = true, -- 593
-		ViewModelTargetFOV = 54, -- 594
-		ViewModel = Model("models/weapons/c_subjugator.mdl"), -- 595
-		WorldModel = Model("models/weapons/w_subjugator.mdl"), -- 596
-		HoldType = "ar2", -- 598
-		LowerHoldType = "passive", -- 599
-		Firemode = -1, -- 601
+		PrintName = "Subjugator", -- 587
+		Description = "It'll subjugate the living and the dead.", -- 589
+		Slot = 2, -- 591
+		Spawnable = true, -- 593
+		UseHands = true, -- 594
+		ViewModelTargetFOV = 54, -- 595
+		ViewModel = Model("models/weapons/c_subjugator.mdl"), -- 596
+		WorldModel = Model("models/weapons/w_subjugator.mdl"), -- 598
+		HoldType = "ar2", -- 599
+		LowerHoldType = "passive", -- 601
+		Firemode = -1, -- 602
 		Primary = { -- 603
 			Ammo = "AR2", -- 603
 			ClipSize = 8, -- 605
@@ -1094,16 +1094,16 @@ do -- 585
 			}, -- 623
 			Sound = "tekka/weapons/weapon_mossberg.wav", -- 627
 			TracerName = "Tracer" -- 628
-		} -- 602
+		} -- 585
 	} -- 585
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 585
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 630
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 585
 			_base_0[_key_0] = _val_0 -- 585
 		end -- 585
-	end -- 585
+	end -- 630
 	if _base_0.__index == nil then -- 585
 		_base_0.__index = _base_0 -- 585
-	end -- 585
+	end -- 630
 	setmetatable(_base_0, _parent_0.__base) -- 585
 	_class_0 = setmetatable({ -- 585
 		__init = function(self, ...) -- 585
@@ -1135,23 +1135,23 @@ do -- 585
 		_parent_0.__inherited(_parent_0, _class_0) -- 585
 	end -- 585
 	Subjugator = _class_0 -- 585
-end -- 585
+end -- 630
 local Trooper -- 632
 do -- 632
 	local _class_0 -- 632
 	local _parent_0 = EvilRP_Weapon -- 632
 	local _base_0 = { -- 632
-		PrintName = "Trooper", -- 633
-		Description = "A fully automatic instrument of death.\nRespect it, or else.", -- 634
-		Slot = 2, -- 636
-		Spawnable = true, -- 638
-		UseHands = true, -- 640
-		ViewModelTargetFOV = 54, -- 641
-		ViewModel = Model("models/weapons/c_trooper.mdl"), -- 642
-		WorldModel = Model("models/weapons/w_trooper.mdl"), -- 643
-		HoldType = "ar2", -- 645
-		LowerHoldType = "passive", -- 646
-		Firemode = -1, -- 648
+		PrintName = "Trooper", -- 634
+		Description = "A fully automatic instrument of death.\nRespect it, or else.", -- 636
+		Slot = 2, -- 638
+		Spawnable = true, -- 640
+		UseHands = true, -- 641
+		ViewModelTargetFOV = 54, -- 642
+		ViewModel = Model("models/weapons/c_trooper.mdl"), -- 643
+		WorldModel = Model("models/weapons/w_trooper.mdl"), -- 645
+		HoldType = "ar2", -- 646
+		LowerHoldType = "passive", -- 648
+		Firemode = -1, -- 649
 		Primary = { -- 650
 			Ammo = "AR2", -- 650
 			ClipSize = 20, -- 652
@@ -1172,16 +1172,16 @@ do -- 632
 			}, -- 670
 			Sound = "tekka/weapons/weapon_thud.wav", -- 674
 			TracerName = "Tracer" -- 675
-		} -- 649
+		} -- 632
 	} -- 632
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 632
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 677
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 632
 			_base_0[_key_0] = _val_0 -- 632
 		end -- 632
-	end -- 632
+	end -- 677
 	if _base_0.__index == nil then -- 632
 		_base_0.__index = _base_0 -- 632
-	end -- 632
+	end -- 677
 	setmetatable(_base_0, _parent_0.__base) -- 632
 	_class_0 = setmetatable({ -- 632
 		__init = function(self, ...) -- 632
@@ -1213,82 +1213,84 @@ do -- 632
 		_parent_0.__inherited(_parent_0, _class_0) -- 632
 	end -- 632
 	Trooper = _class_0 -- 632
-end -- 632
+end -- 677
 local Mark -- 679
-local _class_0 -- 679
-local _parent_0 = EvilRP_Weapon -- 679
-local _base_0 = { -- 679
-	PrintName = "The Mark", -- 680
-	Description = "A rusty scrap pistol, rigged to fire one massive bullet.", -- 681
-	Price = 1666, -- 683
-	Slot = 1, -- 685
-	Spawnable = true, -- 687
-	UseHands = true, -- 689
-	ViewModelTargetFOV = 54, -- 690
-	ViewModel = Model("models/weapons/c_mark.mdl"), -- 691
-	WorldModel = Model("models/weapons/w_mark.mdl"), -- 692
-	HoldType = "pistol", -- 694
-	LowerHoldType = "passive", -- 695
-	Firemode = 1, -- 697
-	Primary = { -- 699
-		Ammo = "Pistol", -- 699
-		ClipSize = 1, -- 701
-		DefaultClip = 1, -- 702
-		Damage = 80, -- 704
-		Delay = 60 / 120, -- 705
-		Range = 200, -- 707
-		Accuracy = 12, -- 708
-		RangeModifier = 0.4, -- 710
-		Recoil = { -- 713
-			MinAng = Angle(11, -3, 0), -- 713
-			MaxAng = Angle(15, 3, 0), -- 714
-			Punch = 0.95, -- 715
-			Ratio = 0.3 -- 716
-		}, -- 712
-		Reload = { -- 720
-			Sound = "Weapon_Pistol.Reload" -- 720
-		}, -- 719
-		Sound = "tekka/weapons/weapon_smg3.wav", -- 723
-		TracerName = "Tracer" -- 724
-	} -- 698
-} -- 679
-for _key_0, _val_0 in pairs(_parent_0.__base) do -- 679
-	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 679
-		_base_0[_key_0] = _val_0 -- 679
-	end -- 679
-end -- 679
-if _base_0.__index == nil then -- 679
-	_base_0.__index = _base_0 -- 679
-end -- 679
-setmetatable(_base_0, _parent_0.__base) -- 679
-_class_0 = setmetatable({ -- 679
-	__init = function(self, ...) -- 679
-		return _class_0.__parent.__init(self, ...) -- 679
-	end, -- 679
-	__base = _base_0, -- 679
-	__name = "Mark", -- 679
-	__parent = _parent_0 -- 679
-}, { -- 679
-	__index = function(cls, name) -- 679
-		local val = rawget(_base_0, name) -- 679
-		if val == nil then -- 679
-			local parent = rawget(cls, "__parent") -- 679
-			if parent then -- 679
-				return parent[name] -- 679
-			end -- 679
-		else -- 679
-			return val -- 679
+do -- 679
+	local _class_0 -- 679
+	local _parent_0 = EvilRP_Weapon -- 679
+	local _base_0 = { -- 679
+		PrintName = "The Mark", -- 681
+		Description = "A rusty scrap pistol, rigged to fire one massive bullet.", -- 683
+		Price = 1666, -- 685
+		Slot = 1, -- 687
+		Spawnable = true, -- 689
+		UseHands = true, -- 690
+		ViewModelTargetFOV = 54, -- 691
+		ViewModel = Model("models/weapons/c_mark.mdl"), -- 692
+		WorldModel = Model("models/weapons/w_mark.mdl"), -- 694
+		HoldType = "pistol", -- 695
+		LowerHoldType = "passive", -- 697
+		Firemode = 1, -- 698
+		Primary = { -- 699
+			Ammo = "Pistol", -- 699
+			ClipSize = 1, -- 701
+			DefaultClip = 1, -- 702
+			Damage = 80, -- 704
+			Delay = 60 / 120, -- 705
+			Range = 200, -- 707
+			Accuracy = 12, -- 708
+			RangeModifier = 0.4, -- 710
+			Recoil = { -- 713
+				MinAng = Angle(11, -3, 0), -- 713
+				MaxAng = Angle(15, 3, 0), -- 714
+				Punch = 0.95, -- 715
+				Ratio = 0.3 -- 716
+			}, -- 712
+			Reload = { -- 720
+				Sound = "Weapon_Pistol.Reload" -- 720
+			}, -- 719
+			Sound = "tekka/weapons/weapon_smg3.wav", -- 723
+			TracerName = "Tracer" -- 724
+		} -- 679
+	} -- 679
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 726
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 679
+			_base_0[_key_0] = _val_0 -- 679
 		end -- 679
-	end, -- 679
-	__call = function(cls, ...) -- 679
-		local _self_0 = setmetatable({ }, _base_0) -- 679
-		cls.__init(_self_0, ...) -- 679
-		return _self_0 -- 679
+	end -- 726
+	if _base_0.__index == nil then -- 679
+		_base_0.__index = _base_0 -- 679
+	end -- 726
+	setmetatable(_base_0, _parent_0.__base) -- 679
+	_class_0 = setmetatable({ -- 679
+		__init = function(self, ...) -- 679
+			return _class_0.__parent.__init(self, ...) -- 679
+		end, -- 679
+		__base = _base_0, -- 679
+		__name = "Mark", -- 679
+		__parent = _parent_0 -- 679
+	}, { -- 679
+		__index = function(cls, name) -- 679
+			local val = rawget(_base_0, name) -- 679
+			if val == nil then -- 679
+				local parent = rawget(cls, "__parent") -- 679
+				if parent then -- 679
+					return parent[name] -- 679
+				end -- 679
+			else -- 679
+				return val -- 679
+			end -- 679
+		end, -- 679
+		__call = function(cls, ...) -- 679
+			local _self_0 = setmetatable({ }, _base_0) -- 679
+			cls.__init(_self_0, ...) -- 679
+			return _self_0 -- 679
+		end -- 679
+	}) -- 679
+	_base_0.__class = _class_0 -- 679
+	if _parent_0.__inherited then -- 679
+		_parent_0.__inherited(_parent_0, _class_0) -- 679
 	end -- 679
-}) -- 679
-_base_0.__class = _class_0 -- 679
-if _parent_0.__inherited then -- 679
-	_parent_0.__inherited(_parent_0, _class_0) -- 679
-end -- 679
-Mark = _class_0 -- 679
-return _class_0 -- 679
+	Mark = _class_0 -- 679
+	return _class_0 -- 726
+end -- 726

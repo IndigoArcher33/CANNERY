@@ -60,7 +60,7 @@ render_action_menu = function() -- 26
 		if (width + 10) > menu.width then -- 44
 			menu.width = width + 10 -- 44
 		end -- 44
-	end -- 42
+	end -- 44
 	if #menu.options == 0 then -- 45
 		GAMEMODE:CloseActionMenu() -- 45
 	end -- 45
@@ -101,7 +101,7 @@ render_action_menu = function() -- 26
 		end -- 87
 		draw.RoundedBox(4, curx, cury, menu.width - 10, curh, color) -- 92
 		draw.DrawText(desc, "Spleen_Label", orix + 6, oriy + 30 + (30 * (n - 1)), Color(255, 255, 255, a)) -- 93
-	end -- 77
+	end -- 94
 	if not chose then -- 95
 		menu.choice_idx = -1 -- 95
 	end -- 95
@@ -150,27 +150,29 @@ action_menu_usage = function(ply, bind, pressed) -- 127
 			end -- 134
 		end -- 132
 		if #actions > 0 then -- 135
-			local _tab_0 = { } -- 136
-			local _idx_0 = 1 -- 136
-			for _key_0, _value_0 in pairs(actions) do -- 136
-				if _idx_0 == _key_0 then -- 136
-					_tab_0[#_tab_0 + 1] = _value_0 -- 136
-					_idx_0 = _idx_0 + 1 -- 136
-				else -- 136
-					_tab_0[_key_0] = _value_0 -- 136
+			do -- 136
+				local _tab_0 = { } -- 136
+				local _idx_0 = 1 -- 136
+				for _key_0, _value_0 in pairs(actions) do -- 136
+					if _idx_0 == _key_0 then -- 136
+						_tab_0[#_tab_0 + 1] = _value_0 -- 136
+						_idx_0 = _idx_0 + 1 -- 136
+					else -- 136
+						_tab_0[_key_0] = _value_0 -- 136
+					end -- 136
 				end -- 136
-			end -- 136
-			local _obj_0 = get_intrinsic_actions() -- 136
-			local _idx_1 = 1 -- 136
-			for _key_0, _value_0 in pairs(_obj_0) do -- 136
-				if _idx_1 == _key_0 then -- 136
-					_tab_0[#_tab_0 + 1] = _value_0 -- 136
-					_idx_1 = _idx_1 + 1 -- 136
-				else -- 136
-					_tab_0[_key_0] = _value_0 -- 136
+				local _obj_0 = get_intrinsic_actions() -- 136
+				local _idx_1 = 1 -- 136
+				for _key_0, _value_0 in pairs(_obj_0) do -- 136
+					if _idx_1 == _key_0 then -- 136
+						_tab_0[#_tab_0 + 1] = _value_0 -- 136
+						_idx_1 = _idx_1 + 1 -- 136
+					else -- 136
+						_tab_0[_key_0] = _value_0 -- 136
+					end -- 136
 				end -- 136
+				actions = _tab_0 -- 136
 			end -- 136
-			actions = _tab_0 -- 136
 		else -- 138
 			actions = get_intrinsic_actions() -- 138
 		end -- 135

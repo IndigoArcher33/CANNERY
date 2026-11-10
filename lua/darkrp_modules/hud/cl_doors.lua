@@ -6,7 +6,7 @@ is_door = function(ent) -- 1
 		return true -- 4
 	else -- 6
 		return false -- 6
-	end -- 2
+	end -- 6
 end -- 1
 local change_door_access = false -- 8
 local cross_text_doors -- 10
@@ -38,11 +38,11 @@ cross_text_doors = function(ent) -- 10
 				end -- 28
 				door_info[#door_info + 1] = ent:Nick() -- 29
 				_continue_0 = true -- 27
-			until true -- 27
-			if not _continue_0 then -- 27
-				break -- 27
-			end -- 27
-		end -- 26
+			until true -- 29
+			if not _continue_0 then -- 29
+				break -- 29
+			end -- 29
+		end -- 29
 		local allowed_co_own = ent:getKeysAllowedToOwn() -- 31
 		if allowed_co_own and not fn.Null(allowed_co_own) then -- 32
 			door_info[#door_info + 1] = DarkRP.getPhrase("keys_other_allowed") -- 33
@@ -56,11 +56,11 @@ cross_text_doors = function(ent) -- 10
 					end -- 37
 					door_info[#door_info + 1] = ent:Nick() -- 38
 					_continue_0 = true -- 36
-				until true -- 36
-				if not _continue_0 then -- 36
-					break -- 36
-				end -- 36
-			end -- 35
+				until true -- 38
+				if not _continue_0 then -- 38
+					break -- 38
+				end -- 38
+			end -- 38
 		end -- 32
 	elseif door_group then -- 39
 		door_info[#door_info + 1] = door_group -- 40
@@ -74,11 +74,11 @@ cross_text_doors = function(ent) -- 10
 				end -- 43
 				door_info[#door_info + 1] = RPExtraTeams[k].name -- 44
 				_continue_0 = true -- 43
-			until true -- 43
-			if not _continue_0 then -- 43
-				break -- 43
-			end -- 43
-		end -- 42
+			until true -- 44
+			if not _continue_0 then -- 44
+				break -- 44
+			end -- 44
+		end -- 44
 	elseif blocked and change_door_access then -- 45
 		door_info[#door_info + 1] = DarkRP.getPhrase("keys_allow_ownership") -- 46
 	elseif not blocked then -- 47

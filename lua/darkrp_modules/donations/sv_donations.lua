@@ -24,4 +24,4 @@ return hook.Add("PlayerInitialSpawn", "evilrp_setup_donations", function(ply) --
 	local donations = sql.Query("SELECT SteamID, Donations FROM evilrp_donations WHERE SteamID = '" .. ply:SteamID64() .. "'")[1] -- 18
 	donations = get_donations_from_string(donations.Donations) -- 19
 	ply.donations = donations -- 20
-end) -- 14
+end) -- 20

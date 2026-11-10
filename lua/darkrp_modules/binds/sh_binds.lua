@@ -19,7 +19,7 @@ respect_binds = function(ply, button) -- 19
 			data.callback(ply) -- 22
 			return -- 23
 		end -- 21
-	end -- 20
+	end -- 23
 	if SERVER then -- 24
 		return numpad.Activate(ply, button) -- 24
 	end -- 24
@@ -51,7 +51,7 @@ if CLIENT then -- 27
 				start = 0, -- 39
 				last = false -- 39
 			} -- 39
-		end -- 33
+		end -- 39
 	end -- 32
 	local update_keymode -- 40
 	update_keymode = function(key, cmd, mode) -- 40
@@ -81,7 +81,7 @@ if CLIENT then -- 27
 				state.toggle = false -- 64
 			end -- 63
 			state.last = down -- 65
-		end -- 46
+		end -- 65
 		if state.toggle then -- 66
 			return cmd:AddKey(key) -- 66
 		end -- 66
@@ -129,11 +129,11 @@ if CLIENT then -- 27
 							last[k] = ct -- 91
 						end -- 90
 						_continue_0 = true -- 81
-					until true -- 81
-					if not _continue_0 then -- 81
-						break -- 81
-					end -- 81
-				end -- 80
+					until true -- 91
+					if not _continue_0 then -- 91
+						break -- 91
+					end -- 91
+				end -- 91
 			end -- 79
 			if dir.x ~= 0 then -- 92
 				cmd:SetForwardMove(dir.x) -- 92

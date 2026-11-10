@@ -1,4 +1,4 @@
--- [yue]: /home/amanita/dev/gmod/darkrpmodification/lua/darkrp_modules/chat/sh_chat.yue
+-- [yue]: darkrp_modules\chat\sh_chat.yue
 if not Chat then -- 2
 	Chat = { } -- 2
 end -- 2

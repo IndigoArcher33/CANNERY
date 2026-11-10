@@ -12,16 +12,16 @@ do -- 1
 				_len_0 = _len_0 + 1 -- 2
 			end -- 2
 			return _accum_0 -- 2
-		end)() -- 2
+		end)() -- 1
 	} -- 1
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 1
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 2
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 1
 			_base_0[_key_0] = _val_0 -- 1
 		end -- 1
-	end -- 1
+	end -- 2
 	if _base_0.__index == nil then -- 1
 		_base_0.__index = _base_0 -- 1
-	end -- 1
+	end -- 2
 	setmetatable(_base_0, _parent_0.__base) -- 1
 	_class_0 = setmetatable({ -- 1
 		__init = function(self, ...) -- 1
@@ -53,7 +53,7 @@ do -- 1
 		_parent_0.__inherited(_parent_0, _class_0) -- 1
 	end -- 1
 	Startled = _class_0 -- 1
-end -- 1
+end -- 2
 local enable_custom_collisions -- 4
 enable_custom_collisions = function(ply) -- 4
 	ply:SetCustomCollisionCheck(true) -- 5
@@ -83,8 +83,8 @@ set_ghost_fx = function(ply) -- 17
 			ply:SetRenderFX(0) -- 24
 			ply:SetMaterial(nil) -- 25
 			ply:SetDSP(0) -- 26
-		end -- 18
-	end -- 18
+		end -- 26
+	end -- 26
 	return -- 27
 end -- 17
 hook.Add("PlayerLoadout", "evilrp_ghost_fx", set_ghost_fx) -- 29

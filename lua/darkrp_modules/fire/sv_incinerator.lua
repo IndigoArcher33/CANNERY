@@ -36,8 +36,8 @@ incinerator_burn = function() -- 7
 						end -- 21
 					end -- 20
 				end -- 17
-			end -- 16
-		end -- 14
+			end -- 25
+		end -- 25
 	end -- 12
 end -- 7
 return hook.Add("Think", "evilrp_incinerator_burn", incinerator_burn) -- 27

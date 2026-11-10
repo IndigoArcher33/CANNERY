@@ -22,7 +22,7 @@ local PANEL = { -- 2
 		local width = w - self.VBar:GetWide() - 5 -- 18
 		for _, buffer in pairs(self.Buffer) do -- 19
 			buffer.Scribe.MaxWidth = width -- 20
-		end -- 19
+		end -- 20
 	end, -- 16
 	AddMessage = function(self, message, console_message, tabs) -- 22
 		local data = { -- 24
@@ -47,7 +47,7 @@ local PANEL = { -- 2
 		while self.BufferSize > 2 ^ 15 - 1 do -- 40
 			local line = table.remove(self.Buffer, 1) -- 41
 			self.BufferSize = self.BufferSize - line.Scribe:GetTall() -- 42
-		end -- 40
+		end -- 42
 		if self.IsOpen then -- 43
 			self.VBar:SetUp(self:GetTall(), self.BufferSize + 1) -- 44
 			if do_scroll then -- 45
@@ -103,11 +103,11 @@ local PANEL = { -- 2
 					data.Scribe:Draw(5, y + offset, alpha, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP) -- 86
 				end -- 80
 				_continue_0 = true -- 70
-			until true -- 70
-			if not _continue_0 then -- 70
-				break -- 70
-			end -- 70
-		end -- 69
+			until true -- 91
+			if not _continue_0 then -- 91
+				break -- 91
+			end -- 91
+		end -- 91
 	end -- 59
 } -- 1
 return derma.DefineControl("EvilRP_ChatScroll", "", PANEL, "Panel") -- 94

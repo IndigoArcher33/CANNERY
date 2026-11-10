@@ -57,7 +57,7 @@ calc_view = function(ply, pos, angles, fov, znear, zfar) -- 26
 		if bone then -- 50
 			body:ManipulateBoneScale(bone, val) -- 50
 		end -- 50
-	end -- 40
+	end -- 50
 	if viewer ~= ply then -- 51
 		return -- 51
 	end -- 51

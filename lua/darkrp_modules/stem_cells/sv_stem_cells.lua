@@ -37,7 +37,7 @@ lose_stem_cells_on_death = function(ply, attacker, dmg) -- 13
 				return -- 25
 			end -- 25
 			return rag:SetNWInt("sanitar_cells", math.abs(amount)) -- 26
-		end) -- 22
+		end) -- 27
 	end -- 21
 end -- 13
 return hook.Add("DoPlayerDeath", "evilrp_lose_stem_cells_on_death", lose_stem_cells_on_death) -- 29

@@ -28,4 +28,4 @@ return DarkRP.createAmmoType("smg1", { -- 30
 	model = "models/Items/BoxMRounds.mdl", -- 31
 	price = 20, -- 32
 	amountGiven = 30 -- 33
-}) -- 29
+}) -- 34

@@ -103,7 +103,7 @@ for k, v in pairs({ -- 84
 			if type(v) == "number" then -- 105
 				table.RemoveByValue(hallucinations, v) -- 105
 			end -- 105
-		end -- 104
+		end -- 105
 		self.HallucinateStart = CurTime() -- 107
 		self.Hallucination = table.Random(hallucinations) -- 108
 		self.HallucinateDouble = true -- 109
@@ -127,7 +127,7 @@ for k, v in pairs({ -- 84
 			if type(v) == "number" then -- 127
 				table.RemoveByValue(hallucinations, v) -- 127
 			end -- 127
-		end -- 126
+		end -- 127
 		self.HallucinateStart = CurTime() -- 129
 		self.Hallucination = table.Random(hallucinations) -- 130
 		self.HallucinateDouble = false -- 131
@@ -202,7 +202,7 @@ for k, v in pairs({ -- 84
 			end -- 192
 		end -- 159
 	end -- 144
-}) do -- 83
+}) do -- 194
 	GAMEMODE[k] = v -- 83
 end -- 83
 net.Receive("evilrp_frighten", function(len) -- 196
@@ -239,4 +239,4 @@ return hook.Add("PlayerStartVoice", "evilrp_no_voice_chat", function() -- 219
 	local shut = shut_up[math.random(#shut_up)] -- 221
 	lp:SendChat("ERROR", shut) -- 222
 	return true -- 223
-end) -- 219
+end) -- 223

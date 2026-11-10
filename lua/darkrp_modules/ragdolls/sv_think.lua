@@ -20,7 +20,7 @@ corpse_submitted = function(self) -- 11
 		gib:SetMoveType(MOVETYPE_VPHYSICS) -- 19
 		gib:Spawn() -- 20
 		SafeRemoveEntityDelayed(gib, math.random(5, 10)) -- 21
-	end -- 13
+	end -- 21
 end -- 11
 local corpse_submitted_fleshy -- 23
 corpse_submitted_fleshy = function(self) -- 23
@@ -73,7 +73,7 @@ corpse_think = function() -- 27
 					elseif DSTAGE_BONES == decomp then -- 61
 						new:SetModel("models/player/skeleton.mdl") -- 62
 						new.Submitted = corpse_submitted -- 63
-					end -- 53
+					end -- 63
 					if corpse:GetNWBool("headless") then -- 64
 						local bidx = new:LookupBone("ValveBiped.Bip01_Head1") -- 65
 						new:ManipulateBoneScale(bidx, Vector(0, 0, 0)) -- 66
@@ -109,7 +109,7 @@ corpse_think = function() -- 27
 								bone:SetAngles(ba) -- 93
 							end -- 91
 						end -- 89
-					end -- 87
+					end -- 93
 					new:SetVelocity(ve) -- 96
 					if corpse:IsOnFire() then -- 97
 						new:Ignite(math.random(10, 20)) -- 97
@@ -145,11 +145,11 @@ corpse_think = function() -- 27
 				end -- 45
 			end -- 41
 			_continue_0 = true -- 30
-		until true -- 30
-		if not _continue_0 then -- 30
-			break -- 30
-		end -- 30
-	end -- 29
+		until true -- 115
+		if not _continue_0 then -- 115
+			break -- 115
+		end -- 115
+	end -- 115
 	return -- 116
 end -- 27
 hook.Add("Think", "evilrp_decomposition", corpse_think) -- 118

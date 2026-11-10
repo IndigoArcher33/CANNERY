@@ -21,20 +21,22 @@ for k, v in pairs({ -- 4
 						_continue_0 = true -- 12
 						break -- 12
 					end -- 12
-					local _exp_0 = term:GetOS() -- 13
-					if "public" == _exp_0 then -- 14
-						net.Start("evilrp_terminal_flicker") -- 15
-						net.WriteUInt(16, term:EntIndex()) -- 16
-						net.Broadcast() -- 17
-						gterm:Broadcast(term, tostring(self:Name()) .. " IS WANTED FOR " .. tostring(why:upper()) .. ".", GT_COL_ERR) -- 18
-					end -- 13
+					do -- 13
+						local _exp_0 = term:GetOS() -- 13
+						if "public" == _exp_0 then -- 14
+							net.Start("evilrp_terminal_flicker") -- 15
+							net.WriteUInt(16, term:EntIndex()) -- 16
+							net.Broadcast() -- 17
+							gterm:Broadcast(term, tostring(self:Name()) .. " IS WANTED FOR " .. tostring(why:upper()) .. ".", GT_COL_ERR) -- 18
+						end -- 18
+					end -- 18
 					_continue_0 = true -- 12
-				until true -- 12
-				if not _continue_0 then -- 12
-					break -- 12
-				end -- 12
-			end -- 11
-		end -- 9
+				until true -- 18
+				if not _continue_0 then -- 18
+					break -- 18
+				end -- 18
+			end -- 18
+		end -- 18
 		for i = 1, 3 do -- 19
 			self:EmitSound("ambient/alarms/manhack_alert_pass1.wav", 0, math.random(60, 80)) -- 19
 		end -- 19
@@ -64,7 +66,7 @@ for k, v in pairs({ -- 4
 	WantedLength = function(self) -- 31
 		return self:WantedUntil() - self:WantedSince() -- 31
 	end -- 31
-}) do -- 3
+}) do -- 32
 	meta[k] = v -- 3
 end -- 3
 local assault_and_battery -- 34
