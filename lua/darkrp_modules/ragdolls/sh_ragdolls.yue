@@ -9,7 +9,7 @@ racism = (who) ->
   text = "Not like me."
   text = "Brother in blood." if who\GetModel! == lp\GetModel!
   return { :text, font: "Spleen_Label_Small" }
-
+  
 -- yes this is lazy, i'll do better with it later.
 -- TODO: actually organize this better instead of using a global!!
 global hud_render_ragdoll = =>
@@ -33,13 +33,13 @@ global hud_render_ragdoll = =>
     when DSTAGE_BONES
       ct[] = { text: "<wiggle=1>Nothing remains of this one."
         font: "Spleen_Label_Small" }
-
+      
   if @GetNWBool("headless", false) == true
     ct[] = { text: "What happened to its head?", font: "Spleen_Label_Small" }
   if @GetNWBool("molested", false) == true
     ct[] = { text: "Someone did something terrible with it.", font: "Spleen_Label_Small" }
   return ct
-
+  
 -- Below functions are for applying to ragdolls.
 get_player_color = =>
   ply = @GetNWEntity"player"
@@ -52,7 +52,7 @@ refresh_body = =>
     @SetBodygroup i, ply\GetBodygroup(i) for i=1,20
   else
     @SetBodygroup i, 0 for i=1,20
-
+      
 gibs = { "models/gibs/humans/mgib_01.mdl"
   "models/gibs/humans/mgib_02.mdl"
   "models/gibs/humans/mgib_03.mdl"
@@ -60,7 +60,7 @@ gibs = { "models/gibs/humans/mgib_01.mdl"
   "models/gibs/humans/mgib_05.mdl"
   "models/gibs/humans/mgib_06.mdl"
   "models/gibs/humans/mgib_07.mdl" }
-
+      
 pmeta[k] = v for k, v in pairs{
   GetBodyEntity: =>
     return @ unless @Ragdoll
@@ -109,10 +109,6 @@ pmeta[k] = v for k, v in pairs{
           SafeRemoveEntityDelayed gib, math.random(5, 10)
       rag.Precursor =
         biomass: math.random 4, 7
-      rag.GetManager = =>
-        return unless SERVER and AR_Manager
-        controller = AR_Manager.ActiveRagdolls[@]
-        return controller
       hidx = \LookupBone"ValveBiped.Bip01_Head1"
       for i=1, \GetPhysicsObjectCount!
         phys_obj = \GetPhysicsObjectNum i
@@ -132,7 +128,6 @@ pmeta[k] = v for k, v in pairs{
             else
               phys_obj\SetVelocity vel
     @SetNWEntity "ragdoll", rag
-    netstream.Broadcast("RagdollAppearanceAltered", rag, @BuildAppearance!)
     return rag
   SnapFromRagdollClone: =>
     rag = @Ragdoll!
@@ -147,7 +142,7 @@ pmeta[k] = v for k, v in pairs{
       with rag
         \SetNWBool "corpse", true
         \SetNWInt "decomp_start", CurTime!
-        \SetNWInt "decomp_finish", CurTime! + 120
+        \SetNWInt "decomp_finish", CurTime! + 75
         \SetNWInt "decomp_stage", 1
       jt = @getJobTable!
       jt.HandleRagdoll? rag, @
@@ -156,19 +151,6 @@ pmeta[k] = v for k, v in pairs{
       if bidx
         GAMEMODE\ExplodeHead rag, bidx
 }
-
-if CLIENT
-  ragdoll_created = (ent) ->
-    return unless ent\GetClass! == "prop_ragdoll"
-    timer.Create("attempt_appearance_#{ent\EntIndex!}", 0.005, 16, ->
-      ply = ent\GetNWEntity("player")
-      if ply and IsValid(ply)
-        part.Copy(ply, ent)
-        timer.Remove("attempt_appearance_#{ent\EntIndex!}"))
-  hook.Add("OnEntityCreated", "evilrp_ragdoll_created", ragdoll_created)
-  netstream.Hook("RagdollAppearanceAltered", (rag, payload) ->
-    return unless (rag and IsValid(rag))
-    part.Add(rag, "appearance", payload))
 
 GAMEMODE[k] = v for k, v in pairs{
   ExplodeHead: (rag, bidx) =>
@@ -198,13 +180,13 @@ GAMEMODE[k] = v for k, v in pairs{
           \SetCollisionGroup COLLISION_GROUP_WEAPON
           \SetMoveType MOVETYPE_VPHYSICS
           \Spawn!
-
+            
         phys = gib\GetPhysicsObject!
         if IsValid(phys)
           phys\SetVelocity Vector(math.Rand(-1,1), math.Rand(-1,1), math.Rand(-1,1)) * math.random(100,200)
-
+            
         SafeRemoveEntityDelayed gib, math.random(55, 65)
-
+      
 }
 
 do_player_death = (ply, attacker, dmg) ->
@@ -237,11 +219,12 @@ do_player_death = (ply, attacker, dmg) ->
       ply\Spawn!
       ply\SetPos where
   return
-hook.Add("DoPlayerDeath", "evilrp_ragdolls", do_player_death)
+
+hook.Add "DoPlayerDeath", "evilrp_ragdolls", do_player_death
 
 class Skin_Corpse extends SOUND
   sound: ["physics/flesh/flesh_bloody_impact_hard#{i}.wav" for i=1,3]
-
+  
 entity_take_damage = (rag, dmg) ->
   return unless rag\GetClass! == "prop_ragdoll"
   return unless rag\GetNWBool"corpse"
@@ -270,11 +253,12 @@ entity_take_damage = (rag, dmg) ->
           \Spawn!
           \Activate!
       rag\SetNWInt "decomp_finish", ct
-  -- burning advances decomposition
+  -- burning advances decomposition    
   if dmg\IsDamageType(DMG_BURN) and rag\GetNWInt"corpse" and math.random(1,5) == 3 and rag\GetNWInt"decomp_stage" < 3
     rag\SetNWInt "decomp_finish", ct
   return
-hook.Add("EntityTakeDamage", "evilrp_ragdolls", entity_take_damage)
+
+hook.Add "EntityTakeDamage", "evilrp_ragdolls", entity_take_damage
 
 ghost_on_ragdoll_remove = (ent) ->
   return unless SERVER
@@ -289,12 +273,5 @@ ghost_on_ragdoll_remove = (ent) ->
       ply\Spawn!
       MsgC Color(200,0,0), "OOPS: #{ply}\n"
   return
-hook.Add("EntityRemoved", "evilrp_ragdolls", ghost_on_ragdoll_remove)
-
-prevent_fallen_movement = (ply, mv) ->
-  rag = ply\Ragdoll!
-  if ply\Fallen! and (rag and IsValid(rag))
-    ply\SetNetworkOrigin(rag\GetNetworkOrigin!)
-    return true
-  return
-hook.Add("FinishMove", "evilrp_ragdolls", prevent_fallen_movement)
+  
+hook.Add "EntityRemoved", "evilrp_ragdolls", ghost_on_ragdoll_remove
