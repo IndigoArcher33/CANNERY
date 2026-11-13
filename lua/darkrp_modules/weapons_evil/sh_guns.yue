@@ -1,100 +1,6 @@
-class Bodyguard extends EvilRP_Weapon 
-  PrintName: "Bodyguard"
-  Description: "A simple revolver made for both enforcers and protectors alike. Ol' Reliable."
-
-  Slot: 1
-    
-  Spawnable: true
-    
-  UseHands: true
-  ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_bodyguard.mdl"
-  WorldModel: Model"models/weapons/w_bodyguard.mdl"
-    
-  HoldType: "revolver"
-  LowerHoldType: "normal"
-
-  Price: 1873
-    
-  Firemode: 0
-  Primary: {
-    Ammo: "357"
-
-    ClipSize: 5
-    DefaultClip: 10
-
-    Damage: 55
-    Delay: 60 / 120
-
-    Range: 400
-    Accuracy: 12
-
-    RangeModifier: 0.78
-
-    Recoil: {
-      MinAng: Angle(5.2, -0.3, 0)
-      MaxAng: Angle(7.2, 0.3, 0)
-      Punch: 0.9
-      Ratio: 0.3
-    }
-        
-    Reload: {
-      Sound: "Weapon_357.Reload"
-    }
-      
-    Sound: "tekka/weapons/weapon_canon.wav"
-    TracerName: "Tracer"
-  }
-
-class Brainpaster extends EvilRP_Weapon 
-  PrintName: "Brainpaster"
-  Description: "Arrhythmia's number one wall painter."
-
-  Slot: 1
-    
-  Spawnable: true
-    
-  UseHands: true
-  ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_brainpaster.mdl"
-  WorldModel: Model"models/weapons/w_brainpaster.mdl"
-    
-  HoldType: "revolver"
-  LowerHoldType: "normal"
-    
-  Firemode: 0
-  Primary: {
-    Ammo: "357"
-
-    ClipSize: 5
-    DefaultClip: 10
-
-    Damage: 40
-    Delay: 60 / 267
-
-    Range: 10/00
-    Accuracy: 12
-
-    RangeModifier: 0.8
-
-    Recoil: {
-      MinAng: Angle(5.8, -0.7, 0)
-      MaxAng: Angle(7.5, 0.7, 0)
-      Punch: 0.7
-      Ratio: 0.2
-    }
-        
-    Reload: {
-      Sound: "Weapon_Pistol.Reload"
-    }
-      
-    Sound: "tekka/weapons/weapon_sniper.wav"
-    TracerName: "Tracer"
-  }
-
-class Coach extends EvilRP_Weapon 
-  PrintName: "Coach"
-  Description: "A dead simple double-barreled shotgun.\nThe wood is full of splinters."
+class Hosepipe extends EvilRP_Weapon 
+  PrintName: "Hosepipe"
+  Description: "An ersatz rifle make from poorly carved wood and a thick pipe.\nYou don't need to aim with guns like these."
 
   Slot: 1
     
@@ -104,9 +10,16 @@ class Coach extends EvilRP_Weapon
     
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_coach.mdl"
-  WorldModel: Model"models/weapons/w_coach.mdl"
-    
+  ViewModel: Model"models/tnb/weapons/c_sawnoff.mdl"
+  WorldModel: Model"models/tnb/weapons/w_sawnoff.mdl"
+
+  ViewModelAppearance:
+    Bodygroups: { upgrades: 2 }
+    Material: "metal/forest_metal01f"
+  WorldModelAppearance:
+    Bodygroups: { upgrades: 2 }
+    Material: "metal/forest_metal01f"
+
   HoldType: "shotgun"
   LowerHoldType: "passive"
     
@@ -114,8 +27,8 @@ class Coach extends EvilRP_Weapon
   Primary: {
     Ammo: "Buckshot"
 
-    ClipSize: 2
-    DefaultClip: 2
+    ClipSize: 1
+    DefaultClip: 1
 
     Damage: 17
     Count: 14
@@ -129,7 +42,7 @@ class Coach extends EvilRP_Weapon
     Recoil: {
       MinAng: Angle(17, -7, 0)
       MaxAng: Angle(20, 7, 0)
-      Punch: 0.9
+      Punch: 1
       Ratio: 0.8
     }
         
@@ -137,7 +50,7 @@ class Coach extends EvilRP_Weapon
       Sound: "Weapon_Shotgun.Reload"
     }
       
-    Sound: "weapons/shotgun/shotgun_dbl_fire.wav"
+    Sound: "tekka/weapons/weapon_warhammer.wav"
     TracerName: "Tracer"
   }
 
@@ -148,9 +61,9 @@ class Candlewood_Fire extends SOUND
   sound: "tekka/weapons/weapon_warhammer.wav"
   chan: CHAN_WEAPON
 
-class Candlewood extends EvilRP_Weapon 
-  PrintName: "Candlewood"
-  Description: "An unwieldy pump-action shotgun.\nRust is eating it alive."
+class SuperDuper extends EvilRP_Weapon 
+  PrintName: "Super Duper"
+  Description: "A mass-produced consumer-grade shotgun.\nSuper short, super strong, Super Duper!"
 
   Slot: 1
     
@@ -158,8 +71,13 @@ class Candlewood extends EvilRP_Weapon
     
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_candlewood.mdl"
-  WorldModel: Model"models/weapons/w_candlewood.mdl"
+  ViewModel: Model"models/tnb/weapons/c_shorty.mdl"
+  WorldModel: Model"models/tnb/weapons/w_shorty.mdl"
+
+  ViewModelAppearance:
+    Material: "plaster/plasterwall034e"
+  WorldModelAppearance:
+    Material: "plaster/plasterwall034e"
     
   HoldType: "shotgun"
   LowerHoldType: "passive"
@@ -168,10 +86,10 @@ class Candlewood extends EvilRP_Weapon
   Primary: {
     Ammo: "Buckshot"
 
-    ClipSize: 4
-    DefaultClip: 8
+    ClipSize: 3
+    DefaultClip: 6
 
-    Damage: 17
+    Damage: 8
     PumpAction: false -- confusingly this must be false, because the animations
                       -- are from CS:S
     Pump:
@@ -182,8 +100,8 @@ class Candlewood extends EvilRP_Weapon
     Count: 7
     Delay: -1
 
-    Range: 400
-    Accuracy: 12
+    Range: 150
+    Accuracy: 8
 
     RangeModifier: 0.7
 
@@ -204,9 +122,9 @@ class Candlewood extends EvilRP_Weapon
     TracerName: "Tracer"
   }
     
-class Enforcer extends EvilRP_Weapon 
-  PrintName: "Enforcer"
-  Description: "They used to hunt people with these."
+class Bulldog extends EvilRP_Weapon 
+  PrintName: "Bulldog"
+  Description: "An ancient rifle adopted by SocioSec.\nGiven to people who lose their guns frequently."
 
   Slot: 2
     
@@ -214,48 +132,50 @@ class Enforcer extends EvilRP_Weapon
     
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_livermann.mdl"
-  WorldModel: Model"models/weapons/w_livermann.mdl"
+  ViewModel: Model"models/tnb/weapons/c_famas.mdl"
+  WorldModel: Model"models/tnb/weapons/w_famas.mdl"
+
+  ViewModelAppearance:
+    Material: "plaster/plasterwall051b"
+  WorldModelAppearance:
+    Material: "plaster/plasterwall051b"
     
   HoldType: "ar2"
   LowerHoldType: "passive"
     
-  Firemode: 0
+  Firemode: 3
   Primary: {
     Ammo: "AR2"
 
-    ClipSize: 6
-    DefaultClip: 12
+    ClipSize: 9
+    DefaultClip: 18
 
-    Damage: 75
-    Delay: 1.25
-      
-    Range: 1300
-    Accuracy: 24
+    Damage: 10
+    Delay: 0.1
+
+    Range: 1000
+    Accuracy: 15
 
     RangeModifier: 0.95
 
     Recoil: {
-      MinAng: Angle(14.6, -2.7, 0)
-      MaxAng: Angle(17, 2.7, 0)
+      MinAng: Angle(3, -0.8, 0)
+      MaxAng: Angle(4, 0.8, 0)
       Punch: 0.9
       Ratio: 0.2
     }
 
     Reload: {
       Sound: "Weapon_SMG1.Reload"
-      Amount: 2
-      Shotgun: true
-      DontFinishPump: true
     }
       
     Sound: "placenta/weapons/enforcer.wav"
     TracerName: "Tracer"
   }
 
-class Greaser extends EvilRP_Weapon 
-  PrintName: "Greaser"
-  Description: "A shitty, greasy submachine gun."
+class Popper extends EvilRP_Weapon 
+  PrintName: "Popper"
+  Description: "A cousin of the Chopper.\nStep away, or get popped."
 
   Slot: 3
     
@@ -263,8 +183,15 @@ class Greaser extends EvilRP_Weapon
     
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_greaser.mdl"
-  WorldModel: Model"models/weapons/w_greaser.mdl"
+  ViewModel: Model"models/tnb/weapons/c_tec9.mdl"
+  WorldModel: Model"models/tnb/weapons/w_tec9.mdl"
+
+  ViewModelAppearance:
+    Bodygroups: { upgrades: 1 }
+    Material: "metal/forest_metal_05b"
+  WorldModelAppearance:
+    Bodygroups: { upgrades: 1 }
+    Material: "metal/forest_metal_05b"
     
   HoldType: "pistol"
   LowerHoldType: "normal"
@@ -276,11 +203,11 @@ class Greaser extends EvilRP_Weapon
     ClipSize: 16
     DefaultClip: 32
 
-    Damage: 32
+    Damage: 9
     Delay: 60 / 340
       
-    Range: 400
-    Accuracy: 12
+    Range: 250
+    Accuracy: 8
 
     RangeModifier: 0.75
 
@@ -299,9 +226,9 @@ class Greaser extends EvilRP_Weapon
     TracerName: "Tracer"
   }
 
-class Novoluger extends EvilRP_Weapon 
-  PrintName: "Novoluger"
-  Description: "A well-made, well-kept pistol. It's associated with the great."
+class Stirner extends EvilRP_Weapon 
+  PrintName: "Stirner Rifle"
+  Description: "A marksman rifle fit for assassination.\nDisassembled, it looks like 2 pipes."
 
   Slot: 1
     
@@ -309,55 +236,14 @@ class Novoluger extends EvilRP_Weapon
     
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_novoluger.mdl"
-  WorldModel: Model"models/weapons/w_novoluger.mdl"
-    
-  HoldType: "pistol"
-  LowerHoldType: "normal"
-    
-  Firemode: 0
-  Primary: {
-    Ammo: "Pistol"
-
-    ClipSize: 8
-    DefaultClip: 24
-
-    Damage: 40
-    Delay: 60 / 200
-
-    Range: 750
-    Accuracy: 12
-
-    RangeModifier: 0.85
-
-    Recoil: {
-      MinAng: Angle(5, -0.5, 0)
-      MaxAng: Angle(6.5, 0.5, 0)
-      Punch: 0.8
-      Ratio: 0.6
-    }
-        
-    Reload: {
-      Sound: "Weapon_Pistol.Reload"
-    }
-      
-    Sound: "tekka/weapons/weapon_m92.wav"
-    TracerName: "Tracer"
-  }
-
-class Obrez extends EvilRP_Weapon 
-  PrintName: "Obrez"
-  Description: "A mutilated rifle, ruined and barely functional."
-
-  Slot: 2
-    
-  Spawnable: true
-    
-  UseHands: true
-  ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_obrez.mdl"
-  WorldModel: Model"models/weapons/w_obrez.mdl"
-    
+  ViewModel: Model"models/tnb/weapons/c_winchester.mdl"
+  WorldModel: Model"models/tnb/weapons/w_winchester.mdl"
+  
+  ViewModelAppearance:
+    Material: "metal/metalpipe007a"
+  WorldModelAppearance:
+    Material: "metal/metalpipe007a"
+  
   HoldType: "ar2"
   LowerHoldType: "passive"
     
@@ -365,14 +251,14 @@ class Obrez extends EvilRP_Weapon
   Primary: {
     Ammo: "AR2"
 
-    ClipSize: 3
-    DefaultClip: 6
+    ClipSize: 1
+    DefaultClip: 3
 
-    Damage: 65
-    Delay: 1.25
+    Damage: 50
+    Delay: 3
       
     Range: 300
-    Accuracy: 12
+    Accuracy: 24
 
     RangeModifier: 0.95
 
@@ -391,9 +277,9 @@ class Obrez extends EvilRP_Weapon
     TracerName: "Tracer"
   }
 
-class Owler extends EvilRP_Weapon 
-  PrintName: "Owler"
-  Description: "They all hate you."
+class Chopper extends EvilRP_Weapon 
+  PrintName: "Chopper"
+  Description: "A cheap scrap SMG favored by the skumborn.\nKnown for its collateral damage and fire rate."
 
   Slot: 2
 
@@ -401,8 +287,15 @@ class Owler extends EvilRP_Weapon
 
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_owler.mdl"
-  WorldModel: Model"models/weapons/w_owler.mdl"
+  ViewModel: Model"models/tnb/weapons/c_uzi.mdl"
+  WorldModel: Model"models/tnb/weapons/w_uzi.mdl"
+
+  ViewModelAppearance:
+    Bodygroups: { upgrades: 3 }
+    Material: "models/props_debris/rebar_medthin02"
+  WorldModelAppearance:
+    Bodygroups: { upgrades: 3 }
+    Material: "models/props_debris/rebar_medthin02"
 
   HoldType: "pistol"
   LowerHoldType: "normal"
@@ -414,17 +307,20 @@ class Owler extends EvilRP_Weapon
     ClipSize: 20
     DefaultClip: 40
 
-    Damage: 20
-    Delay: 60 / 1000
+    Damage: 8
+    Delay: 20 / 1000
 
-    Range: 100
-    Accuracy: 12
+    BurstDelay: 60 / 1000
+    BurstEndDelay: 300 / 1000
+
+    Range: 25
+    Accuracy: 6
 
     RangeModifier: 0.55
 
     Recoil: {
-      MinAng: Angle(2.3, -0.5, 0)
-      MaxAng: Angle(-1.3, 0.5, 0)
+      MinAng: Angle(2, -5, 0)
+      MaxAng: Angle(-2, 5, 0)
       Punch: 0.6
       Ratio: 0.8
     }
@@ -437,9 +333,9 @@ class Owler extends EvilRP_Weapon
     TracerName: "Tracer"
   }
 
-class Pacifier extends EvilRP_Weapon 
-  PrintName: "Pacifier"
-  Description: "The favourite pistol of the Sanitar Squad."
+class Block extends EvilRP_Weapon 
+  PrintName: "Block"
+  Description: "A surplus version of a widely used pistol.\nGiven to SocioSec recruits and fuckups."
 
   Slot: 1
     
@@ -447,8 +343,13 @@ class Pacifier extends EvilRP_Weapon
     
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_pacifier.mdl"
-  WorldModel: Model"models/weapons/w_pacifier.mdl"
+  ViewModel: Model"models/tnb/weapons/c_glock.mdl"
+  WorldModel: Model"models/tnb/weapons/w_glock.mdl"
+
+  ViewModelAppearance:
+    Material: "plaster/plasterwall051b"
+  WorldModelAppearance:
+    Material: "plaster/plasterwall051b"
     
   HoldType: "pistol"
   LowerHoldType: "normal"
@@ -457,10 +358,10 @@ class Pacifier extends EvilRP_Weapon
   Primary: {
     Ammo: "Pistol"
 
-    ClipSize: 15
-    DefaultClip: 30
+    ClipSize: 8
+    DefaultClip: 16
 
-    Damage: 32
+    Damage: 8
     Delay: 60 / 400
 
     Range: 750
@@ -488,9 +389,9 @@ class Pacifier extends EvilRP_Weapon
       @EmitSound"Weapon_SMG1.Special1"
   }
 
-class Painkiller extends EvilRP_Weapon 
-  PrintName: "Painkiller"
-  Description: "The dead feel no pain."
+class Sputnik extends EvilRP_Weapon 
+  PrintName: "Sputnik"
+  Description: "A gun that shoots self-propelled bullets.\nFavored by Kommunauts."
 
   Slot: 1
     
@@ -498,9 +399,14 @@ class Painkiller extends EvilRP_Weapon
     
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_painkiller.mdl"
-  WorldModel: Model"models/weapons/w_painkiller.mdl"
-    
+  ViewModel: Model"models/tnb/weapons/c_automag.mdl"
+  WorldModel: Model"models/tnb/weapons/w_automag.mdl"
+
+  ViewModelAppearance:
+    Material: "concrete/concretestair004a"
+  WorldModelAppearance:
+    Material: "concrete/concretestair004a"
+
   HoldType: "pistol"
   LowerHoldType: "normal"
     
@@ -508,11 +414,11 @@ class Painkiller extends EvilRP_Weapon
   Primary: {
     Ammo: "Pistol"
 
-    ClipSize: 5
+    ClipSize: 3
     DefaultClip: 10
 
-    Damage: 60
-    Delay: 60 / 360
+    Damage: 30
+    Delay: 180 / 360
 
     Range: 1200
     Accuracy: 12
@@ -535,9 +441,9 @@ class Painkiller extends EvilRP_Weapon
 
   }
 
-class Prettyboy extends EvilRP_Weapon 
-  PrintName: "Pretty Boy"
-  Description: "It's named after its most common users."
+class Bickle extends EvilRP_Weapon 
+  PrintName: "Bickle"
+  Description: "A common self-defence gun.\nSo tiny, even a child could use it."
 
   Slot: 1
     
@@ -545,9 +451,14 @@ class Prettyboy extends EvilRP_Weapon
     
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_prettyboy.mdl"
-  WorldModel: Model"models/weapons/w_prettyboy.mdl"
+  ViewModel: Model"models/tnb/weapons/c_browning.mdl"
+  WorldModel: Model"models/tnb/weapons/w_browning.mdl"
     
+  ViewModelAppearance:
+    Material: "concrete/concretestair004a"
+  WorldModelAppearance:
+    Material: "concrete/concretestair004a"
+
   HoldType: "pistol"
   LowerHoldType: "normal"
     
@@ -555,13 +466,13 @@ class Prettyboy extends EvilRP_Weapon
   Primary: {
     Ammo: "Pistol"
 
-    ClipSize: 7
-    DefaultClip: 14
+    ClipSize: 4
+    DefaultClip: 8
 
-    Damage: 30
+    Damage: 9
     Delay: 60 / 400
 
-    Range: 1000
+    Range: 250
     Accuracy: 12
 
     RangeModifier: 0.85
@@ -582,9 +493,9 @@ class Prettyboy extends EvilRP_Weapon
 
   }
 
-class Subjugator extends EvilRP_Weapon 
-  PrintName: "Subjugator"
-  Description: "It'll subjugate the living and the dead."
+class Insourcerator extends EvilRP_Weapon 
+  PrintName: "Insourcerator"
+  Description: "A cheap plastic rifle made from stolen schematics.\nThe side still bears the name FAIRWEATHER."
 
   Slot: 2
     
@@ -592,8 +503,13 @@ class Subjugator extends EvilRP_Weapon
     
   UseHands: true
   ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_subjugator.mdl"
-  WorldModel: Model"models/weapons/w_subjugator.mdl"
+  ViewModel: Model"models/tnb/weapons/c_groza.mdl"
+  WorldModel: Model"models/tnb/weapons/w_groza.mdl"
+
+  ViewModelAppearance:
+    Material: "plaster/plasterwall034e"
+  WorldModelAppearance:
+    Material: "plaster/plasterwall034e"
     
   HoldType: "ar2"
   LowerHoldType: "passive"
@@ -605,7 +521,7 @@ class Subjugator extends EvilRP_Weapon
     ClipSize: 8
     DefaultClip: 16
 
-    Damage: 65
+    Damage: 18
     Delay: 1
 
     Range: 1500
@@ -626,101 +542,5 @@ class Subjugator extends EvilRP_Weapon
       
     Sound: "tekka/weapons/weapon_mossberg.wav"
         TracerName: "Tracer"
-
-  }
-
-class Trooper extends EvilRP_Weapon 
-  PrintName: "Trooper"
-  Description: "A fully automatic instrument of death.\nRespect it, or else."
-
-  Slot: 2
-    
-  Spawnable: true
-    
-  UseHands: true
-  ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_trooper.mdl"
-  WorldModel: Model"models/weapons/w_trooper.mdl"
-    
-  HoldType: "ar2"
-  LowerHoldType: "passive"
-    
-  Firemode: -1
-  Primary: {
-    Ammo: "AR2"
-
-    ClipSize: 20
-    DefaultClip: 40
-
-    Damage: 65
-    Delay: 60 / 400
-
-    Range: 1300
-    Accuracy: 12
-
-    RangeModifier: 0.99
-
-    Recoil: {
-      MinAng: Angle(3.8, -0.9, 0)
-      MaxAng: Angle(4.8, 0.9, 0)
-      Punch: 0.8
-      Ratio: 0.5
-    }
-        
-    Reload: {
-      Sound: "Weapon_Pistol.Reload"
-    }
-      
-    Sound: "tekka/weapons/weapon_thud.wav"
-    TracerName: "Tracer"
-
-  }
-
-class Mark extends EvilRP_Weapon
-  PrintName: "The Mark"
-  Description: "A rusty scrap pistol, rigged to fire one massive bullet."
-
-  Price: 1666
-    
-  Slot: 1
-    
-  Spawnable: true
-    
-  UseHands: true
-  ViewModelTargetFOV: 54
-  ViewModel: Model"models/weapons/c_mark.mdl"
-  WorldModel: Model"models/weapons/w_mark.mdl"
-    
-  HoldType: "pistol"
-  LowerHoldType: "passive"
-    
-  Firemode: 1
-  Primary: {
-    Ammo: "Pistol"
-
-    ClipSize: 1
-    DefaultClip: 1
-
-    Damage: 80
-    Delay: 60 / 120
-
-    Range: 200
-    Accuracy: 12
-
-    RangeModifier: 0.4
-
-    Recoil: {
-      MinAng: Angle(11, -3, 0)
-      MaxAng: Angle(15, 3, 0)
-      Punch: 0.95
-      Ratio: 0.3
-    }
-        
-    Reload: {
-      Sound: "Weapon_Pistol.Reload"
-    }
-      
-    Sound: "tekka/weapons/weapon_smg3.wav"
-    TracerName: "Tracer"
 
   }

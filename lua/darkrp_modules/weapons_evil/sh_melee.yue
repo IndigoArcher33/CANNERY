@@ -1,62 +1,10 @@
-class Crowbar extends EvilRP_Melee
-  PrintName: "Crowbar"
-  Description: "Check out the teeth on this thing.\nThey're stronger than yours."
+class Knife extends EvilRP_Melee
+  PrintName: "Knife"
+  Description: "Forged for precise cutting."
     
   Slot: 0
 
   Price: 150
-    
-  Spawnable: true
-  UseHands: true
-
-  ViewModelFOV: 54
-
-  ViewModel: Model("models/weapons/c_crowbar.mdl")
-  WorldModel: Model("models/weapons/w_crowbar.mdl")
-
-  HoldType: "melee"
-  LowerHoldType: "normal"
-    
-  Primary: {
-    ChargeTime: 0.4
-
-    Light: {
-      Damage: 24
-      DamageType: DMG_CLUB
-
-      Range: 75
-      Delay: 0.4
-
-      Act: {ACT_VM_HITCENTER, ACT_VM_MISSCENTER}
-
-      Sound: {"Weapon_Crowbar.Melee_Hit", "Weapon_Crowbar.Single"}
-    },
-
-    Heavy: {
-      Damage: 40
-      DamageType: DMG_CLUB
-
-      Range: 100
-      Delay: 1
-
-      Act: ACT_VM_MISSCENTER
-
-      Sound: {"Weapon_Crowbar.Melee_Hit", "Weapon_Crowbar.Single"}
-    }
-  }
-
-  ChargeOffset: {
-    Pos: Vector -15, 0, -10
-    Ang: Angle -35, 0, 0
-  }
-
-class Knife extends EvilRP_Melee
-  PrintName: "Knife"
-  Description: "Key to the kingdom."
-    
-  Slot: 0
-
-  Price: 200
 
   SkinHarvest: true
     
@@ -68,6 +16,12 @@ class Knife extends EvilRP_Melee
   ViewModel: Model("models/weapons/cstrike/c_knife_t.mdl")
   WorldModel: Model("models/weapons/w_knife_t.mdl")
 
+  ViewModelAppearance:
+    Material: "metal/citadel_metalwall090a"
+  WorldModelAppearance:
+    Material: "metal/citadel_metalwall090a"
+
+
   HoldType: "knife"
   LowerHoldType: "normal"
     
@@ -75,11 +29,11 @@ class Knife extends EvilRP_Melee
     ChargeTime: 0.2
 
     Light: {
-      Damage: 15
+      Damage: 10
       DamageType: DMG_SLASH
 
-      Range: 75
-      Delay: 0.2
+      Range: 50
+      Delay: 0.3
 
       Act: ACT_VM_MISSCENTER
 
@@ -87,10 +41,10 @@ class Knife extends EvilRP_Melee
     },
 
     Heavy: {
-      Damage: 30,
+      Damage: 20,
       DamageType: DMG_SLASH
 
-      Range: 75
+      Range: 50
       Delay: 0.5
 
       Act: ACT_VM_MISSCENTER
@@ -104,21 +58,26 @@ class Knife extends EvilRP_Melee
     Ang: Angle 0, -35, 0
   }
 
-class Pan extends EvilRP_Melee
-  PrintName: "Pan"
-  Description: "They used to cook food in these.\nFeels like you put it to better use."
+class Hammer extends EvilRP_Melee
+  PrintName: "Hammer"
+  Description: "A handy blunt tool.\nThey were used to build, now they destroy."
     
   Slot: 0
 
-  Price: 100
+  Price: 50
     
   Spawnable: true
   UseHands: true
 
   ViewModelFOV: 54
 
-  ViewModel: Model("models/weapons/hl2meleepack/v_pan.mdl")
-  WorldModel: Model("models/weapons/hl2meleepack/w_pan.mdl")
+  ViewModel: Model("models/tnb/weapons/c_hammer.mdl")
+  WorldModel: Model("models/tnb/weapons/w_hammer.mdl")
+
+  ViewModelAppearance:
+    Material: "dev/dev_lowermetaldoor02a"
+  WorldModelAppearance:
+    Material: "dev/dev_lowermetaldoor02a"
 
   HoldType: "melee"
   LowerHoldType: "normal"
@@ -127,19 +86,19 @@ class Pan extends EvilRP_Melee
     ChargeTime: 0.4
 
     Light: {
-      Damage: 20
+      Damage: 10
       DamageType: DMG_CLUB
 
-      Range: 75
+      Range: 40
       Delay: 0.4
 
       Act: {ACT_VM_MISSCENTER, ACT_VM_MISSCENTER}
 
-      Sound: {"Weapon_Crowbar.Melee_Hit", "Weapon_Crowbar.Single"}
+      Sound: {"placenta/weapons/shovel_hit.ogg", "placenta/weapons/shovel_hit3.ogg"}
     },
 
     Heavy: {
-      Damage: 50,
+      Damage: 25,
       DamageType: DMG_CLUB
 
       Range: 75
@@ -147,59 +106,7 @@ class Pan extends EvilRP_Melee
 
       Act: ACT_VM_MISSCENTER
 
-      Sound: {"Weapon_Crowbar.Melee_Hit", "Weapon_Crowbar.Single"}
-    }
-  }
-
-  ChargeOffset: {
-    Pos: Vector -15, 0, -10
-    Ang: Angle -35, 0, 0
-  }
-
-class Pickaxe extends EvilRP_Melee
-  PrintName: "Pickaxe"
-  Description: "Good against rocks. Also good against skulls."
-  MineBonus: 2
-  Slot: 0
-
-  Price: 320
-    
-  Spawnable: true
-  UseHands: true
-
-  ViewModelFOV: 54
-
-  ViewModel: Model("models/weapons/hl2meleepack/v_pickaxe.mdl")
-  WorldModel: Model("models/weapons/hl2meleepack/w_pickaxe.mdl")
-
-  HoldType: "melee2"
-  LowerHoldType: "normal"
-    
-  Primary: {
-    ChargeTime: 1
-
-    Light: {
-      Damage: 45
-      DamageType: DMG_CLUB
-
-      Range: 80
-      Delay: 1.2
-
-      Act: {ACT_VM_MISSCENTER, ACT_VM_MISSCENTER}
-
-      Sound: {"Weapon_Crowbar.Melee_Hit", "Weapon_Crowbar.Single"}
-    },
-
-    Heavy: {
-      Damage: 75,
-      DamageType: DMG_CLUB
-
-      Range: 75
-      Delay: 3
-
-      Act: ACT_VM_MISSCENTER
-
-      Sound: {"Weapon_Crowbar.Melee_Hit", "Weapon_Crowbar.Single"}
+      Sound: {"placenta/weapons/melee_frying_pan_01.wav", "placenta/weapons/melee_frying_pan_04.wav"}
     }
   }
 
@@ -214,15 +121,20 @@ class Pipe extends EvilRP_Melee
     
   Slot: 0
 
-  Price: 90
+  Price: 100
     
   Spawnable: true
   UseHands: true
 
   ViewModelFOV: 54
 
-  ViewModel: Model("models/weapons/hl2meleepack/v_pipe.mdl")
-  WorldModel: Model("models/props_canal/mattpipe.mdl")
+  ViewModel: Model("models/tnb/weapons/c_pipe.mdl")
+  WorldModel: Model("models/tnb/weapons/w_pipe.mdl")
+
+  ViewModelAppearance:
+    Material: "vehicle/metaltrain001d"
+  WorldModelAppearance:
+    Material: "vehicle/metaltrain001d"
 
   HoldType: "melee"
   LowerHoldType: "normal"
@@ -235,7 +147,7 @@ class Pipe extends EvilRP_Melee
       DamageType: DMG_CLUB
 
       Range: 75
-      Delay: 0.5
+      Delay: 0.6
 
       Act: {ACT_VM_MISSCENTER, ACT_VM_MISSCENTER}
 
@@ -243,7 +155,7 @@ class Pipe extends EvilRP_Melee
     },
 
     Heavy: {
-      Damage: 40,
+      Damage: 25,
       DamageType: DMG_CLUB
 
       Range: 75
@@ -260,50 +172,55 @@ class Pipe extends EvilRP_Melee
     Ang: Angle -35, 0, 0
   }
 
-class Pot extends EvilRP_Melee
-  PrintName: "Pot"
-  Description: "Sizzle and squirm."
+class Bat extends EvilRP_Melee
+  PrintName: "Bat"
+  Description: "An ancient tool for breaking things open.\nUsed to be part of a death game."
     
   Slot: 0
 
-  Price: 70
+  Price: 150
     
   Spawnable: true
   UseHands: true
 
   ViewModelFOV: 54
 
-  ViewModel: Model("models/weapons/hl2meleepack/v_pot.mdl")
-  WorldModel: Model("models/weapons/hl2meleepack/w_pot.mdl")
+  ViewModel: Model("models/tnb/weapons/c_baseballbat.mdl")
+  WorldModel: Model("models/tnb/weapons/w_bat.mdl")
 
-  HoldType: "melee"
+  ViewModelAppearance:
+    Material: "metal/citadel_tilefloor016a"
+  WorldModelAppearance:
+    Material: "metal/citadel_tilefloor016a"
+
+  HoldType: "melee2"
   LowerHoldType: "normal"
     
   Primary: {
     ChargeTime: 1
 
     Light: {
-      Damage: 15
+      Damage: 20
       DamageType: DMG_CLUB
 
       Range: 75
-      Delay: 0.4
+      Delay: 0.8
 
       Act: {ACT_VM_MISSCENTER, ACT_VM_MISSCENTER}
 
-      Sound: {"Weapon_Crowbar.Melee_Hit", "Weapon_Crowbar.Single"}
+      Sound: {"placenta/weapons/pan_impact_world1.wav", "placenta/weapons/pan_impact_world2.wav"}
     },
 
     Heavy: {
       Damage: 30,
       DamageType: DMG_CLUB
 
-      Range: 75
+      Range: 100
       Delay: 1
 
       Act: ACT_VM_MISSCENTER
 
-      Sound: {"Weapon_Crowbar.Melee_Hit", "Weapon_Crowbar.Single"}
+      Sound: {"placenta/weapons/melee_frying_pan_01.wav", "placenta/weapons/melee_frying_pan_04.wav"}
     }
   }
 
@@ -314,32 +231,37 @@ class Pot extends EvilRP_Melee
 
 class Shovel extends EvilRP_Melee
   PrintName: "Shovel"
-  Description: "Kidneystani partisan used to dig holes in concrete walls with these."
-    
+  Description: "With this you could dig outta here!\nIf you weren't surrounded by layers of concrete and steel."
+  MineBonus: 2
   Slot: 0
 
-  Price: 400
+  Price: 200
     
   Spawnable: true
   UseHands: true
 
   ViewModelFOV: 54
 
-  ViewModel: Model("models/weapons/hl2meleepack/v_shovel.mdl")
-  WorldModel: Model("models/weapons/hl2meleepack/w_shovel.mdl")
+  ViewModel: Model("models/tnb/weapons/c_shovel.mdl")
+  WorldModel: Model("models/tnb/weapons/w_shovel.mdl")
+
+  ViewModelAppearance:
+    Material: "metal/metalpipe_vent001c"
+  WorldModelAppearance:
+    Material: "metal/metalpipe_vent001c"
 
   HoldType: "melee2"
   LowerHoldType: "normal"
     
   Primary: {
-    ChargeTime: 1
+    ChargeTime: 2
 
     Light: {
-      Damage: 45
+      Damage: 20
       DamageType: DMG_CLUB
 
       Range: 120
-      Delay: 0.8
+      Delay: 1
 
       Act: {ACT_VM_MISSCENTER, ACT_VM_MISSCENTER}
 
@@ -347,11 +269,11 @@ class Shovel extends EvilRP_Melee
     },
 
     Heavy: {
-      Damage: 60,
+      Damage: 30,
       DamageType: DMG_CLUB
 
       Range: 120
-      Delay: 1
+      Delay: 2
 
       Act: ACT_VM_MISSCENTER
 
@@ -371,35 +293,40 @@ class AxeHitBody extends SOUND
 class AxeHitWall extends SOUND
   sound: "placenta/weapons/axe_hitwall.wav"
 class Axe extends EvilRP_Melee
-  PrintName: "Axe"
-  Description: "A corpse's best friend, maybe yours. Terror of trees."
+  PrintName: "Machete"
+  Description: "A large blade for cutting foilage. Favored by killers."
 
   TreeBonus: 2
     
   Slot: 0
 
-  Price: 400
+  Price: 200
     
   Spawnable: true
   UseHands: true
 
   ViewModelFOV: 54
 
-  ViewModel: Model("models/weapons/hl2meleepack/v_axe.mdl")
-  WorldModel: Model("models/weapons/hl2meleepack/w_axe.mdl")
+  ViewModel: Model("models/tnb/weapons/c_machete.mdl")
+  WorldModel: Model("models/tnb/weapons/w_machete.mdl")
 
-  HoldType: "melee2"
+  ViewModelAppearance:
+    Material: "metal/metalwall029a"
+  WorldModelAppearance:
+    Material: "metal/metalwall029a"
+
+  HoldType: "melee"
   LowerHoldType: "normal"
     
   Primary: {
-    ChargeTime: 1
+    ChargeTime: 2
 
     Light: {
-      Damage: 45
+      Damage: 20
       DamageType: DMG_SLASH
 
       Range: 120
-      Delay: 0.8
+      Delay: 1
 
       Act: {ACT_VM_MISSCENTER, ACT_VM_MISSCENTER}
 
@@ -407,11 +334,11 @@ class Axe extends EvilRP_Melee
     },
 
     Heavy: {
-      Damage: 60,
+      Damage: 30,
       DamageType: DMG_SLASH
 
       Range: 120
-      Delay: 1
+      Delay: 2
 
       Act: ACT_VM_MISSCENTER
 

@@ -129,7 +129,7 @@ do -- 11
 		Primary = { -- 63
 			ChargeTime = 0.4, -- 63
 			Light = { -- 66
-				Damage = 10, -- 66
+				Damage = 5, -- 66
 				DamageType = DMG_CLUB, -- 67
 				Range = 50, -- 69
 				Delay = 0.3, -- 70
@@ -143,7 +143,7 @@ do -- 11
 				} -- 74
 			}, -- 65
 			Heavy = { -- 78
-				Damage = 20, -- 78
+				Damage = 10, -- 78
 				DamageType = DMG_CLUB, -- 79
 				Range = 70, -- 81
 				Delay = 1, -- 82

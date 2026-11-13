@@ -92,7 +92,75 @@ if SERVER
     else
       wep\SetLower false
   net.Receive "evilrp_toggle_holster", toggle_holster
-  
+
+-- model appearance (skin / bodygroups / materials)
+-- an appearance table looks like:
+--   {
+--     Skin: 1
+--     Bodygroups: { scope: 1, [2]: 0 }            -- key = bodygroup name or id, value = submodel index
+--     Material: "models/props/foo"                -- override for the whole model
+--     SubMaterials: { [0]: "models/props/bar", body: "models/props/baz" }
+--   }
+
+resolve_bodygroup = (ent, key) ->
+  return key if isnumber key
+  id = ent\FindBodygroupByName key
+  return id ~= -1 and id or nil
+
+resolve_submaterial = (ent, key) ->
+  return key if isnumber key
+  for i, path in ipairs ent\GetMaterials!
+    return i - 1 if path == key or string.GetFileFromFilename(path) == key
+  return nil
+
+-- map materials use shaders like LightmappedGeneric that don't render on models so clientside, build a VertexLitGeneric copy with the same textures and use that instead
+model_materials = {}
+copied_params = {
+  "$basetexture", "$bumpmap", "$normalmap", "$detail", "$detailscale", "$detailblendfactor"
+  "$detailblendmode", "$envmap", "$envmapmask", "$envmaptint", "$color", "$surfaceprop"
+}
+resolve_material = (path) ->
+  return path if SERVER or path == ""
+  cached = model_materials[path]
+  return cached if cached
+  result = path
+  mat = Material path
+  unless mat\IsError!
+    shader = lower mat\GetShader!
+    if shader\find("lightmapped") or shader\find("worldvertextransition") or shader\find("worldtwotextureblend")
+      params = {}
+      for key in *copied_params
+        value = mat\GetString key
+        params[key] = value if value and value ~= ""
+      name = "evilrp_model_#{path\gsub('[^%w_]', '_')}"
+      CreateMaterial name, "VertexLitGeneric", params
+      result = "!#{name}"
+  model_materials[path] = result
+  return result
+
+apply_appearance = (ent, appearance) ->
+  return unless appearance and IsValid(ent)
+  ent\SetSkin appearance.Skin if appearance.Skin
+  if appearance.Bodygroups
+    for key, value in pairs appearance.Bodygroups
+      id = resolve_bodygroup ent, key
+      ent\SetBodygroup id, value if id
+  ent\SetMaterial resolve_material(appearance.Material) if appearance.Material
+  if appearance.SubMaterials
+    for key, mat in pairs appearance.SubMaterials
+      id = resolve_submaterial ent, key
+      ent\SetSubMaterial id, resolve_material(mat) if id
+
+reset_appearance = (ent, appearance) ->
+  return unless appearance and IsValid(ent)
+  ent\SetSkin 0 if appearance.Skin
+  if appearance.Bodygroups
+    for key in pairs appearance.Bodygroups
+      id = resolve_bodygroup ent, key
+      ent\SetBodygroup id, 0 if id
+  ent\SetMaterial "" if appearance.Material
+  ent\SetSubMaterial! if appearance.SubMaterials
+
 global class EvilRP_Weapon extends WEAPON
   __weapon: "evil_weapon"
   Base: "weapon_base"
@@ -169,6 +237,22 @@ global class EvilRP_Weapon extends WEAPON
 
   ViewOffset: Vector!
 
+  ApplyWorldModelAppearance: => apply_appearance @, @WorldModelAppearance
+
+  SetWorldModelAppearance: (appearance) =>
+    reset_appearance @, @WorldModelAppearance
+    @WorldModelAppearance = appearance
+    @ApplyWorldModelAppearance!
+
+  -- view model: the viewmodel entity is shared between weapons, so apply before drawing and reset after
+  PreDrawViewModel: (vm, weapon, ply, flags) =>
+    apply_appearance vm, @ViewModelAppearance
+    return
+
+  PostDrawViewModel: (vm, weapon, ply, flags) =>
+    reset_appearance vm, @ViewModelAppearance
+    return
+
   GetAmmoType: =>
     import Ammo, ClipSize from @Primary
     if Ammo == "" and ClipSize == -1
@@ -215,6 +299,7 @@ global class EvilRP_Weapon extends WEAPON
   Initialize: =>
     @SetFiremode @Firemode
     @AmmoType = @GetAmmoType!
+    @ApplyWorldModelAppearance!
 
   SetupDataTables: =>
     @NetworkVar("Entity", "LastOwner")
@@ -747,6 +832,11 @@ global class EvilRP_Weapon extends WEAPON
     fov = @GetFOV!
     return fov / desired
       
+  -- reapply at draw time too: Initialize can run before the model is set, and the player doesn't always receive the networked bodygroups in time
+  DrawWorldModel: (flags) =>
+    apply_appearance @, @WorldModelAppearance
+    @DrawModel flags
+
   DrawWorldModelTranslucent: (flags) => @DrawWorldModel flags
 
 global class EvilRP_Melee extends WEAPON
@@ -803,6 +893,30 @@ global class EvilRP_Melee extends WEAPON
   ChargeOffset:
     Pos: Vector!
     Ang: Angle!
+
+  -- appearance: same behaviour as EvilRP_Weapon
+  Initialize: => @ApplyWorldModelAppearance!
+
+  ApplyWorldModelAppearance: => apply_appearance @, @WorldModelAppearance
+
+  SetWorldModelAppearance: (appearance) =>
+    reset_appearance @, @WorldModelAppearance
+    @WorldModelAppearance = appearance
+    @ApplyWorldModelAppearance!
+
+  PreDrawViewModel: (vm, weapon, ply, flags) =>
+    apply_appearance vm, @ViewModelAppearance
+    return
+
+  PostDrawViewModel: (vm, weapon, ply, flags) =>
+    reset_appearance vm, @ViewModelAppearance
+    return
+
+  DrawWorldModel: (flags) =>
+    apply_appearance @, @WorldModelAppearance
+    @DrawModel flags
+
+  DrawWorldModelTranslucent: (flags) => @DrawWorldModel flags
 
   SetupDataTables: =>
     @NetworkVar("Bool", "Lowered")
@@ -1057,6 +1171,36 @@ global class EvilRP_Melee extends WEAPON
       pos, ang = LocalToWorld charge_pos, charge_ang, pos, ang
     return pos, ang
         
+-- dropped / spawned weapons are separate entities that only copy the model, so look up the weapon class's WorldModelAppearance and apply it to them
+appearance_cache = {}
+get_world_appearance = (cls) ->
+  return nil unless cls and cls ~= ""
+  cached = appearance_cache[cls]
+  return cached or nil if cached ~= nil
+  local appearance
+  current = cls
+  while current and not appearance
+    stored = weapons.GetStored current
+    break unless stored
+    appearance = stored.WorldModelAppearance
+    current = stored.Base
+  appearance_cache[cls] = appearance or false
+  return appearance
+
+global EvilRP_ApplyWeaponAppearance = (ent, cls) ->
+  apply_appearance ent, get_world_appearance(cls or (ent.GetWeaponClass and ent\GetWeaponClass!))
+
+if SERVER
+  hook.Add "onDarkRPWeaponDropped", "evilrp_weapon_appearance", (ply, ent, wep) ->
+    EvilRP_ApplyWeaponAppearance ent, IsValid(wep) and wep\GetClass! or nil
+    return
+
+if CLIENT
+  -- both spawned weapon entities call this hook from their Draw before drawing the model
+  hook.Add "onDrawSpawnedWeapon", "evilrp_weapon_appearance", (ent) ->
+    EvilRP_ApplyWeaponAppearance ent
+    return
+
 hook.Add "SetupMove", "evilrp_weapon_movement", (ply, mv) ->
   weapon = ply\GetActiveWeapon!
   return unless IsValid(weapon)
