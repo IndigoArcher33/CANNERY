@@ -1,7 +1,7 @@
 -- [yue]: darkrp_modules\jitters\sh_jitters.yue
 local hp_threshold = 30 -- 1
 local intensity_max = 5 -- 2
-local disabled = false -- 3
+local disabled = true -- 3
 local fear_of_death -- 5
 fear_of_death = function() -- 5
 	if not (lp and IsValid(lp)) then -- 6

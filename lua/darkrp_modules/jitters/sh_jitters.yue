@@ -1,6 +1,6 @@
 hp_threshold = 30
 intensity_max = 5
-disabled = false
+disabled = true
 
 fear_of_death = ->
   return unless lp and IsValid(lp)
