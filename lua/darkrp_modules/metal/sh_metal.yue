@@ -52,6 +52,40 @@ class Scrap extends Metal
   Precursor:
     metal: 1
 
+class Sheet extends Metal
+  Model: Model"models/xqm/panel1x1.mdl"
+
+  PrintName: "Sheet Metal"
+  Description: "A refined sheet of metal."
+  UseText: {
+    "%s cuts the corners of their mouth on the sheet."
+    "%s disfigures themselves enjoying a nice sheet of metal."
+    "%s lets the sharp metal wreak havoc on their stomach."
+    "%s pierces their cheeks trying to eat metal."
+  }
+
+  BiteDamage: 50
+    
+  Precursor:
+    refined: 1
+    metal: 4
+
+class MetalCan extends Metal
+  Model: Model"models/props_junk/garbage_metalcan002a.mdl"
+
+  PrintName: "Metal Can"
+  Description: "A metal can.\nPack it with mincemeat."
+  UseText: {
+    "%s thought there was food in it."
+    "%s couldn't wait for canning."
+  }
+
+  BiteDamage: 50
+    
+  Precursor:
+    refined: 1
+    metal: 4
+
 
 class Slag extends Metal
   Model: Model"models/props_junk/rock001a.mdl"
@@ -69,3 +103,26 @@ class Slag extends Metal
   Refinement:
     result: "metal/scrap"
     time: 2
+
+class UsedCan extends Metal
+  PrintName: "Used Can"
+
+  Model: Model"models/props_junk/garbage_bag001a"
+
+  Description: "A can with food residue.\nToo dirty for reuse."
+
+  SubmitSound: "Trash_Metal"
+
+  Refinement:
+    time: 2
+    rust: 1
+    result: "metal/scrap"
+
+class UsedBug extends UsedCan
+  Model: Model"models/props_junk/food_pile_metalcan2_used.mdl"
+
+class UsedRat extends UsedCan
+  Model: Model"models/props_junk/food_pile_metalcan1_used.mdl"
+
+class UsedPink extends UsedCan
+  Model: Model"models/props_junk/garbage_beancan01a_fullsheet.mdl"

@@ -53,7 +53,11 @@ class Dropbox extends ENTITY
       submitter\AddMoney reward, "The Operation" if reward > 0
     elseif reward > 0
       GAMEMODE.taxes_stored.labor += reward
+    @OnDeposited what, submitter
     what\Remove!
+
+  -- override in subclasses to do something with a deposited item
+  OnDeposited: (what, submitter) =>
 
   Draw: =>
     @DrawModel!
@@ -110,3 +114,15 @@ class Tech extends Dropbox
   AdminSpawnable: true
   Accepts: { "trash/tech" }
   Rate: 18
+
+class Canned extends Dropbox
+  PrintName: "Canned Goods"
+  Description: "Feed me sealed cans. They go straight to the shelves."
+  Spawnable: true
+  AdminSpawnable: true
+  Accepts: { "item/food/can" }
+  Rate: 30
+
+  -- deposited cans are put in stock, same as machine-produced items
+  OnDeposited: (what, submitter) =>
+    GAMEMODE\AddStock what\GetClass!

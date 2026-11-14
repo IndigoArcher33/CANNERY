@@ -1,0 +1,55 @@
+global EVIL_CANNERY_POSITIONS = {
+    ["rp_kommission"]:
+      * pos: Vector( 736, 319, 53 )
+        ang: Angle(0, -180, 0)
+        cls: "grinder"
+      * pos: Vector( 645, 319, 53 )
+        ang: Angle(0, -180, 0)
+        cls: "grinder"
+      * pos: Vector( 548, 319, 53 )
+        ang: Angle(0, -180, 0)
+        cls: "grinder"
+      * pos: Vector( 832, 520, 17 )
+        ang: Angle(0, 0, 0)
+        cls: "press/canpress"
+      * pos: Vector( 895, 520, 17 )
+        ang: Angle(0, 0, 0)
+        cls: "press/canpress"
+      * pos: Vector( 831, 753, 17 )
+        ang: Angle(0, -180, 0)
+        cls: "press/sheetpress"
+      * pos: Vector( 896, 753, 17 )
+        ang: Angle(0, -180, 0)
+        cls: "press/sheetpress"
+}
+
+is_cannery_ent = (e) ->
+  cls = e\GetClass!
+  cls\sub(1, 8) == "press/" or cls == "grinder"
+
+create_cannery = ->
+  for e in *ents.GetAll!
+    e\Remove! if IsValid(e) and is_cannery_ent(e)
+  positions = EVIL_CANNERY_POSITIONS[game.GetMap!]
+  return unless positions
+  for v in *positions
+    sp = ents.Create v.cls
+    unless IsValid sp
+      MsgC Color(200, 0, 0), "cannery: couldn't create '#{v.cls}'.\n"
+      continue
+    with sp
+      \SetPos v.pos
+      \SetAngles v.ang
+      \Spawn!
+      \Activate!
+      phys = \GetPhysicsObject!
+      phys\EnableMotion false if IsValid(phys)
+    MsgC Color(0, 200, 0), "#{sp} spawned.\n"
+  return
+
+hook.Add "InitPostEntity", "evilrp_create_cannery", ->
+  global EVIL_CANNERY_READY = true
+  create_cannery!
+hook.Add "PostCleanupMap", "evilrp_create_cannery", create_cannery
+
+create_cannery! if EVIL_CANNERY_READY

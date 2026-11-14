@@ -76,57 +76,59 @@ do -- 3
 				local _obj_0 = GAMEMODE.taxes_stored -- 55
 				_obj_0.labor = _obj_0.labor + reward -- 55
 			end -- 52
-			return what:Remove() -- 56
-		end, -- 58
-		Draw = function(self) -- 58
-			self:DrawModel() -- 59
-			return self:Render3D2D() -- 60
-		end, -- 62
-		HUDRender = function(self) -- 62
-			local ct = { } -- 63
-			ct[#ct + 1] = self.PrintName -- 64
-			if self.Description then -- 65
-				ct[#ct + 1] = { -- 66
-					text = self.Description, -- 66
-					font = "Spleen_Label_Small" -- 66
-				} -- 66
-			end -- 65
-			ct[#ct + 1] = { -- 67
-				text = "Pays $" .. tostring(self.Rate) .. " per item, minus labor tax.", -- 67
-				font = "Spleen_Label_Small" -- 67
-			} -- 67
-			return ct -- 68
-		end, -- 70
-		Render3D2D = function(self) -- 70
-			local lp = LocalPlayer() -- 71
-			if not (self:GetPos():DistToSqr(lp:GetPos()) < 128 ^ 2) then -- 72
-				return -- 72
-			end -- 72
-			local ct = CurTime() -- 73
-			local pos = self:GetPos() + self:GetUp() * 13 + self:GetForward() * 22 + self:GetRight() * 12 -- 74
-			local ang = self:GetAngles() -- 75
-			ang:RotateAroundAxis(ang:Up(), -90) -- 77
-			ang:RotateAroundAxis(ang:Forward(), 90) -- 78
-			ang:RotateAroundAxis(ang:Right(), -180) -- 79
-			local desp = (lp:GetDespair() * 0.01) -- 80
-			local font = "Spleen_Label" -- 81
-			cam.Start3D2D(pos, ang, 0.1) -- 82
-			surface.SetDrawColor(255, 255, 255, 255) -- 83
-			surface.SetMaterial(noise) -- 84
-			surface.DrawTexturedRect(0, 0, 236, 78) -- 85
-			local txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(self.PrintName)) -- 86
-			txt_obj:Draw(118, 24, 1, TEXT_ALIGN_CENTER) -- 87
-			return cam.End3D2D() -- 88
+			self:OnDeposited(what, submitter) -- 56
+			return what:Remove() -- 57
+		end, -- 60
+		OnDeposited = function(self, what, submitter) end, -- 62
+		Draw = function(self) -- 62
+			self:DrawModel() -- 63
+			return self:Render3D2D() -- 64
+		end, -- 66
+		HUDRender = function(self) -- 66
+			local ct = { } -- 67
+			ct[#ct + 1] = self.PrintName -- 68
+			if self.Description then -- 69
+				ct[#ct + 1] = { -- 70
+					text = self.Description, -- 70
+					font = "Spleen_Label_Small" -- 70
+				} -- 70
+			end -- 69
+			ct[#ct + 1] = { -- 71
+				text = "Pays $" .. tostring(self.Rate) .. " per item, minus labor tax.", -- 71
+				font = "Spleen_Label_Small" -- 71
+			} -- 71
+			return ct -- 72
+		end, -- 74
+		Render3D2D = function(self) -- 74
+			local lp = LocalPlayer() -- 75
+			if not (self:GetPos():DistToSqr(lp:GetPos()) < 128 ^ 2) then -- 76
+				return -- 76
+			end -- 76
+			local ct = CurTime() -- 77
+			local pos = self:GetPos() + self:GetUp() * 13 + self:GetForward() * 22 + self:GetRight() * 12 -- 78
+			local ang = self:GetAngles() -- 79
+			ang:RotateAroundAxis(ang:Up(), -90) -- 81
+			ang:RotateAroundAxis(ang:Forward(), 90) -- 82
+			ang:RotateAroundAxis(ang:Right(), -180) -- 83
+			local desp = (lp:GetDespair() * 0.01) -- 84
+			local font = "Spleen_Label" -- 85
+			cam.Start3D2D(pos, ang, 0.1) -- 86
+			surface.SetDrawColor(255, 255, 255, 255) -- 87
+			surface.SetMaterial(noise) -- 88
+			surface.DrawTexturedRect(0, 0, 236, 78) -- 89
+			local txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(self.PrintName)) -- 90
+			txt_obj:Draw(118, 24, 1, TEXT_ALIGN_CENTER) -- 91
+			return cam.End3D2D() -- 92
 		end -- 3
 	} -- 3
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 88
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 92
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 3
 			_base_0[_key_0] = _val_0 -- 3
 		end -- 3
-	end -- 88
+	end -- 92
 	if _base_0.__index == nil then -- 3
 		_base_0.__index = _base_0 -- 3
-	end -- 88
+	end -- 92
 	setmetatable(_base_0, _parent_0.__base) -- 3
 	_class_0 = setmetatable({ -- 3
 		__init = function(self, ...) -- 3
@@ -158,167 +160,224 @@ do -- 3
 		_parent_0.__inherited(_parent_0, _class_0) -- 3
 	end -- 3
 	Dropbox = _class_0 -- 3
-end -- 88
-local Plastic -- 90
-do -- 90
-	local _class_0 -- 90
-	local _parent_0 = Dropbox -- 90
-	local _base_0 = { -- 90
-		PrintName = "Plastic Waste", -- 92
-		Description = "Feed me soulless plastic.", -- 93
-		Spawnable = true, -- 94
-		AdminSpawnable = true, -- 95
-		Accepts = { -- 95
-			"trash/plastic" -- 95
-		}, -- 96
-		Rate = 2 -- 90
-	} -- 90
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 96
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 90
-			_base_0[_key_0] = _val_0 -- 90
-		end -- 90
-	end -- 96
-	if _base_0.__index == nil then -- 90
-		_base_0.__index = _base_0 -- 90
-	end -- 96
-	setmetatable(_base_0, _parent_0.__base) -- 90
-	_class_0 = setmetatable({ -- 90
-		__init = function(self, ...) -- 90
-			return _class_0.__parent.__init(self, ...) -- 90
-		end, -- 90
-		__base = _base_0, -- 90
-		__name = "Plastic", -- 90
-		__parent = _parent_0 -- 90
-	}, { -- 90
-		__index = function(cls, name) -- 90
-			local val = rawget(_base_0, name) -- 90
-			if val == nil then -- 90
-				local parent = rawget(cls, "__parent") -- 90
-				if parent then -- 90
-					return parent[name] -- 90
-				end -- 90
-			else -- 90
-				return val -- 90
-			end -- 90
-		end, -- 90
-		__call = function(cls, ...) -- 90
-			local _self_0 = setmetatable({ }, _base_0) -- 90
-			cls.__init(_self_0, ...) -- 90
-			return _self_0 -- 90
-		end -- 90
-	}) -- 90
-	_base_0.__class = _class_0 -- 90
-	if _parent_0.__inherited then -- 90
-		_parent_0.__inherited(_parent_0, _class_0) -- 90
-	end -- 90
-	Plastic = _class_0 -- 90
-end -- 96
-local Glass -- 98
-do -- 98
-	local _class_0 -- 98
-	local _parent_0 = Dropbox -- 98
-	local _base_0 = { -- 98
-		PrintName = "Biowaste", -- 100
-		Description = "Feed me remnants of life.", -- 101
-		Spawnable = true, -- 102
-		AdminSpawnable = true, -- 103
-		Accepts = { -- 103
-			"item/food" -- 103
-		}, -- 104
-		Rate = 6 -- 98
-	} -- 98
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 104
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 98
-			_base_0[_key_0] = _val_0 -- 98
-		end -- 98
-	end -- 104
-	if _base_0.__index == nil then -- 98
-		_base_0.__index = _base_0 -- 98
-	end -- 104
-	setmetatable(_base_0, _parent_0.__base) -- 98
-	_class_0 = setmetatable({ -- 98
-		__init = function(self, ...) -- 98
-			return _class_0.__parent.__init(self, ...) -- 98
-		end, -- 98
-		__base = _base_0, -- 98
-		__name = "Glass", -- 98
-		__parent = _parent_0 -- 98
-	}, { -- 98
-		__index = function(cls, name) -- 98
-			local val = rawget(_base_0, name) -- 98
-			if val == nil then -- 98
-				local parent = rawget(cls, "__parent") -- 98
-				if parent then -- 98
-					return parent[name] -- 98
-				end -- 98
-			else -- 98
-				return val -- 98
-			end -- 98
-		end, -- 98
-		__call = function(cls, ...) -- 98
-			local _self_0 = setmetatable({ }, _base_0) -- 98
-			cls.__init(_self_0, ...) -- 98
-			return _self_0 -- 98
-		end -- 98
-	}) -- 98
-	_base_0.__class = _class_0 -- 98
-	if _parent_0.__inherited then -- 98
-		_parent_0.__inherited(_parent_0, _class_0) -- 98
-	end -- 98
-	Glass = _class_0 -- 98
-end -- 104
-local Tech -- 106
-do -- 106
-	local _class_0 -- 106
-	local _parent_0 = Dropbox -- 106
-	local _base_0 = { -- 106
-		PrintName = "Tech Trash", -- 108
-		Description = "Feed me rotting technology.", -- 109
-		Spawnable = true, -- 110
-		AdminSpawnable = true, -- 111
-		Accepts = { -- 111
-			"trash/tech" -- 111
-		}, -- 112
-		Rate = 18 -- 106
-	} -- 106
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 112
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 106
-			_base_0[_key_0] = _val_0 -- 106
-		end -- 106
-	end -- 112
-	if _base_0.__index == nil then -- 106
-		_base_0.__index = _base_0 -- 106
-	end -- 112
-	setmetatable(_base_0, _parent_0.__base) -- 106
-	_class_0 = setmetatable({ -- 106
-		__init = function(self, ...) -- 106
-			return _class_0.__parent.__init(self, ...) -- 106
-		end, -- 106
-		__base = _base_0, -- 106
-		__name = "Tech", -- 106
-		__parent = _parent_0 -- 106
-	}, { -- 106
-		__index = function(cls, name) -- 106
-			local val = rawget(_base_0, name) -- 106
-			if val == nil then -- 106
-				local parent = rawget(cls, "__parent") -- 106
-				if parent then -- 106
-					return parent[name] -- 106
-				end -- 106
-			else -- 106
-				return val -- 106
-			end -- 106
-		end, -- 106
-		__call = function(cls, ...) -- 106
-			local _self_0 = setmetatable({ }, _base_0) -- 106
-			cls.__init(_self_0, ...) -- 106
-			return _self_0 -- 106
-		end -- 106
-	}) -- 106
-	_base_0.__class = _class_0 -- 106
-	if _parent_0.__inherited then -- 106
-		_parent_0.__inherited(_parent_0, _class_0) -- 106
-	end -- 106
-	Tech = _class_0 -- 106
-	return _class_0 -- 112
-end -- 112
+end -- 92
+local Plastic -- 94
+do -- 94
+	local _class_0 -- 94
+	local _parent_0 = Dropbox -- 94
+	local _base_0 = { -- 94
+		PrintName = "Plastic Waste", -- 96
+		Description = "Feed me soulless plastic.", -- 97
+		Spawnable = true, -- 98
+		AdminSpawnable = true, -- 99
+		Accepts = { -- 99
+			"trash/plastic" -- 99
+		}, -- 100
+		Rate = 2 -- 94
+	} -- 94
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 100
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 94
+			_base_0[_key_0] = _val_0 -- 94
+		end -- 94
+	end -- 100
+	if _base_0.__index == nil then -- 94
+		_base_0.__index = _base_0 -- 94
+	end -- 100
+	setmetatable(_base_0, _parent_0.__base) -- 94
+	_class_0 = setmetatable({ -- 94
+		__init = function(self, ...) -- 94
+			return _class_0.__parent.__init(self, ...) -- 94
+		end, -- 94
+		__base = _base_0, -- 94
+		__name = "Plastic", -- 94
+		__parent = _parent_0 -- 94
+	}, { -- 94
+		__index = function(cls, name) -- 94
+			local val = rawget(_base_0, name) -- 94
+			if val == nil then -- 94
+				local parent = rawget(cls, "__parent") -- 94
+				if parent then -- 94
+					return parent[name] -- 94
+				end -- 94
+			else -- 94
+				return val -- 94
+			end -- 94
+		end, -- 94
+		__call = function(cls, ...) -- 94
+			local _self_0 = setmetatable({ }, _base_0) -- 94
+			cls.__init(_self_0, ...) -- 94
+			return _self_0 -- 94
+		end -- 94
+	}) -- 94
+	_base_0.__class = _class_0 -- 94
+	if _parent_0.__inherited then -- 94
+		_parent_0.__inherited(_parent_0, _class_0) -- 94
+	end -- 94
+	Plastic = _class_0 -- 94
+end -- 100
+local Glass -- 102
+do -- 102
+	local _class_0 -- 102
+	local _parent_0 = Dropbox -- 102
+	local _base_0 = { -- 102
+		PrintName = "Biowaste", -- 104
+		Description = "Feed me remnants of life.", -- 105
+		Spawnable = true, -- 106
+		AdminSpawnable = true, -- 107
+		Accepts = { -- 107
+			"item/food" -- 107
+		}, -- 108
+		Rate = 6 -- 102
+	} -- 102
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 108
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 102
+			_base_0[_key_0] = _val_0 -- 102
+		end -- 102
+	end -- 108
+	if _base_0.__index == nil then -- 102
+		_base_0.__index = _base_0 -- 102
+	end -- 108
+	setmetatable(_base_0, _parent_0.__base) -- 102
+	_class_0 = setmetatable({ -- 102
+		__init = function(self, ...) -- 102
+			return _class_0.__parent.__init(self, ...) -- 102
+		end, -- 102
+		__base = _base_0, -- 102
+		__name = "Glass", -- 102
+		__parent = _parent_0 -- 102
+	}, { -- 102
+		__index = function(cls, name) -- 102
+			local val = rawget(_base_0, name) -- 102
+			if val == nil then -- 102
+				local parent = rawget(cls, "__parent") -- 102
+				if parent then -- 102
+					return parent[name] -- 102
+				end -- 102
+			else -- 102
+				return val -- 102
+			end -- 102
+		end, -- 102
+		__call = function(cls, ...) -- 102
+			local _self_0 = setmetatable({ }, _base_0) -- 102
+			cls.__init(_self_0, ...) -- 102
+			return _self_0 -- 102
+		end -- 102
+	}) -- 102
+	_base_0.__class = _class_0 -- 102
+	if _parent_0.__inherited then -- 102
+		_parent_0.__inherited(_parent_0, _class_0) -- 102
+	end -- 102
+	Glass = _class_0 -- 102
+end -- 108
+local Tech -- 110
+do -- 110
+	local _class_0 -- 110
+	local _parent_0 = Dropbox -- 110
+	local _base_0 = { -- 110
+		PrintName = "Tech Trash", -- 112
+		Description = "Feed me rotting technology.", -- 113
+		Spawnable = true, -- 114
+		AdminSpawnable = true, -- 115
+		Accepts = { -- 115
+			"trash/tech" -- 115
+		}, -- 116
+		Rate = 18 -- 110
+	} -- 110
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 116
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 110
+			_base_0[_key_0] = _val_0 -- 110
+		end -- 110
+	end -- 116
+	if _base_0.__index == nil then -- 110
+		_base_0.__index = _base_0 -- 110
+	end -- 116
+	setmetatable(_base_0, _parent_0.__base) -- 110
+	_class_0 = setmetatable({ -- 110
+		__init = function(self, ...) -- 110
+			return _class_0.__parent.__init(self, ...) -- 110
+		end, -- 110
+		__base = _base_0, -- 110
+		__name = "Tech", -- 110
+		__parent = _parent_0 -- 110
+	}, { -- 110
+		__index = function(cls, name) -- 110
+			local val = rawget(_base_0, name) -- 110
+			if val == nil then -- 110
+				local parent = rawget(cls, "__parent") -- 110
+				if parent then -- 110
+					return parent[name] -- 110
+				end -- 110
+			else -- 110
+				return val -- 110
+			end -- 110
+		end, -- 110
+		__call = function(cls, ...) -- 110
+			local _self_0 = setmetatable({ }, _base_0) -- 110
+			cls.__init(_self_0, ...) -- 110
+			return _self_0 -- 110
+		end -- 110
+	}) -- 110
+	_base_0.__class = _class_0 -- 110
+	if _parent_0.__inherited then -- 110
+		_parent_0.__inherited(_parent_0, _class_0) -- 110
+	end -- 110
+	Tech = _class_0 -- 110
+end -- 116
+local Canned -- 118
+do -- 118
+	local _class_0 -- 118
+	local _parent_0 = Dropbox -- 118
+	local _base_0 = { -- 118
+		PrintName = "Canned Goods", -- 120
+		Description = "Feed me sealed cans. They go straight to the shelves.", -- 121
+		Spawnable = true, -- 122
+		AdminSpawnable = true, -- 123
+		Accepts = { -- 123
+			"item/food/can" -- 123
+		}, -- 124
+		Rate = 30, -- 127
+		OnDeposited = function(self, what, submitter) -- 127
+			return GAMEMODE:AddStock(what:GetClass()) -- 128
+		end -- 118
+	} -- 118
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 128
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 118
+			_base_0[_key_0] = _val_0 -- 118
+		end -- 118
+	end -- 128
+	if _base_0.__index == nil then -- 118
+		_base_0.__index = _base_0 -- 118
+	end -- 128
+	setmetatable(_base_0, _parent_0.__base) -- 118
+	_class_0 = setmetatable({ -- 118
+		__init = function(self, ...) -- 118
+			return _class_0.__parent.__init(self, ...) -- 118
+		end, -- 118
+		__base = _base_0, -- 118
+		__name = "Canned", -- 118
+		__parent = _parent_0 -- 118
+	}, { -- 118
+		__index = function(cls, name) -- 118
+			local val = rawget(_base_0, name) -- 118
+			if val == nil then -- 118
+				local parent = rawget(cls, "__parent") -- 118
+				if parent then -- 118
+					return parent[name] -- 118
+				end -- 118
+			else -- 118
+				return val -- 118
+			end -- 118
+		end, -- 118
+		__call = function(cls, ...) -- 118
+			local _self_0 = setmetatable({ }, _base_0) -- 118
+			cls.__init(_self_0, ...) -- 118
+			return _self_0 -- 118
+		end -- 118
+	}) -- 118
+	_base_0.__class = _class_0 -- 118
+	if _parent_0.__inherited then -- 118
+		_parent_0.__inherited(_parent_0, _class_0) -- 118
+	end -- 118
+	Canned = _class_0 -- 118
+	return _class_0 -- 128
+end -- 128

@@ -1,0 +1,125 @@
+class Grinder extends ENTITY
+  Base: "base_anim"
+  Type: "anim"
+  PrintName: "Grinder"
+  Interesting: true
+
+  Spawnable: true
+  AdminSpawnable: true
+
+  Pocketable: false
+
+  GrindCooldown: 0.12 -- minimum seconds between counted presses
+
+  SetupDataTables: =>
+    @NetworkVar "String", "Producing"
+    @NetworkVar "Int", "Grinds"
+    @NetworkVar "Int", "GrindsRequired"
+    @NetworkVar "Entity", "Worker"
+
+  Initialize: =>
+    return if CLIENT
+    @SetUseType SIMPLE_USE
+    @SetModel"models/props_c17/grinderclamp01a.mdl"
+    @PhysicsInit SOLID_VPHYSICS
+    @PhysWake!
+    @NextGrind = 0
+
+  Use: (ply) =>
+    return unless SERVER
+    return unless IsValid(ply) and ply\IsPlayer!
+    return if @GetProducing! == ""
+    ct = CurTime!
+    return if ct < @NextGrind
+    @NextGrind = ct + @GrindCooldown
+    grinds = @GetGrinds! + 1
+    @SetGrinds grinds
+    @EmitSound "physics/flesh/flesh_squishy_impact_hard#{math.random(1,4)}.wav", 70, math.random(85, 115)
+    ed = EffectData!
+    with ed
+      \SetStart @GetPos!
+      \SetOrigin @GetPos! + @GetUp! * 8
+      \SetScale 1
+    util.Effect "StunstickImpact", ed, true, true
+    @FinishGrind ply if grinds >= @GetGrindsRequired!
+
+  FinishGrind: (ply) =>
+    prod = scripted_ents.Get(@GetProducing!)
+    mince = prod and prod.Mince
+    @StopSound"plats/crane/vertical_start.wav"
+    @EmitSound"plats/crane/vertical_stop.wav"
+    if mince and mince.result
+      start = @GetPos!
+      endpos = start + (@GetUp! * 128) + (@GetForward! * 24)
+      tr = util.TraceLine{
+        :start
+        :endpos
+        filter: @
+        mask: MASK_NPCWORLDSTATIC
+      }
+      sp = ents.Create mince.result
+      if IsValid sp
+        with sp
+          \SetPos tr.HitPos - (@GetUp! * 86) - (@GetForward! * 38) - (@GetRight! * 8)
+          \Spawn!
+          \Activate!
+    @SetProducing""
+    @SetGrinds 0
+    @SetGrindsRequired 0
+    @SetWorker nil
+
+  Touch: (what) =>
+    return unless SERVER
+    return if @GetProducing! ~= ""
+    return unless what.Mince
+    return if what.Processed
+    submitter = what\GetNWEntity("evilrp_submitter")
+    return unless submitter and IsValid(submitter)
+    what.Processed = true
+    what\Submitted! if what.Submitted
+    what\EmitSound what.SubmitSound if what.SubmitSound
+    @SetProducing what\GetClass!
+    @SetGrinds 0
+    @SetGrindsRequired math.max(1, what.Mince.grinds or 10)
+    @SetWorker submitter
+    @EmitSound"plats/crane/vertical_start.wav"
+    what\Remove!
+
+  OnRemove: =>
+    @StopSound"plats/crane/vertical_start.wav"
+
+  Draw: =>
+    @DrawModel!
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    producing = @GetProducing!
+    if producing ~= ""
+      etab = scripted_ents.Get producing
+      name = (etab and etab.PrintName) or producing
+      req = math.max(1, @GetGrindsRequired!)
+      frac = math.Clamp(@GetGrinds! / req, 0, 1)
+      filled = math.floor(frac * 20)
+      ct[] = {
+        text: "Grinding: #{name}"
+        font: "Spleen_Label_Small"
+      }
+      ct[] = {
+        text: "[#{string.rep("#", filled)}#{string.rep("-", 20 - filled)}] #{math.floor(frac * 100)}%"
+        font: "Spleen_Label_Small"
+      }
+      ct[] = {
+        text: "Keep pressing E to grind it."
+        font: "Spleen_Label_Small"
+      }
+    else
+      ct[] = {
+        text: "Certain items can be minced into more useful things with this."
+        font: "Spleen_Label_Small"
+      }
+      ct[] = {
+        text: "Put something in, then keep pressing E to grind it."
+        font: "Spleen_Label_Small"
+      }
+    return ct
