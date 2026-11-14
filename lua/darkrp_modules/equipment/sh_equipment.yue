@@ -1,6 +1,10 @@
+BG_CATEGORY_EYES = 8  
+
+
 global EQUIP_SLOTS =
   * "torso"
   * "mask"
+  * "eyes"
 
 dequip = (ply, cmd, args) ->
   unless #args > 0
@@ -37,7 +41,6 @@ if SERVER
       endpos: start + ply\GetAimVector! * 65
       filter: ply
     DarkRP.placeEntity equipped, tr, ply
-    equipped\PhysWake!
 
 global class EQUIPMENT extends ITEM
   @__entity: "eq"
@@ -76,7 +79,7 @@ global class EQUIPMENT extends ITEM
 
   EquipSlot: "torso"
 
-  Sound:"placenta/ui/equip_clothes.wav"
+  Sound: Sound"foley/alyx_hug_eli.wav"
 
   CanEquip: (ply) => true
 
@@ -97,24 +100,29 @@ global class EQUIPMENT extends ITEM
         \SetAngles @Getangles!
         \PhysWake!
     EQUIPMENT\Equip ply, @
-    @inventory_use = nil
-    super ply
+    super!
+
 
   OnEquip: (ply) =>
     @StoreData = {}
-    ply\UpdateAppearance!
+    @SetupModel ply
     ply\SetupHands!
     -- DO SPEEDMOD STUFF HERE
     -- DO ADDITIONAL WEAPON STUFF HERE
-      -- TODO: maybe use this for equipping guns and stuff?
-
+    -- TODO: maybe use this for equipping guns and stuff?
+  
   OnUnequip: (ply) =>
     data = @StoreData
-    ply\UpdateAppearance!
+    if @Bodygroups
+      for k, v in pairs @Bodygroups
+        ply\SetBodygroup k, 0
     -- DO SPEEDMOD STUFF HERE
     -- DO ADDITIONAL WEAPON STUFF HERE
 
   SetupModel: (ply) =>
+    if @Bodygroups
+      for k, v in pairs @Bodygroups
+        ply\SetBodygroup k, v
 
   RenderScreenspaceEffects: =>
 
@@ -128,6 +136,21 @@ meta.GetAllEquipment = =>
     if IsValid(equipped)
       equipment[] = equipped
   return equipment
+meta.UpdateEquipmentBodygroups = =>
+  -- HACK: set bodygroups to 0 so i don't have to write more logic
+  -- whenever a mask should be removed from a playermodel.  surely
+  -- we'll have to revisit this later, but maybe it'll be seamless
+  @SetBodygroup 1, 0 -- legs
+  @SetBodygroup 2, 0 -- torso
+  @SetBodygroup 3, 0 -- headgear
+  @SetBodygroup 4, 0 -- headband
+  @SetBodygroup 5, 0 -- mask
+  @SetBodygroup 6, 0 -- 'hat mask'
+  @SetBodygroup 7, 0 -- 'fullmask'
+  @SetBodygroup 8, 0 -- glasses
+  @SetBodygroup 9, 0 -- hands
+  -- now go through our equipment and adjust our bodygroups accordingly
+  equipped\SetupModel @ for equipped in *@GetAllEquipment!
 
 if CLIENT
   equipment_screenspace = ->
@@ -157,13 +180,16 @@ else
 
   hook.Add "DoPlayerDeath", "evilrp_death_equipment", death_equipment_loss
 
-class Mask extends EQUIPMENT
-  EquipSlot: "mask"
+class Eyes extends EQUIPMENT
+ EquipSlot: "eyes"
 
-class GasMask extends Mask
-  Model: Model"models/betaroyale/gasmask.mdl"
+class Glasses extends Eyes
 
-  OverlayMaterial: Material("placenta/respiratordmxmd")
+  Model: Model"models/props_junk/cardboard_box004a.mdl"
+
+  Sound: Sound"foley/alyx_hug_eli.wav"
+
+  Category: "EvilRP: Glasses"
 
   RenderScreenspaceEffects: =>
     import abs, cos, sin from math
@@ -175,72 +201,33 @@ class GasMask extends Mask
       ["$pp_colour_addr"]: 0
       ["$pp_colour_addg"]: 0
       ["$pp_colour_addb"]: 0
-      ["$pp_colour_brightness"]: -0.01
-      ["$pp_colour_contrast"]: 3
-      ["$pp_colour_colour"]: 2
+      ["$pp_colour_brightness"]: -0.05
+      ["$pp_colour_contrast"]: 1.5
+      ["$pp_colour_colour"]: 1.9
       ["$pp_colour_mulr"]: 0
       ["$pp_colour_mulg"]: 0
       ["$pp_colour_mulb"]: 0
     DrawColorModify tab
 
-  HUDPaint: =>
-    return unless lp\GetViewEntity! == lp
-    return if cookie.GetNumber("evilrp_thirdperson", 0) == 1
-    surface.SetMaterial @OverlayMaterial
-    surface.SetDrawColor 255, 255, 255
-    surface.DrawTexturedRect 0, 0, ScrW!, ScrH!
+    
+class SunGlasses extends Glasses
+ PrintName: "Sunglasses"
 
-class Worker extends GasMask
-  PrintName: "Industrial Gasmask"
+ Category: "EvilRP: Glasses"
 
-  Description: "Mask of the worker.\nNot everyone gets the privilege of clean air."
+ Description: "Glasses of the rich and powerful, a lucky charm for the misfortuned."
 
-  Appearance:
-    Model: "models/toxidroma/shrouds/gasmask1.mdl"
+ Bodygroups:
+    [BG_CATEGORY_EYES]: 3 
 
-  OverlayMaterial: Material("placenta/hardhatdmxmd")
+class UKRN extends Glasses
+ PrintName: "UKRN Vision"
 
-class Sanitar extends GasMask
-  PrintName: "Sanitar Shroud"
+ Category: "EvilRP: Glasses"
 
-  Description: "Mask of the Pigs.\nEquipped with Nightmarevision."
+ Description: "Glasses that melt your thoughts into the ancient power of the markets.. \n According to the advertisements of said glasses.."
+  
+ Bodygroups:
+    [BG_CATEGORY_EYES]: 3
+  
 
-  Appearance:
-    Model: "models/toxidroma/shrouds/gasmask3.mdl"
-
-  OverlayMaterial: Material("placenta/gasmaskdmxmd")
-
-  UseText: {
-    "slips on the gasmask."
-    "puts on his gasmask."
-    "puts on the oppressor's face."
-    "distances himself from those around him."
-    "struggles on the gasmask."
-  }
-
-  RenderScreenspaceEffects: =>
-    import abs, cos, sin from math
-    ct = CurTime!
-    lp = LocalPlayer!
-    return unless lp\GetViewEntity! == lp
-    tab =
-      ["$pp_colour_addr"]: 0
-      ["$pp_colour_addg"]: 0.013
-      ["$pp_colour_addb"]: 0
-      ["$pp_colour_brightness"]: -0.01
-      ["$pp_colour_contrast"]: 3
-      ["$pp_colour_colour"]: 2
-      ["$pp_colour_mulr"]: 0
-      ["$pp_colour_mulg"]: 23
-      ["$pp_colour_mulb"]: 0
-    DrawColorModify tab
-
-class Evil extends GasMask
-  PrintName: "Outlander's Mask"
-
-  Description: "This looks evil.\nIt's hard to tell if it'll actually help."
-
-  Appearance:
-    Model: "models/toxidroma/shrouds/gasmask3.mdl"
-
-  OverlayMaterial: Material("placenta/protectivedmxmd")

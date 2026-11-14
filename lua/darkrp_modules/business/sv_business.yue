@@ -1,4 +1,7 @@
-GAMEMODE.Stocks = {} unless GAMEMODE.Stocks
+GAMEMODE.Stocks = {
+  "evilrp_melee/pipe": 5
+} unless GAMEMODE.Stocks
+
 
 GAMEMODE.AddStock = (item) =>
   etab = scripted_ents.Get(item) or weapons.Get(item)

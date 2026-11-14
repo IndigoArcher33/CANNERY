@@ -94,6 +94,13 @@ bars = {
     lp = LocalPlayer!
     jt = lp\getJobTable!
     return jt.bar_names?.health or "blood")
+  armor: HUDBar((->
+    lp = LocalPlayer!
+    jt = lp\getJobTable!
+    return jt.bar_colors?.armor or Color(0,0,200)), (=> LocalPlayer!\Armor!), ->
+    lp = LocalPlayer!
+    jt = lp\getJobTable!
+    return jt.bar_names?.armor or "carapace")
   hunger: HUDBar((->
     lp = LocalPlayer!
     jt = lp\getJobTable!
@@ -139,8 +146,8 @@ draw_bars = ->
  ply = LocalPlayer!
  -- drifts
  w = ScrW! * .5
- [xd, yd] = [5 * sin(CurTime! * 0.666), 5 * sin(CurTime! * 0.333)]
- [x, y] = [(ScrW! / 2) - (w / 2) + (2 * xd), 12 + yd]
+ xd, yd = 5 * sin(CurTime! * 0.666), 5 * sin(CurTime! * 0.333)
+ x, y = (ScrW! / 2) - (w / 2) + (2 * xd), 12 + yd
  switch ply\Team!
     when TEAM_GHOST
       -- render suffering here
