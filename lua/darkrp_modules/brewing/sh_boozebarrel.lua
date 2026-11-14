@@ -68,7 +68,7 @@ do -- 4
 					end -- 55
 					if prod.result then -- 64
 						local sp = ents.Create(prod.result) -- 65
-						sp:SetPos(tr.HitPos - (self:GetUp() * 90)) -- 67
+						sp:SetPos(tr.HitPos - (self:GetUp() * 86) - (self:GetForward() * 38) - (self:GetRight() * 8)) -- 67
 						sp:Spawn() -- 68
 						sp:Activate() -- 69
 					end -- 64

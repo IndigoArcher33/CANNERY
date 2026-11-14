@@ -1,52 +1,54 @@
 -- [yue]: darkrp_modules\business\sv_business.yue
-if not GAMEMODE.Stocks then -- 1
-	GAMEMODE.Stocks = { } -- 1
-end -- 1
-GAMEMODE.AddStock = function(self, item) -- 3
-	local etab = scripted_ents.Get(item) or weapons.Get(item) -- 4
-	if not etab then -- 6
-		return -- 6
-	end -- 6
-	if self.Stocks[item] then -- 7
-		local _obj_0 = self.Stocks -- 8
-		_obj_0[item] = _obj_0[item] + 1 -- 8
-	else -- 10
-		self.Stocks[item] = 1 -- 10
-	end -- 7
-	local name = etab.PrintName -- 11
-	local _list_0 = player.GetAll() -- 12
-	for _index_0 = 1, #_list_0 do -- 12
-		local p = _list_0[_index_0] -- 12
-		local _continue_0 = false -- 13
-		repeat -- 13
-			if not p:Alive() then -- 13
-				_continue_0 = true -- 13
-				break -- 13
-			end -- 13
-			if not (p:Team() == TEAM_URCHIN) then -- 14
-				_continue_0 = true -- 14
-				break -- 14
-			end -- 14
-			p:SendChat("NOTICE", "[+STOCK] " .. tostring(name) .. ": " .. tostring(self.Stocks[item])) -- 15
-			_continue_0 = true -- 13
-		until true -- 15
-		if not _continue_0 then -- 15
-			break -- 15
-		end -- 15
-	end -- 15
-	net.Start("evilrp_receive_stocks") -- 16
-	net.WriteTable(self.Stocks) -- 17
-	return net.Broadcast() -- 18
+if not GAMEMODE.Stocks then -- 3
+	GAMEMODE.Stocks = { -- 2
+		["evilrp_melee/pipe"] = 5 -- 2
+	} -- 1
 end -- 3
-local _obj_0 = GAMEMODE -- 20
-_obj_0.taxes = _obj_0.taxes or { -- 21
-	labor = 50, -- 21
-	sales = 50 -- 22
-} -- 20
-SetGlobalInt("tax_labor", GAMEMODE.taxes.labor) -- 25
-SetGlobalInt("tax_sales", GAMEMODE.taxes.sales) -- 26
-local _obj_1 = GAMEMODE -- 28
-_obj_1.taxes_stored = _obj_1.taxes_stored or { -- 29
-	labor = 0, -- 29
-	sales = 0 -- 30
-} -- 28
+GAMEMODE.AddStock = function(self, item) -- 6
+	local etab = scripted_ents.Get(item) or weapons.Get(item) -- 7
+	if not etab then -- 9
+		return -- 9
+	end -- 9
+	if self.Stocks[item] then -- 10
+		local _obj_0 = self.Stocks -- 11
+		_obj_0[item] = _obj_0[item] + 1 -- 11
+	else -- 13
+		self.Stocks[item] = 1 -- 13
+	end -- 10
+	local name = etab.PrintName -- 14
+	local _list_0 = player.GetAll() -- 15
+	for _index_0 = 1, #_list_0 do -- 15
+		local p = _list_0[_index_0] -- 15
+		local _continue_0 = false -- 16
+		repeat -- 16
+			if not p:Alive() then -- 16
+				_continue_0 = true -- 16
+				break -- 16
+			end -- 16
+			if not (p:Team() == TEAM_URCHIN) then -- 17
+				_continue_0 = true -- 17
+				break -- 17
+			end -- 17
+			p:SendChat("NOTICE", "[+STOCK] " .. tostring(name) .. ": " .. tostring(self.Stocks[item])) -- 18
+			_continue_0 = true -- 16
+		until true -- 18
+		if not _continue_0 then -- 18
+			break -- 18
+		end -- 18
+	end -- 18
+	net.Start("evilrp_receive_stocks") -- 19
+	net.WriteTable(self.Stocks) -- 20
+	return net.Broadcast() -- 21
+end -- 6
+local _obj_0 = GAMEMODE -- 23
+_obj_0.taxes = _obj_0.taxes or { -- 24
+	labor = 50, -- 24
+	sales = 50 -- 25
+} -- 23
+SetGlobalInt("tax_labor", GAMEMODE.taxes.labor) -- 28
+SetGlobalInt("tax_sales", GAMEMODE.taxes.sales) -- 29
+local _obj_1 = GAMEMODE -- 31
+_obj_1.taxes_stored = _obj_1.taxes_stored or { -- 32
+	labor = 0, -- 32
+	sales = 0 -- 33
+} -- 31

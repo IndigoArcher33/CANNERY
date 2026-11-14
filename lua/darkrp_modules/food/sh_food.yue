@@ -67,6 +67,31 @@ class Food extends ITEM
     @SetColor Color(100, 0, 150)
     @EmitSound "FoodRot"
 
+class Ambrosia extends Food
+  PrintName: "Ambrosia"
+  Model: Model"models/props_lab/cactus.mdl"
+  Hunger: -100
+  Thirst: -100
+  Despair: -100
+  HealthAdd: 100
+  Description: "A food made for gods."
+  RotTime: 0
+
+  UseText: {
+    "indulges in some ambrosia."
+  }
+  
+  Precursor:
+    biomass: 20
+    wood: 20
+    metal: 20
+    polymer: 20
+
+  Eat: (ply) =>
+    super ply
+    return if CLIENT
+    ply\AddStemCells(5)
+
 class SlopSkull extends Food
   PrintName: "Slop Skull"
   Model: Model"models/Gibs/HGIBS.mdl"

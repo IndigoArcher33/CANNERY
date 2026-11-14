@@ -4,17 +4,17 @@ do -- 1
 	local _class_0 -- 1
 	local _parent_0 = FONT -- 1
 	local _base_0 = { -- 1
-		font = "Spleen 8x16", -- 2
-		size = 24 -- 3
+		font = "Spleen 8x16", -- 3
+		size = 24 -- 1
 	} -- 1
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 1
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 3
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 1
 			_base_0[_key_0] = _val_0 -- 1
 		end -- 1
-	end -- 1
+	end -- 3
 	if _base_0.__index == nil then -- 1
 		_base_0.__index = _base_0 -- 1
-	end -- 1
+	end -- 3
 	setmetatable(_base_0, _parent_0.__base) -- 1
 	_class_0 = setmetatable({ -- 1
 		__init = function(self, ...) -- 1
@@ -46,23 +46,23 @@ do -- 1
 		_parent_0.__inherited(_parent_0, _class_0) -- 1
 	end -- 1
 	Spleen_Label = _class_0 -- 1
-end -- 1
+end -- 3
 local Spleen_Label_Small -- 5
 do -- 5
 	local _class_0 -- 5
 	local _parent_0 = FONT -- 5
 	local _base_0 = { -- 5
-		font = "Spleen 8x16", -- 6
-		size = 18 -- 7
+		font = "Spleen 8x16", -- 7
+		size = 18 -- 5
 	} -- 5
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 5
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 7
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 5
 			_base_0[_key_0] = _val_0 -- 5
 		end -- 5
-	end -- 5
+	end -- 7
 	if _base_0.__index == nil then -- 5
 		_base_0.__index = _base_0 -- 5
-	end -- 5
+	end -- 7
 	setmetatable(_base_0, _parent_0.__base) -- 5
 	_class_0 = setmetatable({ -- 5
 		__init = function(self, ...) -- 5
@@ -94,23 +94,23 @@ do -- 5
 		_parent_0.__inherited(_parent_0, _class_0) -- 5
 	end -- 5
 	Spleen_Label_Small = _class_0 -- 5
-end -- 5
+end -- 7
 local Spleen_Chat -- 9
 do -- 9
 	local _class_0 -- 9
 	local _parent_0 = FONT -- 9
 	local _base_0 = { -- 9
-		font = "Spleen 8x16", -- 10
-		size = 24 -- 11
+		font = "Spleen 8x16", -- 11
+		size = 24 -- 9
 	} -- 9
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 9
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 11
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 9
 			_base_0[_key_0] = _val_0 -- 9
 		end -- 9
-	end -- 9
+	end -- 11
 	if _base_0.__index == nil then -- 9
 		_base_0.__index = _base_0 -- 9
-	end -- 9
+	end -- 11
 	setmetatable(_base_0, _parent_0.__base) -- 9
 	_class_0 = setmetatable({ -- 9
 		__init = function(self, ...) -- 9
@@ -142,23 +142,23 @@ do -- 9
 		_parent_0.__inherited(_parent_0, _class_0) -- 9
 	end -- 9
 	Spleen_Chat = _class_0 -- 9
-end -- 9
+end -- 11
 local Spleen_Chat_Small -- 13
 do -- 13
 	local _class_0 -- 13
 	local _parent_0 = FONT -- 13
 	local _base_0 = { -- 13
-		font = "Spleen 8x16", -- 14
-		size = 16 -- 15
+		font = "Spleen 8x16", -- 15
+		size = 16 -- 13
 	} -- 13
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 13
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 15
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 13
 			_base_0[_key_0] = _val_0 -- 13
 		end -- 13
-	end -- 13
+	end -- 15
 	if _base_0.__index == nil then -- 13
 		_base_0.__index = _base_0 -- 13
-	end -- 13
+	end -- 15
 	setmetatable(_base_0, _parent_0.__base) -- 13
 	_class_0 = setmetatable({ -- 13
 		__init = function(self, ...) -- 13
@@ -190,23 +190,23 @@ do -- 13
 		_parent_0.__inherited(_parent_0, _class_0) -- 13
 	end -- 13
 	Spleen_Chat_Small = _class_0 -- 13
-end -- 13
+end -- 15
 local Spleen_TTY -- 17
 do -- 17
 	local _class_0 -- 17
 	local _parent_0 = FONT -- 17
 	local _base_0 = { -- 17
-		font = "Spleen 8x16", -- 18
-		size = 28 -- 19
+		font = "Spleen 8x16", -- 19
+		size = 28 -- 17
 	} -- 17
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 17
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 19
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 17
 			_base_0[_key_0] = _val_0 -- 17
 		end -- 17
-	end -- 17
+	end -- 19
 	if _base_0.__index == nil then -- 17
 		_base_0.__index = _base_0 -- 17
-	end -- 17
+	end -- 19
 	setmetatable(_base_0, _parent_0.__base) -- 17
 	_class_0 = setmetatable({ -- 17
 		__init = function(self, ...) -- 17
@@ -238,7 +238,7 @@ do -- 17
 		_parent_0.__inherited(_parent_0, _class_0) -- 17
 	end -- 17
 	Spleen_TTY = _class_0 -- 17
-end -- 17
+end -- 19
 local hide_these = { -- 23
 	DarkRP_HUD = false, -- 23
 	DarkRP_EntityDisplay = false, -- 24
@@ -271,7 +271,7 @@ local HUDBar -- 50
 do -- 50
 	local _class_0 -- 50
 	local _base_0 = { -- 50
-		draw_current = 0, -- 52
+		draw_current = 0, -- 53
 		calculate = function(self) -- 53
 			local target = self:draw_target() -- 54
 			if not target then -- 55
@@ -290,7 +290,7 @@ do -- 50
 				self.draw_current = target -- 63
 			end -- 63
 			self.draw_current = math.Clamp(self.draw_current, 0, 100) -- 64
-		end, -- 53
+		end, -- 65
 		render = function(self, x, y, w) -- 65
 			self:calculate() -- 66
 			if cookie.GetNumber("evilrp_hud", 1) == 0 then -- 67
@@ -323,17 +323,17 @@ do -- 50
 				return true -- 86
 			end -- 69
 			return false -- 87
-		end -- 65
+		end -- 50
 	} -- 50
 	if _base_0.__index == nil then -- 50
 		_base_0.__index = _base_0 -- 50
-	end -- 50
+	end -- 87
 	_class_0 = setmetatable({ -- 50
 		__init = function(self, color, draw_target, label) -- 51
 			self.color = color -- 51
 			self.draw_target = draw_target -- 51
 			self.label = label -- 51
-		end, -- 51
+		end, -- 50
 		__base = _base_0, -- 50
 		__name = "HUDBar" -- 50
 	}, { -- 50
@@ -346,219 +346,220 @@ do -- 50
 	}) -- 50
 	_base_0.__class = _class_0 -- 50
 	HUDBar = _class_0 -- 50
-end -- 50
-local _anon_func_0 = function(jt) -- 93
-	local _obj_0 = jt.bar_colors -- 93
-	if _obj_0 ~= nil then -- 93
-		return _obj_0.health -- 93
-	end -- 93
-	return nil -- 93
-end -- 93
-local _anon_func_1 = function(jt) -- 96
-	local _obj_0 = jt.bar_names -- 96
-	if _obj_0 ~= nil then -- 96
-		return _obj_0.health -- 96
-	end -- 96
-	return nil -- 96
-end -- 96
-local _anon_func_2 = function(jt) -- 100
-	local _obj_0 = jt.bar_colors -- 100
-	if _obj_0 ~= nil then -- 100
-		return _obj_0.hunger -- 100
-	end -- 100
-	return nil -- 100
-end -- 100
-local _anon_func_3 = function(jt) -- 107
-	local _obj_0 = jt.bar_names -- 107
-	if _obj_0 ~= nil then -- 107
-		return _obj_0.hunger -- 107
-	end -- 107
-	return nil -- 107
-end -- 107
-local _anon_func_4 = function(jt) -- 111
-	local _obj_0 = jt.bar_colors -- 111
-	if _obj_0 ~= nil then -- 111
-		return _obj_0.thirst -- 111
-	end -- 111
-	return nil -- 111
-end -- 111
-local _anon_func_5 = function(jt) -- 118
-	local _obj_0 = jt.bar_names -- 118
-	if _obj_0 ~= nil then -- 118
-		return _obj_0.thirst -- 118
-	end -- 118
-	return nil -- 118
-end -- 118
-local _anon_func_6 = function(jt) -- 122
-	local _obj_0 = jt.bar_colors -- 122
-	if _obj_0 ~= nil then -- 122
-		return _obj_0.despair -- 122
-	end -- 122
-	return nil -- 122
-end -- 122
-local _anon_func_7 = function(jt) -- 129
-	local _obj_0 = jt.bar_names -- 129
-	if _obj_0 ~= nil then -- 129
-		return _obj_0.despair -- 129
-	end -- 129
-	return nil -- 129
-end -- 129
+end -- 87
 local bars = { -- 90
 	health = HUDBar((function() -- 90
 		local lp = LocalPlayer() -- 91
 		local jt = lp:getJobTable() -- 92
-		return _anon_func_0(jt) or Color(168, 0, 0) -- 93
+		return (function() -- 93
+			local _obj_0 = jt.bar_colors -- 93
+			if _obj_0 ~= nil then -- 93
+				return _obj_0.health -- 93
+			end -- 93
+			return nil -- 93
+		end)() or Color(168, 0, 0) -- 93
 	end), (function(self) -- 93
 		return LocalPlayer():Health() -- 93
 	end), function() -- 93
 		local lp = LocalPlayer() -- 94
 		local jt = lp:getJobTable() -- 95
-		return _anon_func_1(jt) or "blood" -- 96
+		return (function() -- 96
+			local _obj_0 = jt.bar_names -- 96
+			if _obj_0 ~= nil then -- 96
+				return _obj_0.health -- 96
+			end -- 96
+			return nil -- 96
+		end)() or "blood" -- 96
 	end), -- 90
-	hunger = HUDBar((function() -- 97
+	armor = HUDBar((function() -- 97
 		local lp = LocalPlayer() -- 98
 		local jt = lp:getJobTable() -- 99
-		return _anon_func_2(jt) or Color(0, 168, 0) -- 100
+		return (function() -- 100
+			local _obj_0 = jt.bar_colors -- 100
+			if _obj_0 ~= nil then -- 100
+				return _obj_0.armor -- 100
+			end -- 100
+			return nil -- 100
+		end)() or Color(0, 0, 200) -- 100
 	end), (function(self) -- 100
+		return LocalPlayer():Armor() -- 100
+	end), function() -- 100
 		local lp = LocalPlayer() -- 101
 		local jt = lp:getJobTable() -- 102
-		if jt.no_needs then -- 103
-			return -- 103
-		end -- 103
-		if lp:Alive() then -- 104
-			return lp:GetHunger() -- 104
-		end -- 104
-	end), function() -- 104
+		return (function() -- 103
+			local _obj_0 = jt.bar_names -- 103
+			if _obj_0 ~= nil then -- 103
+				return _obj_0.armor -- 103
+			end -- 103
+			return nil -- 103
+		end)() or "carapace" -- 103
+	end), -- 97
+	hunger = HUDBar((function() -- 104
 		local lp = LocalPlayer() -- 105
 		local jt = lp:getJobTable() -- 106
-		return _anon_func_3(jt) or "emptiness" -- 107
-	end), -- 97
-	thirst = HUDBar((function() -- 108
-		local lp = LocalPlayer() -- 109
-		local jt = lp:getJobTable() -- 110
-		return _anon_func_4(jt) or Color(0, 168, 168) -- 111
-	end), (function(self) -- 111
+		return (function() -- 107
+			local _obj_0 = jt.bar_colors -- 107
+			if _obj_0 ~= nil then -- 107
+				return _obj_0.hunger -- 107
+			end -- 107
+			return nil -- 107
+		end)() or Color(0, 168, 0) -- 107
+	end), (function(self) -- 107
+		local lp = LocalPlayer() -- 108
+		local jt = lp:getJobTable() -- 109
+		if jt.no_needs then -- 110
+			return -- 110
+		end -- 110
+		if lp:Alive() then -- 111
+			return lp:GetHunger() -- 111
+		end -- 111
+	end), function() -- 111
 		local lp = LocalPlayer() -- 112
 		local jt = lp:getJobTable() -- 113
-		if jt.no_needs then -- 114
-			return -- 114
-		end -- 114
-		if lp:Alive() then -- 115
-			return lp:GetThirst() -- 115
-		end -- 115
-	end), function() -- 115
+		return (function() -- 114
+			local _obj_0 = jt.bar_names -- 114
+			if _obj_0 ~= nil then -- 114
+				return _obj_0.hunger -- 114
+			end -- 114
+			return nil -- 114
+		end)() or "emptiness" -- 114
+	end), -- 104
+	thirst = HUDBar((function() -- 115
 		local lp = LocalPlayer() -- 116
 		local jt = lp:getJobTable() -- 117
-		return _anon_func_5(jt) or "dryness" -- 118
-	end), -- 108
-	despair = HUDBar((function() -- 119
-		local lp = LocalPlayer() -- 120
-		local jt = lp:getJobTable() -- 121
-		return _anon_func_6(jt) or Color(168, 168, 168) -- 122
-	end), (function(self) -- 122
+		return (function() -- 118
+			local _obj_0 = jt.bar_colors -- 118
+			if _obj_0 ~= nil then -- 118
+				return _obj_0.thirst -- 118
+			end -- 118
+			return nil -- 118
+		end)() or Color(0, 168, 168) -- 118
+	end), (function(self) -- 118
+		local lp = LocalPlayer() -- 119
+		local jt = lp:getJobTable() -- 120
+		if jt.no_needs then -- 121
+			return -- 121
+		end -- 121
+		if lp:Alive() then -- 122
+			return lp:GetThirst() -- 122
+		end -- 122
+	end), function() -- 122
 		local lp = LocalPlayer() -- 123
 		local jt = lp:getJobTable() -- 124
-		if jt.no_needs then -- 125
-			return -- 125
-		end -- 125
-		if lp:Alive() then -- 126
-			return lp:GetDespair() -- 126
-		end -- 126
-	end), function() -- 126
+		return (function() -- 125
+			local _obj_0 = jt.bar_names -- 125
+			if _obj_0 ~= nil then -- 125
+				return _obj_0.thirst -- 125
+			end -- 125
+			return nil -- 125
+		end)() or "dryness" -- 125
+	end), -- 115
+	despair = HUDBar((function() -- 126
 		local lp = LocalPlayer() -- 127
 		local jt = lp:getJobTable() -- 128
-		return _anon_func_7(jt) or "sadness" -- 129
-	end), -- 119
-	death = HUDBar(Color(128, 128, 128), (function(self) -- 130
-		local rag = LocalPlayer():Ragdoll() -- 131
-		if not (rag and IsValid(rag) and rag:GetNWBool("corpse")) then -- 132
+		return (function() -- 129
+			local _obj_0 = jt.bar_colors -- 129
+			if _obj_0 ~= nil then -- 129
+				return _obj_0.despair -- 129
+			end -- 129
+			return nil -- 129
+		end)() or Color(168, 168, 168) -- 129
+	end), (function(self) -- 129
+		local lp = LocalPlayer() -- 130
+		local jt = lp:getJobTable() -- 131
+		if jt.no_needs then -- 132
 			return -- 132
 		end -- 132
-		local cur = CurTime() - rag:GetNWInt("decomp_start") -- 133
-		local ending = rag:GetNWInt("decomp_finish") - rag:GetNWInt("decomp_start") -- 134
-		return 100 - ((cur / ending) * 100) -- 135
-	end), "death") -- 130
+		if lp:Alive() then -- 133
+			return lp:GetDespair() -- 133
+		end -- 133
+	end), function() -- 133
+		local lp = LocalPlayer() -- 134
+		local jt = lp:getJobTable() -- 135
+		return (function() -- 136
+			local _obj_0 = jt.bar_names -- 136
+			if _obj_0 ~= nil then -- 136
+				return _obj_0.despair -- 136
+			end -- 136
+			return nil -- 136
+		end)() or "sadness" -- 136
+	end), -- 126
+	death = HUDBar(Color(128, 128, 128), (function(self) -- 137
+		local rag = LocalPlayer():Ragdoll() -- 138
+		if not (rag and IsValid(rag) and rag:GetNWBool("corpse")) then -- 139
+			return -- 139
+		end -- 139
+		local cur = CurTime() - rag:GetNWInt("decomp_start") -- 140
+		local ending = rag:GetNWInt("decomp_finish") - rag:GetNWInt("decomp_start") -- 141
+		return 100 - ((cur / ending) * 100) -- 142
+	end), "death") -- 137
 } -- 89
-local draw_bars -- 138
-draw_bars = function() -- 138
-	local ply = LocalPlayer() -- 139
-	local w = ScrW() * .5 -- 141
-	local xd, yd -- 142
-	do -- 142
-		local _obj_0 = { -- 142
-			5 * sin(CurTime() * 0.666), -- 142
-			5 * sin(CurTime() * 0.333) -- 142
-		} -- 142
-		xd, yd = _obj_0[1], _obj_0[2] -- 142
-	end -- 142
-	local x, y -- 143
-	do -- 143
-		local _obj_0 = { -- 143
-			(ScrW() / 2) - (w / 2) + (2 * xd), -- 143
-			12 + yd -- 143
-		} -- 143
-		x, y = _obj_0[1], _obj_0[2] -- 143
-	end -- 143
-	local _exp_0 = ply:Team() -- 144
-	if TEAM_GHOST == _exp_0 then -- 145
-	else -- 148
-		if ply:Alive() then -- 148
-			if ply:HasOddity(ODDITY_ANASOGONSIA) then -- 149
-				local desp = ply:GetDespair() * 0.01 -- 150
-				local ct = CurTime() -- 151
-				local font = "Spleen_Label" -- 152
-				local txt = "i don't know" -- 153
-				local txt_obj = scribe.Parse("<stutter><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 154
-				return txt_obj:Draw(x + (w / 2), y - 2, .23 + math.abs(math.sin(ct * .5) * .38), TEXT_ALIGN_CENTER) -- 155
-			else -- 157
-				if bars.health:render(x, y, w) then -- 157
-					y = y + 24 -- 157
-				end -- 157
-				if bars.hunger:render(x, y, w) then -- 158
-					y = y + 24 -- 158
-				end -- 158
-				if bars.thirst:render(x, y, w) then -- 159
-					y = y + 24 -- 159
-				end -- 159
-				if bars.despair:render(x, y, w) then -- 160
-					y = y + 24 -- 160
-				end -- 160
-			end -- 149
-		else -- 162
-			return bars.death:render(x, y, w) -- 162
-		end -- 148
-	end -- 144
-end -- 138
-local prog_width = 400 -- 165
-local prog_height = 40 -- 166
-local prog_spacing = 60 -- 167
-local prog_offset = 40 -- 168
-local col_bg = Color(64, 64, 64, 200) -- 170
-local col_fg = Color(168, 0, 0) -- 171
-local col_tx = color_white -- 172
-local back = surface.GetFontHeight("Spleen_Label") * 1.25 -- 174
-local draw_prog -- 176
-draw_prog = function() -- 176
-	local sw = ScrW() -- 177
-	local sh = ScrH() -- 178
-	local w = prog_width * 0.5 -- 179
-	for k, data in ipairs(progress.Active) do -- 180
-		local x = (sw * 0.5) - w -- 181
-		local y = (sh * 0.5) + prog_offset + ((k - 1) * prog_spacing) -- 182
-		surface.SetDrawColor(col_bg) -- 183
-		surface.DrawRect(x, y, prog_width, prog_height) -- 184
-		surface.SetDrawColor(col_fg) -- 185
-		surface.DrawRect(x + 1, y + 1, (prog_width - 2) * data.Fraction, prog_height - 2) -- 186
-		local desp = lp:GetDespair() * 0.01 -- 187
-		local ct = CurTime() -- 188
-		local font = "Spleen_Label" -- 189
-		local txt = data.Name or "Uhh..." -- 190
-		local txt_obj = scribe.Parse("<stutter><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 191
-		txt_obj:Draw(sw * 0.5, y + prog_height - back, .23 + math.abs(math.sin(ct * .5) * .38), TEXT_ALIGN_CENTER) -- 192
-	end -- 180
-end -- 176
-return hook.Add("HUDPaint", "evilrp_xhud", function() -- 194
-	draw_bars() -- 195
-	draw_prog() -- 196
-	return -- 197
-end) -- 194
+local draw_bars -- 145
+draw_bars = function() -- 145
+	local ply = LocalPlayer() -- 146
+	local w = ScrW() * .5 -- 148
+	local xd, yd = 5 * sin(CurTime() * 0.666), 5 * sin(CurTime() * 0.333) -- 149
+	local x, y = (ScrW() / 2) - (w / 2) + (2 * xd), 12 + yd -- 150
+	local _exp_0 = ply:Team() -- 151
+	if TEAM_GHOST == _exp_0 then -- 152
+	else -- 155
+		if ply:Alive() then -- 155
+			if ply:HasOddity(ODDITY_ANASOGONSIA) then -- 156
+				local desp = ply:GetDespair() * 0.01 -- 157
+				local ct = CurTime() -- 158
+				local font = "Spleen_Label" -- 159
+				local txt = "i don't know" -- 160
+				local txt_obj = scribe.Parse("<stutter><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 161
+				return txt_obj:Draw(x + (w / 2), y - 2, .23 + math.abs(math.sin(ct * .5) * .38), TEXT_ALIGN_CENTER) -- 162
+			else -- 164
+				if bars.health:render(x, y, w) then -- 164
+					y = y + 24 -- 164
+				end -- 164
+				if bars.hunger:render(x, y, w) then -- 165
+					y = y + 24 -- 165
+				end -- 165
+				if bars.thirst:render(x, y, w) then -- 166
+					y = y + 24 -- 166
+				end -- 166
+				if bars.despair:render(x, y, w) then -- 167
+					y = y + 24 -- 167
+				end -- 167
+			end -- 156
+		else -- 169
+			return bars.death:render(x, y, w) -- 169
+		end -- 155
+	end -- 169
+end -- 145
+local prog_width = 400 -- 172
+local prog_height = 40 -- 173
+local prog_spacing = 60 -- 174
+local prog_offset = 40 -- 175
+local col_bg = Color(64, 64, 64, 200) -- 177
+local col_fg = Color(168, 0, 0) -- 178
+local col_tx = color_white -- 179
+local back = surface.GetFontHeight("Spleen_Label") * 1.25 -- 181
+local draw_prog -- 183
+draw_prog = function() -- 183
+	local sw = ScrW() -- 184
+	local sh = ScrH() -- 185
+	local w = prog_width * 0.5 -- 186
+	for k, data in ipairs(progress.Active) do -- 187
+		local x = (sw * 0.5) - w -- 188
+		local y = (sh * 0.5) + prog_offset + ((k - 1) * prog_spacing) -- 189
+		surface.SetDrawColor(col_bg) -- 190
+		surface.DrawRect(x, y, prog_width, prog_height) -- 191
+		surface.SetDrawColor(col_fg) -- 192
+		surface.DrawRect(x + 1, y + 1, (prog_width - 2) * data.Fraction, prog_height - 2) -- 193
+		local desp = lp:GetDespair() * 0.01 -- 194
+		local ct = CurTime() -- 195
+		local font = "Spleen_Label" -- 196
+		local txt = data.Name or "Uhh..." -- 197
+		local txt_obj = scribe.Parse("<stutter><wiggle=" .. tostring(5 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt), nil) -- 198
+		txt_obj:Draw(sw * 0.5, y + prog_height - back, .23 + math.abs(math.sin(ct * .5) * .38), TEXT_ALIGN_CENTER) -- 199
+	end -- 199
+end -- 183
+return hook.Add("HUDPaint", "evilrp_xhud", function() -- 201
+	draw_bars() -- 202
+	draw_prog() -- 203
+	return -- 204
+end) -- 204
