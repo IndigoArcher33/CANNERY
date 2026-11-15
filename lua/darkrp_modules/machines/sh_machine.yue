@@ -620,22 +620,23 @@ class Weapons extends Machine
 class Medicine extends Machine
   PrintName: "Medicine Machine"
   Precursors:
-    * name: "biomass"
-    * name: "metal"
+    * name: "chemical"
+    * name: "plastic"
   Products:
     ["item/food/medicine/pills"]: {
       precursors:
-        biomass: 2
-        metal: 1
+        chemical: 3
+        plastic: 1
       time: 10 }
     ["item/food/medicine/timegas"]: {
       precursors:
-        metal: 2
+        chemical: 4
+        plastic: 2
       time: 10 }
     ["item/food/medicine/bleach"]: {
       precursors:
-        biomass: 2
-        metal: 1 }
+        chemical: 5
+        plastic: 3 }
 
   FactoryIdentifier: "medicine"
 
