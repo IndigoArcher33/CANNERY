@@ -14,10 +14,10 @@ class Press extends ENTITY
 
   Model: "models/props/de_nuke/equipment1.mdl"
 
-  PressPrecursor: "biomass" -- which this press accepts
+  PressPrecursor: "biomass"
   PressRequired: 10 -- how much precursor is consumed per press
   PressResult: "fuel" -- what is spawned
-  PressTime: 10 -- base seconds a press takes (rust makes it slower)
+  PressTime: 10 -- base seconds a press takes
   PressRust: nil -- rust gained per press; defaults to PressTime
   PressMaxStored: nil -- cap on stored precursor; defaults to PressRequired * 2
 
@@ -75,7 +75,7 @@ class Press extends ENTITY
     @SetProductionStart 0
     @SetProductionEnd 0
 
-  -- override in subclasses to react to a finished press
+  
   OnPressed: (result, worker) =>
 
   Think: =>

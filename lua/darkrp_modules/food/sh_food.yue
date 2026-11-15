@@ -94,9 +94,10 @@ class Ambrosia extends Food
 
 class SlopSkull extends Food
   PrintName: "Slop Skull"
-  Model: Model"models/Gibs/HGIBS.mdl"
-  Hunger: -10
-  Description: "A bloody, festering human skull.\nThe brain is still largely intact."
+  Model: Model"models/gibs/antlion_gib_large_2.mdl"
+  Hunger: -5
+  Despair: 10
+  Description: "A bloody, festering bug skull skull.\nHow did it get this big?"
   RotTime: 120
 
   UseText: {
@@ -114,6 +115,44 @@ class SlopSkull extends Food
   Mince:
     result: "item/food/mincemeat/bugguts"
     grinds: 6   -- E presses needed, defaults to 10
+
+class RatMeat extends Food
+  PrintName: "Rat Meat"
+  Model: Model"models/gibs/antlion_gib_large_2.mdl"
+  Hunger: -10
+  Despair: 15
+  Description: "A piece of flesh, cut from a rat carcass.\nYou can still hear the squeaks."
+  RotTime: 120
+
+  UseText: {
+    "munches and crunches on a rat."
+    "slurps the brain matter out of a rat."
+  }
+
+  Precursor:
+    biomass: 1
+  Mince:
+    result: "item/food/mincemeat/ratchunks"
+    grinds: 8   -- E presses needed, defaults to 10
+
+class MysteryMeat extends Food
+  PrintName: "Mystery Meat"
+  Model: Model"models/gibs/antlion_gib_large_2.mdl"
+  Hunger: -15
+  Despair: 25
+  Description: "A slab of pink, bloody meat.\nIt's no mystery where it came from."
+  RotTime: 120
+
+  UseText: {
+    "munches and crunches on mystery meat."
+    "slurps the blood and eats the flesh."
+  }
+
+  Precursor:
+    biomass: 1
+  Mince:
+    result: "item/food/mincemeat/pinkslop"
+    grinds: 10   -- E presses needed, defaults to 10
 
 class Paper extends Food
   PrintName: "Paper"
@@ -151,6 +190,9 @@ class RibBone extends Food
 
   Precursor:
     biomass: 1
+
+  Mince:
+    result: "item/food/medicine/bonedust"
 
 class Skin extends Food
   PrintName: "Skin"
@@ -526,8 +568,25 @@ class Bleach extends Medicine
     "chokes down gulp after gulp of chlorine bleach."
   }
 
--- Mincemeat subclasses set `Canned' to the entity class they become when
--- they touch a Metal Can, e.g. `Canned: "item/food/can/bug"'.
+class BoneDust extends Medicine
+  PrintName: "Bone Dust"
+  Model: Model"models/props_lab/jar01b.mdl"
+  Hunger: -1
+  Thirst: 30
+  Despair: 15
+  Description: "Grinded up human bones.\nUsed in remedies."
+  RotTime: 0
+
+  UseText: {
+    "huffs some bone dust."
+    "sprinkles bone dust on their tongue"
+    "inhales someone's soul."
+  }
+
+  Precursor:
+    biomass: 1
+
+-- Mincemeat subclasses set `Canned' to the entity class they become when they touch a metal can
 class Mincemeat extends Food
   Sound: Sound"npc/barnacle/barnacle_crunch2.wav"
 
@@ -543,8 +602,6 @@ class Mincemeat extends Food
     return if @Processed or can.Processed
     @Processed = true
     can.Processed = true
-    -- entities can't be removed or created inside a physics callback,
-    -- so do the swap on the next tick
     timer.Simple 0, ->
       return unless IsValid(@) and IsValid(can)
       pos = (@GetPos! + can\GetPos!) / 2
@@ -572,17 +629,50 @@ class BugGuts extends Mincemeat
   Canned: "item/food/can/bug"
 
   UseText: {
-    "munches and crunches on a slop skull."
-    "slurps the brain matter out of a slop skull."
-    "digs around in a slop skull with their tongue."
-    "ravenously consumes a slop skull."
-    "gets pink sludge everywhere while eating a slop skull."
-    "scours a slop skull for brainmeat."
-    "cracks open a slop skull and slurps the brains out."
+    "munches and crunches on a bug guts."
+    "slurps the blood of a big bug."
+    "digs around in a some bug guts with their tongue."
   }
 
   Precursor:
     biomass: 1
+
+class PinkSlop extends Mincemeat
+  PrintName: "Pink Slop"
+  Model: Model"models/gibs/antlion_gib_medium_1.mdl"
+  Hunger: -10
+  Description: "Goopy mystery meat.\nReady for canning."
+  RotTime: 120
+
+  Canned: "item/food/can/bug"
+
+  UseText: {
+    "slurps down pink slop."
+    "laps up mystery slop."
+    "scarfs down a mix of blood and pink meat."
+  }
+
+  Precursor:
+    biomass: 1
+
+class RatChunks extends Mincemeat
+  PrintName: "Rat Chunks"
+  Model: Model"models/gibs/antlion_gib_medium_1.mdl"
+  Hunger: -10
+  Description: "Stringy, mushy rat meat. There's still some fur in there.\nReady for canning."
+  RotTime: 120
+
+  Canned: "item/food/can/bug"
+
+  UseText: {
+    "chews on raw rat chunks."
+    "chokes on a fur tuft."
+    "eats a mix of blood, fur, and rat meat."
+  }
+
+  Precursor:
+    biomass: 1
+
 
 class Can extends Food
   Sound: "placenta/weapons/club.ogg"
@@ -592,8 +682,8 @@ class Bug extends Can
   Model: Model"models/props_junk/food_pile_metalcan2.mdl"
   Thirst: -10
   Hunger: -20
-  Despair: 10
-  Description: "A jug full of partially blended bug remains.\nIt's warm and chunky."
+  Despair: 15
+  Description: "A can full of partially blended bug remains.\nIt's warm and chunky."
 
   Price: 30
 
@@ -605,4 +695,39 @@ class Bug extends Can
     "swigs blended bugs and shudders."
     "shoots back a bad protein shake."
     "guzzles a roach smoothie."
+  }
+
+class Pink extends Can
+  PrintName: "MYME Can"
+  Model: Model"models/props_junk/food_pile_metalcan1.mdl"
+  Thirst: -5
+  Hunger: -30
+  Despair: 5
+  Description: "A can full of emulsified pink meat.\nIt smells familiar."
+
+  Price: 50
+
+  TrashClass: "metal/usedcan/usedbug"
+
+  UseText: {
+    "eats a slab of pink meat."
+    "chews on rubbery canned meat."
+    "gulps down a mix of meat and blood."
+  }
+
+class Rat extends Can
+  PrintName: "Rat Stew"
+  Model: Model"models/props_junk/food_pile_metalcan1.mdl"
+  Hunger: -40
+  Despair: 10
+  Description: "A can full of stewed rat meat.\nIt's... Beige."
+
+  Price: 40
+
+  TrashClass: "metal/usedcan/usedbug"
+
+  UseText: {
+    "bites down on a tough rat chunk."
+    "chews on grey rat meat."
+    "slurps up the fuzzy broth."
   }

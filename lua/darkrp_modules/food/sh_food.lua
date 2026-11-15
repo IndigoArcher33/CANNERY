@@ -182,48 +182,51 @@ do -- 5
 	end -- 5
 	Food = _class_0 -- 5
 end -- 68
-local SlopSkull -- 70
+local Ambrosia -- 70
 do -- 70
 	local _class_0 -- 70
 	local _parent_0 = Food -- 70
 	local _base_0 = { -- 70
-		PrintName = "Slop Skull", -- 72
-		Model = Model("models/Gibs/HGIBS.mdl"), -- 73
-		Hunger = -10, -- 74
-		Description = "A bloody, festering human skull.\nThe brain is still largely intact.", -- 75
-		RotTime = 120, -- 77
-		UseText = { -- 78
-			"munches and crunches on a slop skull.", -- 78
-			"slurps the brain matter out of a slop skull.", -- 79
-			"digs around in a slop skull with their tongue.", -- 80
-			"ravenously consumes a slop skull.", -- 81
-			"gets pink sludge everywhere while eating a slop skull.", -- 82
-			"scours a slop skull for brainmeat.", -- 83
-			"cracks open a slop skull and slurps the brains out." -- 84
-		}, -- 87
-		Precursor = { -- 88
-			biomass = 1 -- 88
-		}, -- 89
-		Mince = { -- 90
-			result = "item/food/mincemeat/bugguts", -- 90
-			grinds = 6 -- 91
-		} -- 70
+		PrintName = "Ambrosia", -- 72
+		Model = Model("models/props_lab/cactus.mdl"), -- 73
+		Hunger = -100, -- 74
+		Thirst = -100, -- 75
+		Despair = -100, -- 76
+		HealthAdd = 100, -- 77
+		Description = "A food made for gods.", -- 78
+		RotTime = 0, -- 80
+		UseText = { -- 81
+			"indulges in some ambrosia." -- 81
+		}, -- 84
+		Precursor = { -- 85
+			biomass = 20, -- 85
+			wood = 20, -- 86
+			metal = 20, -- 87
+			polymer = 20 -- 88
+		}, -- 90
+		Eat = function(self, ply) -- 90
+			_class_0.__parent.__base.Eat(self, ply) -- 91
+			if CLIENT then -- 92
+				return -- 92
+			end -- 92
+			return ply:AddStemCells(5) -- 93
+		end -- 70
 	} -- 70
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 91
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 93
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 70
 			_base_0[_key_0] = _val_0 -- 70
 		end -- 70
-	end -- 91
+	end -- 93
 	if _base_0.__index == nil then -- 70
 		_base_0.__index = _base_0 -- 70
-	end -- 91
+	end -- 93
 	setmetatable(_base_0, _parent_0.__base) -- 70
 	_class_0 = setmetatable({ -- 70
 		__init = function(self, ...) -- 70
 			return _class_0.__parent.__init(self, ...) -- 70
 		end, -- 70
 		__base = _base_0, -- 70
-		__name = "SlopSkull", -- 70
+		__name = "Ambrosia", -- 70
 		__parent = _parent_0 -- 70
 	}, { -- 70
 		__index = function(cls, name) -- 70
@@ -247,1592 +250,2083 @@ do -- 70
 	if _parent_0.__inherited then -- 70
 		_parent_0.__inherited(_parent_0, _class_0) -- 70
 	end -- 70
-	SlopSkull = _class_0 -- 70
-end -- 91
-local Paper -- 93
-do -- 93
-	local _class_0 -- 93
-	local _parent_0 = Food -- 93
-	local _base_0 = { -- 93
-		PrintName = "Paper", -- 95
-		Model = Model("models/props_lab/papersheet001a.mdl"), -- 96
-		Hunger = -7, -- 97
-		Thirst = 10, -- 98
-		Description = "A dirty scrap of used paper.\nThe writing is too faint to make out.", -- 100
-		UseText = { -- 101
-			"chokes down a sheet of paper.", -- 101
-			"tears up and eats a sheet of paper.", -- 102
-			"chews the paper into a stiff pulp and swallows.", -- 103
-			"struggles to swallow a dry sheet of paper.", -- 104
-			"eats paper.", -- 105
-			"crumples up some paper and struggles to chew it.", -- 106
-			"munches on a piece of paper." -- 107
-		} -- 93
-	} -- 93
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 108
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 93
-			_base_0[_key_0] = _val_0 -- 93
-		end -- 93
-	end -- 108
-	if _base_0.__index == nil then -- 93
-		_base_0.__index = _base_0 -- 93
-	end -- 108
-	setmetatable(_base_0, _parent_0.__base) -- 93
-	_class_0 = setmetatable({ -- 93
-		__init = function(self, ...) -- 93
-			return _class_0.__parent.__init(self, ...) -- 93
-		end, -- 93
-		__base = _base_0, -- 93
-		__name = "Paper", -- 93
-		__parent = _parent_0 -- 93
-	}, { -- 93
-		__index = function(cls, name) -- 93
-			local val = rawget(_base_0, name) -- 93
-			if val == nil then -- 93
-				local parent = rawget(cls, "__parent") -- 93
-				if parent then -- 93
-					return parent[name] -- 93
-				end -- 93
-			else -- 93
-				return val -- 93
-			end -- 93
-		end, -- 93
-		__call = function(cls, ...) -- 93
-			local _self_0 = setmetatable({ }, _base_0) -- 93
-			cls.__init(_self_0, ...) -- 93
-			return _self_0 -- 93
-		end -- 93
-	}) -- 93
-	_base_0.__class = _class_0 -- 93
-	if _parent_0.__inherited then -- 93
-		_parent_0.__inherited(_parent_0, _class_0) -- 93
-	end -- 93
-	Paper = _class_0 -- 93
-end -- 108
-local RibBone -- 110
-do -- 110
-	local _class_0 -- 110
-	local _parent_0 = Food -- 110
-	local _base_0 = { -- 110
-		PrintName = "Dry Rib", -- 112
-		Model = Model("models/Gibs/hgibs_rib.mdl"), -- 113
-		Hunger = -8, -- 114
-		HealthAdd = -7, -- 115
-		RotTime = 240, -- 116
-		Description = "A lone human rib.\nYou could chew the marrow out, but it'd probably hurt.", -- 118
-		UseText = { -- 119
-			"breaks a tooth chewing on a rib bone.", -- 119
-			"sucks marrow and bone shards from the rib.", -- 120
-			"cuts up their throat eating a rib bone.", -- 121
-			"bleeds from the mouth as they eat a rib bone.", -- 122
-			"eats a bone, like a vulture.", -- 123
-			"chokes on the broken points of a rib bone." -- 124
-		}, -- 127
-		Precursor = { -- 128
-			biomass = 1 -- 128
-		} -- 110
-	} -- 110
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 128
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 110
-			_base_0[_key_0] = _val_0 -- 110
-		end -- 110
-	end -- 128
-	if _base_0.__index == nil then -- 110
-		_base_0.__index = _base_0 -- 110
-	end -- 128
-	setmetatable(_base_0, _parent_0.__base) -- 110
-	_class_0 = setmetatable({ -- 110
-		__init = function(self, ...) -- 110
-			return _class_0.__parent.__init(self, ...) -- 110
-		end, -- 110
-		__base = _base_0, -- 110
-		__name = "RibBone", -- 110
-		__parent = _parent_0 -- 110
-	}, { -- 110
-		__index = function(cls, name) -- 110
-			local val = rawget(_base_0, name) -- 110
-			if val == nil then -- 110
-				local parent = rawget(cls, "__parent") -- 110
-				if parent then -- 110
-					return parent[name] -- 110
-				end -- 110
-			else -- 110
-				return val -- 110
-			end -- 110
-		end, -- 110
-		__call = function(cls, ...) -- 110
-			local _self_0 = setmetatable({ }, _base_0) -- 110
-			cls.__init(_self_0, ...) -- 110
-			return _self_0 -- 110
-		end -- 110
-	}) -- 110
-	_base_0.__class = _class_0 -- 110
-	if _parent_0.__inherited then -- 110
-		_parent_0.__inherited(_parent_0, _class_0) -- 110
-	end -- 110
-	RibBone = _class_0 -- 110
-end -- 128
-local Skin -- 130
-do -- 130
-	local _class_0 -- 130
-	local _parent_0 = Food -- 130
-	local _base_0 = { -- 130
-		PrintName = "Skin", -- 132
-		Description = "A greasy patch of some kind of hide.\nIt would probably taste nasty.", -- 133
-		Model = Model("models/gibs/antlion_gib_small_2.mdl"), -- 134
-		HealthAdd = function(self) -- 134
-			return math.random(10, 20) -- 134
-		end -- 130
-	} -- 130
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 134
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 130
-			_base_0[_key_0] = _val_0 -- 130
-		end -- 130
-	end -- 134
-	if _base_0.__index == nil then -- 130
-		_base_0.__index = _base_0 -- 130
-	end -- 134
-	setmetatable(_base_0, _parent_0.__base) -- 130
-	_class_0 = setmetatable({ -- 130
-		__init = function(self, ...) -- 130
-			return _class_0.__parent.__init(self, ...) -- 130
-		end, -- 130
-		__base = _base_0, -- 130
-		__name = "Skin", -- 130
-		__parent = _parent_0 -- 130
-	}, { -- 130
-		__index = function(cls, name) -- 130
-			local val = rawget(_base_0, name) -- 130
-			if val == nil then -- 130
-				local parent = rawget(cls, "__parent") -- 130
-				if parent then -- 130
-					return parent[name] -- 130
-				end -- 130
-			else -- 130
-				return val -- 130
-			end -- 130
-		end, -- 130
-		__call = function(cls, ...) -- 130
-			local _self_0 = setmetatable({ }, _base_0) -- 130
-			cls.__init(_self_0, ...) -- 130
-			return _self_0 -- 130
-		end -- 130
-	}) -- 130
-	_base_0.__class = _class_0 -- 130
-	if _parent_0.__inherited then -- 130
-		_parent_0.__inherited(_parent_0, _class_0) -- 130
-	end -- 130
-	Skin = _class_0 -- 130
-end -- 134
-local Abortion -- 136
-do -- 136
-	local _class_0 -- 136
-	local _parent_0 = Food -- 136
-	local _base_0 = { -- 136
-		PrintName = "Abortion", -- 138
-		Model = Model("models/props_c17/doll01.mdl"), -- 139
-		Hunger = -23, -- 140
-		Thirst = -20, -- 141
-		HealthAdd = 20, -- 142
-		RotTime = 240, -- 143
-		Description = "An artificial baby that never got the chance to be born.\nDelicious.", -- 145
-		UseText = { -- 146
-			"eats a baby.", -- 146
-			"rips apart an abortion and eats the pieces.", -- 147
-			"bites the head off an abortion and swallows the rest.", -- 148
-			"chews an abortion into pink paste.", -- 149
-			"tears chunks off an abortion until it's all gone.", -- 150
-			"eats an abortion, baby blood dribbling down their neck.", -- 151
-			"eats an abortion legs-first." -- 152
-		}, -- 155
-		Eat = function(self, ply) -- 155
-			_class_0.__parent.__base.Eat(self, ply) -- 156
-			if CLIENT then -- 157
-				return -- 157
-			end -- 157
-			return ply:AddStemCells(1) -- 158
-		end -- 136
-	} -- 136
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 158
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 136
-			_base_0[_key_0] = _val_0 -- 136
-		end -- 136
-	end -- 158
-	if _base_0.__index == nil then -- 136
-		_base_0.__index = _base_0 -- 136
-	end -- 158
-	setmetatable(_base_0, _parent_0.__base) -- 136
-	_class_0 = setmetatable({ -- 136
-		__init = function(self, ...) -- 136
-			return _class_0.__parent.__init(self, ...) -- 136
-		end, -- 136
-		__base = _base_0, -- 136
-		__name = "Abortion", -- 136
-		__parent = _parent_0 -- 136
-	}, { -- 136
-		__index = function(cls, name) -- 136
-			local val = rawget(_base_0, name) -- 136
-			if val == nil then -- 136
-				local parent = rawget(cls, "__parent") -- 136
-				if parent then -- 136
-					return parent[name] -- 136
-				end -- 136
-			else -- 136
-				return val -- 136
-			end -- 136
-		end, -- 136
-		__call = function(cls, ...) -- 136
-			local _self_0 = setmetatable({ }, _base_0) -- 136
-			cls.__init(_self_0, ...) -- 136
-			return _self_0 -- 136
-		end -- 136
-	}) -- 136
-	_base_0.__class = _class_0 -- 136
-	if _parent_0.__inherited then -- 136
-		_parent_0.__inherited(_parent_0, _class_0) -- 136
+	Ambrosia = _class_0 -- 70
+end -- 93
+local SlopSkull -- 95
+do -- 95
+	local _class_0 -- 95
+	local _parent_0 = Food -- 95
+	local _base_0 = { -- 95
+		PrintName = "Slop Skull", -- 97
+		Model = Model("models/gibs/antlion_gib_large_2.mdl"), -- 98
+		Hunger = -5, -- 99
+		Despair = 10, -- 100
+		Description = "A bloody, festering bug skull skull.\nHow did it get this big?", -- 101
+		RotTime = 120, -- 103
+		UseText = { -- 104
+			"munches and crunches on a slop skull.", -- 104
+			"slurps the brain matter out of a slop skull.", -- 105
+			"digs around in a slop skull with their tongue.", -- 106
+			"ravenously consumes a slop skull.", -- 107
+			"gets pink sludge everywhere while eating a slop skull.", -- 108
+			"scours a slop skull for brainmeat.", -- 109
+			"cracks open a slop skull and slurps the brains out." -- 110
+		}, -- 113
+		Precursor = { -- 114
+			biomass = 1 -- 114
+		}, -- 115
+		Mince = { -- 116
+			result = "item/food/mincemeat/bugguts", -- 116
+			grinds = 6 -- 117
+		} -- 95
+	} -- 95
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 117
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 95
+			_base_0[_key_0] = _val_0 -- 95
+		end -- 95
+	end -- 117
+	if _base_0.__index == nil then -- 95
+		_base_0.__index = _base_0 -- 95
+	end -- 117
+	setmetatable(_base_0, _parent_0.__base) -- 95
+	_class_0 = setmetatable({ -- 95
+		__init = function(self, ...) -- 95
+			return _class_0.__parent.__init(self, ...) -- 95
+		end, -- 95
+		__base = _base_0, -- 95
+		__name = "SlopSkull", -- 95
+		__parent = _parent_0 -- 95
+	}, { -- 95
+		__index = function(cls, name) -- 95
+			local val = rawget(_base_0, name) -- 95
+			if val == nil then -- 95
+				local parent = rawget(cls, "__parent") -- 95
+				if parent then -- 95
+					return parent[name] -- 95
+				end -- 95
+			else -- 95
+				return val -- 95
+			end -- 95
+		end, -- 95
+		__call = function(cls, ...) -- 95
+			local _self_0 = setmetatable({ }, _base_0) -- 95
+			cls.__init(_self_0, ...) -- 95
+			return _self_0 -- 95
+		end -- 95
+	}) -- 95
+	_base_0.__class = _class_0 -- 95
+	if _parent_0.__inherited then -- 95
+		_parent_0.__inherited(_parent_0, _class_0) -- 95
+	end -- 95
+	SlopSkull = _class_0 -- 95
+end -- 117
+local RatMeat -- 119
+do -- 119
+	local _class_0 -- 119
+	local _parent_0 = Food -- 119
+	local _base_0 = { -- 119
+		PrintName = "Rat Meat", -- 121
+		Model = Model("models/gibs/antlion_gib_large_2.mdl"), -- 122
+		Hunger = -10, -- 123
+		Despair = 15, -- 124
+		Description = "A piece of flesh, cut from a rat carcass.\nYou can still hear the squeaks.", -- 125
+		RotTime = 120, -- 127
+		UseText = { -- 128
+			"munches and crunches on a rat.", -- 128
+			"slurps the brain matter out of a rat." -- 129
+		}, -- 132
+		Precursor = { -- 133
+			biomass = 1 -- 133
+		}, -- 134
+		Mince = { -- 135
+			result = "item/food/mincemeat/ratchunks", -- 135
+			grinds = 8 -- 136
+		} -- 119
+	} -- 119
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 136
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 119
+			_base_0[_key_0] = _val_0 -- 119
+		end -- 119
 	end -- 136
-	Abortion = _class_0 -- 136
-end -- 158
-local LiveBaby -- 160
-do -- 160
-	local _class_0 -- 160
-	local _parent_0 = Food -- 160
-	local _base_0 = { -- 160
-		PrintName = "Live baby", -- 162
-		Model = Model("models/props_c17/doll01.mdl"), -- 163
-		Hunger = -52, -- 164
-		Thirst = -47, -- 165
-		HealthAdd = 40, -- 166
-		RotTime = 480, -- 167
-		Description = "An artifical baby, born paralyzed below the eyes.\nIt will know nothing but fear and pain.", -- 169
-		UseText = { -- 170
-			"eats a living infant.", -- 170
-			"chews the head off a live baby and drinks its blood.", -- 171
-			"eats a baby alive.", -- 172
-			"eats a live baby and tastes its tears.", -- 173
-			"rips apart a living baby and eats the pieces.", -- 174
-			"tears open a live baby and feeds on its entrails.", -- 175
-			"eats a live baby as it cries silently." -- 176
-		} -- 160
-	} -- 160
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 177
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 160
-			_base_0[_key_0] = _val_0 -- 160
-		end -- 160
-	end -- 177
-	if _base_0.__index == nil then -- 160
-		_base_0.__index = _base_0 -- 160
-	end -- 177
-	setmetatable(_base_0, _parent_0.__base) -- 160
-	_class_0 = setmetatable({ -- 160
-		__init = function(self, ...) -- 160
-			return _class_0.__parent.__init(self, ...) -- 160
-		end, -- 160
-		__base = _base_0, -- 160
-		__name = "LiveBaby", -- 160
-		__parent = _parent_0 -- 160
-	}, { -- 160
-		__index = function(cls, name) -- 160
-			local val = rawget(_base_0, name) -- 160
-			if val == nil then -- 160
-				local parent = rawget(cls, "__parent") -- 160
-				if parent then -- 160
-					return parent[name] -- 160
-				end -- 160
-			else -- 160
-				return val -- 160
-			end -- 160
-		end, -- 160
-		__call = function(cls, ...) -- 160
-			local _self_0 = setmetatable({ }, _base_0) -- 160
-			cls.__init(_self_0, ...) -- 160
-			return _self_0 -- 160
-		end -- 160
-	}) -- 160
-	_base_0.__class = _class_0 -- 160
-	if _parent_0.__inherited then -- 160
-		_parent_0.__inherited(_parent_0, _class_0) -- 160
-	end -- 160
-	LiveBaby = _class_0 -- 160
-end -- 177
-local SoyLoaf -- 179
-do -- 179
-	local _class_0 -- 179
-	local _parent_0 = Food -- 179
-	local _base_0 = { -- 179
-		PrintName = "Soylent Loaf", -- 181
-		Model = Model("models/leakgibs/antlion_gib_small_3.mdl"), -- 182
-		Hunger = -15, -- 183
-		Thirst = 3, -- 184
-		Despair = 5, -- 185
-		Description = "A chewy loaf of dried Long Pig byproducts.\nLoathsome food, but it'll keep for a century.", -- 187
-		Price = 20, -- 189
-		UseText = { -- 190
-			"gnaws at a soylent loaf.", -- 190
-			"chokes down a soylent loaf.", -- 191
-			"struggles to eat a soylent loaf.", -- 192
-			"chomps on a loaf of mummified meat.", -- 193
-			"grinds their teeth on a soylent loaf.", -- 194
-			"chews off a chunk from a soylent loaf.", -- 195
-			"eats some soylent, like a good citizen should." -- 196
-		} -- 179
-	} -- 179
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 197
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 179
-			_base_0[_key_0] = _val_0 -- 179
-		end -- 179
+	if _base_0.__index == nil then -- 119
+		_base_0.__index = _base_0 -- 119
+	end -- 136
+	setmetatable(_base_0, _parent_0.__base) -- 119
+	_class_0 = setmetatable({ -- 119
+		__init = function(self, ...) -- 119
+			return _class_0.__parent.__init(self, ...) -- 119
+		end, -- 119
+		__base = _base_0, -- 119
+		__name = "RatMeat", -- 119
+		__parent = _parent_0 -- 119
+	}, { -- 119
+		__index = function(cls, name) -- 119
+			local val = rawget(_base_0, name) -- 119
+			if val == nil then -- 119
+				local parent = rawget(cls, "__parent") -- 119
+				if parent then -- 119
+					return parent[name] -- 119
+				end -- 119
+			else -- 119
+				return val -- 119
+			end -- 119
+		end, -- 119
+		__call = function(cls, ...) -- 119
+			local _self_0 = setmetatable({ }, _base_0) -- 119
+			cls.__init(_self_0, ...) -- 119
+			return _self_0 -- 119
+		end -- 119
+	}) -- 119
+	_base_0.__class = _class_0 -- 119
+	if _parent_0.__inherited then -- 119
+		_parent_0.__inherited(_parent_0, _class_0) -- 119
+	end -- 119
+	RatMeat = _class_0 -- 119
+end -- 136
+local MysteryMeat -- 138
+do -- 138
+	local _class_0 -- 138
+	local _parent_0 = Food -- 138
+	local _base_0 = { -- 138
+		PrintName = "Mystery Meat", -- 140
+		Model = Model("models/gibs/antlion_gib_large_2.mdl"), -- 141
+		Hunger = -15, -- 142
+		Despair = 25, -- 143
+		Description = "A slab of pink, bloody meat.\nIt's no mystery where it came from.", -- 144
+		RotTime = 120, -- 146
+		UseText = { -- 147
+			"munches and crunches on mystery meat.", -- 147
+			"slurps the blood and eats the flesh." -- 148
+		}, -- 151
+		Precursor = { -- 152
+			biomass = 1 -- 152
+		}, -- 153
+		Mince = { -- 154
+			result = "item/food/mincemeat/pinkslop", -- 154
+			grinds = 10 -- 155
+		} -- 138
+	} -- 138
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 155
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 138
+			_base_0[_key_0] = _val_0 -- 138
+		end -- 138
+	end -- 155
+	if _base_0.__index == nil then -- 138
+		_base_0.__index = _base_0 -- 138
+	end -- 155
+	setmetatable(_base_0, _parent_0.__base) -- 138
+	_class_0 = setmetatable({ -- 138
+		__init = function(self, ...) -- 138
+			return _class_0.__parent.__init(self, ...) -- 138
+		end, -- 138
+		__base = _base_0, -- 138
+		__name = "MysteryMeat", -- 138
+		__parent = _parent_0 -- 138
+	}, { -- 138
+		__index = function(cls, name) -- 138
+			local val = rawget(_base_0, name) -- 138
+			if val == nil then -- 138
+				local parent = rawget(cls, "__parent") -- 138
+				if parent then -- 138
+					return parent[name] -- 138
+				end -- 138
+			else -- 138
+				return val -- 138
+			end -- 138
+		end, -- 138
+		__call = function(cls, ...) -- 138
+			local _self_0 = setmetatable({ }, _base_0) -- 138
+			cls.__init(_self_0, ...) -- 138
+			return _self_0 -- 138
+		end -- 138
+	}) -- 138
+	_base_0.__class = _class_0 -- 138
+	if _parent_0.__inherited then -- 138
+		_parent_0.__inherited(_parent_0, _class_0) -- 138
+	end -- 138
+	MysteryMeat = _class_0 -- 138
+end -- 155
+local Paper -- 157
+do -- 157
+	local _class_0 -- 157
+	local _parent_0 = Food -- 157
+	local _base_0 = { -- 157
+		PrintName = "Paper", -- 159
+		Model = Model("models/props_lab/papersheet001a.mdl"), -- 160
+		Hunger = -7, -- 161
+		Thirst = 10, -- 162
+		Description = "A dirty scrap of used paper.\nThe writing is too faint to make out.", -- 164
+		UseText = { -- 165
+			"chokes down a sheet of paper.", -- 165
+			"tears up and eats a sheet of paper.", -- 166
+			"chews the paper into a stiff pulp and swallows.", -- 167
+			"struggles to swallow a dry sheet of paper.", -- 168
+			"eats paper.", -- 169
+			"crumples up some paper and struggles to chew it.", -- 170
+			"munches on a piece of paper." -- 171
+		} -- 157
+	} -- 157
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 172
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 157
+			_base_0[_key_0] = _val_0 -- 157
+		end -- 157
+	end -- 172
+	if _base_0.__index == nil then -- 157
+		_base_0.__index = _base_0 -- 157
+	end -- 172
+	setmetatable(_base_0, _parent_0.__base) -- 157
+	_class_0 = setmetatable({ -- 157
+		__init = function(self, ...) -- 157
+			return _class_0.__parent.__init(self, ...) -- 157
+		end, -- 157
+		__base = _base_0, -- 157
+		__name = "Paper", -- 157
+		__parent = _parent_0 -- 157
+	}, { -- 157
+		__index = function(cls, name) -- 157
+			local val = rawget(_base_0, name) -- 157
+			if val == nil then -- 157
+				local parent = rawget(cls, "__parent") -- 157
+				if parent then -- 157
+					return parent[name] -- 157
+				end -- 157
+			else -- 157
+				return val -- 157
+			end -- 157
+		end, -- 157
+		__call = function(cls, ...) -- 157
+			local _self_0 = setmetatable({ }, _base_0) -- 157
+			cls.__init(_self_0, ...) -- 157
+			return _self_0 -- 157
+		end -- 157
+	}) -- 157
+	_base_0.__class = _class_0 -- 157
+	if _parent_0.__inherited then -- 157
+		_parent_0.__inherited(_parent_0, _class_0) -- 157
+	end -- 157
+	Paper = _class_0 -- 157
+end -- 172
+local RibBone -- 174
+do -- 174
+	local _class_0 -- 174
+	local _parent_0 = Food -- 174
+	local _base_0 = { -- 174
+		PrintName = "Dry Rib", -- 176
+		Model = Model("models/Gibs/hgibs_rib.mdl"), -- 177
+		Hunger = -8, -- 178
+		HealthAdd = -7, -- 179
+		RotTime = 240, -- 180
+		Description = "A lone human rib.\nYou could chew the marrow out, but it'd probably hurt.", -- 182
+		UseText = { -- 183
+			"breaks a tooth chewing on a rib bone.", -- 183
+			"sucks marrow and bone shards from the rib.", -- 184
+			"cuts up their throat eating a rib bone.", -- 185
+			"bleeds from the mouth as they eat a rib bone.", -- 186
+			"eats a bone, like a vulture.", -- 187
+			"chokes on the broken points of a rib bone." -- 188
+		}, -- 191
+		Precursor = { -- 192
+			biomass = 1 -- 192
+		}, -- 194
+		Mince = { -- 195
+			result = "item/food/medicine/bonedust" -- 195
+		} -- 174
+	} -- 174
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 195
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 174
+			_base_0[_key_0] = _val_0 -- 174
+		end -- 174
+	end -- 195
+	if _base_0.__index == nil then -- 174
+		_base_0.__index = _base_0 -- 174
+	end -- 195
+	setmetatable(_base_0, _parent_0.__base) -- 174
+	_class_0 = setmetatable({ -- 174
+		__init = function(self, ...) -- 174
+			return _class_0.__parent.__init(self, ...) -- 174
+		end, -- 174
+		__base = _base_0, -- 174
+		__name = "RibBone", -- 174
+		__parent = _parent_0 -- 174
+	}, { -- 174
+		__index = function(cls, name) -- 174
+			local val = rawget(_base_0, name) -- 174
+			if val == nil then -- 174
+				local parent = rawget(cls, "__parent") -- 174
+				if parent then -- 174
+					return parent[name] -- 174
+				end -- 174
+			else -- 174
+				return val -- 174
+			end -- 174
+		end, -- 174
+		__call = function(cls, ...) -- 174
+			local _self_0 = setmetatable({ }, _base_0) -- 174
+			cls.__init(_self_0, ...) -- 174
+			return _self_0 -- 174
+		end -- 174
+	}) -- 174
+	_base_0.__class = _class_0 -- 174
+	if _parent_0.__inherited then -- 174
+		_parent_0.__inherited(_parent_0, _class_0) -- 174
+	end -- 174
+	RibBone = _class_0 -- 174
+end -- 195
+local Skin -- 197
+do -- 197
+	local _class_0 -- 197
+	local _parent_0 = Food -- 197
+	local _base_0 = { -- 197
+		PrintName = "Skin", -- 199
+		Description = "A greasy patch of some kind of hide.\nIt would probably taste nasty.", -- 200
+		Model = Model("models/gibs/antlion_gib_small_2.mdl"), -- 201
+		HealthAdd = function(self) -- 201
+			return math.random(10, 20) -- 201
+		end -- 197
+	} -- 197
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 201
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 197
+			_base_0[_key_0] = _val_0 -- 197
+		end -- 197
+	end -- 201
+	if _base_0.__index == nil then -- 197
+		_base_0.__index = _base_0 -- 197
+	end -- 201
+	setmetatable(_base_0, _parent_0.__base) -- 197
+	_class_0 = setmetatable({ -- 197
+		__init = function(self, ...) -- 197
+			return _class_0.__parent.__init(self, ...) -- 197
+		end, -- 197
+		__base = _base_0, -- 197
+		__name = "Skin", -- 197
+		__parent = _parent_0 -- 197
+	}, { -- 197
+		__index = function(cls, name) -- 197
+			local val = rawget(_base_0, name) -- 197
+			if val == nil then -- 197
+				local parent = rawget(cls, "__parent") -- 197
+				if parent then -- 197
+					return parent[name] -- 197
+				end -- 197
+			else -- 197
+				return val -- 197
+			end -- 197
+		end, -- 197
+		__call = function(cls, ...) -- 197
+			local _self_0 = setmetatable({ }, _base_0) -- 197
+			cls.__init(_self_0, ...) -- 197
+			return _self_0 -- 197
+		end -- 197
+	}) -- 197
+	_base_0.__class = _class_0 -- 197
+	if _parent_0.__inherited then -- 197
+		_parent_0.__inherited(_parent_0, _class_0) -- 197
 	end -- 197
-	if _base_0.__index == nil then -- 179
-		_base_0.__index = _base_0 -- 179
-	end -- 197
-	setmetatable(_base_0, _parent_0.__base) -- 179
-	_class_0 = setmetatable({ -- 179
-		__init = function(self, ...) -- 179
-			return _class_0.__parent.__init(self, ...) -- 179
-		end, -- 179
-		__base = _base_0, -- 179
-		__name = "SoyLoaf", -- 179
-		__parent = _parent_0 -- 179
-	}, { -- 179
-		__index = function(cls, name) -- 179
-			local val = rawget(_base_0, name) -- 179
-			if val == nil then -- 179
-				local parent = rawget(cls, "__parent") -- 179
-				if parent then -- 179
-					return parent[name] -- 179
-				end -- 179
-			else -- 179
-				return val -- 179
-			end -- 179
-		end, -- 179
-		__call = function(cls, ...) -- 179
-			local _self_0 = setmetatable({ }, _base_0) -- 179
-			cls.__init(_self_0, ...) -- 179
-			return _self_0 -- 179
-		end -- 179
-	}) -- 179
-	_base_0.__class = _class_0 -- 179
-	if _parent_0.__inherited then -- 179
-		_parent_0.__inherited(_parent_0, _class_0) -- 179
-	end -- 179
-	SoyLoaf = _class_0 -- 179
-end -- 197
-local Boot -- 199
-do -- 199
-	local _class_0 -- 199
-	local _parent_0 = Food -- 199
-	local _base_0 = { -- 199
-		PrintName = "Boot", -- 201
-		Model = Model("models/props_junk/Shoe001a.mdl"), -- 202
-		AddHealth = -4, -- 203
-		Hunger = -5, -- 204
-		Thirst = 40, -- 205
-		Despair = 40, -- 206
-		Description = "A dirty old boot, nearly fallen apart.", -- 208
-		UseText = { -- 209
-			"chews on a nasty boot!", -- 209
-			"chokes on an old boot.", -- 210
-			"gnaws a boot to shreds.", -- 211
-			"shoves a boot in their mouth!", -- 212
-			"eats a rotten leather boot.", -- 213
-			"devours a dirty old boot!", -- 214
-			"eats a boot." -- 215
-		} -- 199
-	} -- 199
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 216
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 199
-			_base_0[_key_0] = _val_0 -- 199
-		end -- 199
-	end -- 216
-	if _base_0.__index == nil then -- 199
-		_base_0.__index = _base_0 -- 199
-	end -- 216
-	setmetatable(_base_0, _parent_0.__base) -- 199
-	_class_0 = setmetatable({ -- 199
-		__init = function(self, ...) -- 199
-			return _class_0.__parent.__init(self, ...) -- 199
-		end, -- 199
-		__base = _base_0, -- 199
-		__name = "Boot", -- 199
-		__parent = _parent_0 -- 199
-	}, { -- 199
-		__index = function(cls, name) -- 199
-			local val = rawget(_base_0, name) -- 199
-			if val == nil then -- 199
-				local parent = rawget(cls, "__parent") -- 199
-				if parent then -- 199
-					return parent[name] -- 199
-				end -- 199
-			else -- 199
-				return val -- 199
-			end -- 199
-		end, -- 199
-		__call = function(cls, ...) -- 199
-			local _self_0 = setmetatable({ }, _base_0) -- 199
-			cls.__init(_self_0, ...) -- 199
-			return _self_0 -- 199
-		end -- 199
-	}) -- 199
-	_base_0.__class = _class_0 -- 199
-	if _parent_0.__inherited then -- 199
-		_parent_0.__inherited(_parent_0, _class_0) -- 199
-	end -- 199
-	Boot = _class_0 -- 199
-end -- 216
-local MoldMelon -- 218
-do -- 218
-	local _class_0 -- 218
-	local _parent_0 = Food -- 218
-	local _base_0 = { -- 218
-		PrintName = "Mold Melon", -- 220
-		Model = Model("models/gibs/antlionegg01_chunk01c.mdl"), -- 221
-		AddHealth = 5, -- 222
-		Hunger = function(self) -- 222
-			return math.random(-10, -18) -- 222
-		end, -- 223
-		Description = "A pithy husk of fruit, fully colonized by white mold.", -- 225
-		Price = 25, -- 227
-		UseText = { -- 228
-			"eats a moldy melon.", -- 228
-			"devours a moldy chunk of melon.", -- 229
-			"munches on a mold melon.", -- 230
-			"feasts on a fungus fruit.", -- 231
-			"tears into some mold melon.", -- 232
-			"crunches up a mold melon.", -- 233
-			"chows down on a mold melon." -- 234
-		} -- 218
-	} -- 218
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 235
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 218
-			_base_0[_key_0] = _val_0 -- 218
-		end -- 218
-	end -- 235
-	if _base_0.__index == nil then -- 218
-		_base_0.__index = _base_0 -- 218
-	end -- 235
-	setmetatable(_base_0, _parent_0.__base) -- 218
-	_class_0 = setmetatable({ -- 218
-		__init = function(self, ...) -- 218
-			return _class_0.__parent.__init(self, ...) -- 218
-		end, -- 218
-		__base = _base_0, -- 218
-		__name = "MoldMelon", -- 218
-		__parent = _parent_0 -- 218
-	}, { -- 218
-		__index = function(cls, name) -- 218
-			local val = rawget(_base_0, name) -- 218
-			if val == nil then -- 218
-				local parent = rawget(cls, "__parent") -- 218
-				if parent then -- 218
-					return parent[name] -- 218
-				end -- 218
-			else -- 218
-				return val -- 218
-			end -- 218
-		end, -- 218
-		__call = function(cls, ...) -- 218
-			local _self_0 = setmetatable({ }, _base_0) -- 218
-			cls.__init(_self_0, ...) -- 218
-			return _self_0 -- 218
-		end -- 218
-	}) -- 218
-	_base_0.__class = _class_0 -- 218
-	if _parent_0.__inherited then -- 218
-		_parent_0.__inherited(_parent_0, _class_0) -- 218
-	end -- 218
-	MoldMelon = _class_0 -- 218
-end -- 235
-local DrinkFluid -- 237
-do -- 237
-	local _class_0 -- 237
-	local _parent_0 = SOUND -- 237
-	local _base_0 = { -- 237
-		sound = (function() -- 238
-			local _accum_0 = { } -- 238
-			local _len_0 = 1 -- 238
-			for i = 1, 2 do -- 238
-				_accum_0[_len_0] = "npc/barnacle/barnacle_gulp" .. tostring(i) .. ".wav" -- 238
-				_len_0 = _len_0 + 1 -- 238
-			end -- 238
-			return _accum_0 -- 238
-		end)(), -- 239
-		level = SNDLVL_65DB -- 237
-	} -- 237
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 239
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 237
-			_base_0[_key_0] = _val_0 -- 237
-		end -- 237
-	end -- 239
-	if _base_0.__index == nil then -- 237
-		_base_0.__index = _base_0 -- 237
-	end -- 239
-	setmetatable(_base_0, _parent_0.__base) -- 237
-	_class_0 = setmetatable({ -- 237
-		__init = function(self, ...) -- 237
-			return _class_0.__parent.__init(self, ...) -- 237
-		end, -- 237
-		__base = _base_0, -- 237
-		__name = "DrinkFluid", -- 237
-		__parent = _parent_0 -- 237
-	}, { -- 237
-		__index = function(cls, name) -- 237
-			local val = rawget(_base_0, name) -- 237
-			if val == nil then -- 237
-				local parent = rawget(cls, "__parent") -- 237
-				if parent then -- 237
-					return parent[name] -- 237
-				end -- 237
-			else -- 237
-				return val -- 237
-			end -- 237
-		end, -- 237
-		__call = function(cls, ...) -- 237
-			local _self_0 = setmetatable({ }, _base_0) -- 237
-			cls.__init(_self_0, ...) -- 237
-			return _self_0 -- 237
-		end -- 237
-	}) -- 237
-	_base_0.__class = _class_0 -- 237
-	if _parent_0.__inherited then -- 237
-		_parent_0.__inherited(_parent_0, _class_0) -- 237
-	end -- 237
-	DrinkFluid = _class_0 -- 237
-end -- 239
-local Drink -- 241
-do -- 241
-	local _class_0 -- 241
-	local _parent_0 = Food -- 241
-	local _base_0 = { -- 241
-		Sound = "DrinkFluid" -- 241
-	} -- 241
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 242
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 241
-			_base_0[_key_0] = _val_0 -- 241
-		end -- 241
-	end -- 242
-	if _base_0.__index == nil then -- 241
-		_base_0.__index = _base_0 -- 241
-	end -- 242
-	setmetatable(_base_0, _parent_0.__base) -- 241
-	_class_0 = setmetatable({ -- 241
-		__init = function(self, ...) -- 241
-			return _class_0.__parent.__init(self, ...) -- 241
-		end, -- 241
-		__base = _base_0, -- 241
-		__name = "Drink", -- 241
-		__parent = _parent_0 -- 241
-	}, { -- 241
-		__index = function(cls, name) -- 241
-			local val = rawget(_base_0, name) -- 241
-			if val == nil then -- 241
-				local parent = rawget(cls, "__parent") -- 241
-				if parent then -- 241
-					return parent[name] -- 241
-				end -- 241
-			else -- 241
-				return val -- 241
-			end -- 241
-		end, -- 241
-		__call = function(cls, ...) -- 241
-			local _self_0 = setmetatable({ }, _base_0) -- 241
-			cls.__init(_self_0, ...) -- 241
-			return _self_0 -- 241
-		end -- 241
-	}) -- 241
-	_base_0.__class = _class_0 -- 241
-	if _parent_0.__inherited then -- 241
-		_parent_0.__inherited(_parent_0, _class_0) -- 241
-	end -- 241
-	Drink = _class_0 -- 241
-end -- 242
-local FearBeer -- 244
-do -- 244
-	local _class_0 -- 244
-	local _parent_0 = Drink -- 244
-	local _base_0 = { -- 244
-		PrintName = "Fear Beer", -- 246
-		Model = Model("models/props_junk/garbage_glassbottle001a.mdl"), -- 247
-		Thirst = -12, -- 248
-		Despair = -15, -- 249
-		Description = "A bottle of foul off-yellow liquid.\n'BEER' is hand-written on the label.", -- 251
-		Price = 60, -- 253
-		TrashClass = "trash/bottle/fearbeer", -- 255
-		ImpactThreshold = 256, -- 257
-		UseText = { -- 258
-			"chugs a fear beer.", -- 258
-			"downs a bottle of piss beer.", -- 259
-			"drinks a ratty bottle of brew.", -- 260
-			"quaffs a beer and grimaces.", -- 261
-			"takes a swig of fear beer and shivers.", -- 262
-			"guzzles a fear beer.", -- 263
-			"chokes down some piss beer." -- 264
-		}, -- 267
-		Initialize = function(self) -- 267
-			_class_0.__parent.__base.Initialize(self) -- 268
-			if SERVER then -- 269
-				return self:PrecacheGibs() -- 269
-			end -- 269
-		end, -- 271
-		OnTakeDamage = function(self, dmg) -- 271
-			_class_0.__parent.__base.OnTakeDamage(self, dmg) -- 272
-			local types = DMG_CLUB + DMG_SLASH + DMG_BULLET + DMG_CRUSH -- 273
-			if dmg:GetDamage() > 10 and dmg:IsDamageType(types) then -- 274
-				self:Shatter(dmg:GetDamageForce()) -- 274
-			end -- 274
-			if attacker and IsValid(attacker) and attacker:IsPlayer() then -- 275
-				if attacker:HasOddity(ODDITY_DELINQUENCY) then -- 276
-					return attacker:AddDespair(-math.random(2, 4)) -- 277
-				end -- 276
-			end -- 275
-		end, -- 279
-		PhysicsCollide = function(self, data) -- 279
-			_class_0.__parent.__base.PhysicsCollide(self, data) -- 280
-			if CLIENT then -- 281
-				return -- 281
-			end -- 281
-			if data.Speed > self.ImpactThreshold then -- 282
-				if data.HitEntity and IsValid(data.HitEntity) then -- 283
-					local attacker = self:GetNWEntity("evilrp_submitter") -- 284
-					do -- 285
-						local dmg = DamageInfo() -- 285
-						dmg:SetDamage(25) -- 286
-						if IsValid(attacker) then -- 287
-							dmg:SetAttacker(attacker) -- 287
-						end -- 287
-						dmg:SetInflictor(self) -- 288
-						dmg:SetDamageType(DMG_SLASH) -- 289
-						dmg:SetDamagePosition(data.HitPos) -- 290
-						data.HitEntity:TakeDamageInfo(dmg) -- 291
-					end -- 285
-				end -- 283
-				local force = data.OurNewVelocity -- 292
-				return self:Shatter(force) -- 293
-			end -- 282
-		end, -- 295
-		Shatter = function(self, force) -- 295
-			if self.broken then -- 296
-				return -- 296
-			end -- 296
-			self.broken = true -- 297
-			local pos = self:GetPos() -- 298
-			local _list_0 = player.GetAll() -- 299
-			for _index_0 = 1, #_list_0 do -- 299
-				local ply = _list_0[_index_0] -- 299
-				local _continue_0 = false -- 300
-				repeat -- 300
-					if not ply:HasOddity(ODDITY_DELINQUENCY) then -- 300
-						_continue_0 = true -- 300
-						break -- 300
-					end -- 300
-					if ply:CanSee(self) and ply:LookingInDirection(pos) then -- 301
-						ply:AddDespair(-math.random(2, 4)) -- 302
-					end -- 301
-					_continue_0 = true -- 300
-				until true -- 302
-				if not _continue_0 then -- 302
-					break -- 302
-				end -- 302
-			end -- 302
-			do -- 303
-				local ed = EffectData() -- 303
-				ed:SetStart(pos) -- 304
-				ed:SetOrigin(pos) -- 305
-				ed:SetScale(8) -- 306
-				util.Effect("GlassImpact", ed, true, true) -- 307
-			end -- 303
-			self:EmitSound("BottleSmash") -- 308
-			self:GibBreakServer(force) -- 309
-			return self:Remove() -- 310
-		end -- 244
-	} -- 244
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 310
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 244
-			_base_0[_key_0] = _val_0 -- 244
-		end -- 244
-	end -- 310
-	if _base_0.__index == nil then -- 244
-		_base_0.__index = _base_0 -- 244
-	end -- 310
-	setmetatable(_base_0, _parent_0.__base) -- 244
-	_class_0 = setmetatable({ -- 244
-		__init = function(self, ...) -- 244
-			return _class_0.__parent.__init(self, ...) -- 244
-		end, -- 244
-		__base = _base_0, -- 244
-		__name = "FearBeer", -- 244
-		__parent = _parent_0 -- 244
-	}, { -- 244
-		__index = function(cls, name) -- 244
-			local val = rawget(_base_0, name) -- 244
-			if val == nil then -- 244
-				local parent = rawget(cls, "__parent") -- 244
-				if parent then -- 244
-					return parent[name] -- 244
-				end -- 244
-			else -- 244
-				return val -- 244
-			end -- 244
-		end, -- 244
-		__call = function(cls, ...) -- 244
-			local _self_0 = setmetatable({ }, _base_0) -- 244
-			cls.__init(_self_0, ...) -- 244
-			return _self_0 -- 244
-		end -- 244
-	}) -- 244
-	_base_0.__class = _class_0 -- 244
-	if _parent_0.__inherited then -- 244
-		_parent_0.__inherited(_parent_0, _class_0) -- 244
+	Skin = _class_0 -- 197
+end -- 201
+local Abortion -- 203
+do -- 203
+	local _class_0 -- 203
+	local _parent_0 = Food -- 203
+	local _base_0 = { -- 203
+		PrintName = "Abortion", -- 205
+		Model = Model("models/props_c17/doll01.mdl"), -- 206
+		Hunger = -23, -- 207
+		Thirst = -20, -- 208
+		HealthAdd = 20, -- 209
+		RotTime = 240, -- 210
+		Description = "An artificial baby that never got the chance to be born.\nDelicious.", -- 212
+		UseText = { -- 213
+			"eats a baby.", -- 213
+			"rips apart an abortion and eats the pieces.", -- 214
+			"bites the head off an abortion and swallows the rest.", -- 215
+			"chews an abortion into pink paste.", -- 216
+			"tears chunks off an abortion until it's all gone.", -- 217
+			"eats an abortion, baby blood dribbling down their neck.", -- 218
+			"eats an abortion legs-first." -- 219
+		}, -- 222
+		Eat = function(self, ply) -- 222
+			_class_0.__parent.__base.Eat(self, ply) -- 223
+			if CLIENT then -- 224
+				return -- 224
+			end -- 224
+			return ply:AddStemCells(1) -- 225
+		end -- 203
+	} -- 203
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 225
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 203
+			_base_0[_key_0] = _val_0 -- 203
+		end -- 203
+	end -- 225
+	if _base_0.__index == nil then -- 203
+		_base_0.__index = _base_0 -- 203
+	end -- 225
+	setmetatable(_base_0, _parent_0.__base) -- 203
+	_class_0 = setmetatable({ -- 203
+		__init = function(self, ...) -- 203
+			return _class_0.__parent.__init(self, ...) -- 203
+		end, -- 203
+		__base = _base_0, -- 203
+		__name = "Abortion", -- 203
+		__parent = _parent_0 -- 203
+	}, { -- 203
+		__index = function(cls, name) -- 203
+			local val = rawget(_base_0, name) -- 203
+			if val == nil then -- 203
+				local parent = rawget(cls, "__parent") -- 203
+				if parent then -- 203
+					return parent[name] -- 203
+				end -- 203
+			else -- 203
+				return val -- 203
+			end -- 203
+		end, -- 203
+		__call = function(cls, ...) -- 203
+			local _self_0 = setmetatable({ }, _base_0) -- 203
+			cls.__init(_self_0, ...) -- 203
+			return _self_0 -- 203
+		end -- 203
+	}) -- 203
+	_base_0.__class = _class_0 -- 203
+	if _parent_0.__inherited then -- 203
+		_parent_0.__inherited(_parent_0, _class_0) -- 203
+	end -- 203
+	Abortion = _class_0 -- 203
+end -- 225
+local LiveBaby -- 227
+do -- 227
+	local _class_0 -- 227
+	local _parent_0 = Food -- 227
+	local _base_0 = { -- 227
+		PrintName = "Live baby", -- 229
+		Model = Model("models/props_c17/doll01.mdl"), -- 230
+		Hunger = -52, -- 231
+		Thirst = -47, -- 232
+		HealthAdd = 40, -- 233
+		RotTime = 480, -- 234
+		Description = "An artifical baby, born paralyzed below the eyes.\nIt will know nothing but fear and pain.", -- 236
+		UseText = { -- 237
+			"eats a living infant.", -- 237
+			"chews the head off a live baby and drinks its blood.", -- 238
+			"eats a baby alive.", -- 239
+			"eats a live baby and tastes its tears.", -- 240
+			"rips apart a living baby and eats the pieces.", -- 241
+			"tears open a live baby and feeds on its entrails.", -- 242
+			"eats a live baby as it cries silently." -- 243
+		} -- 227
+	} -- 227
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 244
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 227
+			_base_0[_key_0] = _val_0 -- 227
+		end -- 227
 	end -- 244
-	FearBeer = _class_0 -- 244
-end -- 310
-local SmearBeer -- 312
-do -- 312
-	local _class_0 -- 312
-	local _parent_0 = Drink -- 312
-	local _base_0 = { -- 312
-		PrintName = "Smear Beer", -- 314
-		Model = Model("models/props_junk/garbage_glassbottle003a.mdl"), -- 315
-		Thirst = -12, -- 316
-		Despair = -35, -- 317
-		Description = "A bottle of cloudy, greyish red booze.\nThe label is obscured with a smear of old blood.", -- 319
-		Price = 95, -- 321
-		TrashClass = "trash/bottle", -- 323
-		ImpactThreshold = 256, -- 325
-		UseText = { -- 326
-			"chugs a smear beer.", -- 326
-			"downs a bottle of red brew.", -- 327
-			"drinks a cloudy bottle of beer.", -- 328
-			"quaffs a smear beer and shivers.", -- 329
-			"takes a swig of smear beer.", -- 330
-			"guzzles a bloody beer.", -- 331
-			"nurses a bottle of blood beer." -- 332
-		}, -- 335
-		Initialize = function(self) -- 335
-			_class_0.__parent.__base.Initialize(self) -- 336
-			if SERVER then -- 337
-				return self:PrecacheGibs() -- 337
-			end -- 337
-		end, -- 339
-		OnTakeDamage = function(self, dmg) -- 339
-			_class_0.__parent.__base.OnTakeDamage(self, dmg) -- 340
-			local types = DMG_CLUB + DMG_SLASH + DMG_BULLET + DMG_CRUSH -- 341
-			if dmg:GetDamage() > 10 and dmg:IsDamageType(types) then -- 342
-				self:Shatter(dmg:GetDamageForce()) -- 342
+	if _base_0.__index == nil then -- 227
+		_base_0.__index = _base_0 -- 227
+	end -- 244
+	setmetatable(_base_0, _parent_0.__base) -- 227
+	_class_0 = setmetatable({ -- 227
+		__init = function(self, ...) -- 227
+			return _class_0.__parent.__init(self, ...) -- 227
+		end, -- 227
+		__base = _base_0, -- 227
+		__name = "LiveBaby", -- 227
+		__parent = _parent_0 -- 227
+	}, { -- 227
+		__index = function(cls, name) -- 227
+			local val = rawget(_base_0, name) -- 227
+			if val == nil then -- 227
+				local parent = rawget(cls, "__parent") -- 227
+				if parent then -- 227
+					return parent[name] -- 227
+				end -- 227
+			else -- 227
+				return val -- 227
+			end -- 227
+		end, -- 227
+		__call = function(cls, ...) -- 227
+			local _self_0 = setmetatable({ }, _base_0) -- 227
+			cls.__init(_self_0, ...) -- 227
+			return _self_0 -- 227
+		end -- 227
+	}) -- 227
+	_base_0.__class = _class_0 -- 227
+	if _parent_0.__inherited then -- 227
+		_parent_0.__inherited(_parent_0, _class_0) -- 227
+	end -- 227
+	LiveBaby = _class_0 -- 227
+end -- 244
+local SoyLoaf -- 246
+do -- 246
+	local _class_0 -- 246
+	local _parent_0 = Food -- 246
+	local _base_0 = { -- 246
+		PrintName = "Soylent Loaf", -- 248
+		Model = Model("models/leakgibs/antlion_gib_small_3.mdl"), -- 249
+		Hunger = -15, -- 250
+		Thirst = 3, -- 251
+		Despair = 5, -- 252
+		Description = "A chewy loaf of dried Long Pig byproducts.\nLoathsome food, but it'll keep for a century.", -- 254
+		Price = 20, -- 256
+		UseText = { -- 257
+			"gnaws at a soylent loaf.", -- 257
+			"chokes down a soylent loaf.", -- 258
+			"struggles to eat a soylent loaf.", -- 259
+			"chomps on a loaf of mummified meat.", -- 260
+			"grinds their teeth on a soylent loaf.", -- 261
+			"chews off a chunk from a soylent loaf.", -- 262
+			"eats some soylent, like a good citizen should." -- 263
+		} -- 246
+	} -- 246
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 264
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 246
+			_base_0[_key_0] = _val_0 -- 246
+		end -- 246
+	end -- 264
+	if _base_0.__index == nil then -- 246
+		_base_0.__index = _base_0 -- 246
+	end -- 264
+	setmetatable(_base_0, _parent_0.__base) -- 246
+	_class_0 = setmetatable({ -- 246
+		__init = function(self, ...) -- 246
+			return _class_0.__parent.__init(self, ...) -- 246
+		end, -- 246
+		__base = _base_0, -- 246
+		__name = "SoyLoaf", -- 246
+		__parent = _parent_0 -- 246
+	}, { -- 246
+		__index = function(cls, name) -- 246
+			local val = rawget(_base_0, name) -- 246
+			if val == nil then -- 246
+				local parent = rawget(cls, "__parent") -- 246
+				if parent then -- 246
+					return parent[name] -- 246
+				end -- 246
+			else -- 246
+				return val -- 246
+			end -- 246
+		end, -- 246
+		__call = function(cls, ...) -- 246
+			local _self_0 = setmetatable({ }, _base_0) -- 246
+			cls.__init(_self_0, ...) -- 246
+			return _self_0 -- 246
+		end -- 246
+	}) -- 246
+	_base_0.__class = _class_0 -- 246
+	if _parent_0.__inherited then -- 246
+		_parent_0.__inherited(_parent_0, _class_0) -- 246
+	end -- 246
+	SoyLoaf = _class_0 -- 246
+end -- 264
+local Boot -- 266
+do -- 266
+	local _class_0 -- 266
+	local _parent_0 = Food -- 266
+	local _base_0 = { -- 266
+		PrintName = "Boot", -- 268
+		Model = Model("models/props_junk/Shoe001a.mdl"), -- 269
+		AddHealth = -4, -- 270
+		Hunger = -5, -- 271
+		Thirst = 40, -- 272
+		Despair = 40, -- 273
+		Description = "A dirty old boot, nearly fallen apart.", -- 275
+		UseText = { -- 276
+			"chews on a nasty boot!", -- 276
+			"chokes on an old boot.", -- 277
+			"gnaws a boot to shreds.", -- 278
+			"shoves a boot in their mouth!", -- 279
+			"eats a rotten leather boot.", -- 280
+			"devours a dirty old boot!", -- 281
+			"eats a boot." -- 282
+		} -- 266
+	} -- 266
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 283
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 266
+			_base_0[_key_0] = _val_0 -- 266
+		end -- 266
+	end -- 283
+	if _base_0.__index == nil then -- 266
+		_base_0.__index = _base_0 -- 266
+	end -- 283
+	setmetatable(_base_0, _parent_0.__base) -- 266
+	_class_0 = setmetatable({ -- 266
+		__init = function(self, ...) -- 266
+			return _class_0.__parent.__init(self, ...) -- 266
+		end, -- 266
+		__base = _base_0, -- 266
+		__name = "Boot", -- 266
+		__parent = _parent_0 -- 266
+	}, { -- 266
+		__index = function(cls, name) -- 266
+			local val = rawget(_base_0, name) -- 266
+			if val == nil then -- 266
+				local parent = rawget(cls, "__parent") -- 266
+				if parent then -- 266
+					return parent[name] -- 266
+				end -- 266
+			else -- 266
+				return val -- 266
+			end -- 266
+		end, -- 266
+		__call = function(cls, ...) -- 266
+			local _self_0 = setmetatable({ }, _base_0) -- 266
+			cls.__init(_self_0, ...) -- 266
+			return _self_0 -- 266
+		end -- 266
+	}) -- 266
+	_base_0.__class = _class_0 -- 266
+	if _parent_0.__inherited then -- 266
+		_parent_0.__inherited(_parent_0, _class_0) -- 266
+	end -- 266
+	Boot = _class_0 -- 266
+end -- 283
+local MoldMelon -- 285
+do -- 285
+	local _class_0 -- 285
+	local _parent_0 = Food -- 285
+	local _base_0 = { -- 285
+		PrintName = "Mold Melon", -- 287
+		Model = Model("models/gibs/antlionegg01_chunk01c.mdl"), -- 288
+		AddHealth = 5, -- 289
+		Hunger = function(self) -- 289
+			return math.random(-10, -18) -- 289
+		end, -- 290
+		Description = "A pithy husk of fruit, fully colonized by white mold.", -- 292
+		Price = 25, -- 294
+		UseText = { -- 295
+			"eats a moldy melon.", -- 295
+			"devours a moldy chunk of melon.", -- 296
+			"munches on a mold melon.", -- 297
+			"feasts on a fungus fruit.", -- 298
+			"tears into some mold melon.", -- 299
+			"crunches up a mold melon.", -- 300
+			"chows down on a mold melon." -- 301
+		} -- 285
+	} -- 285
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 302
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 285
+			_base_0[_key_0] = _val_0 -- 285
+		end -- 285
+	end -- 302
+	if _base_0.__index == nil then -- 285
+		_base_0.__index = _base_0 -- 285
+	end -- 302
+	setmetatable(_base_0, _parent_0.__base) -- 285
+	_class_0 = setmetatable({ -- 285
+		__init = function(self, ...) -- 285
+			return _class_0.__parent.__init(self, ...) -- 285
+		end, -- 285
+		__base = _base_0, -- 285
+		__name = "MoldMelon", -- 285
+		__parent = _parent_0 -- 285
+	}, { -- 285
+		__index = function(cls, name) -- 285
+			local val = rawget(_base_0, name) -- 285
+			if val == nil then -- 285
+				local parent = rawget(cls, "__parent") -- 285
+				if parent then -- 285
+					return parent[name] -- 285
+				end -- 285
+			else -- 285
+				return val -- 285
+			end -- 285
+		end, -- 285
+		__call = function(cls, ...) -- 285
+			local _self_0 = setmetatable({ }, _base_0) -- 285
+			cls.__init(_self_0, ...) -- 285
+			return _self_0 -- 285
+		end -- 285
+	}) -- 285
+	_base_0.__class = _class_0 -- 285
+	if _parent_0.__inherited then -- 285
+		_parent_0.__inherited(_parent_0, _class_0) -- 285
+	end -- 285
+	MoldMelon = _class_0 -- 285
+end -- 302
+local DrinkFluid -- 304
+do -- 304
+	local _class_0 -- 304
+	local _parent_0 = SOUND -- 304
+	local _base_0 = { -- 304
+		sound = (function() -- 305
+			local _accum_0 = { } -- 305
+			local _len_0 = 1 -- 305
+			for i = 1, 2 do -- 305
+				_accum_0[_len_0] = "npc/barnacle/barnacle_gulp" .. tostring(i) .. ".wav" -- 305
+				_len_0 = _len_0 + 1 -- 305
+			end -- 305
+			return _accum_0 -- 305
+		end)(), -- 306
+		level = SNDLVL_65DB -- 304
+	} -- 304
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 306
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 304
+			_base_0[_key_0] = _val_0 -- 304
+		end -- 304
+	end -- 306
+	if _base_0.__index == nil then -- 304
+		_base_0.__index = _base_0 -- 304
+	end -- 306
+	setmetatable(_base_0, _parent_0.__base) -- 304
+	_class_0 = setmetatable({ -- 304
+		__init = function(self, ...) -- 304
+			return _class_0.__parent.__init(self, ...) -- 304
+		end, -- 304
+		__base = _base_0, -- 304
+		__name = "DrinkFluid", -- 304
+		__parent = _parent_0 -- 304
+	}, { -- 304
+		__index = function(cls, name) -- 304
+			local val = rawget(_base_0, name) -- 304
+			if val == nil then -- 304
+				local parent = rawget(cls, "__parent") -- 304
+				if parent then -- 304
+					return parent[name] -- 304
+				end -- 304
+			else -- 304
+				return val -- 304
+			end -- 304
+		end, -- 304
+		__call = function(cls, ...) -- 304
+			local _self_0 = setmetatable({ }, _base_0) -- 304
+			cls.__init(_self_0, ...) -- 304
+			return _self_0 -- 304
+		end -- 304
+	}) -- 304
+	_base_0.__class = _class_0 -- 304
+	if _parent_0.__inherited then -- 304
+		_parent_0.__inherited(_parent_0, _class_0) -- 304
+	end -- 304
+	DrinkFluid = _class_0 -- 304
+end -- 306
+local Drink -- 308
+do -- 308
+	local _class_0 -- 308
+	local _parent_0 = Food -- 308
+	local _base_0 = { -- 308
+		Sound = "DrinkFluid" -- 308
+	} -- 308
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 309
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 308
+			_base_0[_key_0] = _val_0 -- 308
+		end -- 308
+	end -- 309
+	if _base_0.__index == nil then -- 308
+		_base_0.__index = _base_0 -- 308
+	end -- 309
+	setmetatable(_base_0, _parent_0.__base) -- 308
+	_class_0 = setmetatable({ -- 308
+		__init = function(self, ...) -- 308
+			return _class_0.__parent.__init(self, ...) -- 308
+		end, -- 308
+		__base = _base_0, -- 308
+		__name = "Drink", -- 308
+		__parent = _parent_0 -- 308
+	}, { -- 308
+		__index = function(cls, name) -- 308
+			local val = rawget(_base_0, name) -- 308
+			if val == nil then -- 308
+				local parent = rawget(cls, "__parent") -- 308
+				if parent then -- 308
+					return parent[name] -- 308
+				end -- 308
+			else -- 308
+				return val -- 308
+			end -- 308
+		end, -- 308
+		__call = function(cls, ...) -- 308
+			local _self_0 = setmetatable({ }, _base_0) -- 308
+			cls.__init(_self_0, ...) -- 308
+			return _self_0 -- 308
+		end -- 308
+	}) -- 308
+	_base_0.__class = _class_0 -- 308
+	if _parent_0.__inherited then -- 308
+		_parent_0.__inherited(_parent_0, _class_0) -- 308
+	end -- 308
+	Drink = _class_0 -- 308
+end -- 309
+local FearBeer -- 311
+do -- 311
+	local _class_0 -- 311
+	local _parent_0 = Drink -- 311
+	local _base_0 = { -- 311
+		PrintName = "Fear Beer", -- 313
+		Model = Model("models/props_junk/garbage_glassbottle001a.mdl"), -- 314
+		Thirst = -12, -- 315
+		Despair = -15, -- 316
+		Description = "A bottle of foul off-yellow liquid.\n'BEER' is hand-written on the label.", -- 318
+		Price = 60, -- 320
+		TrashClass = "trash/bottle/fearbeer", -- 322
+		ImpactThreshold = 256, -- 324
+		UseText = { -- 325
+			"chugs a fear beer.", -- 325
+			"downs a bottle of piss beer.", -- 326
+			"drinks a ratty bottle of brew.", -- 327
+			"quaffs a beer and grimaces.", -- 328
+			"takes a swig of fear beer and shivers.", -- 329
+			"guzzles a fear beer.", -- 330
+			"chokes down some piss beer." -- 331
+		}, -- 334
+		Initialize = function(self) -- 334
+			_class_0.__parent.__base.Initialize(self) -- 335
+			if SERVER then -- 336
+				return self:PrecacheGibs() -- 336
+			end -- 336
+		end, -- 338
+		OnTakeDamage = function(self, dmg) -- 338
+			_class_0.__parent.__base.OnTakeDamage(self, dmg) -- 339
+			local types = DMG_CLUB + DMG_SLASH + DMG_BULLET + DMG_CRUSH -- 340
+			if dmg:GetDamage() > 10 and dmg:IsDamageType(types) then -- 341
+				self:Shatter(dmg:GetDamageForce()) -- 341
+			end -- 341
+			if attacker and IsValid(attacker) and attacker:IsPlayer() then -- 342
+				if attacker:HasOddity(ODDITY_DELINQUENCY) then -- 343
+					return attacker:AddDespair(-math.random(2, 4)) -- 344
+				end -- 343
 			end -- 342
-			if attacker and IsValid(attacker) and attacker:IsPlayer() then -- 343
-				if attacker:HasOddity(ODDITY_DELINQUENCY) then -- 344
-					return attacker:AddDespair(-math.random(2, 4)) -- 345
-				end -- 344
-			end -- 343
-		end, -- 347
-		PhysicsCollide = function(self, data) -- 347
-			_class_0.__parent.__base.PhysicsCollide(self, data) -- 348
-			if CLIENT then -- 349
-				return -- 349
+		end, -- 346
+		PhysicsCollide = function(self, data) -- 346
+			_class_0.__parent.__base.PhysicsCollide(self, data) -- 347
+			if CLIENT then -- 348
+				return -- 348
+			end -- 348
+			if data.Speed > self.ImpactThreshold then -- 349
+				if data.HitEntity and IsValid(data.HitEntity) then -- 350
+					local attacker = self:GetNWEntity("evilrp_submitter") -- 351
+					do -- 352
+						local dmg = DamageInfo() -- 352
+						dmg:SetDamage(25) -- 353
+						if IsValid(attacker) then -- 354
+							dmg:SetAttacker(attacker) -- 354
+						end -- 354
+						dmg:SetInflictor(self) -- 355
+						dmg:SetDamageType(DMG_SLASH) -- 356
+						dmg:SetDamagePosition(data.HitPos) -- 357
+						data.HitEntity:TakeDamageInfo(dmg) -- 358
+					end -- 352
+				end -- 350
+				local force = data.OurNewVelocity -- 359
+				return self:Shatter(force) -- 360
 			end -- 349
-			if data.Speed > self.ImpactThreshold then -- 350
-				if data.HitEntity and IsValid(data.HitEntity) then -- 351
-					local attacker = self:GetNWEntity("evilrp_submitter") -- 352
-					do -- 353
-						local dmg = DamageInfo() -- 353
-						dmg:SetDamage(25) -- 354
-						if IsValid(attacker) then -- 355
-							dmg:SetAttacker(attacker) -- 355
-						end -- 355
-						dmg:SetInflictor(self) -- 356
-						dmg:SetDamageType(DMG_SLASH) -- 357
-						dmg:SetDamagePosition(data.HitPos) -- 358
-						data.HitEntity:TakeDamageInfo(dmg) -- 359
-					end -- 353
-				end -- 351
-				local force = data.OurNewVelocity -- 360
-				return self:Shatter(force) -- 361
-			end -- 350
-		end, -- 363
-		Shatter = function(self, force) -- 363
-			if self.broken then -- 364
-				return -- 364
-			end -- 364
-			self.broken = true -- 365
-			local pos = self:GetPos() -- 366
-			local _list_0 = player.GetAll() -- 367
-			for _index_0 = 1, #_list_0 do -- 367
-				local ply = _list_0[_index_0] -- 367
-				local _continue_0 = false -- 368
-				repeat -- 368
-					if not ply:HasOddity(ODDITY_DELINQUENCY) then -- 368
-						_continue_0 = true -- 368
-						break -- 368
+		end, -- 362
+		Shatter = function(self, force) -- 362
+			if self.broken then -- 363
+				return -- 363
+			end -- 363
+			self.broken = true -- 364
+			local pos = self:GetPos() -- 365
+			local _list_0 = player.GetAll() -- 366
+			for _index_0 = 1, #_list_0 do -- 366
+				local ply = _list_0[_index_0] -- 366
+				local _continue_0 = false -- 367
+				repeat -- 367
+					if not ply:HasOddity(ODDITY_DELINQUENCY) then -- 367
+						_continue_0 = true -- 367
+						break -- 367
+					end -- 367
+					if ply:CanSee(self) and ply:LookingInDirection(pos) then -- 368
+						ply:AddDespair(-math.random(2, 4)) -- 369
 					end -- 368
-					if ply:CanSee(self) and ply:LookingInDirection(pos) then -- 369
-						ply:AddDespair(-math.random(2, 4)) -- 370
-					end -- 369
-					_continue_0 = true -- 368
-				until true -- 370
-				if not _continue_0 then -- 370
-					break -- 370
-				end -- 370
+					_continue_0 = true -- 367
+				until true -- 369
+				if not _continue_0 then -- 369
+					break -- 369
+				end -- 369
+			end -- 369
+			do -- 370
+				local ed = EffectData() -- 370
+				ed:SetStart(pos) -- 371
+				ed:SetOrigin(pos) -- 372
+				ed:SetScale(8) -- 373
+				util.Effect("GlassImpact", ed, true, true) -- 374
 			end -- 370
-			do -- 371
-				local ed = EffectData() -- 371
-				ed:SetStart(pos) -- 372
-				ed:SetOrigin(pos) -- 373
-				ed:SetScale(8) -- 374
-				util.Effect("GlassImpact", ed, true, true) -- 375
-			end -- 371
-			self:EmitSound("BottleSmash") -- 376
-			self:GibBreakServer(force) -- 377
-			return self:Remove() -- 378
-		end -- 312
-	} -- 312
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 378
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 312
-			_base_0[_key_0] = _val_0 -- 312
-		end -- 312
-	end -- 378
-	if _base_0.__index == nil then -- 312
-		_base_0.__index = _base_0 -- 312
-	end -- 378
-	setmetatable(_base_0, _parent_0.__base) -- 312
-	_class_0 = setmetatable({ -- 312
-		__init = function(self, ...) -- 312
-			return _class_0.__parent.__init(self, ...) -- 312
-		end, -- 312
-		__base = _base_0, -- 312
-		__name = "SmearBeer", -- 312
-		__parent = _parent_0 -- 312
-	}, { -- 312
-		__index = function(cls, name) -- 312
-			local val = rawget(_base_0, name) -- 312
-			if val == nil then -- 312
-				local parent = rawget(cls, "__parent") -- 312
-				if parent then -- 312
-					return parent[name] -- 312
-				end -- 312
-			else -- 312
-				return val -- 312
-			end -- 312
-		end, -- 312
-		__call = function(cls, ...) -- 312
-			local _self_0 = setmetatable({ }, _base_0) -- 312
-			cls.__init(_self_0, ...) -- 312
-			return _self_0 -- 312
-		end -- 312
-	}) -- 312
-	_base_0.__class = _class_0 -- 312
-	if _parent_0.__inherited then -- 312
-		_parent_0.__inherited(_parent_0, _class_0) -- 312
-	end -- 312
-	SmearBeer = _class_0 -- 312
-end -- 378
-local Shake -- 380
-do -- 380
-	local _class_0 -- 380
-	local _parent_0 = Drink -- 380
-	local _base_0 = { -- 380
-		PrintName = "Soylent Shake", -- 382
-		Model = Model("models/props_junk/garbage_milkcarton001a.mdl"), -- 383
-		Thirst = -40, -- 384
-		Hunger = -40, -- 385
-		Despair = 30, -- 386
-		Description = "A jug full of partially blended human remains.\nIt's warm and chunky.", -- 388
-		Price = 120, -- 390
-		TrashClass = "trash/plastic/shake", -- 392
+			self:EmitSound("BottleSmash") -- 375
+			self:GibBreakServer(force) -- 376
+			return self:Remove() -- 377
+		end -- 311
+	} -- 311
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 377
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 311
+			_base_0[_key_0] = _val_0 -- 311
+		end -- 311
+	end -- 377
+	if _base_0.__index == nil then -- 311
+		_base_0.__index = _base_0 -- 311
+	end -- 377
+	setmetatable(_base_0, _parent_0.__base) -- 311
+	_class_0 = setmetatable({ -- 311
+		__init = function(self, ...) -- 311
+			return _class_0.__parent.__init(self, ...) -- 311
+		end, -- 311
+		__base = _base_0, -- 311
+		__name = "FearBeer", -- 311
+		__parent = _parent_0 -- 311
+	}, { -- 311
+		__index = function(cls, name) -- 311
+			local val = rawget(_base_0, name) -- 311
+			if val == nil then -- 311
+				local parent = rawget(cls, "__parent") -- 311
+				if parent then -- 311
+					return parent[name] -- 311
+				end -- 311
+			else -- 311
+				return val -- 311
+			end -- 311
+		end, -- 311
+		__call = function(cls, ...) -- 311
+			local _self_0 = setmetatable({ }, _base_0) -- 311
+			cls.__init(_self_0, ...) -- 311
+			return _self_0 -- 311
+		end -- 311
+	}) -- 311
+	_base_0.__class = _class_0 -- 311
+	if _parent_0.__inherited then -- 311
+		_parent_0.__inherited(_parent_0, _class_0) -- 311
+	end -- 311
+	FearBeer = _class_0 -- 311
+end -- 377
+local SmearBeer -- 379
+do -- 379
+	local _class_0 -- 379
+	local _parent_0 = Drink -- 379
+	local _base_0 = { -- 379
+		PrintName = "Smear Beer", -- 381
+		Model = Model("models/props_junk/garbage_glassbottle003a.mdl"), -- 382
+		Thirst = -12, -- 383
+		Despair = -35, -- 384
+		Description = "A bottle of cloudy, greyish red booze.\nThe label is obscured with a smear of old blood.", -- 386
+		Price = 95, -- 388
+		TrashClass = "trash/bottle", -- 390
+		ImpactThreshold = 256, -- 392
 		UseText = { -- 393
-			"chokes down a soylent shake.", -- 393
-			"slurps up a soylent shake.", -- 394
-			"swigs blended peoplemeat and shudders.", -- 395
-			"struggles down a jug of human sludge.", -- 396
-			"shoots back a bad protein shake.", -- 397
-			"guzzles a meat smoothie.", -- 398
-			"quaffs an entire soylent shake." -- 399
-		} -- 380
-	} -- 380
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 400
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 380
-			_base_0[_key_0] = _val_0 -- 380
-		end -- 380
-	end -- 400
-	if _base_0.__index == nil then -- 380
-		_base_0.__index = _base_0 -- 380
-	end -- 400
-	setmetatable(_base_0, _parent_0.__base) -- 380
-	_class_0 = setmetatable({ -- 380
-		__init = function(self, ...) -- 380
-			return _class_0.__parent.__init(self, ...) -- 380
-		end, -- 380
-		__base = _base_0, -- 380
-		__name = "Shake", -- 380
-		__parent = _parent_0 -- 380
-	}, { -- 380
-		__index = function(cls, name) -- 380
-			local val = rawget(_base_0, name) -- 380
-			if val == nil then -- 380
-				local parent = rawget(cls, "__parent") -- 380
-				if parent then -- 380
-					return parent[name] -- 380
-				end -- 380
-			else -- 380
-				return val -- 380
-			end -- 380
-		end, -- 380
-		__call = function(cls, ...) -- 380
-			local _self_0 = setmetatable({ }, _base_0) -- 380
-			cls.__init(_self_0, ...) -- 380
-			return _self_0 -- 380
-		end -- 380
-	}) -- 380
-	_base_0.__class = _class_0 -- 380
-	if _parent_0.__inherited then -- 380
-		_parent_0.__inherited(_parent_0, _class_0) -- 380
-	end -- 380
-	Shake = _class_0 -- 380
-end -- 400
-local Twitchel -- 402
-do -- 402
-	local _class_0 -- 402
-	local _parent_0 = Drink -- 402
-	local _base_0 = { -- 402
-		PrintName = "Twitchel", -- 404
-		Model = Model("models/props_junk/garbage_plasticbottle003a.mdl"), -- 405
-		Thirst = -44, -- 406
-		Hunger = 6, -- 407
-		Despair = 6, -- 408
-		Description = "A bottle of refreshingly lukewarm, cloudy green drink.", -- 410
-		Price = 80, -- 412
-		TrashClass = "trash/plastic/twitchel", -- 414
-		UseText = { -- 415
-			"necks a bottle of twitchel.", -- 415
-			"can't get enough of that green stuff.", -- 416
-			"sucks down a bottle of twitchel.", -- 417
-			"sips up their twitchel.", -- 418
-			"pours twitchel down their throat.", -- 419
-			"drinks a bottle of twitchel.", -- 420
-			"slurps up a green drink." -- 421
-		} -- 402
-	} -- 402
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 422
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 402
-			_base_0[_key_0] = _val_0 -- 402
-		end -- 402
-	end -- 422
-	if _base_0.__index == nil then -- 402
-		_base_0.__index = _base_0 -- 402
-	end -- 422
-	setmetatable(_base_0, _parent_0.__base) -- 402
-	_class_0 = setmetatable({ -- 402
-		__init = function(self, ...) -- 402
-			return _class_0.__parent.__init(self, ...) -- 402
-		end, -- 402
-		__base = _base_0, -- 402
-		__name = "Twitchel", -- 402
-		__parent = _parent_0 -- 402
-	}, { -- 402
-		__index = function(cls, name) -- 402
-			local val = rawget(_base_0, name) -- 402
-			if val == nil then -- 402
-				local parent = rawget(cls, "__parent") -- 402
-				if parent then -- 402
-					return parent[name] -- 402
-				end -- 402
-			else -- 402
-				return val -- 402
-			end -- 402
-		end, -- 402
-		__call = function(cls, ...) -- 402
-			local _self_0 = setmetatable({ }, _base_0) -- 402
-			cls.__init(_self_0, ...) -- 402
-			return _self_0 -- 402
-		end -- 402
-	}) -- 402
-	_base_0.__class = _class_0 -- 402
-	if _parent_0.__inherited then -- 402
-		_parent_0.__inherited(_parent_0, _class_0) -- 402
-	end -- 402
-	Twitchel = _class_0 -- 402
-end -- 422
-local TakeMeds -- 424
-do -- 424
-	local _class_0 -- 424
-	local _parent_0 = SOUND -- 424
-	local _base_0 = { -- 424
-		sound = (function() -- 425
-			local _accum_0 = { } -- 425
-			local _len_0 = 1 -- 425
-			for i = 1, 3 do -- 425
-				_accum_0[_len_0] = "npc/zombie/zombie_pain" .. tostring(i) .. ".wav" -- 425
-				_len_0 = _len_0 + 1 -- 425
-			end -- 425
-			return _accum_0 -- 425
-		end)() -- 424
-	} -- 424
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 425
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 424
-			_base_0[_key_0] = _val_0 -- 424
-		end -- 424
-	end -- 425
-	if _base_0.__index == nil then -- 424
-		_base_0.__index = _base_0 -- 424
-	end -- 425
-	setmetatable(_base_0, _parent_0.__base) -- 424
-	_class_0 = setmetatable({ -- 424
-		__init = function(self, ...) -- 424
-			return _class_0.__parent.__init(self, ...) -- 424
-		end, -- 424
-		__base = _base_0, -- 424
-		__name = "TakeMeds", -- 424
-		__parent = _parent_0 -- 424
-	}, { -- 424
-		__index = function(cls, name) -- 424
-			local val = rawget(_base_0, name) -- 424
-			if val == nil then -- 424
-				local parent = rawget(cls, "__parent") -- 424
-				if parent then -- 424
-					return parent[name] -- 424
-				end -- 424
-			else -- 424
-				return val -- 424
-			end -- 424
-		end, -- 424
-		__call = function(cls, ...) -- 424
-			local _self_0 = setmetatable({ }, _base_0) -- 424
-			cls.__init(_self_0, ...) -- 424
-			return _self_0 -- 424
-		end -- 424
-	}) -- 424
-	_base_0.__class = _class_0 -- 424
-	if _parent_0.__inherited then -- 424
-		_parent_0.__inherited(_parent_0, _class_0) -- 424
-	end -- 424
-	TakeMeds = _class_0 -- 424
-end -- 425
-local Medicine -- 427
-do -- 427
-	local _class_0 -- 427
-	local _parent_0 = Food -- 427
-	local _base_0 = { -- 427
-		Sound = "TakeMeds" -- 427
-	} -- 427
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 428
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 427
-			_base_0[_key_0] = _val_0 -- 427
-		end -- 427
-	end -- 428
-	if _base_0.__index == nil then -- 427
-		_base_0.__index = _base_0 -- 427
-	end -- 428
-	setmetatable(_base_0, _parent_0.__base) -- 427
-	_class_0 = setmetatable({ -- 427
-		__init = function(self, ...) -- 427
-			return _class_0.__parent.__init(self, ...) -- 427
-		end, -- 427
-		__base = _base_0, -- 427
-		__name = "Medicine", -- 427
-		__parent = _parent_0 -- 427
-	}, { -- 427
-		__index = function(cls, name) -- 427
-			local val = rawget(_base_0, name) -- 427
-			if val == nil then -- 427
-				local parent = rawget(cls, "__parent") -- 427
-				if parent then -- 427
-					return parent[name] -- 427
-				end -- 427
-			else -- 427
-				return val -- 427
-			end -- 427
-		end, -- 427
-		__call = function(cls, ...) -- 427
-			local _self_0 = setmetatable({ }, _base_0) -- 427
-			cls.__init(_self_0, ...) -- 427
-			return _self_0 -- 427
-		end -- 427
-	}) -- 427
-	_base_0.__class = _class_0 -- 427
-	if _parent_0.__inherited then -- 427
-		_parent_0.__inherited(_parent_0, _class_0) -- 427
-	end -- 427
-	Medicine = _class_0 -- 427
-end -- 428
-local Pills -- 430
-do -- 430
-	local _class_0 -- 430
-	local _parent_0 = Medicine -- 430
-	local _base_0 = { -- 430
-		PrintName = "Pills", -- 432
-		Model = Model("models/props_lab/jar01b.mdl"), -- 433
-		AddHealth = function(self) -- 433
-			return math.random(-15, -30) -- 433
-		end, -- 434
-		Hunger = function(self) -- 434
-			return math.random(30, 50) -- 434
-		end, -- 435
-		Thirst = function(self) -- 435
-			return math.random(30, 60) -- 435
-		end, -- 436
-		Despair = function(self) -- 436
-			return math.random(-60, -100) -- 436
-		end, -- 438
-		Description = "A white plastic bottle, full of random pills.", -- 440
-		Price = 125, -- 442
-		TrashClass = "trash/plastic/pills", -- 444
-		UseText = { -- 445
-			"throws a mess of pills into eir mouth.", -- 445
-			"consumes the whole contents of a pill bottle.", -- 446
-			"devours handfuls of scary-looking pills.", -- 447
-			"chokes down some strange pills.", -- 448
-			"takes eir medicine, like a good citizen should.", -- 449
-			"swallows a mouthful of pills.", -- 450
-			"takes an excessive dose of colorful pills.", -- 451
-			"tosses back an entire bottle of pills.", -- 452
-			"throws back a bottle of mystery pills." -- 453
-		} -- 430
-	} -- 430
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 454
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 430
-			_base_0[_key_0] = _val_0 -- 430
-		end -- 430
-	end -- 454
-	if _base_0.__index == nil then -- 430
-		_base_0.__index = _base_0 -- 430
-	end -- 454
-	setmetatable(_base_0, _parent_0.__base) -- 430
-	_class_0 = setmetatable({ -- 430
-		__init = function(self, ...) -- 430
-			return _class_0.__parent.__init(self, ...) -- 430
+			"chugs a smear beer.", -- 393
+			"downs a bottle of red brew.", -- 394
+			"drinks a cloudy bottle of beer.", -- 395
+			"quaffs a smear beer and shivers.", -- 396
+			"takes a swig of smear beer.", -- 397
+			"guzzles a bloody beer.", -- 398
+			"nurses a bottle of blood beer." -- 399
+		}, -- 402
+		Initialize = function(self) -- 402
+			_class_0.__parent.__base.Initialize(self) -- 403
+			if SERVER then -- 404
+				return self:PrecacheGibs() -- 404
+			end -- 404
+		end, -- 406
+		OnTakeDamage = function(self, dmg) -- 406
+			_class_0.__parent.__base.OnTakeDamage(self, dmg) -- 407
+			local types = DMG_CLUB + DMG_SLASH + DMG_BULLET + DMG_CRUSH -- 408
+			if dmg:GetDamage() > 10 and dmg:IsDamageType(types) then -- 409
+				self:Shatter(dmg:GetDamageForce()) -- 409
+			end -- 409
+			if attacker and IsValid(attacker) and attacker:IsPlayer() then -- 410
+				if attacker:HasOddity(ODDITY_DELINQUENCY) then -- 411
+					return attacker:AddDespair(-math.random(2, 4)) -- 412
+				end -- 411
+			end -- 410
+		end, -- 414
+		PhysicsCollide = function(self, data) -- 414
+			_class_0.__parent.__base.PhysicsCollide(self, data) -- 415
+			if CLIENT then -- 416
+				return -- 416
+			end -- 416
+			if data.Speed > self.ImpactThreshold then -- 417
+				if data.HitEntity and IsValid(data.HitEntity) then -- 418
+					local attacker = self:GetNWEntity("evilrp_submitter") -- 419
+					do -- 420
+						local dmg = DamageInfo() -- 420
+						dmg:SetDamage(25) -- 421
+						if IsValid(attacker) then -- 422
+							dmg:SetAttacker(attacker) -- 422
+						end -- 422
+						dmg:SetInflictor(self) -- 423
+						dmg:SetDamageType(DMG_SLASH) -- 424
+						dmg:SetDamagePosition(data.HitPos) -- 425
+						data.HitEntity:TakeDamageInfo(dmg) -- 426
+					end -- 420
+				end -- 418
+				local force = data.OurNewVelocity -- 427
+				return self:Shatter(force) -- 428
+			end -- 417
 		end, -- 430
-		__base = _base_0, -- 430
-		__name = "Pills", -- 430
-		__parent = _parent_0 -- 430
-	}, { -- 430
-		__index = function(cls, name) -- 430
-			local val = rawget(_base_0, name) -- 430
-			if val == nil then -- 430
-				local parent = rawget(cls, "__parent") -- 430
-				if parent then -- 430
-					return parent[name] -- 430
-				end -- 430
-			else -- 430
-				return val -- 430
-			end -- 430
-		end, -- 430
-		__call = function(cls, ...) -- 430
-			local _self_0 = setmetatable({ }, _base_0) -- 430
-			cls.__init(_self_0, ...) -- 430
-			return _self_0 -- 430
-		end -- 430
-	}) -- 430
-	_base_0.__class = _class_0 -- 430
-	if _parent_0.__inherited then -- 430
-		_parent_0.__inherited(_parent_0, _class_0) -- 430
-	end -- 430
-	Pills = _class_0 -- 430
-end -- 454
-local TimeGas -- 456
-do -- 456
-	local _class_0 -- 456
-	local _parent_0 = Medicine -- 456
-	local _base_0 = { -- 456
-		PrintName = "Time Gas", -- 458
-		Model = Model("models/props_wasteland/prison_sinkchunk001e.mdl"), -- 459
-		Sound = (function() -- 459
-			local _accum_0 = { } -- 459
-			local _len_0 = 1 -- 459
-			for i = 2, 3 do -- 459
-				_accum_0[_len_0] = "npc/fast_zombie/idle" .. tostring(i) -- 459
-				_len_0 = _len_0 + 1 -- 459
-			end -- 459
-			return _accum_0 -- 459
-		end)(), -- 460
-		AddHealth = function(self) -- 460
-			return math.random(20, 40) -- 460
-		end, -- 461
-		Hunger = function(self) -- 461
-			return math.random(10, 20) -- 461
-		end, -- 462
-		Thirst = function(self) -- 462
-			return math.random(20, 30) -- 462
-		end, -- 463
-		Despair = function(self) -- 463
-			return math.random(0, 10) -- 463
-		end, -- 465
-		Description = "An inhaler of time acceleration gas.\nSpeeds up healing, and dying.", -- 467
-		Price = 100, -- 469
-		TrashClass = "trash/inhaler", -- 471
-		UseText = { -- 472
-			"breathes in some time gas.", -- 472
-			"huffs a healing gas.", -- 473
-			"isn't yet tired of the time gas.", -- 474
-			"inhales a big cloud of time gas.", -- 475
-			"takes a deep breath of time gas.", -- 476
-			"drags in a lungful of time gas.", -- 477
-			"sniffs up a cloud of time gas.", -- 478
-			"huffs time gas from the rusty inhaler." -- 479
-		} -- 456
-	} -- 456
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 480
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 456
-			_base_0[_key_0] = _val_0 -- 456
-		end -- 456
-	end -- 480
-	if _base_0.__index == nil then -- 456
-		_base_0.__index = _base_0 -- 456
-	end -- 480
-	setmetatable(_base_0, _parent_0.__base) -- 456
-	_class_0 = setmetatable({ -- 456
-		__init = function(self, ...) -- 456
-			return _class_0.__parent.__init(self, ...) -- 456
-		end, -- 456
-		__base = _base_0, -- 456
-		__name = "TimeGas", -- 456
-		__parent = _parent_0 -- 456
-	}, { -- 456
-		__index = function(cls, name) -- 456
-			local val = rawget(_base_0, name) -- 456
-			if val == nil then -- 456
-				local parent = rawget(cls, "__parent") -- 456
-				if parent then -- 456
-					return parent[name] -- 456
-				end -- 456
-			else -- 456
-				return val -- 456
-			end -- 456
-		end, -- 456
-		__call = function(cls, ...) -- 456
-			local _self_0 = setmetatable({ }, _base_0) -- 456
-			cls.__init(_self_0, ...) -- 456
-			return _self_0 -- 456
-		end -- 456
-	}) -- 456
-	_base_0.__class = _class_0 -- 456
-	if _parent_0.__inherited then -- 456
-		_parent_0.__inherited(_parent_0, _class_0) -- 456
-	end -- 456
-	TimeGas = _class_0 -- 456
-end -- 480
-local Bleach -- 482
-do -- 482
-	local _class_0 -- 482
-	local _parent_0 = Medicine -- 482
-	local _base_0 = { -- 482
-		PrintName = "Chlorine", -- 484
-		Model = Model("models/props_junk/garbage_plasticbottle002a"), -- 485
-		Sound = "DrinkFluid", -- 486
-		AddHealth = function(self) -- 486
-			return math.random(75, 99) -- 486
-		end, -- 487
-		Hunger = 70, -- 488
-		Thirst = 70, -- 489
-		Despair = 70, -- 491
-		Description = "A jug full of bleach.", -- 493
-		Price = 100, -- 495
-		TrashClass = "trash/plastic/bleach", -- 497
-		UseText = { -- 498
-			"drinks bleach.", -- 498
-			"chugs an entire fucking jug of chlorine.", -- 499
-			"unscrews a jug of bleach and pours it down the hatch.", -- 500
-			"chokes down gulp after gulp of chlorine bleach." -- 501
-		} -- 482
-	} -- 482
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 502
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 482
-			_base_0[_key_0] = _val_0 -- 482
-		end -- 482
-	end -- 502
-	if _base_0.__index == nil then -- 482
-		_base_0.__index = _base_0 -- 482
-	end -- 502
-	setmetatable(_base_0, _parent_0.__base) -- 482
-	_class_0 = setmetatable({ -- 482
-		__init = function(self, ...) -- 482
-			return _class_0.__parent.__init(self, ...) -- 482
-		end, -- 482
-		__base = _base_0, -- 482
-		__name = "Bleach", -- 482
-		__parent = _parent_0 -- 482
-	}, { -- 482
-		__index = function(cls, name) -- 482
-			local val = rawget(_base_0, name) -- 482
-			if val == nil then -- 482
-				local parent = rawget(cls, "__parent") -- 482
-				if parent then -- 482
-					return parent[name] -- 482
-				end -- 482
-			else -- 482
-				return val -- 482
-			end -- 482
-		end, -- 482
-		__call = function(cls, ...) -- 482
-			local _self_0 = setmetatable({ }, _base_0) -- 482
-			cls.__init(_self_0, ...) -- 482
-			return _self_0 -- 482
-		end -- 482
-	}) -- 482
-	_base_0.__class = _class_0 -- 482
-	if _parent_0.__inherited then -- 482
-		_parent_0.__inherited(_parent_0, _class_0) -- 482
-	end -- 482
-	Bleach = _class_0 -- 482
-end -- 502
-local Mincemeat -- 506
-do -- 506
-	local _class_0 -- 506
-	local _parent_0 = Food -- 506
-	local _base_0 = { -- 506
-		Sound = Sound("npc/barnacle/barnacle_crunch2.wav"), -- 509
-		CanClass = "metal/metalcan", -- 510
-		Canned = nil, -- 512
-		PhysicsCollide = function(self, data, physobj) -- 512
-			_class_0.__parent.__base.PhysicsCollide(self, data, physobj) -- 513
-			if CLIENT then -- 514
-				return -- 514
-			end -- 514
-			if not self.Canned then -- 515
-				return -- 515
-			end -- 515
-			local can = data.HitEntity -- 516
-			if not (IsValid(can) and can:GetClass() == self.CanClass) then -- 517
-				return -- 517
-			end -- 517
-			if self.Processed or can.Processed then -- 518
-				return -- 518
-			end -- 518
-			self.Processed = true -- 519
-			can.Processed = true -- 520
-			return timer.Simple(0, function() -- 523
-				if not (IsValid(self) and IsValid(can)) then -- 524
-					return -- 524
-				end -- 524
-				local pos = (self:GetPos() + can:GetPos()) / 2 -- 525
-				local ang = can:GetAngles() -- 526
-				local submitter = self:GetNWEntity("evilrp_submitter", NULL) -- 527
-				self:Remove() -- 528
-				can:Remove() -- 529
-				local canned = ents.Create(self.Canned) -- 530
-				if not IsValid(canned) then -- 531
-					return -- 531
-				end -- 531
-				canned:SetPos(pos) -- 533
-				canned:SetAngles(ang) -- 534
-				canned:Spawn() -- 535
-				canned:Activate() -- 536
-				if IsValid(submitter) then -- 537
-					canned:SetNWEntity("evilrp_submitter", submitter) -- 537
-				end -- 537
-				canned:EmitSound("physics/metal/metal_canister_impact_hard" .. tostring(math.random(1, 3)) .. ".wav") -- 538
-				return canned -- 532
-			end) -- 538
-		end -- 506
-	} -- 506
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 538
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 506
-			_base_0[_key_0] = _val_0 -- 506
-		end -- 506
-	end -- 538
-	if _base_0.__index == nil then -- 506
-		_base_0.__index = _base_0 -- 506
-	end -- 538
-	setmetatable(_base_0, _parent_0.__base) -- 506
-	_class_0 = setmetatable({ -- 506
-		__init = function(self, ...) -- 506
-			return _class_0.__parent.__init(self, ...) -- 506
-		end, -- 506
-		__base = _base_0, -- 506
-		__name = "Mincemeat", -- 506
-		__parent = _parent_0 -- 506
-	}, { -- 506
-		__index = function(cls, name) -- 506
-			local val = rawget(_base_0, name) -- 506
-			if val == nil then -- 506
-				local parent = rawget(cls, "__parent") -- 506
-				if parent then -- 506
-					return parent[name] -- 506
-				end -- 506
-			else -- 506
-				return val -- 506
-			end -- 506
-		end, -- 506
-		__call = function(cls, ...) -- 506
-			local _self_0 = setmetatable({ }, _base_0) -- 506
-			cls.__init(_self_0, ...) -- 506
-			return _self_0 -- 506
-		end -- 506
-	}) -- 506
-	_base_0.__class = _class_0 -- 506
-	if _parent_0.__inherited then -- 506
-		_parent_0.__inherited(_parent_0, _class_0) -- 506
-	end -- 506
-	Mincemeat = _class_0 -- 506
-end -- 538
-local BugGuts -- 540
-do -- 540
-	local _class_0 -- 540
-	local _parent_0 = Mincemeat -- 540
-	local _base_0 = { -- 540
-		PrintName = "Bug Guts", -- 542
-		Model = Model("models/gibs/antlion_gib_medium_1.mdl"), -- 543
-		Hunger = -10, -- 544
-		Description = "Mashed up bug carcasses.\nReady for canning.", -- 545
-		RotTime = 120, -- 547
-		Canned = "item/food/can/bug", -- 549
-		UseText = { -- 550
-			"munches and crunches on a slop skull.", -- 550
-			"slurps the brain matter out of a slop skull.", -- 551
-			"digs around in a slop skull with their tongue.", -- 552
-			"ravenously consumes a slop skull.", -- 553
-			"gets pink sludge everywhere while eating a slop skull.", -- 554
-			"scours a slop skull for brainmeat.", -- 555
-			"cracks open a slop skull and slurps the brains out." -- 556
-		}, -- 559
-		Precursor = { -- 560
-			biomass = 1 -- 560
-		} -- 540
-	} -- 540
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 560
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 540
-			_base_0[_key_0] = _val_0 -- 540
-		end -- 540
-	end -- 560
-	if _base_0.__index == nil then -- 540
-		_base_0.__index = _base_0 -- 540
-	end -- 560
-	setmetatable(_base_0, _parent_0.__base) -- 540
-	_class_0 = setmetatable({ -- 540
-		__init = function(self, ...) -- 540
-			return _class_0.__parent.__init(self, ...) -- 540
-		end, -- 540
-		__base = _base_0, -- 540
-		__name = "BugGuts", -- 540
-		__parent = _parent_0 -- 540
-	}, { -- 540
-		__index = function(cls, name) -- 540
-			local val = rawget(_base_0, name) -- 540
-			if val == nil then -- 540
-				local parent = rawget(cls, "__parent") -- 540
-				if parent then -- 540
-					return parent[name] -- 540
-				end -- 540
-			else -- 540
-				return val -- 540
-			end -- 540
-		end, -- 540
-		__call = function(cls, ...) -- 540
-			local _self_0 = setmetatable({ }, _base_0) -- 540
-			cls.__init(_self_0, ...) -- 540
-			return _self_0 -- 540
-		end -- 540
-	}) -- 540
-	_base_0.__class = _class_0 -- 540
-	if _parent_0.__inherited then -- 540
-		_parent_0.__inherited(_parent_0, _class_0) -- 540
-	end -- 540
-	BugGuts = _class_0 -- 540
-end -- 560
-local Can -- 562
-do -- 562
-	local _class_0 -- 562
-	local _parent_0 = Food -- 562
-	local _base_0 = { -- 562
-		Sound = "placenta/weapons/club.ogg" -- 562
-	} -- 562
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 563
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 562
-			_base_0[_key_0] = _val_0 -- 562
-		end -- 562
-	end -- 563
-	if _base_0.__index == nil then -- 562
-		_base_0.__index = _base_0 -- 562
-	end -- 563
-	setmetatable(_base_0, _parent_0.__base) -- 562
-	_class_0 = setmetatable({ -- 562
-		__init = function(self, ...) -- 562
-			return _class_0.__parent.__init(self, ...) -- 562
-		end, -- 562
-		__base = _base_0, -- 562
-		__name = "Can", -- 562
-		__parent = _parent_0 -- 562
-	}, { -- 562
-		__index = function(cls, name) -- 562
-			local val = rawget(_base_0, name) -- 562
-			if val == nil then -- 562
-				local parent = rawget(cls, "__parent") -- 562
-				if parent then -- 562
-					return parent[name] -- 562
-				end -- 562
-			else -- 562
-				return val -- 562
-			end -- 562
-		end, -- 562
-		__call = function(cls, ...) -- 562
-			local _self_0 = setmetatable({ }, _base_0) -- 562
-			cls.__init(_self_0, ...) -- 562
-			return _self_0 -- 562
-		end -- 562
-	}) -- 562
-	_base_0.__class = _class_0 -- 562
-	if _parent_0.__inherited then -- 562
-		_parent_0.__inherited(_parent_0, _class_0) -- 562
-	end -- 562
-	Can = _class_0 -- 562
-end -- 563
-local Bug -- 565
-do -- 565
-	local _class_0 -- 565
-	local _parent_0 = Can -- 565
-	local _base_0 = { -- 565
-		PrintName = "Bug Soup", -- 567
-		Model = Model("models/props_junk/food_pile_metalcan2.mdl"), -- 568
-		Thirst = -10, -- 569
-		Hunger = -20, -- 570
-		Despair = 10, -- 571
-		Description = "A jug full of partially blended bug remains.\nIt's warm and chunky.", -- 573
-		Price = 30, -- 575
-		TrashClass = "metal/usedcan/usedbug", -- 577
-		UseText = { -- 578
-			"chokes down bug slurry.", -- 578
-			"slurps up some bug juice.", -- 579
-			"swigs blended bugs and shudders.", -- 580
-			"shoots back a bad protein shake.", -- 581
-			"guzzles a roach smoothie." -- 582
-		} -- 565
-	} -- 565
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 583
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 565
-			_base_0[_key_0] = _val_0 -- 565
-		end -- 565
-	end -- 583
-	if _base_0.__index == nil then -- 565
-		_base_0.__index = _base_0 -- 565
-	end -- 583
-	setmetatable(_base_0, _parent_0.__base) -- 565
-	_class_0 = setmetatable({ -- 565
-		__init = function(self, ...) -- 565
-			return _class_0.__parent.__init(self, ...) -- 565
-		end, -- 565
-		__base = _base_0, -- 565
-		__name = "Bug", -- 565
-		__parent = _parent_0 -- 565
-	}, { -- 565
-		__index = function(cls, name) -- 565
-			local val = rawget(_base_0, name) -- 565
-			if val == nil then -- 565
-				local parent = rawget(cls, "__parent") -- 565
-				if parent then -- 565
-					return parent[name] -- 565
-				end -- 565
-			else -- 565
-				return val -- 565
-			end -- 565
-		end, -- 565
-		__call = function(cls, ...) -- 565
-			local _self_0 = setmetatable({ }, _base_0) -- 565
-			cls.__init(_self_0, ...) -- 565
-			return _self_0 -- 565
-		end -- 565
-	}) -- 565
-	_base_0.__class = _class_0 -- 565
-	if _parent_0.__inherited then -- 565
-		_parent_0.__inherited(_parent_0, _class_0) -- 565
-	end -- 565
-	Bug = _class_0 -- 565
-	return _class_0 -- 583
-end -- 583
+		Shatter = function(self, force) -- 430
+			if self.broken then -- 431
+				return -- 431
+			end -- 431
+			self.broken = true -- 432
+			local pos = self:GetPos() -- 433
+			local _list_0 = player.GetAll() -- 434
+			for _index_0 = 1, #_list_0 do -- 434
+				local ply = _list_0[_index_0] -- 434
+				local _continue_0 = false -- 435
+				repeat -- 435
+					if not ply:HasOddity(ODDITY_DELINQUENCY) then -- 435
+						_continue_0 = true -- 435
+						break -- 435
+					end -- 435
+					if ply:CanSee(self) and ply:LookingInDirection(pos) then -- 436
+						ply:AddDespair(-math.random(2, 4)) -- 437
+					end -- 436
+					_continue_0 = true -- 435
+				until true -- 437
+				if not _continue_0 then -- 437
+					break -- 437
+				end -- 437
+			end -- 437
+			do -- 438
+				local ed = EffectData() -- 438
+				ed:SetStart(pos) -- 439
+				ed:SetOrigin(pos) -- 440
+				ed:SetScale(8) -- 441
+				util.Effect("GlassImpact", ed, true, true) -- 442
+			end -- 438
+			self:EmitSound("BottleSmash") -- 443
+			self:GibBreakServer(force) -- 444
+			return self:Remove() -- 445
+		end -- 379
+	} -- 379
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 445
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 379
+			_base_0[_key_0] = _val_0 -- 379
+		end -- 379
+	end -- 445
+	if _base_0.__index == nil then -- 379
+		_base_0.__index = _base_0 -- 379
+	end -- 445
+	setmetatable(_base_0, _parent_0.__base) -- 379
+	_class_0 = setmetatable({ -- 379
+		__init = function(self, ...) -- 379
+			return _class_0.__parent.__init(self, ...) -- 379
+		end, -- 379
+		__base = _base_0, -- 379
+		__name = "SmearBeer", -- 379
+		__parent = _parent_0 -- 379
+	}, { -- 379
+		__index = function(cls, name) -- 379
+			local val = rawget(_base_0, name) -- 379
+			if val == nil then -- 379
+				local parent = rawget(cls, "__parent") -- 379
+				if parent then -- 379
+					return parent[name] -- 379
+				end -- 379
+			else -- 379
+				return val -- 379
+			end -- 379
+		end, -- 379
+		__call = function(cls, ...) -- 379
+			local _self_0 = setmetatable({ }, _base_0) -- 379
+			cls.__init(_self_0, ...) -- 379
+			return _self_0 -- 379
+		end -- 379
+	}) -- 379
+	_base_0.__class = _class_0 -- 379
+	if _parent_0.__inherited then -- 379
+		_parent_0.__inherited(_parent_0, _class_0) -- 379
+	end -- 379
+	SmearBeer = _class_0 -- 379
+end -- 445
+local Shake -- 447
+do -- 447
+	local _class_0 -- 447
+	local _parent_0 = Drink -- 447
+	local _base_0 = { -- 447
+		PrintName = "Soylent Shake", -- 449
+		Model = Model("models/props_junk/garbage_milkcarton001a.mdl"), -- 450
+		Thirst = -40, -- 451
+		Hunger = -40, -- 452
+		Despair = 30, -- 453
+		Description = "A jug full of partially blended human remains.\nIt's warm and chunky.", -- 455
+		Price = 120, -- 457
+		TrashClass = "trash/plastic/shake", -- 459
+		UseText = { -- 460
+			"chokes down a soylent shake.", -- 460
+			"slurps up a soylent shake.", -- 461
+			"swigs blended peoplemeat and shudders.", -- 462
+			"struggles down a jug of human sludge.", -- 463
+			"shoots back a bad protein shake.", -- 464
+			"guzzles a meat smoothie.", -- 465
+			"quaffs an entire soylent shake." -- 466
+		} -- 447
+	} -- 447
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 467
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 447
+			_base_0[_key_0] = _val_0 -- 447
+		end -- 447
+	end -- 467
+	if _base_0.__index == nil then -- 447
+		_base_0.__index = _base_0 -- 447
+	end -- 467
+	setmetatable(_base_0, _parent_0.__base) -- 447
+	_class_0 = setmetatable({ -- 447
+		__init = function(self, ...) -- 447
+			return _class_0.__parent.__init(self, ...) -- 447
+		end, -- 447
+		__base = _base_0, -- 447
+		__name = "Shake", -- 447
+		__parent = _parent_0 -- 447
+	}, { -- 447
+		__index = function(cls, name) -- 447
+			local val = rawget(_base_0, name) -- 447
+			if val == nil then -- 447
+				local parent = rawget(cls, "__parent") -- 447
+				if parent then -- 447
+					return parent[name] -- 447
+				end -- 447
+			else -- 447
+				return val -- 447
+			end -- 447
+		end, -- 447
+		__call = function(cls, ...) -- 447
+			local _self_0 = setmetatable({ }, _base_0) -- 447
+			cls.__init(_self_0, ...) -- 447
+			return _self_0 -- 447
+		end -- 447
+	}) -- 447
+	_base_0.__class = _class_0 -- 447
+	if _parent_0.__inherited then -- 447
+		_parent_0.__inherited(_parent_0, _class_0) -- 447
+	end -- 447
+	Shake = _class_0 -- 447
+end -- 467
+local Twitchel -- 469
+do -- 469
+	local _class_0 -- 469
+	local _parent_0 = Drink -- 469
+	local _base_0 = { -- 469
+		PrintName = "Twitchel", -- 471
+		Model = Model("models/props_junk/garbage_plasticbottle003a.mdl"), -- 472
+		Thirst = -44, -- 473
+		Hunger = 6, -- 474
+		Despair = 6, -- 475
+		Description = "A bottle of refreshingly lukewarm, cloudy green drink.", -- 477
+		Price = 80, -- 479
+		TrashClass = "trash/plastic/twitchel", -- 481
+		UseText = { -- 482
+			"necks a bottle of twitchel.", -- 482
+			"can't get enough of that green stuff.", -- 483
+			"sucks down a bottle of twitchel.", -- 484
+			"sips up their twitchel.", -- 485
+			"pours twitchel down their throat.", -- 486
+			"drinks a bottle of twitchel.", -- 487
+			"slurps up a green drink." -- 488
+		} -- 469
+	} -- 469
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 489
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 469
+			_base_0[_key_0] = _val_0 -- 469
+		end -- 469
+	end -- 489
+	if _base_0.__index == nil then -- 469
+		_base_0.__index = _base_0 -- 469
+	end -- 489
+	setmetatable(_base_0, _parent_0.__base) -- 469
+	_class_0 = setmetatable({ -- 469
+		__init = function(self, ...) -- 469
+			return _class_0.__parent.__init(self, ...) -- 469
+		end, -- 469
+		__base = _base_0, -- 469
+		__name = "Twitchel", -- 469
+		__parent = _parent_0 -- 469
+	}, { -- 469
+		__index = function(cls, name) -- 469
+			local val = rawget(_base_0, name) -- 469
+			if val == nil then -- 469
+				local parent = rawget(cls, "__parent") -- 469
+				if parent then -- 469
+					return parent[name] -- 469
+				end -- 469
+			else -- 469
+				return val -- 469
+			end -- 469
+		end, -- 469
+		__call = function(cls, ...) -- 469
+			local _self_0 = setmetatable({ }, _base_0) -- 469
+			cls.__init(_self_0, ...) -- 469
+			return _self_0 -- 469
+		end -- 469
+	}) -- 469
+	_base_0.__class = _class_0 -- 469
+	if _parent_0.__inherited then -- 469
+		_parent_0.__inherited(_parent_0, _class_0) -- 469
+	end -- 469
+	Twitchel = _class_0 -- 469
+end -- 489
+local TakeMeds -- 491
+do -- 491
+	local _class_0 -- 491
+	local _parent_0 = SOUND -- 491
+	local _base_0 = { -- 491
+		sound = (function() -- 492
+			local _accum_0 = { } -- 492
+			local _len_0 = 1 -- 492
+			for i = 1, 3 do -- 492
+				_accum_0[_len_0] = "npc/zombie/zombie_pain" .. tostring(i) .. ".wav" -- 492
+				_len_0 = _len_0 + 1 -- 492
+			end -- 492
+			return _accum_0 -- 492
+		end)() -- 491
+	} -- 491
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 492
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 491
+			_base_0[_key_0] = _val_0 -- 491
+		end -- 491
+	end -- 492
+	if _base_0.__index == nil then -- 491
+		_base_0.__index = _base_0 -- 491
+	end -- 492
+	setmetatable(_base_0, _parent_0.__base) -- 491
+	_class_0 = setmetatable({ -- 491
+		__init = function(self, ...) -- 491
+			return _class_0.__parent.__init(self, ...) -- 491
+		end, -- 491
+		__base = _base_0, -- 491
+		__name = "TakeMeds", -- 491
+		__parent = _parent_0 -- 491
+	}, { -- 491
+		__index = function(cls, name) -- 491
+			local val = rawget(_base_0, name) -- 491
+			if val == nil then -- 491
+				local parent = rawget(cls, "__parent") -- 491
+				if parent then -- 491
+					return parent[name] -- 491
+				end -- 491
+			else -- 491
+				return val -- 491
+			end -- 491
+		end, -- 491
+		__call = function(cls, ...) -- 491
+			local _self_0 = setmetatable({ }, _base_0) -- 491
+			cls.__init(_self_0, ...) -- 491
+			return _self_0 -- 491
+		end -- 491
+	}) -- 491
+	_base_0.__class = _class_0 -- 491
+	if _parent_0.__inherited then -- 491
+		_parent_0.__inherited(_parent_0, _class_0) -- 491
+	end -- 491
+	TakeMeds = _class_0 -- 491
+end -- 492
+local Medicine -- 494
+do -- 494
+	local _class_0 -- 494
+	local _parent_0 = Food -- 494
+	local _base_0 = { -- 494
+		Sound = "TakeMeds" -- 494
+	} -- 494
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 495
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 494
+			_base_0[_key_0] = _val_0 -- 494
+		end -- 494
+	end -- 495
+	if _base_0.__index == nil then -- 494
+		_base_0.__index = _base_0 -- 494
+	end -- 495
+	setmetatable(_base_0, _parent_0.__base) -- 494
+	_class_0 = setmetatable({ -- 494
+		__init = function(self, ...) -- 494
+			return _class_0.__parent.__init(self, ...) -- 494
+		end, -- 494
+		__base = _base_0, -- 494
+		__name = "Medicine", -- 494
+		__parent = _parent_0 -- 494
+	}, { -- 494
+		__index = function(cls, name) -- 494
+			local val = rawget(_base_0, name) -- 494
+			if val == nil then -- 494
+				local parent = rawget(cls, "__parent") -- 494
+				if parent then -- 494
+					return parent[name] -- 494
+				end -- 494
+			else -- 494
+				return val -- 494
+			end -- 494
+		end, -- 494
+		__call = function(cls, ...) -- 494
+			local _self_0 = setmetatable({ }, _base_0) -- 494
+			cls.__init(_self_0, ...) -- 494
+			return _self_0 -- 494
+		end -- 494
+	}) -- 494
+	_base_0.__class = _class_0 -- 494
+	if _parent_0.__inherited then -- 494
+		_parent_0.__inherited(_parent_0, _class_0) -- 494
+	end -- 494
+	Medicine = _class_0 -- 494
+end -- 495
+local Pills -- 497
+do -- 497
+	local _class_0 -- 497
+	local _parent_0 = Medicine -- 497
+	local _base_0 = { -- 497
+		PrintName = "Pills", -- 499
+		Model = Model("models/props_lab/jar01b.mdl"), -- 500
+		AddHealth = function(self) -- 500
+			return math.random(-15, -30) -- 500
+		end, -- 501
+		Hunger = function(self) -- 501
+			return math.random(30, 50) -- 501
+		end, -- 502
+		Thirst = function(self) -- 502
+			return math.random(30, 60) -- 502
+		end, -- 503
+		Despair = function(self) -- 503
+			return math.random(-60, -100) -- 503
+		end, -- 505
+		Description = "A white plastic bottle, full of random pills.", -- 507
+		Price = 125, -- 509
+		TrashClass = "trash/plastic/pills", -- 511
+		UseText = { -- 512
+			"throws a mess of pills into eir mouth.", -- 512
+			"consumes the whole contents of a pill bottle.", -- 513
+			"devours handfuls of scary-looking pills.", -- 514
+			"chokes down some strange pills.", -- 515
+			"takes eir medicine, like a good citizen should.", -- 516
+			"swallows a mouthful of pills.", -- 517
+			"takes an excessive dose of colorful pills.", -- 518
+			"tosses back an entire bottle of pills.", -- 519
+			"throws back a bottle of mystery pills." -- 520
+		} -- 497
+	} -- 497
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 521
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 497
+			_base_0[_key_0] = _val_0 -- 497
+		end -- 497
+	end -- 521
+	if _base_0.__index == nil then -- 497
+		_base_0.__index = _base_0 -- 497
+	end -- 521
+	setmetatable(_base_0, _parent_0.__base) -- 497
+	_class_0 = setmetatable({ -- 497
+		__init = function(self, ...) -- 497
+			return _class_0.__parent.__init(self, ...) -- 497
+		end, -- 497
+		__base = _base_0, -- 497
+		__name = "Pills", -- 497
+		__parent = _parent_0 -- 497
+	}, { -- 497
+		__index = function(cls, name) -- 497
+			local val = rawget(_base_0, name) -- 497
+			if val == nil then -- 497
+				local parent = rawget(cls, "__parent") -- 497
+				if parent then -- 497
+					return parent[name] -- 497
+				end -- 497
+			else -- 497
+				return val -- 497
+			end -- 497
+		end, -- 497
+		__call = function(cls, ...) -- 497
+			local _self_0 = setmetatable({ }, _base_0) -- 497
+			cls.__init(_self_0, ...) -- 497
+			return _self_0 -- 497
+		end -- 497
+	}) -- 497
+	_base_0.__class = _class_0 -- 497
+	if _parent_0.__inherited then -- 497
+		_parent_0.__inherited(_parent_0, _class_0) -- 497
+	end -- 497
+	Pills = _class_0 -- 497
+end -- 521
+local TimeGas -- 523
+do -- 523
+	local _class_0 -- 523
+	local _parent_0 = Medicine -- 523
+	local _base_0 = { -- 523
+		PrintName = "Time Gas", -- 525
+		Model = Model("models/props_wasteland/prison_sinkchunk001e.mdl"), -- 526
+		Sound = (function() -- 526
+			local _accum_0 = { } -- 526
+			local _len_0 = 1 -- 526
+			for i = 2, 3 do -- 526
+				_accum_0[_len_0] = "npc/fast_zombie/idle" .. tostring(i) -- 526
+				_len_0 = _len_0 + 1 -- 526
+			end -- 526
+			return _accum_0 -- 526
+		end)(), -- 527
+		AddHealth = function(self) -- 527
+			return math.random(20, 40) -- 527
+		end, -- 528
+		Hunger = function(self) -- 528
+			return math.random(10, 20) -- 528
+		end, -- 529
+		Thirst = function(self) -- 529
+			return math.random(20, 30) -- 529
+		end, -- 530
+		Despair = function(self) -- 530
+			return math.random(0, 10) -- 530
+		end, -- 532
+		Description = "An inhaler of time acceleration gas.\nSpeeds up healing, and dying.", -- 534
+		Price = 100, -- 536
+		TrashClass = "trash/inhaler", -- 538
+		UseText = { -- 539
+			"breathes in some time gas.", -- 539
+			"huffs a healing gas.", -- 540
+			"isn't yet tired of the time gas.", -- 541
+			"inhales a big cloud of time gas.", -- 542
+			"takes a deep breath of time gas.", -- 543
+			"drags in a lungful of time gas.", -- 544
+			"sniffs up a cloud of time gas.", -- 545
+			"huffs time gas from the rusty inhaler." -- 546
+		} -- 523
+	} -- 523
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 547
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 523
+			_base_0[_key_0] = _val_0 -- 523
+		end -- 523
+	end -- 547
+	if _base_0.__index == nil then -- 523
+		_base_0.__index = _base_0 -- 523
+	end -- 547
+	setmetatable(_base_0, _parent_0.__base) -- 523
+	_class_0 = setmetatable({ -- 523
+		__init = function(self, ...) -- 523
+			return _class_0.__parent.__init(self, ...) -- 523
+		end, -- 523
+		__base = _base_0, -- 523
+		__name = "TimeGas", -- 523
+		__parent = _parent_0 -- 523
+	}, { -- 523
+		__index = function(cls, name) -- 523
+			local val = rawget(_base_0, name) -- 523
+			if val == nil then -- 523
+				local parent = rawget(cls, "__parent") -- 523
+				if parent then -- 523
+					return parent[name] -- 523
+				end -- 523
+			else -- 523
+				return val -- 523
+			end -- 523
+		end, -- 523
+		__call = function(cls, ...) -- 523
+			local _self_0 = setmetatable({ }, _base_0) -- 523
+			cls.__init(_self_0, ...) -- 523
+			return _self_0 -- 523
+		end -- 523
+	}) -- 523
+	_base_0.__class = _class_0 -- 523
+	if _parent_0.__inherited then -- 523
+		_parent_0.__inherited(_parent_0, _class_0) -- 523
+	end -- 523
+	TimeGas = _class_0 -- 523
+end -- 547
+local Bleach -- 549
+do -- 549
+	local _class_0 -- 549
+	local _parent_0 = Medicine -- 549
+	local _base_0 = { -- 549
+		PrintName = "Chlorine", -- 551
+		Model = Model("models/props_junk/garbage_plasticbottle002a"), -- 552
+		Sound = "DrinkFluid", -- 553
+		AddHealth = function(self) -- 553
+			return math.random(75, 99) -- 553
+		end, -- 554
+		Hunger = 70, -- 555
+		Thirst = 70, -- 556
+		Despair = 70, -- 558
+		Description = "A jug full of bleach.", -- 560
+		Price = 100, -- 562
+		TrashClass = "trash/plastic/bleach", -- 564
+		UseText = { -- 565
+			"drinks bleach.", -- 565
+			"chugs an entire fucking jug of chlorine.", -- 566
+			"unscrews a jug of bleach and pours it down the hatch.", -- 567
+			"chokes down gulp after gulp of chlorine bleach." -- 568
+		} -- 549
+	} -- 549
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 569
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 549
+			_base_0[_key_0] = _val_0 -- 549
+		end -- 549
+	end -- 569
+	if _base_0.__index == nil then -- 549
+		_base_0.__index = _base_0 -- 549
+	end -- 569
+	setmetatable(_base_0, _parent_0.__base) -- 549
+	_class_0 = setmetatable({ -- 549
+		__init = function(self, ...) -- 549
+			return _class_0.__parent.__init(self, ...) -- 549
+		end, -- 549
+		__base = _base_0, -- 549
+		__name = "Bleach", -- 549
+		__parent = _parent_0 -- 549
+	}, { -- 549
+		__index = function(cls, name) -- 549
+			local val = rawget(_base_0, name) -- 549
+			if val == nil then -- 549
+				local parent = rawget(cls, "__parent") -- 549
+				if parent then -- 549
+					return parent[name] -- 549
+				end -- 549
+			else -- 549
+				return val -- 549
+			end -- 549
+		end, -- 549
+		__call = function(cls, ...) -- 549
+			local _self_0 = setmetatable({ }, _base_0) -- 549
+			cls.__init(_self_0, ...) -- 549
+			return _self_0 -- 549
+		end -- 549
+	}) -- 549
+	_base_0.__class = _class_0 -- 549
+	if _parent_0.__inherited then -- 549
+		_parent_0.__inherited(_parent_0, _class_0) -- 549
+	end -- 549
+	Bleach = _class_0 -- 549
+end -- 569
+local BoneDust -- 571
+do -- 571
+	local _class_0 -- 571
+	local _parent_0 = Medicine -- 571
+	local _base_0 = { -- 571
+		PrintName = "Bone Dust", -- 573
+		Model = Model("models/props_lab/jar01b.mdl"), -- 574
+		Hunger = -1, -- 575
+		Thirst = 30, -- 576
+		Despair = 15, -- 577
+		Description = "Grinded up human bones.\nUsed in remedies.", -- 578
+		RotTime = 0, -- 580
+		UseText = { -- 581
+			"huffs some bone dust.", -- 581
+			"sprinkles bone dust on their tongue", -- 582
+			"inhales someone's soul." -- 583
+		}, -- 586
+		Precursor = { -- 587
+			biomass = 1 -- 587
+		} -- 571
+	} -- 571
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 587
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 571
+			_base_0[_key_0] = _val_0 -- 571
+		end -- 571
+	end -- 587
+	if _base_0.__index == nil then -- 571
+		_base_0.__index = _base_0 -- 571
+	end -- 587
+	setmetatable(_base_0, _parent_0.__base) -- 571
+	_class_0 = setmetatable({ -- 571
+		__init = function(self, ...) -- 571
+			return _class_0.__parent.__init(self, ...) -- 571
+		end, -- 571
+		__base = _base_0, -- 571
+		__name = "BoneDust", -- 571
+		__parent = _parent_0 -- 571
+	}, { -- 571
+		__index = function(cls, name) -- 571
+			local val = rawget(_base_0, name) -- 571
+			if val == nil then -- 571
+				local parent = rawget(cls, "__parent") -- 571
+				if parent then -- 571
+					return parent[name] -- 571
+				end -- 571
+			else -- 571
+				return val -- 571
+			end -- 571
+		end, -- 571
+		__call = function(cls, ...) -- 571
+			local _self_0 = setmetatable({ }, _base_0) -- 571
+			cls.__init(_self_0, ...) -- 571
+			return _self_0 -- 571
+		end -- 571
+	}) -- 571
+	_base_0.__class = _class_0 -- 571
+	if _parent_0.__inherited then -- 571
+		_parent_0.__inherited(_parent_0, _class_0) -- 571
+	end -- 571
+	BoneDust = _class_0 -- 571
+end -- 587
+local Mincemeat -- 590
+do -- 590
+	local _class_0 -- 590
+	local _parent_0 = Food -- 590
+	local _base_0 = { -- 590
+		Sound = Sound("npc/barnacle/barnacle_crunch2.wav"), -- 593
+		CanClass = "metal/metalcan", -- 594
+		Canned = nil, -- 596
+		PhysicsCollide = function(self, data, physobj) -- 596
+			_class_0.__parent.__base.PhysicsCollide(self, data, physobj) -- 597
+			if CLIENT then -- 598
+				return -- 598
+			end -- 598
+			if not self.Canned then -- 599
+				return -- 599
+			end -- 599
+			local can = data.HitEntity -- 600
+			if not (IsValid(can) and can:GetClass() == self.CanClass) then -- 601
+				return -- 601
+			end -- 601
+			if self.Processed or can.Processed then -- 602
+				return -- 602
+			end -- 602
+			self.Processed = true -- 603
+			can.Processed = true -- 604
+			return timer.Simple(0, function() -- 605
+				if not (IsValid(self) and IsValid(can)) then -- 606
+					return -- 606
+				end -- 606
+				local pos = (self:GetPos() + can:GetPos()) / 2 -- 607
+				local ang = can:GetAngles() -- 608
+				local submitter = self:GetNWEntity("evilrp_submitter", NULL) -- 609
+				self:Remove() -- 610
+				can:Remove() -- 611
+				local canned = ents.Create(self.Canned) -- 612
+				if not IsValid(canned) then -- 613
+					return -- 613
+				end -- 613
+				canned:SetPos(pos) -- 615
+				canned:SetAngles(ang) -- 616
+				canned:Spawn() -- 617
+				canned:Activate() -- 618
+				if IsValid(submitter) then -- 619
+					canned:SetNWEntity("evilrp_submitter", submitter) -- 619
+				end -- 619
+				canned:EmitSound("physics/metal/metal_canister_impact_hard" .. tostring(math.random(1, 3)) .. ".wav") -- 620
+				return canned -- 614
+			end) -- 620
+		end -- 590
+	} -- 590
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 620
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 590
+			_base_0[_key_0] = _val_0 -- 590
+		end -- 590
+	end -- 620
+	if _base_0.__index == nil then -- 590
+		_base_0.__index = _base_0 -- 590
+	end -- 620
+	setmetatable(_base_0, _parent_0.__base) -- 590
+	_class_0 = setmetatable({ -- 590
+		__init = function(self, ...) -- 590
+			return _class_0.__parent.__init(self, ...) -- 590
+		end, -- 590
+		__base = _base_0, -- 590
+		__name = "Mincemeat", -- 590
+		__parent = _parent_0 -- 590
+	}, { -- 590
+		__index = function(cls, name) -- 590
+			local val = rawget(_base_0, name) -- 590
+			if val == nil then -- 590
+				local parent = rawget(cls, "__parent") -- 590
+				if parent then -- 590
+					return parent[name] -- 590
+				end -- 590
+			else -- 590
+				return val -- 590
+			end -- 590
+		end, -- 590
+		__call = function(cls, ...) -- 590
+			local _self_0 = setmetatable({ }, _base_0) -- 590
+			cls.__init(_self_0, ...) -- 590
+			return _self_0 -- 590
+		end -- 590
+	}) -- 590
+	_base_0.__class = _class_0 -- 590
+	if _parent_0.__inherited then -- 590
+		_parent_0.__inherited(_parent_0, _class_0) -- 590
+	end -- 590
+	Mincemeat = _class_0 -- 590
+end -- 620
+local BugGuts -- 622
+do -- 622
+	local _class_0 -- 622
+	local _parent_0 = Mincemeat -- 622
+	local _base_0 = { -- 622
+		PrintName = "Bug Guts", -- 624
+		Model = Model("models/gibs/antlion_gib_medium_1.mdl"), -- 625
+		Hunger = -10, -- 626
+		Description = "Mashed up bug carcasses.\nReady for canning.", -- 627
+		RotTime = 120, -- 629
+		Canned = "item/food/can/bug", -- 631
+		UseText = { -- 632
+			"munches and crunches on a bug guts.", -- 632
+			"slurps the blood of a big bug.", -- 633
+			"digs around in a some bug guts with their tongue." -- 634
+		}, -- 637
+		Precursor = { -- 638
+			biomass = 1 -- 638
+		} -- 622
+	} -- 622
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 638
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 622
+			_base_0[_key_0] = _val_0 -- 622
+		end -- 622
+	end -- 638
+	if _base_0.__index == nil then -- 622
+		_base_0.__index = _base_0 -- 622
+	end -- 638
+	setmetatable(_base_0, _parent_0.__base) -- 622
+	_class_0 = setmetatable({ -- 622
+		__init = function(self, ...) -- 622
+			return _class_0.__parent.__init(self, ...) -- 622
+		end, -- 622
+		__base = _base_0, -- 622
+		__name = "BugGuts", -- 622
+		__parent = _parent_0 -- 622
+	}, { -- 622
+		__index = function(cls, name) -- 622
+			local val = rawget(_base_0, name) -- 622
+			if val == nil then -- 622
+				local parent = rawget(cls, "__parent") -- 622
+				if parent then -- 622
+					return parent[name] -- 622
+				end -- 622
+			else -- 622
+				return val -- 622
+			end -- 622
+		end, -- 622
+		__call = function(cls, ...) -- 622
+			local _self_0 = setmetatable({ }, _base_0) -- 622
+			cls.__init(_self_0, ...) -- 622
+			return _self_0 -- 622
+		end -- 622
+	}) -- 622
+	_base_0.__class = _class_0 -- 622
+	if _parent_0.__inherited then -- 622
+		_parent_0.__inherited(_parent_0, _class_0) -- 622
+	end -- 622
+	BugGuts = _class_0 -- 622
+end -- 638
+local PinkSlop -- 640
+do -- 640
+	local _class_0 -- 640
+	local _parent_0 = Mincemeat -- 640
+	local _base_0 = { -- 640
+		PrintName = "Pink Slop", -- 642
+		Model = Model("models/gibs/antlion_gib_medium_1.mdl"), -- 643
+		Hunger = -10, -- 644
+		Description = "Goopy mystery meat.\nReady for canning.", -- 645
+		RotTime = 120, -- 647
+		Canned = "item/food/can/bug", -- 649
+		UseText = { -- 650
+			"slurps down pink slop.", -- 650
+			"laps up mystery slop.", -- 651
+			"scarfs down a mix of blood and pink meat." -- 652
+		}, -- 655
+		Precursor = { -- 656
+			biomass = 1 -- 656
+		} -- 640
+	} -- 640
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 656
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 640
+			_base_0[_key_0] = _val_0 -- 640
+		end -- 640
+	end -- 656
+	if _base_0.__index == nil then -- 640
+		_base_0.__index = _base_0 -- 640
+	end -- 656
+	setmetatable(_base_0, _parent_0.__base) -- 640
+	_class_0 = setmetatable({ -- 640
+		__init = function(self, ...) -- 640
+			return _class_0.__parent.__init(self, ...) -- 640
+		end, -- 640
+		__base = _base_0, -- 640
+		__name = "PinkSlop", -- 640
+		__parent = _parent_0 -- 640
+	}, { -- 640
+		__index = function(cls, name) -- 640
+			local val = rawget(_base_0, name) -- 640
+			if val == nil then -- 640
+				local parent = rawget(cls, "__parent") -- 640
+				if parent then -- 640
+					return parent[name] -- 640
+				end -- 640
+			else -- 640
+				return val -- 640
+			end -- 640
+		end, -- 640
+		__call = function(cls, ...) -- 640
+			local _self_0 = setmetatable({ }, _base_0) -- 640
+			cls.__init(_self_0, ...) -- 640
+			return _self_0 -- 640
+		end -- 640
+	}) -- 640
+	_base_0.__class = _class_0 -- 640
+	if _parent_0.__inherited then -- 640
+		_parent_0.__inherited(_parent_0, _class_0) -- 640
+	end -- 640
+	PinkSlop = _class_0 -- 640
+end -- 656
+local RatChunks -- 658
+do -- 658
+	local _class_0 -- 658
+	local _parent_0 = Mincemeat -- 658
+	local _base_0 = { -- 658
+		PrintName = "Rat Chunks", -- 660
+		Model = Model("models/gibs/antlion_gib_medium_1.mdl"), -- 661
+		Hunger = -10, -- 662
+		Description = "Stringy, mushy rat meat. There's still some fur in there.\nReady for canning.", -- 663
+		RotTime = 120, -- 665
+		Canned = "item/food/can/bug", -- 667
+		UseText = { -- 668
+			"chews on raw rat chunks.", -- 668
+			"chokes on a fur tuft.", -- 669
+			"eats a mix of blood, fur, and rat meat." -- 670
+		}, -- 673
+		Precursor = { -- 674
+			biomass = 1 -- 674
+		} -- 658
+	} -- 658
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 674
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 658
+			_base_0[_key_0] = _val_0 -- 658
+		end -- 658
+	end -- 674
+	if _base_0.__index == nil then -- 658
+		_base_0.__index = _base_0 -- 658
+	end -- 674
+	setmetatable(_base_0, _parent_0.__base) -- 658
+	_class_0 = setmetatable({ -- 658
+		__init = function(self, ...) -- 658
+			return _class_0.__parent.__init(self, ...) -- 658
+		end, -- 658
+		__base = _base_0, -- 658
+		__name = "RatChunks", -- 658
+		__parent = _parent_0 -- 658
+	}, { -- 658
+		__index = function(cls, name) -- 658
+			local val = rawget(_base_0, name) -- 658
+			if val == nil then -- 658
+				local parent = rawget(cls, "__parent") -- 658
+				if parent then -- 658
+					return parent[name] -- 658
+				end -- 658
+			else -- 658
+				return val -- 658
+			end -- 658
+		end, -- 658
+		__call = function(cls, ...) -- 658
+			local _self_0 = setmetatable({ }, _base_0) -- 658
+			cls.__init(_self_0, ...) -- 658
+			return _self_0 -- 658
+		end -- 658
+	}) -- 658
+	_base_0.__class = _class_0 -- 658
+	if _parent_0.__inherited then -- 658
+		_parent_0.__inherited(_parent_0, _class_0) -- 658
+	end -- 658
+	RatChunks = _class_0 -- 658
+end -- 674
+local Can -- 677
+do -- 677
+	local _class_0 -- 677
+	local _parent_0 = Food -- 677
+	local _base_0 = { -- 677
+		Sound = "placenta/weapons/club.ogg" -- 677
+	} -- 677
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 678
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 677
+			_base_0[_key_0] = _val_0 -- 677
+		end -- 677
+	end -- 678
+	if _base_0.__index == nil then -- 677
+		_base_0.__index = _base_0 -- 677
+	end -- 678
+	setmetatable(_base_0, _parent_0.__base) -- 677
+	_class_0 = setmetatable({ -- 677
+		__init = function(self, ...) -- 677
+			return _class_0.__parent.__init(self, ...) -- 677
+		end, -- 677
+		__base = _base_0, -- 677
+		__name = "Can", -- 677
+		__parent = _parent_0 -- 677
+	}, { -- 677
+		__index = function(cls, name) -- 677
+			local val = rawget(_base_0, name) -- 677
+			if val == nil then -- 677
+				local parent = rawget(cls, "__parent") -- 677
+				if parent then -- 677
+					return parent[name] -- 677
+				end -- 677
+			else -- 677
+				return val -- 677
+			end -- 677
+		end, -- 677
+		__call = function(cls, ...) -- 677
+			local _self_0 = setmetatable({ }, _base_0) -- 677
+			cls.__init(_self_0, ...) -- 677
+			return _self_0 -- 677
+		end -- 677
+	}) -- 677
+	_base_0.__class = _class_0 -- 677
+	if _parent_0.__inherited then -- 677
+		_parent_0.__inherited(_parent_0, _class_0) -- 677
+	end -- 677
+	Can = _class_0 -- 677
+end -- 678
+local Bug -- 680
+do -- 680
+	local _class_0 -- 680
+	local _parent_0 = Can -- 680
+	local _base_0 = { -- 680
+		PrintName = "Bug Soup", -- 682
+		Model = Model("models/props_junk/food_pile_metalcan2.mdl"), -- 683
+		Thirst = -10, -- 684
+		Hunger = -20, -- 685
+		Despair = 15, -- 686
+		Description = "A can full of partially blended bug remains.\nIt's warm and chunky.", -- 688
+		Price = 30, -- 690
+		TrashClass = "metal/usedcan/usedbug", -- 692
+		UseText = { -- 693
+			"chokes down bug slurry.", -- 693
+			"slurps up some bug juice.", -- 694
+			"swigs blended bugs and shudders.", -- 695
+			"shoots back a bad protein shake.", -- 696
+			"guzzles a roach smoothie." -- 697
+		} -- 680
+	} -- 680
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 698
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 680
+			_base_0[_key_0] = _val_0 -- 680
+		end -- 680
+	end -- 698
+	if _base_0.__index == nil then -- 680
+		_base_0.__index = _base_0 -- 680
+	end -- 698
+	setmetatable(_base_0, _parent_0.__base) -- 680
+	_class_0 = setmetatable({ -- 680
+		__init = function(self, ...) -- 680
+			return _class_0.__parent.__init(self, ...) -- 680
+		end, -- 680
+		__base = _base_0, -- 680
+		__name = "Bug", -- 680
+		__parent = _parent_0 -- 680
+	}, { -- 680
+		__index = function(cls, name) -- 680
+			local val = rawget(_base_0, name) -- 680
+			if val == nil then -- 680
+				local parent = rawget(cls, "__parent") -- 680
+				if parent then -- 680
+					return parent[name] -- 680
+				end -- 680
+			else -- 680
+				return val -- 680
+			end -- 680
+		end, -- 680
+		__call = function(cls, ...) -- 680
+			local _self_0 = setmetatable({ }, _base_0) -- 680
+			cls.__init(_self_0, ...) -- 680
+			return _self_0 -- 680
+		end -- 680
+	}) -- 680
+	_base_0.__class = _class_0 -- 680
+	if _parent_0.__inherited then -- 680
+		_parent_0.__inherited(_parent_0, _class_0) -- 680
+	end -- 680
+	Bug = _class_0 -- 680
+end -- 698
+local Pink -- 700
+do -- 700
+	local _class_0 -- 700
+	local _parent_0 = Can -- 700
+	local _base_0 = { -- 700
+		PrintName = "MYME Can", -- 702
+		Model = Model("models/props_junk/food_pile_metalcan1.mdl"), -- 703
+		Thirst = -5, -- 704
+		Hunger = -30, -- 705
+		Despair = 5, -- 706
+		Description = "A can full of emulsified pink meat.\nIt smells familiar.", -- 708
+		Price = 50, -- 710
+		TrashClass = "metal/usedcan/usedbug", -- 712
+		UseText = { -- 713
+			"eats a slab of pink meat.", -- 713
+			"chews on rubbery canned meat.", -- 714
+			"gulps down a mix of meat and blood." -- 715
+		} -- 700
+	} -- 700
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 716
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 700
+			_base_0[_key_0] = _val_0 -- 700
+		end -- 700
+	end -- 716
+	if _base_0.__index == nil then -- 700
+		_base_0.__index = _base_0 -- 700
+	end -- 716
+	setmetatable(_base_0, _parent_0.__base) -- 700
+	_class_0 = setmetatable({ -- 700
+		__init = function(self, ...) -- 700
+			return _class_0.__parent.__init(self, ...) -- 700
+		end, -- 700
+		__base = _base_0, -- 700
+		__name = "Pink", -- 700
+		__parent = _parent_0 -- 700
+	}, { -- 700
+		__index = function(cls, name) -- 700
+			local val = rawget(_base_0, name) -- 700
+			if val == nil then -- 700
+				local parent = rawget(cls, "__parent") -- 700
+				if parent then -- 700
+					return parent[name] -- 700
+				end -- 700
+			else -- 700
+				return val -- 700
+			end -- 700
+		end, -- 700
+		__call = function(cls, ...) -- 700
+			local _self_0 = setmetatable({ }, _base_0) -- 700
+			cls.__init(_self_0, ...) -- 700
+			return _self_0 -- 700
+		end -- 700
+	}) -- 700
+	_base_0.__class = _class_0 -- 700
+	if _parent_0.__inherited then -- 700
+		_parent_0.__inherited(_parent_0, _class_0) -- 700
+	end -- 700
+	Pink = _class_0 -- 700
+end -- 716
+local Rat -- 718
+do -- 718
+	local _class_0 -- 718
+	local _parent_0 = Can -- 718
+	local _base_0 = { -- 718
+		PrintName = "Rat Stew", -- 720
+		Model = Model("models/props_junk/food_pile_metalcan1.mdl"), -- 721
+		Hunger = -40, -- 722
+		Despair = 10, -- 723
+		Description = "A can full of stewed rat meat.\nIt's... Beige.", -- 725
+		Price = 40, -- 727
+		TrashClass = "metal/usedcan/usedbug", -- 729
+		UseText = { -- 730
+			"bites down on a tough rat chunk.", -- 730
+			"chews on grey rat meat.", -- 731
+			"slurps up the fuzzy broth." -- 732
+		} -- 718
+	} -- 718
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 733
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 718
+			_base_0[_key_0] = _val_0 -- 718
+		end -- 718
+	end -- 733
+	if _base_0.__index == nil then -- 718
+		_base_0.__index = _base_0 -- 718
+	end -- 733
+	setmetatable(_base_0, _parent_0.__base) -- 718
+	_class_0 = setmetatable({ -- 718
+		__init = function(self, ...) -- 718
+			return _class_0.__parent.__init(self, ...) -- 718
+		end, -- 718
+		__base = _base_0, -- 718
+		__name = "Rat", -- 718
+		__parent = _parent_0 -- 718
+	}, { -- 718
+		__index = function(cls, name) -- 718
+			local val = rawget(_base_0, name) -- 718
+			if val == nil then -- 718
+				local parent = rawget(cls, "__parent") -- 718
+				if parent then -- 718
+					return parent[name] -- 718
+				end -- 718
+			else -- 718
+				return val -- 718
+			end -- 718
+		end, -- 718
+		__call = function(cls, ...) -- 718
+			local _self_0 = setmetatable({ }, _base_0) -- 718
+			cls.__init(_self_0, ...) -- 718
+			return _self_0 -- 718
+		end -- 718
+	}) -- 718
+	_base_0.__class = _class_0 -- 718
+	if _parent_0.__inherited then -- 718
+		_parent_0.__inherited(_parent_0, _class_0) -- 718
+	end -- 718
+	Rat = _class_0 -- 718
+	return _class_0 -- 733
+end -- 733
