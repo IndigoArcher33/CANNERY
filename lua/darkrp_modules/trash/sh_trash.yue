@@ -198,6 +198,7 @@ class Plastic extends Trash
   SubmitSound: "Trash_Plastic"
 
   Refinement:
+    result: "polymer/thermoplastic"
     time: 2
     rust: 1
 

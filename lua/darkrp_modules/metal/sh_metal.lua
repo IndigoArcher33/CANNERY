@@ -423,7 +423,7 @@ do -- 121
 	local _class_0 -- 121
 	local _parent_0 = UsedCan -- 121
 	local _base_0 = { -- 121
-		Model = Model("models/props_junk/food_pile_metalcan1_used.mdl") -- 121
+		Model = Model("models/props_junk/food_pile_metalcan2_used.mdl") -- 121
 	} -- 121
 	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 122
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 121
@@ -470,7 +470,7 @@ do -- 124
 	local _class_0 -- 124
 	local _parent_0 = UsedCan -- 124
 	local _base_0 = { -- 124
-		Model = Model("models/props_junk/food_pile_metalcan2_used.mdl") -- 124
+		Model = Model("models/props_junk/food_pile_metalcan1_used.mdl") -- 124
 	} -- 124
 	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 125
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 124
