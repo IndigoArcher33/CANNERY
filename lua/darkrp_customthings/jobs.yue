@@ -46,9 +46,9 @@ TEAM_GHOST = DarkRP.createJob "Ghost",
   speech_sounds: {"ambient/voices/squeal1.wav"}
   crosstext: (ply) ->
     -- presumably, these only apply to cotards
-    text = "OH SOTLA,\nTHE HORROR."
+    text = "OH GOD,\nTHE HORROR."
     switch lp\Team!
-      when TEAM_KORPSMAN
+      when TEAM_SURGEON
         text = "Evil spirits wander!\n<wiggle>Not on my shift."
       when TEAM_GHOST
         text = "We're the same,\nyou and I."
@@ -97,26 +97,26 @@ class SpeechBonehead extends SOUND
   sound: "placenta/bonehead_aggrod4.wav"
   pitch: {200, 250}
 
-TEAM_BONEHEAD = DarkRP.createJob "Bonehead",
+TEAM_BONEHEAD = DarkRP.createJob "Accident",
   color: Color(150, 150, 150)
-  model: "models/splinks/thug2/skaters/phil.mdl"
-  description: "my big dirty azz."
+  model: "models/Zombie/Fast.mdl"
+  description: "Oops."
   instant_respawn: true
   command: "bonehead"
   salary: 1
   max: 0
   speech_sounds: "SpeechBonehead"
-  hurt_sounds: ["placenta/bonehead_slice#{i}.wav" for i=1,2]
-  become_sounds: ["placenta/bonehead_aggrod#{i}.wav" for i=1,4]
+  hurt_sounds: ["npc/zombie/zombie_pain#{i}.wav" for i=1,6]
+  become_sounds: ["npc/zombie/zombie_voice_#{i}.wav" for i=1,14]
   crosstext: (ply) ->
     text = "Don't panic."
     switch lp\Team!
       when TEAM_KONVICT
-        text = "Oh no! He's real!"
+        text = "FUCK! HELP ME!"
       when TEAM_SOCIOSEC
-        text = "Oh boy."
+        text = "Oops, not again."
       when TEAM_SURGEON
-        text = "Oh no! It happened again!"
+        text = "How am I supposed to fix... this?"
       when TEAM_WARDEN
         text = "Ha. It happened again."
       when TEAM_GHOST
@@ -127,9 +127,9 @@ TEAM_BONEHEAD = DarkRP.createJob "Bonehead",
   first_names: { "Phil" }
   last_names: { "Margera"}
   no_needs: true
-  hint: "You are a truly pissed off skeleton. Go get 'em!"
+  hint: "You are a truly pissed off zombie. Go get 'em!"
   bar_names:
-    health: "MARGERA POWER"
+    health: "WILLPOWER"
   bar_colors:
     health: Color(200,0,0)
   RenderScreenspaceEffects: (ply) ->
@@ -180,11 +180,11 @@ TEAM_KONVICT = DarkRP.createJob "Konvict",
   speech_sounds: (ply) ->
     sounds = switch ply\GetModel!
       when "models/skum/player/scurvy.mdl"
-        ["placenta/speech/korps#{i}.wav" for i=1,3]
+        ["cannery/vocal/speech/sepsis_vox#{i}.wav" for i=1,4]
       when "models/skum/player/dementia.mdl"
-        ["placenta/speech/sentinel#{i}.wav" for i=1,4]
+        ["cannery/vocal/speech/gruffprole_#{i}.wav" for i=1,4]
       when "models/skum/player/leprosy.mdl"
-        ["placenta/speech/cult#{i}.wav" for i=1,4]
+        ["cannery/vocal/speech/oldprole_#{i}.wav" for i=1,4]
       when "models/skum/player/cirrhosis.mdl"
         ["placenta/speech/prisoner#{i}.wav" for i=1,4]
         
@@ -265,13 +265,13 @@ TEAM_SOCIOSEC = DarkRP.createJob "SocioSec",
   speech_sounds: (ply) ->
     sounds = switch ply\GetModel!
       when "models/skum/player/scurvy.mdl"
-        ["placenta/speech/korps#{i}.wav" for i=1,3]
+        ["cannery/vocal/speech/sepsis_vox#{i}.wav" for i=1,4]
       when "models/skum/player/dementia.mdl"
-        ["placenta/speech/sentinel#{i}.wav" for i=1,4]
+        ["cannery/vocal/speech/gruffprole_#{i}.wav" for i=1,4]
       when "models/skum/player/leprosy.mdl"
-        ["placenta/speech/cult#{i}.wav" for i=1,4]
+        ["cannery/vocal/speech/oldprole_#{i}.wav" for i=1,4]
       when "models/skum/player/cirrhosis.mdl"
-        ["placenta/speech/prisoner#{i}.wav" for i=1,4]        
+        ["placenta/speech/prisoner#{i}.wav" for i=1,4]
     return sounds[math.random(1,#sounds)]
   hurt_sounds: ["placenta/pain/sanitar#{i}.wav" for i=1,4]
   become_sounds: ["ambient/levels/prison/radio_random#{i}.wav" for i=1, 15]
@@ -309,6 +309,8 @@ TEAM_SOCIOSEC = DarkRP.createJob "SocioSec",
   PlayerLoadout: (ply) ->
     ply\ClearOddities!
     ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
+    ply\ClearPersonas!
+    ply\AddPersona PERSONA.list[math.random(#PERSONA.list)]
     if ply\HasOddity(ODDITY_SKUMBORN)
       ply\SetModel "models/skum/player/sepsis.mdl"
     set_bodygroup(ply, slot, val) for slot, val in pairs {
@@ -354,15 +356,17 @@ TEAM_URCHIN = DarkRP.createJob "Urchin",
   speech_sounds: (ply) ->
     sounds = switch ply\GetModel!
       when "models/skum/player/scurvy.mdl"
-        ["placenta/speech/korps#{i}.wav" for i=1,3]
+        ["cannery/vocal/speech/sepsis_vox#{i}.wav" for i=1,4]
       when "models/skum/player/dementia.mdl"
-        ["placenta/speech/sentinel#{i}.wav" for i=1,4]
+        ["cannery/vocal/speech/gruffprole_#{i}.wav" for i=1,4]
       when "models/skum/player/leprosy.mdl"
-        ["placenta/speech/cult#{i}.wav" for i=1,4]
+        ["cannery/vocal/speech/oldprole_#{i}.wav" for i=1,4]
       when "models/skum/player/cirrhosis.mdl"
         ["placenta/speech/prisoner#{i}.wav" for i=1,4]
-      else
-        ["npc/stalker/stalker_pain#{i}.wav" for i=1,3]
+    return sounds[math.random(1,#sounds)]
+  hurt_sounds: ["placenta/pain/prole#{i}.wav" for i=1,5]
+  become_sounds: ["kidneydagger/radio.wav"]
+  death_sounds: ["placenta/death/prole#{i}.wav" for i=1,3]
   first_names: { "Kanan", "Merce", "Ameel", "Otis", "Cedric", "Edwin", "Floy", "Benjamin", "Fortune", "William", "Thomas", "Dean", "Aurum", "Klep" }
   last_names: { "Chapman", "Merchant", "Cash", "Keeper", "Bones", "Ryker", "Plutarch", "Nasir", "Greenback", "Grocer", "Flanders", "Hooper", "Watto", "Loman", "Stehlen", "Reichmann", "Kaufmann" } 
   special_name: "Morshu Reupee"
@@ -374,6 +378,8 @@ TEAM_URCHIN = DarkRP.createJob "Urchin",
   PlayerLoadout: (ply) ->
     ply\ClearOddities!
     ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
+    ply\ClearPersonas!
+    ply\AddPersona PERSONA.list[math.random(#PERSONA.list)]
     if ply\HasOddity(ODDITY_SKUMBORN)
      ply\SetModel "models/skum/player/sepsis.mdl"
     set_bodygroup(ply, slot, val) for slot, val in pairs {
@@ -428,6 +434,7 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
         ["placenta/speech/prisoner#{i}.wav" for i=1,4]
   hurt_sounds: ["placenta/pain/sanitar#{i}.wav" for i=1,4]
   become_sounds: {"items/suitchargeok1.wav"}
+  death_sounds: ["placenta/death/prole#{i}.wav" for i=1,3]
   crosstext: (ply) ->
     text = "Don't panic."
     switch lp\Team!
@@ -455,6 +462,8 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
   PlayerLoadout: (ply) ->
     ply\ClearOddities!
     ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
+      ply\ClearPersonas!
+    ply\AddPersona PERSONA.list[math.random(#PERSONA.list)]
     if ply\HasOddity(ODDITY_SKUMBORN)
      ply\SetModel "models/skum/player/sepsis.mdl"
     ply\SetSkin 19
@@ -470,13 +479,13 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
       -- bandana
       [4]: 0
       -- mask
-      [5]: 0
+      [5]: {0, 2, 3, 4}
       -- hat mask
       [6]: 0
       -- fullmask
       [7]: 0
       -- glasses
-      [8]: 0
+      [8]: {0, 5}
       -- hands
       [9]: {0, 1}
     }

@@ -16,6 +16,9 @@ class Autostitcher extends ENTITY
   Type: "anim"
 
   PrintName: "Autostitcher"
+  Category: "EvilRP: Devices"
+  Spawnable: true
+  AdminSpawnable: true
   Interesting: true
 
   MaxCharges: 3
@@ -66,11 +69,11 @@ class Autostitcher extends ENTITY
 
   CostFor: (ply) =>
     cost = 100
-    cost /= 2 if ply\Team! == TEAM_KORPSMAN
+    cost /= 2 if ply\Team! == TEAM_SURGEON
     return cost
           
   Use: (ply) =>
-    korpsman = ply\Team! == TEAM_KORPSMAN
+    korpsman = ply\Team! == TEAM_SURGEON
     wep = ply\GetActiveWeapon!
     if korpsman
       if wep and IsValid(wep) and wep.Medkit
@@ -166,7 +169,7 @@ class Autostitcher extends ENTITY
     else
       ct[] = "Autostitcher"
       ct[] = "Charges: #{@GetCharges!}/#{@MaxCharges}"
-      if lp\Team! == TEAM_KORPSMAN
+      if lp\Team! == TEAM_SURGEON
         ct[] = { text: "Use it with your L.R.D. equipped to recharge it.",
           font: "Spleen_Label_Small" }
       else

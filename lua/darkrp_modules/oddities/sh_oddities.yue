@@ -6,7 +6,7 @@ class Cotardism extends ODDITY
   desc: "I see dead people, and I fear them."
   GetDesc: (ply) =>
     desc = super ply
-    if ply\Team! == TEAM_KORPSMAN
+    if ply\Team! == TEAM_SURGEON
       desc ..= "\n     <c=128,0,0>...but they will fear me <wiggle>more.</wiggle>"
     return desc
 global ODDITY_COTARDISM = Cotardism.index

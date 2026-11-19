@@ -297,8 +297,8 @@ TEAM_KONVICT = DarkRP.createJob("Konvict", { -- 167
 				do -- 183
 					local _accum_0 = { } -- 183
 					local _len_0 = 1 -- 183
-					for i = 1, 3 do -- 183
-						_accum_0[_len_0] = "placenta/speech/korps" .. tostring(i) .. ".wav" -- 183
+					for i = 1, 4 do -- 183
+						_accum_0[_len_0] = "cannery/vocal/speech/sepsis_vox" .. tostring(i) .. ".wav" -- 183
 						_len_0 = _len_0 + 1 -- 183
 					end -- 183
 					sounds = _accum_0 -- 183
@@ -308,7 +308,7 @@ TEAM_KONVICT = DarkRP.createJob("Konvict", { -- 167
 					local _accum_0 = { } -- 185
 					local _len_0 = 1 -- 185
 					for i = 1, 4 do -- 185
-						_accum_0[_len_0] = "placenta/speech/sentinel" .. tostring(i) .. ".wav" -- 185
+						_accum_0[_len_0] = "cannery/vocal/speech/gruffprole_" .. tostring(i) .. ".wav" -- 185
 						_len_0 = _len_0 + 1 -- 185
 					end -- 185
 					sounds = _accum_0 -- 185
@@ -318,7 +318,7 @@ TEAM_KONVICT = DarkRP.createJob("Konvict", { -- 167
 					local _accum_0 = { } -- 187
 					local _len_0 = 1 -- 187
 					for i = 1, 4 do -- 187
-						_accum_0[_len_0] = "placenta/speech/cult" .. tostring(i) .. ".wav" -- 187
+						_accum_0[_len_0] = "cannery/vocal/speech/oldprole_" .. tostring(i) .. ".wav" -- 187
 						_len_0 = _len_0 + 1 -- 187
 					end -- 187
 					sounds = _accum_0 -- 187

@@ -10,7 +10,7 @@ do -- 4
 		desc = "I see dead people, and I fear them.", -- 7
 		GetDesc = function(self, ply) -- 7
 			local desc = _class_0.__parent.__base.GetDesc(self, ply) -- 8
-			if ply:Team() == TEAM_KORPSMAN then -- 9
+			if ply:Team() == TEAM_SURGEON then -- 9
 				desc = desc .. "\n     <c=128,0,0>...but they will fear me <wiggle>more.</wiggle>" -- 10
 			end -- 9
 			return desc -- 11

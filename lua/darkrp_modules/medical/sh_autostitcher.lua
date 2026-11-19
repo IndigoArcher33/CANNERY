@@ -19,185 +19,188 @@ do -- 14
 		Base = "base_anim", -- 16
 		Type = "anim", -- 18
 		PrintName = "Autostitcher", -- 19
-		Interesting = true, -- 21
-		MaxCharges = 3, -- 23
-		SetupDataTables = function(self) -- 23
-			self:NetworkVar("Int", "Charges") -- 24
-			return self:NetworkVar("Entity", "Patient") -- 25
-		end, -- 27
-		Initialize = function(self) -- 27
-			if CLIENT then -- 28
-				return -- 28
-			end -- 28
-			self:SetUseType(SIMPLE_USE) -- 29
-			self:SetModel("models/props_combine/health_charger001.mdl") -- 30
-			self:PhysicsInit(SOLID_VPHYSICS) -- 31
-			self:PhysWake() -- 32
-			return self:SetCharges(math.random(0, 1)) -- 33
-		end, -- 35
-		Think = function(self) -- 35
-			if CLIENT then -- 36
-				return -- 36
-			end -- 36
-			local patient = self:GetPatient() -- 38
-			if IsValid(patient) then -- 39
-				if (not patient:CanSee(self)) or patient:Health() >= patient:GetMaxHealth() then -- 40
-					patient:SendChat("NOTICE", "You feel better but not much.") -- 41
-					patient:SetNWEntity("evilrp_autostitcher", nil) -- 42
-					self:SetPatient(nil) -- 43
-					self:EmitSound("npc/turret_floor/die.wav", 75, 70) -- 44
-					local ed = EffectData() -- 45
-					local where = self:GetPos() + (self:GetForward() * 6) + (self:GetRight() * 2.4) -- 46
-					ed:SetStart(where) -- 48
-					ed:SetOrigin(where) -- 49
-					ed:SetScale(2) -- 50
-					util.Effect("StunstickImpact", ed, true, true) -- 51
-					return -- 52
-				end -- 40
-				if not self.next_beep then -- 53
-					self.next_beep = CurTime() + 5 -- 53
-				end -- 53
-				if CurTime() >= self.next_beep then -- 54
-					self.next_beep = CurTime() + 5 -- 55
-					self:EmitSound("items/medshot4.wav", 50, 50 + (50 * (patient:Health() / 100))) -- 56
-					local ed = EffectData() -- 57
-					local where = self:GetPos() + (self:GetForward() * 6) + (self:GetRight() * 2.4) + (self:GetUp() * -1) -- 58
-					ed:SetStart(where) -- 60
-					ed:SetOrigin(where) -- 61
-					ed:SetScale(2) -- 62
-					util.Effect("GunshipImpact", ed, true, true) -- 63
-					local nh = math.min(patient:Health() + 3, patient:GetMaxHealth()) -- 64
-					return patient:SetHealth(nh) -- 65
-				end -- 54
+		Category = "EvilRP: Devices", -- 20
+		Spawnable = true, -- 21
+		AdminSpawnable = true, -- 22
+		Interesting = true, -- 24
+		MaxCharges = 3, -- 26
+		SetupDataTables = function(self) -- 26
+			self:NetworkVar("Int", "Charges") -- 27
+			return self:NetworkVar("Entity", "Patient") -- 28
+		end, -- 30
+		Initialize = function(self) -- 30
+			if CLIENT then -- 31
+				return -- 31
+			end -- 31
+			self:SetUseType(SIMPLE_USE) -- 32
+			self:SetModel("models/props_combine/health_charger001.mdl") -- 33
+			self:PhysicsInit(SOLID_VPHYSICS) -- 34
+			self:PhysWake() -- 35
+			return self:SetCharges(math.random(0, 1)) -- 36
+		end, -- 38
+		Think = function(self) -- 38
+			if CLIENT then -- 39
+				return -- 39
 			end -- 39
-		end, -- 67
-		CostFor = function(self, ply) -- 67
-			local cost = 100 -- 68
-			if ply:Team() == TEAM_KORPSMAN then -- 69
-				cost = cost / 2 -- 69
-			end -- 69
-			return cost -- 70
-		end, -- 72
-		Use = function(self, ply) -- 72
-			local korpsman = ply:Team() == TEAM_KORPSMAN -- 73
-			local wep = ply:GetActiveWeapon() -- 74
-			if korpsman then -- 75
-				if wep and IsValid(wep) and wep.Medkit then -- 76
-					if self:GetCharges() >= self.MaxCharges then -- 77
-						self:EmitSound("items/medshotno1.wav") -- 78
-						ply:Notify("<c=200,0,0>It can't hold any more charges.") -- 79
-						net.Start("evilrp_frighten") -- 80
-						net.Send(ply) -- 81
-						return -- 82
-					end -- 77
-					local patient = self:GetPatient() -- 83
-					if IsValid(patient) and patient == ply then -- 84
-						local dmg = DamageInfo() -- 85
-						dmg:SetAttacker(ply) -- 87
-						dmg:SetDamage(15) -- 88
-						dmg:SetInflictor(self) -- 89
-						dmg:SetDamageType(DMG_SLASH) -- 90
-						ply:TakeDamageInfo(dmg) -- 91
-						ply:Notify("<c=200,0,0>Nice try, freak.") -- 92
-						self:EmitSound("items/medshotno1.wav") -- 93
-						net.Start("evilrp_frighten") -- 94
-						net.Send(ply) -- 95
-						return -- 96
-					end -- 84
-					ply:EmitSound("items/gift_drop.wav", 75, math.random(70, 90)) -- 98
-					local dmg = DamageInfo() -- 99
-					dmg:SetAttacker(ply) -- 101
-					dmg:SetDamage(20) -- 102
-					dmg:SetInflictor(self) -- 103
-					dmg:SetDamageType(DMG_SLASH) -- 104
-					ply:TakeDamageInfo(dmg) -- 105
-					self:SetCharges(self:GetCharges() + 1) -- 106
-					local reward = math.random(15, 30) -- 107
-					ply:AddMoney(reward, compassion) -- 108
-					return -- 109
-				end -- 76
-			end -- 75
-			if self:GetCharges() <= 0 then -- 111
-				ply:Notify("<c=200,0,0>No healing charges remain.") -- 113
-				net.Start("evilrp_frighten") -- 114
-				net.Send(ply) -- 115
-				self:EmitSound("items/medshotno1.wav") -- 116
-				return -- 117
-			end -- 111
-			local patient = self:GetPatient() -- 118
-			local cost = self:CostFor(ply) -- 119
-			if ply:getDarkRPVar("money") < cost and not IsValid(self:GetPatient()) then -- 120
-				ply:Notify("<c=200,0,0>It sucks to be poor. A healing trip costs $" .. tostring(cost) .. ".") -- 122
-				net.Start("evilrp_frighten") -- 123
-				net.Send(ply) -- 124
-				self:EmitSound("items/medshotno1.wav") -- 125
-				return -- 126
-			end -- 120
-			if IsValid(patient) and patient ~= ply then -- 127
-				ply:Notify("<c=200,0,0>Wait your turn.") -- 129
-				net.Start("evilrp_frighten") -- 130
-				net.Send(ply) -- 131
-				self:EmitSound("items/medshotno1.wav") -- 132
-				return -- 133
-			end -- 127
-			self:SetCharges(self:GetCharges() - 1) -- 136
-			self:SetPatient(ply) -- 137
-			ply:SetNWEntity("evilrp_autostitcher", self) -- 138
-			ply:AddMoney(-cost, "Masshiroi mezame") -- 139
-			self:EmitSound("items/medshot4.wav") -- 140
-			net.Start("evilrp_autostitcher") -- 141
-			net.Send(ply) -- 142
-			net.Start("evilrp_music_start") -- 143
-			return net.Send(ply) -- 144
-		end, -- 146
-		Draw = function(self) -- 146
-			self:DrawModel() -- 147
-			local patient = self:GetPatient() -- 148
-			if patient and IsValid(patient) then -- 149
-				render.SetMaterial(cable) -- 150
-				local pos_start = patient:EyePos() + (patient:GetForward() * 2) + (patient:GetUp() * -16) + (self:GetUp() * 1) -- 151
-				local pos_end = self:GetPos() + (self:GetForward() * 6) + (self:GetRight() * 2.4) -- 152
-				local ct = CurTime() -- 153
-				return render.DrawBeam(pos_start, pos_end, 2 + (1 * math.cos(ct)), math.abs(12 * math.sin(ct * .3)), math.abs(10 * math.cos(ct * .2)), Color(255, 255, 255, 255)) -- 159
-			end -- 149
-		end, -- 161
-		HUDRender = function(self) -- 161
-			local ct = { } -- 162
-			local patient = self:GetPatient() -- 163
-			if lp == patient then -- 164
-				ct[#ct + 1] = "Ohh YES!..." -- 165
-			else -- 167
-				ct[#ct + 1] = "Autostitcher" -- 167
-				ct[#ct + 1] = "Charges: " .. tostring(self:GetCharges()) .. "/" .. tostring(self.MaxCharges) -- 168
-				if lp:Team() == TEAM_KORPSMAN then -- 169
-					ct[#ct + 1] = { -- 170
-						text = "Use it with your L.R.D. equipped to recharge it.", -- 170
-						font = "Spleen_Label_Small" -- 171
-					} -- 170
-				else -- 173
+			local patient = self:GetPatient() -- 41
+			if IsValid(patient) then -- 42
+				if (not patient:CanSee(self)) or patient:Health() >= patient:GetMaxHealth() then -- 43
+					patient:SendChat("NOTICE", "You feel better but not much.") -- 44
+					patient:SetNWEntity("evilrp_autostitcher", nil) -- 45
+					self:SetPatient(nil) -- 46
+					self:EmitSound("npc/turret_floor/die.wav", 75, 70) -- 47
+					local ed = EffectData() -- 48
+					local where = self:GetPos() + (self:GetForward() * 6) + (self:GetRight() * 2.4) -- 49
+					ed:SetStart(where) -- 51
+					ed:SetOrigin(where) -- 52
+					ed:SetScale(2) -- 53
+					util.Effect("StunstickImpact", ed, true, true) -- 54
+					return -- 55
+				end -- 43
+				if not self.next_beep then -- 56
+					self.next_beep = CurTime() + 5 -- 56
+				end -- 56
+				if CurTime() >= self.next_beep then -- 57
+					self.next_beep = CurTime() + 5 -- 58
+					self:EmitSound("items/medshot4.wav", 50, 50 + (50 * (patient:Health() / 100))) -- 59
+					local ed = EffectData() -- 60
+					local where = self:GetPos() + (self:GetForward() * 6) + (self:GetRight() * 2.4) + (self:GetUp() * -1) -- 61
+					ed:SetStart(where) -- 63
+					ed:SetOrigin(where) -- 64
+					ed:SetScale(2) -- 65
+					util.Effect("GunshipImpact", ed, true, true) -- 66
+					local nh = math.min(patient:Health() + 3, patient:GetMaxHealth()) -- 67
+					return patient:SetHealth(nh) -- 68
+				end -- 57
+			end -- 42
+		end, -- 70
+		CostFor = function(self, ply) -- 70
+			local cost = 100 -- 71
+			if ply:Team() == TEAM_SURGEON then -- 72
+				cost = cost / 2 -- 72
+			end -- 72
+			return cost -- 73
+		end, -- 75
+		Use = function(self, ply) -- 75
+			local korpsman = ply:Team() == TEAM_SURGEON -- 76
+			local wep = ply:GetActiveWeapon() -- 77
+			if korpsman then -- 78
+				if wep and IsValid(wep) and wep.Medkit then -- 79
+					if self:GetCharges() >= self.MaxCharges then -- 80
+						self:EmitSound("items/medshotno1.wav") -- 81
+						ply:Notify("<c=200,0,0>It can't hold any more charges.") -- 82
+						net.Start("evilrp_frighten") -- 83
+						net.Send(ply) -- 84
+						return -- 85
+					end -- 80
+					local patient = self:GetPatient() -- 86
+					if IsValid(patient) and patient == ply then -- 87
+						local dmg = DamageInfo() -- 88
+						dmg:SetAttacker(ply) -- 90
+						dmg:SetDamage(15) -- 91
+						dmg:SetInflictor(self) -- 92
+						dmg:SetDamageType(DMG_SLASH) -- 93
+						ply:TakeDamageInfo(dmg) -- 94
+						ply:Notify("<c=200,0,0>Nice try, freak.") -- 95
+						self:EmitSound("items/medshotno1.wav") -- 96
+						net.Start("evilrp_frighten") -- 97
+						net.Send(ply) -- 98
+						return -- 99
+					end -- 87
+					ply:EmitSound("items/gift_drop.wav", 75, math.random(70, 90)) -- 101
+					local dmg = DamageInfo() -- 102
+					dmg:SetAttacker(ply) -- 104
+					dmg:SetDamage(20) -- 105
+					dmg:SetInflictor(self) -- 106
+					dmg:SetDamageType(DMG_SLASH) -- 107
+					ply:TakeDamageInfo(dmg) -- 108
+					self:SetCharges(self:GetCharges() + 1) -- 109
+					local reward = math.random(15, 30) -- 110
+					ply:AddMoney(reward, compassion) -- 111
+					return -- 112
+				end -- 79
+			end -- 78
+			if self:GetCharges() <= 0 then -- 114
+				ply:Notify("<c=200,0,0>No healing charges remain.") -- 116
+				net.Start("evilrp_frighten") -- 117
+				net.Send(ply) -- 118
+				self:EmitSound("items/medshotno1.wav") -- 119
+				return -- 120
+			end -- 114
+			local patient = self:GetPatient() -- 121
+			local cost = self:CostFor(ply) -- 122
+			if ply:getDarkRPVar("money") < cost and not IsValid(self:GetPatient()) then -- 123
+				ply:Notify("<c=200,0,0>It sucks to be poor. A healing trip costs $" .. tostring(cost) .. ".") -- 125
+				net.Start("evilrp_frighten") -- 126
+				net.Send(ply) -- 127
+				self:EmitSound("items/medshotno1.wav") -- 128
+				return -- 129
+			end -- 123
+			if IsValid(patient) and patient ~= ply then -- 130
+				ply:Notify("<c=200,0,0>Wait your turn.") -- 132
+				net.Start("evilrp_frighten") -- 133
+				net.Send(ply) -- 134
+				self:EmitSound("items/medshotno1.wav") -- 135
+				return -- 136
+			end -- 130
+			self:SetCharges(self:GetCharges() - 1) -- 139
+			self:SetPatient(ply) -- 140
+			ply:SetNWEntity("evilrp_autostitcher", self) -- 141
+			ply:AddMoney(-cost, "Masshiroi mezame") -- 142
+			self:EmitSound("items/medshot4.wav") -- 143
+			net.Start("evilrp_autostitcher") -- 144
+			net.Send(ply) -- 145
+			net.Start("evilrp_music_start") -- 146
+			return net.Send(ply) -- 147
+		end, -- 149
+		Draw = function(self) -- 149
+			self:DrawModel() -- 150
+			local patient = self:GetPatient() -- 151
+			if patient and IsValid(patient) then -- 152
+				render.SetMaterial(cable) -- 153
+				local pos_start = patient:EyePos() + (patient:GetForward() * 2) + (patient:GetUp() * -16) + (self:GetUp() * 1) -- 154
+				local pos_end = self:GetPos() + (self:GetForward() * 6) + (self:GetRight() * 2.4) -- 155
+				local ct = CurTime() -- 156
+				return render.DrawBeam(pos_start, pos_end, 2 + (1 * math.cos(ct)), math.abs(12 * math.sin(ct * .3)), math.abs(10 * math.cos(ct * .2)), Color(255, 255, 255, 255)) -- 162
+			end -- 152
+		end, -- 164
+		HUDRender = function(self) -- 164
+			local ct = { } -- 165
+			local patient = self:GetPatient() -- 166
+			if lp == patient then -- 167
+				ct[#ct + 1] = "Ohh YES!..." -- 168
+			else -- 170
+				ct[#ct + 1] = "Autostitcher" -- 170
+				ct[#ct + 1] = "Charges: " .. tostring(self:GetCharges()) .. "/" .. tostring(self.MaxCharges) -- 171
+				if lp:Team() == TEAM_SURGEON then -- 172
 					ct[#ct + 1] = { -- 173
-						text = "This will heal you for the low price of $" .. tostring(self:CostFor(lp)) .. ".", -- 173
+						text = "Use it with your L.R.D. equipped to recharge it.", -- 173
 						font = "Spleen_Label_Small" -- 174
 					} -- 173
-					if self:GetCharges() >= 0 then -- 175
-						ct[#ct + 1] = { -- 176
-							text = "...or rather, it would heal you if it weren't EMPTY.", -- 176
-							font = "Spleen_Label_Small" -- 177
-						} -- 176
-					end -- 175
-				end -- 169
-			end -- 164
-			return ct -- 178
+				else -- 176
+					ct[#ct + 1] = { -- 176
+						text = "This will heal you for the low price of $" .. tostring(self:CostFor(lp)) .. ".", -- 176
+						font = "Spleen_Label_Small" -- 177
+					} -- 176
+					if self:GetCharges() >= 0 then -- 178
+						ct[#ct + 1] = { -- 179
+							text = "...or rather, it would heal you if it weren't EMPTY.", -- 179
+							font = "Spleen_Label_Small" -- 180
+						} -- 179
+					end -- 178
+				end -- 172
+			end -- 167
+			return ct -- 181
 		end -- 14
 	} -- 14
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 178
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 181
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 14
 			_base_0[_key_0] = _val_0 -- 14
 		end -- 14
-	end -- 178
+	end -- 181
 	if _base_0.__index == nil then -- 14
 		_base_0.__index = _base_0 -- 14
-	end -- 178
+	end -- 181
 	setmetatable(_base_0, _parent_0.__base) -- 14
 	_class_0 = setmetatable({ -- 14
 		__init = function(self, ...) -- 14
@@ -229,5 +232,5 @@ do -- 14
 		_parent_0.__inherited(_parent_0, _class_0) -- 14
 	end -- 14
 	Autostitcher = _class_0 -- 14
-	return _class_0 -- 178
-end -- 178
+	return _class_0 -- 181
+end -- 181
