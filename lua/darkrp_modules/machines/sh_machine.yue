@@ -542,9 +542,9 @@ class Tools extends Machine
     * name: "metal"
     * name: "wood"
   Products:
-    ["evilrp_melee/crowbar"]: {
+    ["evilrp_melee/bat"]: {
       precursors:
-        metal: 3
+        metal: 5
       time: 10 }
     ["evilrp_melee/knife"]: {
       precursors:
@@ -554,15 +554,15 @@ class Tools extends Machine
       precursors:
         metal: 2
       time: 10 }
-    ["evilrp_melee/pickaxe"]: {
+    ["evilrp_melee/axe"]: {
       precursors:
-        metal: 5
+        metal: 8
       time: 20 }
     ["evilrp_melee/shovel"]: {
       precursors:
-        metal: 4
+        metal: 8
       time: 20 }
-    ["evilrp_melee/pot"]: {
+    ["evilrp_melee/hammer"]: {
       precursors:
         metal: 1
       time: 10 }
@@ -603,17 +603,17 @@ class Weapons extends Machine
   Precursors:
     * name: "metal"
   Products:
-    ["evilrp_weapon/bodyguard"]: {
+    ["evilrp_weapon/insourcerator"]: {
       precursors:
-        metal: 5
+        metal: 10
       time: 20 }
-    ["evilrp_weapon/greaser"]: {
+    ["evilrp_weapon/superduper"]: {
       precursors:
-        metal: 7
+        metal: 8
       time: 25 }
-    ["evilrp_weapon/mark"]: {
+    ["evilrp_weapon/sputnik"]: {
       precursors:
-        metal: 4
+        metal: 6
       time: 20 }
 
   FactoryIdentifier: "weapons"

@@ -841,9 +841,9 @@ do -- 539
 			} -- 543
 		}, -- 544
 		Products = { -- 545
-			["evilrp_melee/crowbar"] = { -- 546
+			["evilrp_melee/bat"] = { -- 546
 				precursors = { -- 547
-					metal = 3 -- 547
+					metal = 5 -- 547
 				}, -- 546
 				time = 10 -- 548
 			}, -- 545
@@ -859,19 +859,19 @@ do -- 539
 				}, -- 554
 				time = 10 -- 556
 			}, -- 553
-			["evilrp_melee/pickaxe"] = { -- 558
+			["evilrp_melee/axe"] = { -- 558
 				precursors = { -- 559
-					metal = 5 -- 559
+					metal = 8 -- 559
 				}, -- 558
 				time = 20 -- 560
 			}, -- 557
 			["evilrp_melee/shovel"] = { -- 562
 				precursors = { -- 563
-					metal = 4 -- 563
+					metal = 8 -- 563
 				}, -- 562
 				time = 20 -- 564
 			}, -- 561
-			["evilrp_melee/pot"] = { -- 566
+			["evilrp_melee/hammer"] = { -- 566
 				precursors = { -- 567
 					metal = 1 -- 567
 				}, -- 566
@@ -1026,21 +1026,21 @@ do -- 601
 			} -- 604
 		}, -- 605
 		Products = { -- 606
-			["evilrp_weapon/bodyguard"] = { -- 607
+			["evilrp_weapon/insourcerator"] = { -- 607
 				precursors = { -- 608
-					metal = 5 -- 608
+					metal = 10 -- 608
 				}, -- 607
 				time = 20 -- 609
 			}, -- 606
-			["evilrp_weapon/greaser"] = { -- 611
+			["evilrp_weapon/superduper"] = { -- 611
 				precursors = { -- 612
-					metal = 7 -- 612
+					metal = 8 -- 612
 				}, -- 611
 				time = 25 -- 613
 			}, -- 610
-			["evilrp_weapon/mark"] = { -- 615
+			["evilrp_weapon/sputnik"] = { -- 615
 				precursors = { -- 616
-					metal = 4 -- 616
+					metal = 6 -- 616
 				}, -- 615
 				time = 20 -- 617
 			} -- 614
