@@ -200,7 +200,7 @@ do -- 118
 		UseHands = true, -- 129
 		ViewModelFOV = 54, -- 131
 		ViewModel = Model("models/tnb/weapons/c_pipe.mdl"), -- 132
-		WorldModel = Model("models/tnb/weapons/w_pipe.mdl"), -- 134
+		WorldModel = Model("models/props_canal/mattpipe.mdl"), -- 134
 		ViewModelAppearance = { -- 135
 			Material = "vehicle/metaltrain001d" -- 135
 		}, -- 136

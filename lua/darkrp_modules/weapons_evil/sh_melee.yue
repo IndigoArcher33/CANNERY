@@ -129,7 +129,7 @@ class Pipe extends EvilRP_Melee
   ViewModelFOV: 54
 
   ViewModel: Model("models/tnb/weapons/c_pipe.mdl")
-  WorldModel: Model("models/tnb/weapons/w_pipe.mdl")
+  WorldModel: Model("models/props_canal/mattpipe.mdl")
 
   ViewModelAppearance:
     Material: "vehicle/metaltrain001d"
