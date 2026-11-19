@@ -21,31 +21,27 @@ for k, v in pairs({ -- 4
 	meta[k] = v -- 3
 end -- 3
 local gulp = Sound("npc/barnacle/barnacle_gulp2.wav") -- 17
-local choke = Sound("npc/barnacle/barnacle_gulp2.wav") -- 18
+local choke = Sound("cannery/vocal/pain/mild/liverish3.ogg") -- 18
 local drink_water -- 20
 drink_water = function(ply, key) -- 20
 	if IN_USE == key then -- 22
-		if ply:CheckWater(80, ply:HasOddity(ODDITY_SKUMBORN)) then -- 23
-			ply:DoAnimationEvent(ACT_GMOD_GESTURE_ITEM_GIVE) -- 24
-			ply:AddThirst(-5) -- 25
-			ply:AddDespair(10) -- 26
-			ply:TakeDamage(5) -- 27
-			ply:EmitSound(gulp) -- 28
+		if not ply:CheckWater(80) then -- 23
+			return -- 23
 		end -- 23
-		if ply:CheckWater(80, ply:HasOddity(ODDITY_HYDROPHOBIC)) then -- 29
-			ply:DoAnimationEvent(ACT_GMOD_GESTURE_ITEM_GIVE) -- 30
-			ply:AddThirst(-5) -- 31
-			ply:AddDespair(20) -- 32
-			ply:TakeDamage(10) -- 33
-			ply:EmitSound(choke) -- 34
-		end -- 29
-		if ply:CheckWater(80) then -- 35
-			ply:DoAnimationEvent(ACT_GMOD_GESTURE_ITEM_GIVE) -- 36
-			ply:AddThirst(-5) -- 37
-			ply:AddDespair(10) -- 38
-			ply:TakeDamage(5) -- 39
-			return ply:EmitSound(gulp) -- 40
-		end -- 35
-	end -- 40
+		ply:DoAnimationEvent(ACT_GMOD_GESTURE_ITEM_GIVE) -- 24
+		ply:AddThirst(-5) -- 25
+		if ply:HasOddity(ODDITY_HYDROPHOBIC) then -- 26
+			ply:AddDespair(20) -- 27
+			ply:TakeDamage(10) -- 28
+			return ply:EmitSound(choke) -- 29
+		elseif ply:HasOddity(ODDITY_SKUMBORN) then -- 30
+			ply:SetHealth(math.min(ply:Health() + 5, ply:GetMaxHealth())) -- 31
+			return ply:EmitSound(gulp) -- 32
+		else -- 34
+			ply:AddDespair(10) -- 34
+			ply:TakeDamage(5) -- 35
+			return ply:EmitSound(gulp) -- 36
+		end -- 26
+	end -- 36
 end -- 20
-return hook.Add("KeyPress", "evilrp_drink_water", drink_water) -- 42
+return hook.Add("KeyPress", "evilrp_drink_water", drink_water) -- 38

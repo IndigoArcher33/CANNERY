@@ -15,26 +15,22 @@ meta[k] = v for k, v in pairs {
 }
   
 gulp = Sound"npc/barnacle/barnacle_gulp2.wav"
-choke = Sound"npc/barnacle/barnacle_gulp2.wav"
+choke = Sound"cannery/vocal/pain/mild/liverish3.ogg"
   
 drink_water = (ply, key) ->
   switch key
     when IN_USE
-      if ply\CheckWater 80, ply\HasOddity(ODDITY_SKUMBORN)
-        ply\DoAnimationEvent ACT_GMOD_GESTURE_ITEM_GIVE
-        ply\AddThirst -5
-        ply\AddDespair 10
-        ply\TakeDamage 5
-        ply\EmitSound gulp
-      if ply\CheckWater 80, ply\HasOddity(ODDITY_HYDROPHOBIC)
-        ply\DoAnimationEvent ACT_GMOD_GESTURE_ITEM_GIVE
-        ply\AddThirst -5
+      return unless ply\CheckWater 80
+      ply\DoAnimationEvent ACT_GMOD_GESTURE_ITEM_GIVE
+      ply\AddThirst -5
+      if ply\HasOddity ODDITY_HYDROPHOBIC
         ply\AddDespair 20
         ply\TakeDamage 10
         ply\EmitSound choke
-      if ply\CheckWater 80
-        ply\DoAnimationEvent ACT_GMOD_GESTURE_ITEM_GIVE
-        ply\AddThirst -5
+      elseif ply\HasOddity ODDITY_SKUMBORN
+        ply\SetHealth math.min(ply\Health! + 5, ply\GetMaxHealth!)
+        ply\EmitSound gulp
+      else
         ply\AddDespair 10
         ply\TakeDamage 5
         ply\EmitSound gulp
