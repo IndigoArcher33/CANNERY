@@ -1,0 +1,456 @@
+death_sounds = ["rat/rat_death_#{i}.wav" for i=1,3]
+idle_sounds = ["rat/rat_squeak_#{i}.wav" for i=1,2]
+chew_sounds = ["npc/barnacle/barnacle_crunch#{i}.wav" for i=2,3]
+
+rat_models =
+  "models/alieneer/rat.mdl": true
+  "models/alieneer2/rat.mdl": true
+
+has_prefix = (cls, prefix) ->
+  cls == prefix or cls\sub(1, #prefix + 1) == "#{prefix}/"
+
+class Rat extends ENTITY
+  Base: "base_nextbot"
+  Type: "nextbot"
+  PrintName: "Rat"
+  Category: "EvilRP: Critters"
+  Spawnable: true
+  AdminSpawnable: true
+  Interesting: true
+
+  Model: "models/alieneer/rat.mdl"
+  StartHealth: 10
+  Pitch: 100
+
+  SniffSound: "rat/rat_sniff_1.wav"
+  PanicSound: "rat/rat_panic_1.wav"
+
+  WalkSpeed: 60
+  RunSpeed: 220
+
+  FearRadius: 100 -- players closer than this scare the rat off
+  CorpseRadius: 200 -- how far away the rat notices ragdolls
+  FoodRadius: 400 -- how far away the rat can smell dropped food
+  ScanInterval: 1 -- seconds between looking for food/corpses while wandering
+
+  SniffTime: 1.5 -- seconds spent sniffing food before eating
+  FoodEatTime: 4 -- seconds spent chewing food
+  CorpseEatTime: 5 -- seconds spent gnawing on a corpse
+  FoodHeal: 3 -- health regained per meal
+
+  -- food classes rats can't get into
+  FoodBlacklist: { "item/food/can" }
+
+  SetupDataTables: =>
+    @NetworkVar "String", "Doing"
+
+  Initialize: =>
+    @SetModel @Model
+    return if CLIENT
+    @SetHealth @StartHealth
+    @SetMaxHealth @StartHealth
+    @SetUseType SIMPLE_USE
+    @SetCollisionBounds Vector(-6, -6, 0), Vector(6, 6, 8)
+    @loco\SetStepHeight 12
+    @loco\SetAcceleration 600
+    @loco\SetDeceleration 900
+    @panicked_until = 0
+    @next_pet = 0
+    @next_scan = 0
+    @friend = nil
+    @ignore_rat_corpses = false
+    -- things the rat is done with; weak keys so removed entities fall out
+    @ignored = setmetatable {}, __mode: "k"
+    @SetDoing ""
+
+  -- helpers
+
+  Squeak: (snd, lvl = 75) =>
+    @EmitSound snd, lvl, math.random(@Pitch - 10, @Pitch + 10)
+
+  PlayActivity: (act) =>
+    @StartActivity act unless @GetActivity! == act
+
+  IsIgnored: (ent) => (@ignored[ent] or 0) > CurTime!
+
+  Ignore: (ent, dur = math.huge) =>
+    @ignored[ent] = CurTime! + dur
+
+  NearbyNavSpot: (radius, avoid) =>
+    areas = navmesh.Find @GetPos!, radius, 64, @loco\GetStepHeight!
+    return nil if #areas == 0
+    return areas[math.random(#areas)]\GetRandomPoint! unless avoid
+    best, best_dist = nil, -1
+    for area in *areas
+      spot = area\GetRandomPoint!
+      dist = spot\DistToSqr avoid
+      best, best_dist = spot, dist if dist > best_dist
+    best
+
+  IsPanicked: => CurTime! < @panicked_until
+
+  Panic: (dur = 5) =>
+    @Squeak @PanicSound, 80 unless @IsPanicked!
+    @StopSound @SniffSound
+    @panicked_until = CurTime! + dur
+    @friend = nil
+
+  NearestThreat: =>
+    -- friendly rats aren't afraid of anyone
+    return nil if IsValid @friend
+    pos = @GetPos!
+    for ply in *player.GetAll!
+      continue unless ply\Alive!
+      return ply if ply\GetPos!\DistToSqr(pos) < @FearRadius ^ 2
+    nil
+
+  ShouldFlee: => @IsPanicked! or (@NearestThreat! ~= nil)
+
+  FindNearest: (radius, check) =>
+    pos = @GetPos!
+    best = nil
+    best_dist = math.huge
+    for ent in *ents.FindInSphere pos, radius
+      continue unless check @, ent
+      dist = ent\GetPos!\DistToSqr pos
+      if dist < best_dist
+        best = ent
+        best_dist = dist
+    best
+
+  -- only counts food lying loose in the world
+  IsEdibleFood: (ent) =>
+    return false unless IsValid(ent) and not @IsIgnored(ent)
+    cls = ent\GetClass!
+    return false unless has_prefix(cls, "item/food") and cls ~= "item/food"
+    for prefix in *@FoodBlacklist
+      return false if has_prefix cls, prefix
+    return false if IsValid ent\GetParent!
+    return false if ent\IsPlayerHolding!
+    return false if ent.GetUser and IsValid(ent\GetUser!)
+    return false if IsValid(ent.RatClaim) and ent.RatClaim ~= @
+    phys = ent\GetPhysicsObject!
+    -- still flying through the air
+    return false if IsValid(phys) and phys\GetVelocity!\LengthSqr! > 100
+    true
+
+  IsInterestingCorpse: (ent) =>
+    return false unless IsValid(ent) and not @IsIgnored(ent)
+    return false unless ent\GetClass! == "prop_ragdoll"
+    return false if @ignore_rat_corpses and rat_models[ent\GetModel!]
+    true
+
+  SmellsSomething: =>
+    ct = CurTime!
+    return false if ct < @next_scan
+    @next_scan = ct + @ScanInterval
+    (@FindNearest(@FoodRadius, @IsEdibleFood) or @FindNearest(@CorpseRadius, @IsInterestingCorpse)) ~= nil
+
+  -- walks to goal (a vector or an entity to chase). returns one of
+  -- "ok", "failed", "stuck", "timeout" or "interrupted"
+  MoveTo: (goal, opts = {}) =>
+    chasing = isentity goal
+    return "failed" if chasing and not IsValid(goal)
+    tolerance = opts.tolerance or 20
+    lookahead = opts.lookahead or 30
+    path = Path "Follow"
+    path\SetGoalTolerance tolerance
+    path\Compute @, (chasing and goal\GetPos! or goal)
+    return "failed" unless path\IsValid!
+    started = CurTime!
+    while true
+      return "interrupted" if opts.interrupt and opts.interrupt!
+      return "timeout" if opts.maxage and CurTime! - started > opts.maxage
+      if chasing
+        return "failed" unless IsValid goal
+        if path\GetAge! > 0.5
+          path\Compute @, goal\GetPos!
+          return "failed" unless path\IsValid!
+      pos = @GetPos!
+      return "ok" if pos\DistToSqr(path\GetEnd!) < tolerance ^ 2
+      path\MoveCursorToClosestPosition pos
+      path\MoveCursor lookahead
+      target = path\GetCursorData!.pos
+      @loco\FaceTowards target
+      @loco\Approach target, 1
+      if @loco\IsStuck!
+        @loco\ClearStuck!
+        return "stuck"
+      coroutine.yield!
+
+  Idle: (dur, interrupt) =>
+    @PlayActivity ACT_IDLE
+    finish = CurTime! + dur
+    while CurTime! < finish
+      return false if interrupt and interrupt!
+      coroutine.yield!
+    true
+
+  -- behaviours
+  Flee: (threat) =>
+    @SetDoing "fleeing"
+    @loco\SetDesiredSpeed @RunSpeed
+    @PlayActivity ACT_RUN
+    pos = @GetPos!
+    away = IsValid(threat) and (pos - threat\GetPos!) or VectorRand!
+    away.z = 0
+    away\Normalize!
+    straight_away = pos + away * math.random(250, 400)
+    goal = @NearbyNavSpot(400, IsValid(threat) and threat\GetPos! or nil) or straight_away
+    res = @MoveTo goal, maxage: 3
+    -- no path (off the navmesh, or cornered): scurry straight away instead
+    if res == "failed" or res == "stuck"
+      @Scurry straight_away, 1.5
+
+  Scurry: (goal, dur) =>
+    finish = CurTime! + dur
+    while CurTime! < finish
+      break if @GetPos!\DistToSqr(goal) < 20 ^ 2
+      @loco\FaceTowards goal
+      @loco\Approach goal, 1
+      if @loco\IsStuck!
+        @loco\ClearStuck!
+        break
+      coroutine.yield!
+
+  Wander: =>
+    @SetDoing ""
+    interrupt = -> @ShouldFlee! or @SmellsSomething!
+    @loco\SetDesiredSpeed @WalkSpeed
+    @PlayActivity ACT_WALK
+    goal = @NearbyNavSpot 250
+    unless goal
+      dir = VectorRand!
+      dir.z = 0
+      dir\Normalize!
+      goal = @GetPos! + dir * math.random(100, 250)
+    return if @MoveTo(goal, {maxage: 6, :interrupt}) == "interrupted"
+    @Squeak idle_sounds[math.random(#idle_sounds)], 70 if math.random(4) == 1
+    @Idle math.Rand(1, 4), interrupt
+
+  FollowFriend: =>
+    friend = @friend
+    unless friend\Alive!
+      @friend = nil
+      return
+    @SetDoing "following #{friend\Nick!}"
+    if @GetPos!\DistToSqr(friend\GetPos!) > 120 ^ 2
+      @loco\SetDesiredSpeed @RunSpeed
+      @PlayActivity ACT_RUN
+      res = @MoveTo friend, tolerance: 60, maxage: 2, interrupt: -> @IsPanicked!
+      -- can't reach them right now; wait a bit instead of re-pathing every tick
+      @Idle 1, (-> @IsPanicked!) if res == "failed" or res == "stuck"
+    else
+      @Idle 0.5, -> @IsPanicked!
+
+  -- runs up to `target' and gets close enough to nibble it
+  Approach: (target, still_valid) =>
+    @loco\SetDesiredSpeed @RunSpeed
+    @PlayActivity ACT_RUN
+    res = @MoveTo target, {
+      tolerance: 20
+      maxage: 10
+      interrupt: -> @ShouldFlee! or not still_valid(target)
+    }
+    return false unless res == "ok" and still_valid(target)
+    @GetPos!\DistToSqr(target\GetPos!) < 60 ^ 2
+
+
+  Nibble: (target, dur, still_valid, tick) =>
+    @PlayActivity ACT_IDLE
+    finish = CurTime! + dur
+    while CurTime! < finish
+      unless still_valid(target) and not @ShouldFlee!
+        @StopSound @SniffSound
+        return false
+      @loco\FaceTowards target\GetPos!
+      tick! if tick
+      coroutine.yield!
+    true
+
+  SeekFood: (food) =>
+    food.RatClaim = @
+    valid = (f) -> @IsEdibleFood f
+    name = food.PrintName or "food"
+    @SetDoing "sniffing out #{name}"
+    unless @Approach food, valid
+      if IsValid food
+        food.RatClaim = nil
+        -- couldn't get to it; don't immediately try again (and re-path) next tick
+        @Ignore food, 10 unless @ShouldFlee!
+      return
+    -- sniff it first...
+    @Squeak @SniffSound, 80
+    @SetDoing "sniffing #{name}"
+    unless @Nibble food, @SniffTime, valid
+      food.RatClaim = nil if IsValid food
+      return
+    @StopSound @SniffSound
+    -- ...then eat it
+    @SetDoing "eating #{name}"
+    next_chew = 0
+    chew = ->
+      ct = CurTime!
+      return if ct < next_chew
+      next_chew = ct + math.Rand(0.4, 0.8)
+      @Squeak food.Sound or chew_sounds[math.random(#chew_sounds)], 65
+    unless @Nibble food, @FoodEatTime, valid, chew
+      food.RatClaim = nil if IsValid food
+      return
+    @SetHealth math.min(@GetMaxHealth!, @Health! + @FoodHeal)
+    @Squeak idle_sounds[math.random(#idle_sounds)], 70
+    if food.Trash
+      food\Trash! -- leaves behind its wrapper/bottle, if it has one
+    else
+      food\Remove!
+
+  SeekCorpse: (corpse) =>
+    valid = (c) -> IsValid c
+    @SetDoing "sniffing around"
+    unless @Approach corpse, valid
+      @Ignore corpse, 10 if IsValid(corpse) and not @ShouldFlee!
+      return
+    @Squeak @SniffSound, 80
+    -- one of our own: run!
+    if rat_models[corpse\GetModel!]
+      @ignore_rat_corpses = true
+      @Panic!
+      return
+    @SetDoing "gnawing on a corpse"
+    next_chew = 0
+    chew = ->
+      ct = CurTime!
+      return if ct < next_chew
+      next_chew = ct + math.Rand(0.6, 1.2)
+      @Squeak chew_sounds[math.random(#chew_sounds)], 60
+    @Nibble corpse, @CorpseEatTime, valid, chew
+    @StopSound @SniffSound
+    @Ignore corpse
+
+  RunBehaviour: =>
+    while true
+      coroutine.yield!
+      if GetConVar("ai_disabled")\GetBool!
+        @Idle 0.5
+        continue
+      threat = @NearestThreat!
+      if threat or @IsPanicked!
+        @Flee threat
+        continue
+      food = @FindNearest @FoodRadius, @IsEdibleFood
+      if food
+        @SeekFood food
+        continue
+      if IsValid @friend
+        @FollowFriend!
+        continue
+      corpse = @FindNearest @CorpseRadius, @IsInterestingCorpse
+      if corpse
+        @SeekCorpse corpse
+        continue
+      @Wander!
+
+
+  -- interaction
+
+  Use: (activator) =>
+    return unless IsValid(activator) and activator\IsPlayer!
+    return if @IsPanicked!
+    ct = CurTime!
+    return if ct < @next_pet
+    @next_pet = ct + 0.5
+    @EmitSound "physics/body/body_medium_impact_soft#{math.random(3, 7)}.wav", 75, math.random(90, 110)
+    @friend = activator
+
+  OnInjured: (dmg) =>
+    @Panic!
+    pos = dmg\GetDamagePosition!
+    ed = EffectData!
+    with ed
+      \SetOrigin pos
+      \SetMagnitude dmg\GetDamage!
+      \SetScale 1
+    util.Effect "BloodImpact", ed
+    dir = dmg\GetDamageForce!\GetNormalized!
+    tr = util.TraceLine {
+      start: pos
+      endpos: pos + dir * 96
+      filter: @
+      mask: MASK_SOLID_BRUSHONLY
+    }
+    util.Decal "Blood", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal if tr.Hit
+
+  OnKilled: (dmg) =>
+    hook.Run "OnNPCKilled", @, dmg\GetAttacker!, dmg\GetInflictor!
+    @StopSound @PanicSound
+    @StopSound @SniffSound
+    pos = @GetPos! + Vector(0, 0, 10)
+    ragdoll = ents.Create "prop_ragdoll"
+    with ragdoll
+      \SetModel @GetModel!
+      \SetPos pos
+      \SetAngles @GetAngles!
+      \Spawn!
+      \Activate!
+      \SetCollisionGroup COLLISION_GROUP_DEBRIS
+      \SetNWBool "rat_carcass", true -- can be skinned
+      \EmitSound death_sounds[math.random(#death_sounds)], 90, @Pitch
+      phys = \GetPhysicsObject!
+      if IsValid phys
+        phys\SetVelocity @GetVelocity!
+        phys\ApplyForceCenter dmg\GetDamageForce!\GetNormalized! * dmg\GetDamage! * 300
+    ParticleEffect "blood_impact_red_01", pos, Angle!
+    @Remove!
+
+  -- hud
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    doing = @GetDoing!
+    if doing ~= ""
+      ct[] = { text: "It's #{doing}.", font: "Spleen_Label_Small" }
+    else
+      ct[] = { text: "A filthy little scavenger.\n They prey and stalk for scraps.", font: "Spleen_Label_Small" }
+    return ct
+
+-- skinning
+
+-- what a skinned rat carcass drops
+RAT_SKIN_DROPS = { "cloth/ratfur", "item/food/ratmeat" }
+
+-- bladed = slash damage dealt directly by a player's melee swing
+is_blade_hit = (dmg) ->
+  return false unless dmg\IsDamageType DMG_SLASH
+  attacker = dmg\GetAttacker!
+  return false unless IsValid(attacker) and attacker\IsPlayer!
+  inflictor = dmg\GetInflictor!
+  inflictor == attacker or inflictor == attacker\GetActiveWeapon!
+
+skin_rat = (rag, dmg) ->
+  return unless rag\GetClass! == "prop_ragdoll" and rag\GetNWBool "rat_carcass"
+  return if rag.Skinned
+  return unless is_blade_hit dmg
+  rag.Skinned = true
+  pos = rag\GetPos!
+  util.Blood pos, 12, Vector(0, 0, 1), 64
+  ed = EffectData!
+  with ed
+    \SetOrigin pos
+    \SetScale 4
+  util.Effect "BloodImpact", ed, true, true
+  rag\EmitSound "physics/flesh/flesh_bloody_impact_hard#{math.random(1,3)}.wav", 70, math.random(90, 110)
+  for cls in *RAT_SKIN_DROPS
+    drop = ents.Create cls
+    continue unless IsValid drop
+    with drop
+      \SetPos pos + Vector(math.Rand(-6, 6), math.Rand(-6, 6), 6)
+      \SetAngles AngleRand!
+      \Spawn!
+      \Activate!
+      phys = \GetPhysicsObject!
+      phys\SetVelocity VectorRand! * 40 + Vector(0, 0, 80) if IsValid phys
+  -- removing inside the damage hook can upset physics; do it next tick
+  timer.Simple 0, -> rag\Remove! if IsValid rag
+
+hook.Add "EntityTakeDamage", "evilrp_skin_rat", skin_rat if SERVER

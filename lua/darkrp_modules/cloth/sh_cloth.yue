@@ -1,0 +1,83 @@
+class Submit_Cloth extends SOUND
+  sound: ["weapons/crowbar/crowbar_impact#{i}.wav" for i=1,2]
+
+class Cloth extends ITEM
+  @__entity: "cloth"
+  Spawnable: true
+
+  Category: "EvilRP: Precursor"
+
+  Sound: "npc/barnacle/neck_snap#{math.random(1, 2)}.wav"
+
+  SubmitSound: "Submit_Cloth"
+
+  Submitted: =>
+    pos = @GetPos!
+    ed = EffectData!
+    with ed
+      \SetOrigin pos
+      \SetScale 1
+      \SetMagnitude 1
+      \SetRadius 3
+    util.Effect "Sparks", ed
+    
+  OnlyInventoryUse: false
+    
+  OnUseFinish: (ply) =>
+    super ply
+    dmg = DamageInfo!
+    with dmg
+      \SetDamage @BiteDamage
+      \SetDamageType DMG_SLASH
+      \SetAttacker ply
+      \SetInflictor @
+      \SetDamagePosition ply\EyePos!
+    ply\TakeDamageInfo dmg
+    @Remove!
+      
+class RatFur extends Cloth
+  Model: Model"models/gibs/antlion_gib_small_3.mdl"
+
+  PrintName: "Rat Fur"
+  Description: "A piece of rat flesh.\nRefine it or burn it."
+  UseText: {
+    "%s cuts their tongue eating the sharp metal."
+    "%s disfigures themselves enjoying a nice chunk of metal."
+    "%s lets the sharp metal wreak havoc on their stomach."
+    "%s pierces their cheeks trying to eat scrap metal."
+  }
+
+  BiteDamage: 5
+    
+  Refinement:
+    result: "cloth/scrap"
+    time: 2
+
+class Scrap extends Cloth
+  Model: Model"models/gibs/manhack_gib01.mdl"
+
+  PrintName: "Scrap Cloth"
+  Description: "A sheet of cloth.\nCan be sewn into clothing."
+  UseText: {
+    "%s cuts their tongue eating the sharp metal."
+    "%s disfigures themselves enjoying a nice chunk of metal."
+    "%s lets the sharp metal wreak havoc on their stomach."
+    "%s pierces their cheeks trying to eat scrap metal."
+  }
+
+  BiteDamage: 5
+
+
+class Leather extends Cloth
+  Model: Model"models/props_junk/rock001a.mdl"
+
+  PrintName: "Scrap Leather"
+  Description: "A tanned slice of flesh.\nCan be sewn into clothing."
+  UseText: {
+    "%s breaks their teeth trying to crack open the slag metal."
+    "%s shatters their morals gnawing a piece of slag metal."
+    "%s hurts their jaw on a piece of slag metal."
+  }
+
+  BiteDamage: 5
+    

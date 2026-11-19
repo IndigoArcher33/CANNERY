@@ -1,0 +1,59 @@
+-- keeps the rat population topped up
+
+global EVIL_NEXT_RAT = 0
+RAT_DELAY = 15 
+RAT_MAX = 20
+RAT_PLAYER_CLEARANCE = 256 -- don't pop a rat into existence right next to someone
+RAT_SPAWN_TRIES = 5
+
+RAT_POSITIONS = {
+  ["rp_kommission"]: {
+    Vector( 214, 712, 17 )
+    Vector( 249, 324, 17 )
+    Vector( 651, -1841, 65 )
+    Vector( 388, -1847, 65 )
+    Vector( -114, -1058, 65 )
+    Vector( 553, -1174, 65 )
+    Vector( 688, -1166, 73 )
+    Vector( -2339, -1391, 65 )
+  }
+  }
+
+near_player = (pos) ->
+  for ply in *player.GetAll!
+    return true if ply\GetPos!\DistToSqr(pos) < RAT_PLAYER_CLEARANCE ^ 2
+  false
+
+random_spot = ->
+  positions = RAT_POSITIONS[game.GetMap!]
+  if positions and #positions > 0
+    return positions[math.random(#positions)]
+  areas = navmesh.GetAllNavAreas!
+  return nil if #areas == 0
+  area = areas[math.random(#areas)]
+  return nil if area\IsUnderwater!
+  area\GetRandomPoint!
+
+find_spawn_pos = ->
+  for i=1, RAT_SPAWN_TRIES
+    pos = random_spot!
+    return pos if pos and not near_player(pos)
+  nil
+
+spawn_rats = ->
+  ct = CurTime!
+  return if ct < EVIL_NEXT_RAT
+  EVIL_NEXT_RAT = ct + RAT_DELAY + math.random(RAT_DELAY)
+  return if #ents.FindByClass"rat" >= RAT_MAX
+  pos = find_spawn_pos!
+  return unless pos
+  rat = ents.Create"rat"
+  return unless IsValid rat
+  with rat
+    \SetPos pos
+    \SetAngles Angle(0, math.random(0, 359), 0)
+    \Spawn!
+    \Activate!
+  return
+
+hook.Add "Think", "evilrp_rat_spawner", spawn_rats
