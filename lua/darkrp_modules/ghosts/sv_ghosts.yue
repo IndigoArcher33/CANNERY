@@ -1,14 +1,14 @@
 ghostpoints = {
-  ["rp_liverfailure_kidneydagger"]: {
-    Vector(4719, 1913, 337)
-    Vector(1930, 1890, 321)
-    Vector(3565, 1160, 321)
-    Vector(4629, 1171, 369)
-    Vector(4246, 2609, 241)
-    Vector(3817, 2267, 321)
-    Vector(3238, 2329, 250)
-    Vector(4666, 3370, 241)
-    Vector(743, 1922, 321)
+  ["rp_kommission"]: {
+    Vector( -76, -1495, 65 )
+    Vector( 328, -1293, 65 )
+    Vector( -1329, -792, 92 )
+    Vector( 370, -14, 65 )
+    Vector( 50, 450, 17 )
+    Vector( 390, 1031, 65 )
+    Vector( -375, 1083, 65 )
+    Vector( -1651, 600, 25 )
+    Vector( -735, -1687, 65 )
   }
 }
   

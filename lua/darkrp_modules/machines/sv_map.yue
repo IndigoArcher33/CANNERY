@@ -1,111 +1,59 @@
-global EVIL_MACHINE_POSITIONS_CURSED = {
-  ["rp_liverfailure_kidneydagger"]:
-    * machine:
-        pos: Vector(3958, 393, 100)
-        ang: Angle(0, 94, 0)
-      generator:
-        pos: Vector(3864, 513, 65)
-        ang: Angle(0, 19, 0)
-    * machine:
-        pos: Vector(3986, 4822, 101)
-        ang: Angle(0, -176, 0)
-      generator:
-        pos: Vector(3965, 4708, 66)
-        ang: Angle(0, -104, 0)
-    * machine:
-        pos: Vector(2412, 3078, 148)
-        ang: Angle(0, -90, 0)
-      generator:
-        pos: Vector(2307, 2830, 113)
-        ang: Angle(-0, 135, 0)
-    * machine:
-        pos: Vector(-142, 1584, 365)
-        ang: Angle(-0, -91, 1)
-      generator:
-        pos: Vector(-14, 1617, 329)
-        ang: Angle(-0, -6, -0)
-    * machine:
-        pos: Vector(3584, 795, -364)
-        ang: Angle(-0, 180, -0)
-      generator:
-        pos: Vector(3586, 843, -399)
-        ang: Angle(-0, -18, 1)
-    * machine: 
-        pos: Vector(1977, -380, 100)
-        ang: Angle(-0, -1, 1)
-      generator:
-        pos: Vector(2251, -374, 65)
-        ang: Angle(-0, 117, -0)
-}
-
 create_machines_and_otherwise = ->
   EVIL_GENERATOR_POSITIONS = {
-    ["rp_liverfailure_kidneydagger"]:
-      * pos: Vector(-429, -415, 65)
-        ang: Angle(0, -135, 0)
+    ["rp_kommission"]:
+      * pos: Vector( -256, 1701, 65 )
+        ang: Angle(0, 55, 0)
         id: "tools"
-      * pos: Vector(-737, 270, 65)
-        ang: Angle(0, 175, 0)
-        id: "food"
-      * pos: Vector(5148, 3349, 65)
-        ang: Angle(0, -95, 0)
+      * pos: Vector( -1271, 97, 65 )
+        ang: Angle(0, -90, 0)
         id: "weapons"
-      * pos: Vector(3335, 2373, 65)
-        ang: Angle(0, 90, 0)
+      * pos: Vector( 608, -1, 65 )
+        ang: Angle(-0, -0, -0)
         id: "medicine"
-      * pos: Vector(3041, 1784, -103)
-        ang: Angle(8, 126, 0)
-        id: "evil"
     }
   EVIL_MACHINE_POSITIONS = {
-    ["rp_liverfailure_kidneydagger"]:
-      * pos: Vector(-817, -371, 100)
-        ang: Angle(0, 90, 0)
+    ["rp_kommission"]:
+      * pos: Vector( -627, 1832, 100 )
+        ang: Angle(0, -90, 0)
         cls: "machine/tools"
-      * pos: Vector(-288, -219, 100)
-        ang: Angle(0, 180, 0)
-        cls: "machine/tools"
-      * pos: Vector(-533, -286, 100)
+      * pos: Vector( -735, 1729, 100 )
         ang: Angle(0, 0, 0)
         cls: "machine/tools"
-      * pos: Vector(-646, 826, 100)
-        ang: Angle(0, -90, 0)
-        cls: "machine/food"
-      * pos: Vector(-762, 826, 100)
-        ang: Angle(0, -90, 0)
-        cls: "machine/food"
-      * pos: Vector(-870, 826, 100) 
-        ang: Angle(0, -90, 0)
-        cls: "machine/food"
-      * pos: Vector(5482, 3856, 101)
-        ang: Angle(0, -90, 0)
-        cls: "machine/weapons"
-      * pos: Vector(5463, 3039, 101)
+      * pos: Vector( -735, 1647, 100 )
+        ang: Angle(0, 0, 0)
+        cls: "machine/tools"
+      * pos: Vector( -1826, -148, 100 )
         ang: Angle(0, 90, 0)
         cls: "machine/weapons"
-      * pos: Vector(3231, 2528, 116)
-        ang: Angle(0, -90, 0)
-        cls: "machine/medicine"
-      * pos: Vector(3154, 2528, 116)
-        ang: Angle(0, -90, 0)
-        cls: "machine/medicine"
-      * pos: Vector(3003, 1774, -103)
-        ang: Angle(19, 173, 0)
-        cls: "machine/evil"
-      * pos: Vector(-624, -328, 92)
+      * pos: Vector( -1635, -148, 100 )
         ang: Angle(0, 90, 0)
-        cls: "refinery"
-      * pos: Vector(1019, 770, 90)
+        cls: "machine/weapons"
+      * pos: Vector( -1631, 98, 100 )
+        ang: Angle(0, -90, 0)
+        cls: "machine/weapons"
+      * pos: Vector( -1827, 98, 100 )
+        ang: Angle(0, -90, 0)
+        cls: "machine/weapons"
+      * pos: Vector( 801, -72, 116 )
+        ang: Angle(0, 0, 0)
+        cls: "machine/medicine"
+      * pos: Vector( 992, -72, 116 )
+        ang: Angle(0, -180, 0)
+        cls: "machine/medicine"
+      * pos: Vector( -1664, 898, 92 )
         ang: Angle(0, 0, 0)
         cls: "refinery"
-      * pos: Vector(746, 770, 92)
-        ang: Angle(0, -0, 0)
+      * pos: Vector( -1920, 898, 92 )
+        ang: Angle(0, 0, 0)
         cls: "refinery"
-      * pos: Vector(690, 1027, 92)
-        ang: Angle(0, -90, 0)
+      * pos: Vector( -2175, 898, 92 )
+        ang: Angle(0, 0, 0)
         cls: "refinery"
-      * pos: Vector(3124, 2172, 200)
-        ang: Angle(0, -90, -90)
+      * pos: Vector( -2071, -1116, 92 )
+        ang: Angle(0, -180, 0)
+        cls: "refinery"
+      * pos: Vector( -1371, -1368, 92 )
+        ang: Angle(0, 0, 0)
         cls: "refinery"
   }
   map = game.GetMap!
@@ -149,16 +97,5 @@ create_machines_and_otherwise = ->
             phys\EnableMotion false if IsValid(phys)
             MsgC Color(0, 200, 0),
               "#{sp} spawned.\n"
-      if EVIL_MACHINE_POSITIONS_CURSED[map]
-        sp = ents.Create "machine/evil"
-        with sp
-          \Spawn!
-          \Activate!
-          phys = \GetPhysicsObject!
-          phys\EnableMotion false if IsValid(phys)
-          MsgC Color(200, 0, 0),
-            "#{sp} SPAWNED.\n"
-          \Shift!
-      return
 
 hook.Add "InitPostEntity", "evilrp_create_machines_and_otherwise", create_machines_and_otherwise

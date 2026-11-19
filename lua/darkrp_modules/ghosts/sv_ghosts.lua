@@ -1,15 +1,15 @@
 -- [yue]: darkrp_modules\ghosts\sv_ghosts.yue
 local ghostpoints = { -- 2
-	["rp_liverfailure_kidneydagger"] = { -- 3
-		Vector(4719, 1913, 337), -- 3
-		Vector(1930, 1890, 321), -- 4
-		Vector(3565, 1160, 321), -- 5
-		Vector(4629, 1171, 369), -- 6
-		Vector(4246, 2609, 241), -- 7
-		Vector(3817, 2267, 321), -- 8
-		Vector(3238, 2329, 250), -- 9
-		Vector(4666, 3370, 241), -- 10
-		Vector(743, 1922, 321) -- 11
+	["rp_kommission"] = { -- 3
+		Vector(-76, -1495, 65), -- 3
+		Vector(328, -1293, 65), -- 4
+		Vector(-1329, -792, 92), -- 5
+		Vector(370, -14, 65), -- 6
+		Vector(50, 450, 17), -- 7
+		Vector(390, 1031, 65), -- 8
+		Vector(-375, 1083, 65), -- 9
+		Vector(-1651, 600, 25), -- 10
+		Vector(-735, -1687, 65) -- 11
 	} -- 2
 } -- 1
 local ghost_reload -- 15

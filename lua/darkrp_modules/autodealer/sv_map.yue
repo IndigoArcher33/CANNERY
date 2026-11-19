@@ -1,13 +1,17 @@
 create_autodealers = ->
   EVIL_AUTODEALER_POSITIONS = {
-    ["rp_liverfailure_kidneydagger"]:
-      * pos: Vector(1492, 500, 138)
+    ["rp_kommission"]:
+      * pos: Vector( 3, -172, 99 ) -- market stalls
+        ang: Angle(0, -180, 0)
+      * pos: Vector( 540, -224, 109 )
+        ang: Angle(0, 0, 0)
+      * pos: Vector( -468, -215, 107 ) -- market shop
+        ang: Angle(0, 180, 0)
+      * pos: Vector( 394, -915, 106 ) -- solitary shop
         ang: Angle(0, -90, 0)
-      * pos: Vector(3819, 1701, 126)
+      * pos: Vector( -676, 597, 66 ) -- konvict shop
         ang: Angle(0, 90, 0)
-      * pos: Vector(6622, 1878, 105)
-        ang: Angle(0, 90, 0)
-      * pos: Vector(1139, 2115, 105)
+      * pos: Vector( -310, 598, 66 ) -- o-market
         ang: Angle(0, 90, 0)
   }
   map = game.GetMap!
