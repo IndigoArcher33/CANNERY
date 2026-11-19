@@ -117,4 +117,25 @@ corpse_think = ->
 
 hook.Add "Think", "evilrp_decomposition", corpse_think
 
+-- if a dead player's corpse disappears before it rots far enough to release
+-- them (trigger_remove, cleanup, etc.), they'd be stuck dead forever.
+-- respawn them as a ghost where the corpse last was.
+orphaned_dead_think = ->
+  ct = CurTime!
+  for ply in *player.GetAll!
+    if ply\Alive! or ply\Team! == TEAM_GHOST or IsValid(ply\Ragdoll!)
+      ply.evilrp_corpseless_since = nil
+      continue
+    ply.evilrp_corpseless_since or= ct
+    -- short grace period in case something is mid-way through handling them
+    continue if ct < ply.evilrp_corpseless_since + 0.5
+    ply.evilrp_corpseless_since = nil
+    pos = ply\GetPos! + Vector(0,0,10) -- dead players are kept on their corpse
+    ply\changeTeam TEAM_GHOST
+    ply\Spawn!
+    ply\SetPos pos
+  return
+
+hook.Add "Think", "evilrp_orphaned_dead", orphaned_dead_think
+
 GAMEMODE.DoPlayerDeath = =>

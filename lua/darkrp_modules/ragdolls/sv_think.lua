@@ -153,4 +153,36 @@ corpse_think = function() -- 27
 	return -- 116
 end -- 27
 hook.Add("Think", "evilrp_decomposition", corpse_think) -- 118
-GAMEMODE.DoPlayerDeath = function(self) end -- 120
+local orphaned_dead_think -- 123
+orphaned_dead_think = function() -- 123
+	local ct = CurTime() -- 124
+	local _list_0 = player.GetAll() -- 125
+	for _index_0 = 1, #_list_0 do -- 125
+		local ply = _list_0[_index_0] -- 125
+		local _continue_0 = false -- 126
+		repeat -- 126
+			if ply:Alive() or ply:Team() == TEAM_GHOST or IsValid(ply:Ragdoll()) then -- 126
+				ply.evilrp_corpseless_since = nil -- 127
+				_continue_0 = true -- 128
+				break -- 128
+			end -- 126
+			ply.evilrp_corpseless_since = ply.evilrp_corpseless_since or ct -- 129
+			if ct < ply.evilrp_corpseless_since + 0.5 then -- 131
+				_continue_0 = true -- 131
+				break -- 131
+			end -- 131
+			ply.evilrp_corpseless_since = nil -- 132
+			local pos = ply:GetPos() + Vector(0, 0, 10) -- 133
+			ply:changeTeam(TEAM_GHOST) -- 134
+			ply:Spawn() -- 135
+			ply:SetPos(pos) -- 136
+			_continue_0 = true -- 126
+		until true -- 136
+		if not _continue_0 then -- 136
+			break -- 136
+		end -- 136
+	end -- 136
+	return -- 137
+end -- 123
+hook.Add("Think", "evilrp_orphaned_dead", orphaned_dead_think) -- 139
+GAMEMODE.DoPlayerDeath = function(self) end -- 141
