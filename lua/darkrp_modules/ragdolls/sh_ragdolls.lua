@@ -404,28 +404,4 @@ entity_take_damage = function(rag, dmg) -- 228
 	end -- 257
 	return -- 259
 end -- 228
-hook.Add("EntityTakeDamage", "evilrp_ragdolls", entity_take_damage) -- 261
-local ghost_on_ragdoll_remove -- 263
-ghost_on_ragdoll_remove = function(ent) -- 263
-	if not SERVER then -- 264
-		return -- 264
-	end -- 264
-	if true then -- 265
-		return -- 265
-	end -- 265
-	if ent:GetClass() == "prop_ragdoll" then -- 266
-		local ply = ent:GetNWEntity("player", NULL) -- 267
-		if not (ply and IsValid(ply)) then -- 268
-			return -- 268
-		end -- 268
-		if not ply:Alive() then -- 269
-			ply:changeTeam(TEAM_GHOST) -- 270
-			local where = ent:GetPos() + Vector(0, 0, 8) -- 271
-			ply:SetPos(where) -- 272
-			ply:Spawn() -- 273
-			MsgC(Color(200, 0, 0), "OOPS: " .. tostring(ply) .. "\n") -- 274
-		end -- 269
-	end -- 266
-	return -- 275
-end -- 263
-return hook.Add("EntityRemoved", "evilrp_ragdolls", ghost_on_ragdoll_remove) -- 277
+return hook.Add("EntityTakeDamage", "evilrp_ragdolls", entity_take_damage) -- 261

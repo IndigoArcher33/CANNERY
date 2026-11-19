@@ -62,7 +62,7 @@ do -- 4
 		Spawnable = true, -- 8
 		PrintName = "Polymer", -- 9
 		Model = Model("models/props_junk/garbage_plasticbottle002a.mdl"), -- 10
-		Category = "EvilWar: Precursor", -- 11
+		Category = "EvilRP: Precursor", -- 11
 		Spawnable = true, -- 12
 		Interesting = true, -- 14
 		Sound = "physics/plastic/plastic_box_strain" .. tostring(math.random(1, 2, 3)) .. ".wav", -- 16

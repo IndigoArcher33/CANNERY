@@ -2,15 +2,15 @@
 local cries_of_pain = { -- 2
 	"aahhhh", -- 2
 	"it burns, it burns", -- 3
-	"aaaaaa sotla save me please", -- 4
-	"oh sotla it burns", -- 5
+	"aaaaaa god save me please", -- 4
+	"oh god it burns", -- 5
 	"i'm melting! i'm peeling", -- 6
 	"fire! my bones want out", -- 7
 	"agh fuck fuck fuck fuck fuck!", -- 8
 	"somebody do something", -- 9
 	"agh! help", -- 10
-	"call a korpsman", -- 11
-	"sotla, why", -- 12
+	"call a doctor", -- 11
+	"god, why", -- 12
 	"i'm roasting", -- 13
 	"the burning, the burning", -- 14
 	"i am on fire", -- 15

@@ -118,9 +118,9 @@ class SlopSkull extends Food
 
 class RatMeat extends Food
   PrintName: "Rat Meat"
-  Model: Model"models/gibs/antlion_gib_large_2.mdl"
+  Model: Model"models/in/gibs/human/mgib_07.mdl"
   Hunger: -10
-  Despair: 15
+  Despair: 5
   Description: "A piece of flesh, cut from a rat carcass.\nYou can still hear the squeaks."
   RotTime: 120
 
@@ -137,10 +137,10 @@ class RatMeat extends Food
 
 class MysteryMeat extends Food
   PrintName: "Mystery Meat"
-  Model: Model"models/gibs/antlion_gib_large_2.mdl"
+  Model: Model"models/in/gibs/human/mgib_01.mdl"
   Hunger: -15
   Despair: 25
-  Description: "A slab of pink, bloody meat.\nIt's no mystery where it came from."
+  Description: "A slab of red, bloody meat.\nIt's no mystery where it came from."
   RotTime: 120
 
   UseText: {

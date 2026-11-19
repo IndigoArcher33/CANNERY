@@ -7,7 +7,7 @@ class Polymer extends ITEM
 
   PrintName: "Polymer"
   Model: Model"models/props_junk/garbage_plasticbottle002a.mdl"
-  Category: "EvilWar: Precursor"
+  Category: "EvilRP: Precursor"
   Spawnable: true
   Interesting: true
 

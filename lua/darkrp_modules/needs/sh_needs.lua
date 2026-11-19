@@ -38,7 +38,7 @@ for k, v in pairs({ -- 19
 		else -- 33
 			local max = self:GetMaxHealth() -- 33
 			local hp_add = 2 -- 34
-			if self:Team() == TEAM_KORPSMAN then -- 35
+			if self:Team() == TEAM_SURGEON then -- 35
 				hp_add = hp_add * 2 -- 35
 			end -- 35
 			return self:SetHealth(math.min(max, self:Health() + hp_add)) -- 36
@@ -77,7 +77,7 @@ for k, v in pairs({ -- 19
 		else -- 62
 			local max = self:GetMaxHealth() -- 62
 			local hp_add = 2 -- 63
-			if self:Team() == TEAM_KORPSMAN then -- 64
+			if self:Team() == TEAM_SURGEON then -- 64
 				hp_add = hp_add * 2 -- 64
 			end -- 64
 			return self:SetHealth(math.min(max, self:Health() + hp_add)) -- 65

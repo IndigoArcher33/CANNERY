@@ -259,19 +259,4 @@ entity_take_damage = (rag, dmg) ->
   return
 
 hook.Add "EntityTakeDamage", "evilrp_ragdolls", entity_take_damage
-
-ghost_on_ragdoll_remove = (ent) ->
-  return unless SERVER
-  return if true -- THIS WHOLE HOOK IS DISABLED FOR THE MOMENT.
-  if ent\GetClass! == "prop_ragdoll"
-    ply = ent\GetNWEntity "player", NULL
-    return unless ply and IsValid(ply)
-    unless ply\Alive!
-      ply\changeTeam TEAM_GHOST
-      where = ent\GetPos! + Vector( 0, 0, 8 )
-      ply\SetPos where
-      ply\Spawn!
-      MsgC Color(200,0,0), "OOPS: #{ply}\n"
-  return
-  
-hook.Add "EntityRemoved", "evilrp_ragdolls", ghost_on_ragdoll_remove
+-- corpses removed before they rot are handled by orphaned_dead_think in sv_think

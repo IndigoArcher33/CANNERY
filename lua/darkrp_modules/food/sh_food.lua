@@ -326,9 +326,9 @@ do -- 119
 	local _parent_0 = Food -- 119
 	local _base_0 = { -- 119
 		PrintName = "Rat Meat", -- 121
-		Model = Model("models/gibs/antlion_gib_large_2.mdl"), -- 122
+		Model = Model("models/in/gibs/human/mgib_07.mdl"), -- 122
 		Hunger = -10, -- 123
-		Despair = 15, -- 124
+		Despair = 5, -- 124
 		Description = "A piece of flesh, cut from a rat carcass.\nYou can still hear the squeaks.", -- 125
 		RotTime = 120, -- 127
 		UseText = { -- 128
@@ -389,10 +389,10 @@ do -- 138
 	local _parent_0 = Food -- 138
 	local _base_0 = { -- 138
 		PrintName = "Mystery Meat", -- 140
-		Model = Model("models/gibs/antlion_gib_large_2.mdl"), -- 141
+		Model = Model("models/in/gibs/human/mgib_01.mdl"), -- 141
 		Hunger = -15, -- 142
 		Despair = 25, -- 143
-		Description = "A slab of pink, bloody meat.\nIt's no mystery where it came from.", -- 144
+		Description = "A slab of red, bloody meat.\nIt's no mystery where it came from.", -- 144
 		RotTime = 120, -- 146
 		UseText = { -- 147
 			"munches and crunches on mystery meat.", -- 147

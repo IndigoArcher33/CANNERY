@@ -46,7 +46,7 @@ MUSIC = { -- 6
 			{ -- 35
 				name = "Bleed Me An Ocean", -- 35
 				artist = "Acid Bath", -- 36
-				path = "dysphoria/music/bleedmeanocean_demo.wav", -- 37
+				path = "cannery/music/bleedmeanocean_demo.wav", -- 37
 				duration = 481 -- 38
 			} -- 35
 		}, -- 34

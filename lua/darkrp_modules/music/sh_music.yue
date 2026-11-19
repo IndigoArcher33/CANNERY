@@ -34,7 +34,7 @@ global MUSIC =
     menu:
       * name: "Bleed Me An Ocean"
         artist: "Acid Bath"
-        path: "dysphoria/music/bleedmeanocean_demo.wav"
+        path: "cannery/music/bleedmeanocean_demo.wav"
         duration: 481
     autostitcher:
       * name: "White Awakening (Cable Hogue Soundtrack, #1)"
