@@ -158,7 +158,7 @@ GAMEMODE[k] = v for k, v in pairs{
       with rag
         \SetNWBool "headless", true
         \SetNWBool "alive", false
-        if string.find rag\GetModel!, "models/liver_failure"
+        if string.find rag\GetModel!, "models/skum/player"
           \SetBodygroup 0, 3
           for slot in *{8, 7, 6, 5, 4, 3}
             \SetBodygroup slot, 0

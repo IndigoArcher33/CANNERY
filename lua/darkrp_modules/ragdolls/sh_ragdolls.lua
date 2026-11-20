@@ -227,7 +227,7 @@ for k, v in pairs({ -- 156
 		if (rag:GetClass() == "prop_ragdoll") and (not rag:GetNWBool("headless")) then -- 157
 			rag:SetNWBool("headless", true) -- 159
 			rag:SetNWBool("alive", false) -- 160
-			if string.find(rag:GetModel(), "models/liver_failure") then -- 161
+			if string.find(rag:GetModel(), "models/skum/player") then -- 161
 				rag:SetBodygroup(0, 3) -- 162
 				local _list_0 = { -- 163
 					8, -- 163
