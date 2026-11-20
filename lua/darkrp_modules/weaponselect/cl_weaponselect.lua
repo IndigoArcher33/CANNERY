@@ -27,11 +27,11 @@ hook.Add("HUDPaint", "evilrp_weapon_select", function() -- 21
 		local shift_x = ScrW() * .02 -- 29
 		delta_index = Lerp(ft * 12, delta_index, index) -- 30
 		local paying = lp:GetNWBool("evilrp_paying") -- 31
-		if paying then -- 32
-			local amount = lp.payment_amount or 0 -- 33
+		if paying or lp:GetNWBool("evilrp_selling") then -- 32
+			local amount = (paying and lp.payment_amount or lp.sellable_price) or 0 -- 33
 			local index_local = delta_index -- 34
 			local money = lp:getDarkRPVar("money") -- 35
-			if not (amount < money) then -- 36
+			if paying and amount >= money then -- 36
 				index = money -- 36
 			end -- 36
 			local remaining = math.min(amount + 10, money - amount) -- 37
@@ -129,62 +129,68 @@ hook.Add("PlayerBindPress", "evilrp_weapon_select", function(ply, bind, pressed)
 			btool = tool and (tool.Scroll ~= nil) -- 113
 		end -- 113
 	end -- 109
-	if paying then -- 114
-		ply.payment_amount = ply.payment_amount or 0 -- 115
-		local shift = ply:KeyDown(IN_SPEED) -- 116
-		if bind:find("invprev") then -- 117
-			ply.payment_amount = ply.payment_amount - (shift and 5 or 1) -- 118
-		elseif bind:find("invnext") then -- 119
-			ply.payment_amount = ply.payment_amount + (shift and 5 or 1) -- 120
-		end -- 117
-		ply.payment_amount = math.min(ply:getDarkRPVar("money"), math.max(ply.payment_amount, 0)) -- 121
-		local old_index = index -- 122
-		index = ply.payment_amount -- 123
-		on_index_changed() -- 124
-		return -- 125
-	end -- 114
-	local weapons = ply:GetWeapons() -- 126
-	if bind:find("invprev") and not btool then -- 127
-		local old_index = index -- 128
-		index = math.min(index + 1, #weapons) -- 129
-		if (alpha == 0 or old_index ~= index) then -- 130
-			on_index_changed(weapons[index]) -- 130
-		end -- 130
-		return true -- 131
-	elseif bind:find("invnext") and not btool then -- 132
-		local old_index = index -- 133
-		index = math.max(index - 1, 1) -- 134
-		if (alpha == 0 or old_index ~= index) then -- 135
-			on_index_changed(weapons[index]) -- 135
-		end -- 135
-		return true -- 136
-	elseif bind:find("slot") then -- 137
-		index = math.Clamp(tonumber(bind:match("slot(%d)")) or 1, 1, #weapons) -- 138
-		on_index_changed(weapons[index]) -- 139
+	local selling = ply:GetNWBool("evilrp_selling") -- 114
+	if paying or selling then -- 115
+		local key = paying and "payment_amount" or "sellable_price" -- 117
+		ply[key] = ply[key] or 0 -- 118
+		local shift = ply:KeyDown(IN_SPEED) -- 119
+		if bind:find("invprev") then -- 120
+			ply[key] = ply[key] - (shift and 5 or 1) -- 121
+		elseif bind:find("invnext") then -- 122
+			ply[key] = ply[key] + (shift and 5 or 1) -- 123
+		end -- 120
+		ply[key] = math.max(ply[key], 0) -- 124
+		if paying then -- 125
+			ply[key] = math.min(ply:getDarkRPVar("money"), ply[key]) -- 125
+		end -- 125
+		local old_index = index -- 126
+		index = ply[key] -- 127
+		on_index_changed() -- 128
+		return -- 129
+	end -- 115
+	local weapons = ply:GetWeapons() -- 130
+	if bind:find("invprev") and not btool then -- 131
+		local old_index = index -- 132
+		index = math.min(index + 1, #weapons) -- 133
+		if (alpha == 0 or old_index ~= index) then -- 134
+			on_index_changed(weapons[index]) -- 134
+		end -- 134
+		return true -- 135
+	elseif bind:find("invnext") and not btool then -- 136
+		local old_index = index -- 137
+		index = math.max(index - 1, 1) -- 138
+		if (alpha == 0 or old_index ~= index) then -- 139
+			on_index_changed(weapons[index]) -- 139
+		end -- 139
 		return true -- 140
-	elseif bind:find("attack") and alpha > 0 then -- 141
-		local weapon = weapons[index] -- 142
-		if IsValid(weapon) then -- 143
-			lp:EmitSound("HL2Player.Use") -- 144
-			input.SelectWeapon(weapon) -- 145
-			alpha = 0 -- 146
-		end -- 143
-		return true -- 147
-	end -- 127
-	return -- 148
+	elseif bind:find("slot") then -- 141
+		index = math.Clamp(tonumber(bind:match("slot(%d)")) or 1, 1, #weapons) -- 142
+		on_index_changed(weapons[index]) -- 143
+		return true -- 144
+	elseif bind:find("attack") and alpha > 0 then -- 145
+		local weapon = weapons[index] -- 146
+		if IsValid(weapon) then -- 147
+			lp:EmitSound("HL2Player.Use") -- 148
+			input.SelectWeapon(weapon) -- 149
+			alpha = 0 -- 150
+		end -- 147
+		return true -- 151
+	end -- 131
+	return -- 152
 end) -- 96
-local was_paying -- 150
-return hook.Add("Think", "evilrp_weapon_select", function() -- 152
-	if (not IsValid(lp) or not lp:Alive()) then -- 153
-		alpha = 0 -- 153
-	end -- 153
-	was_paying = was_paying or lp:GetNWBool("evilrp_paying") -- 154
-	if was_paying and not lp:GetNWBool("evilrp_paying") then -- 155
-		was_paying = false -- 156
-		index = 0 -- 157
-		delta_index = 0 -- 158
-		alpha_delta = 0 -- 159
-		alpha = 0 -- 160
-	end -- 155
-	return -- 161
-end) -- 161
+local was_paying -- 154
+return hook.Add("Think", "evilrp_weapon_select", function() -- 156
+	if (not IsValid(lp) or not lp:Alive()) then -- 157
+		alpha = 0 -- 157
+	end -- 157
+	local picking = lp:GetNWBool("evilrp_paying") or lp:GetNWBool("evilrp_selling") -- 158
+	was_paying = was_paying or picking -- 159
+	if was_paying and not picking then -- 160
+		was_paying = false -- 161
+		index = 0 -- 162
+		delta_index = 0 -- 163
+		alpha_delta = 0 -- 164
+		alpha = 0 -- 165
+	end -- 160
+	return -- 166
+end) -- 166

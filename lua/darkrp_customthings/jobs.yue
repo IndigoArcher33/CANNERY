@@ -351,6 +351,8 @@ TEAM_URCHIN = DarkRP.createJob "Urchin",
   command: "urchin"
   salary: 1
   max: 4
+  can_sell: true
+  can_build: true
   hasLicense: false
   category: "Indebted Inmates"
   speech_sounds: (ply) ->

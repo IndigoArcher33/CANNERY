@@ -19,10 +19,12 @@ if SERVER
       ply\Notify"Left click to pay or drop money."
       ply\SetNWBool("evilrp_paying", true)
   netstream.Hook "DropMoney", (ply, amount) ->
-    if not amount or amount <= 0
+    return unless ply\GetNWBool"evilrp_paying"
+    if not amount or amount < 1
+      -- clicking without scrolling up an amount cancels paying
+      ply\SetNWBool("evilrp_paying", false)
       ply\Notify"Nevermind."
       return
-    return unless ply\GetNWBool"evilrp_paying"
     return if ply\Team! == TEAM_GHOST
     return unless ply\Alive!
     money = ply\getDarkRPVar"money"

@@ -29,11 +29,11 @@ hook.Add "HUDPaint", "evilrp_weapon_select", ->
     shift_x = ScrW! * .02
     delta_index = Lerp ft * 12, delta_index, index
     paying = lp\GetNWBool"evilrp_paying"
-    if paying
-      amount = lp.payment_amount or 0
+    if paying or lp\GetNWBool"evilrp_selling"
+      amount = (paying and lp.payment_amount or lp.sellable_price) or 0
       index_local = delta_index
       money = lp\getDarkRPVar"money"
-      index = money unless amount < money
+      index = money if paying and amount >= money
       remaining = math.min(amount + 10, money - amount)
       _, ty = surface.GetTextSize(tostring(amount))
       desp = lp\GetDespair! * 0.01
@@ -111,16 +111,20 @@ hook.Add "PlayerBindPress", "evilrp_weapon_select", (ply, bind, pressed) ->
       when "gmod_tool"
         tool = ply\GetTool!
         btool = tool and (tool.Scroll ~= nil)
-  if paying
-    ply.payment_amount or= 0
+  selling = ply\GetNWBool"evilrp_selling"
+  if paying or selling
+    -- paying and selling share the scroll-to-pick-a-number UI
+    key = paying and "payment_amount" or "sellable_price"
+    ply[key] or= 0
     shift = ply\KeyDown(IN_SPEED)
     if bind\find"invprev" -- scrolling down
-      ply.payment_amount -= (shift and 5 or 1)
+      ply[key] -= (shift and 5 or 1)
     elseif bind\find"invnext" -- scrolling up
-      ply.payment_amount += (shift and 5 or 1)
-    ply.payment_amount = math.min(ply\getDarkRPVar"money", math.max(ply.payment_amount, 0))
+      ply[key] += (shift and 5 or 1)
+    ply[key] = math.max(ply[key], 0)
+    ply[key] = math.min(ply\getDarkRPVar"money", ply[key]) if paying
     old_index = index
-    index = ply.payment_amount
+    index = ply[key]
     on_index_changed!
     return
   weapons = ply\GetWeapons!
@@ -151,8 +155,9 @@ local was_paying
 
 hook.Add "Think", "evilrp_weapon_select", ->
   alpha = 0 if (not IsValid(lp) or not lp\Alive!)
-  was_paying or= lp\GetNWBool"evilrp_paying"
-  if was_paying and not lp\GetNWBool"evilrp_paying"
+  picking = lp\GetNWBool"evilrp_paying" or lp\GetNWBool"evilrp_selling"
+  was_paying or= picking
+  if was_paying and not picking
     was_paying = false
     index = 0
     delta_index = 0

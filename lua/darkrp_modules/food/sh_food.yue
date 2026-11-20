@@ -11,6 +11,7 @@ class Food extends ITEM
   Category: "EvilRP: Food"
   Spawnable: true
   Interesting: true
+  CanSell: true
 
   Sound: Sound"npc/barnacle/barnacle_crunch2.wav"
 
@@ -85,7 +86,8 @@ class Ambrosia extends Food
     biomass: 20
     wood: 20
     metal: 20
-    polymer: 20
+    plastic: 20
+    chemical: 20
 
   Eat: (ply) =>
     super ply
@@ -200,67 +202,55 @@ class Skin extends Food
   Model: Model"models/gibs/antlion_gib_small_2.mdl"
   HealthAdd: => (math.random 10, 20)
 
-class Abortion extends Food
-  PrintName: "Abortion"
-  Model: Model"models/props_c17/doll01.mdl"
-  Hunger: -23
+class Ration extends Food
+  PrintName: "K-Ration"
+  Model: Model"models/weapons/w_package.mdl"
+  Hunger: -30
   Thirst: -20
   HealthAdd: 20
-  RotTime: 240
-  Description: "An artificial baby that never got the chance to be born.\nDelicious."
+  Description: "A package containing an entire 'homestyle' meal.\nIt even comes with a cookie."
+
+  Price: 150
 
   UseText: {
-    "eats a baby."
-    "rips apart an abortion and eats the pieces."
-    "bites the head off an abortion and swallows the rest."
-    "chews an abortion into pink paste."
-    "tears chunks off an abortion until it's all gone."
-    "eats an abortion, baby blood dribbling down their neck."
-    "eats an abortion legs-first."
+    "eats a synthetic family meal."
+    "savors the flavor."
+    "delicately devours a K-Ration."
+    "eats a lovingly fabricated meal."
+    "chomps on a smashed cookie."
   }
 
-  Eat: (ply) =>
-    super ply
-    return if CLIENT
-    ply\AddStemCells(1)
-
-class LiveBaby extends Food
-  PrintName: "Live baby"
-  Model: Model"models/props_c17/doll01.mdl"
-  Hunger: -52
-  Thirst: -47
-  HealthAdd: 40
+class JoyChips extends Food
+  PrintName: "Joylent Chips"
+  Model: Model"models/props_junk/food_pile_bluechips.mdl"
+  Hunger: -20
+  Thirst: 12
+  Despair: -25
   RotTime: 480
-  Description: "An artifical baby, born paralyzed below the eyes.\nIt will know nothing but fear and pain."
+  Description: "A bag of sugary chips made from Joy.\nOnce you eat one, you can't stop."
 
   UseText: {
-    "eats a living infant."
-    "chews the head off a live baby and drinks its blood."
-    "eats a baby alive."
-    "eats a live baby and tastes its tears."
-    "rips apart a living baby and eats the pieces."
-    "tears open a live baby and feeds on its entrails."
-    "eats a live baby as it cries silently."
+    "funnels chips into their gullet."
+    "eats chips by the handful."
+    "chews on a mouthful of Joy."
+    "crunches on Joylent chips."
   }
 
-class SoyLoaf extends Food
-  PrintName: "Soylent Loaf"
-  Model: Model"models/leakgibs/antlion_gib_small_3.mdl"
-  Hunger: -15
+class JoyWafer extends Food
+  PrintName: "Joylent Wafer"
+  Model: Model"models/props_interiors/krispwafers_yellow.mdl"
+  Hunger: -10
   Thirst: 3
-  Despair: 5
-  Description: "A chewy loaf of dried Long Pig byproducts.\nLoathsome food, but it'll keep for a century."
+  Despair: -15
+  Description: "A sweet wafer made from Joy.\nThe secret ingredient is Love."
 
-  Price: 20
+  Price: 30
 
   UseText: {
-    "gnaws at a soylent loaf."
-    "chokes down a soylent loaf."
-    "struggles to eat a soylent loaf."
-    "chomps on a loaf of mummified meat."
-    "grinds their teeth on a soylent loaf."
-    "chews off a chunk from a soylent loaf."
-    "eats some soylent, like a good citizen should."
+    "melts a wafer on their tongue."
+    "chews on a wafer of Joy."
+    "pupils grow as they eat a wafer."
+    "enjoys a joyful snack."
   }
 
 class Boot extends Food
@@ -444,28 +434,6 @@ class SmearBeer extends Drink
     @GibBreakServer force
     @Remove!
 
-class Shake extends Drink
-  PrintName: "Soylent Shake"
-  Model: Model"models/props_junk/garbage_milkcarton001a.mdl"
-  Thirst: -40
-  Hunger: -40
-  Despair: 30
-  Description: "A jug full of partially blended human remains.\nIt's warm and chunky."
-
-  Price: 120
-
-  TrashClass: "trash/plastic/shake"
-
-  UseText: {
-    "chokes down a soylent shake."
-    "slurps up a soylent shake."
-    "swigs blended peoplemeat and shudders."
-    "struggles down a jug of human sludge."
-    "shoots back a bad protein shake."
-    "guzzles a meat smoothie."
-    "quaffs an entire soylent shake."
-  }
-
 class Twitchel extends Drink
   PrintName: "Twitchel"
   Model: Model"models/props_junk/garbage_plasticbottle003a.mdl"
@@ -509,7 +477,7 @@ class Pills extends Medicine
   TrashClass: "trash/plastic/pills"
 
   UseText: {
-    "throws a mess of pills into eir mouth."
+    "throws a mess of pills into their mouth."
     "consumes the whole contents of a pill bottle."
     "devours handfuls of scary-looking pills."
     "chokes down some strange pills."
@@ -546,26 +514,20 @@ class TimeGas extends Medicine
     "huffs time gas from the rusty inhaler."
   }
 
-class Bleach extends Medicine
-  PrintName: "Chlorine"
-  Model: Model"models/props_junk/garbage_plasticbottle002a"
-  Sound: "DrinkFluid"
-  AddHealth: => (math.random 75, 99)
-  Hunger: 70
-  Thirst: 70
-  Despair: 70
-  --Pox: -100
-  Description: "A jug full of bleach."
+class CleanBandage extends Medicine
+  PrintName: "Bleached Bandage"
+  Model: Model"models/props_equipment/surgicaltray_01_bandage.mdl"
+  Sound: "cannery/equip/clothing3.ogg"
+  AddHealth: => (math.random 10, 30)
+  Description: "Closest thing to safe healthcare.\nA surgeon would help more."
 
   Price: 100
 
-  TrashClass: "trash/plastic/bleach"
-
   UseText: {
-    "drinks bleach."
-    "chugs an entire fucking jug of chlorine."
-    "unscrews a jug of bleach and pours it down the hatch."
-    "chokes down gulp after gulp of chlorine bleach."
+    "wraps a bandage on their wounds."
+    "heals themself with a bleach-soaked rag."
+    "attempts to save themself."
+    "uses a bleached bandage on themself."
   }
 
 class BoneDust extends Medicine
@@ -584,7 +546,7 @@ class BoneDust extends Medicine
   }
 
   Precursor:
-    biomass: 1
+    chemical: 1
 
 -- Mincemeat subclasses set `Canned' to the entity class they become when they touch a metal can
 class Mincemeat extends Food
@@ -644,7 +606,7 @@ class PinkSlop extends Mincemeat
   Description: "Goopy mystery meat.\nReady for canning."
   RotTime: 120
 
-  Canned: "item/food/can/bug"
+  Canned: "item/food/can/pink"
 
   UseText: {
     "slurps down pink slop."
@@ -662,7 +624,7 @@ class RatChunks extends Mincemeat
   Description: "Stringy, mushy rat meat. There's still some fur in there.\nReady for canning."
   RotTime: 120
 
-  Canned: "item/food/can/bug"
+  Canned: "item/food/can/rat"
 
   UseText: {
     "chews on raw rat chunks."
