@@ -124,8 +124,8 @@ TEAM_BONEHEAD = DarkRP.createJob "Accident",
       when TEAM_BONEHEAD
         text = "THERE'S ANOTHER ONE."
     return { :text, font: "Spleen_Label_Small" }, false
-  first_names: { "Phil" }
-  last_names: { "Margera"}
+  first_names: { "The" }
+  last_names: { "Accident"}
   no_needs: true
   hint: "You are a truly pissed off zombie. Go get 'em!"
   bar_names:
@@ -365,7 +365,7 @@ TEAM_URCHIN = DarkRP.createJob "Urchin",
         ["placenta/speech/prisoner#{i}.wav" for i=1,4]
     return sounds[math.random(1,#sounds)]
   hurt_sounds: ["placenta/pain/prole#{i}.wav" for i=1,5]
-  become_sounds: ["kidneydagger/radio.wav"]
+  become_sounds: {"kidneydagger/radio.wav"}
   death_sounds: ["placenta/death/prole#{i}.wav" for i=1,3]
   first_names: { "Kanan", "Merce", "Ameel", "Otis", "Cedric", "Edwin", "Floy", "Benjamin", "Fortune", "William", "Thomas", "Dean", "Aurum", "Klep" }
   last_names: { "Chapman", "Merchant", "Cash", "Keeper", "Bones", "Ryker", "Plutarch", "Nasir", "Greenback", "Grocer", "Flanders", "Hooper", "Watto", "Loman", "Stehlen", "Reichmann", "Kaufmann" } 
@@ -462,7 +462,7 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
   PlayerLoadout: (ply) ->
     ply\ClearOddities!
     ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
-      ply\ClearPersonas!
+    ply\ClearPersonas!
     ply\AddPersona PERSONA.list[math.random(#PERSONA.list)]
     if ply\HasOddity(ODDITY_SKUMBORN)
      ply\SetModel "models/skum/player/sepsis.mdl"
