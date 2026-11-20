@@ -22,7 +22,7 @@ corpse_submitted = =>
 
 corpse_submitted_fleshy = =>
   @EmitSound"Submit_Flesh"
-  corpse_submitted body
+  corpse_submitted @
      
 corpse_think = ->
   ct = CurTime!

@@ -1,3 +1,13 @@
+-- mystery meat a ground-up corpse yields by decomposition stage
+corpse_yield = { 4, 3, 1, 0 }
+
+corpse_mince = (rag) -> {
+  name: "Corpse"
+  result: "item/food/mysterymeat"
+  amount: corpse_yield[rag\GetNWInt("decomp_stage", 1)] or 0
+  grinds: 20
+}
+
 class Grinder extends ENTITY
   Base: "base_anim"
   Type: "anim"
@@ -40,12 +50,15 @@ class Grinder extends ENTITY
       \SetStart @GetPos!
       \SetOrigin @GetPos! + @GetUp! * 8
       \SetScale 1
-    util.Effect "StunstickImpact", ed, true, true
+    util.Effect "blood_advisor_puncture", ed, true, true
     @FinishGrind ply if grinds >= @GetGrindsRequired!
 
   FinishGrind: (ply) =>
-    prod = scripted_ents.Get(@GetProducing!)
-    mince = prod and prod.Mince
+    mince = @CurrentMince
+    unless mince
+      prod = scripted_ents.Get(@GetProducing!)
+      mince = prod and prod.Mince
+    @CurrentMince = nil
     @StopSound"plats/crane/vertical_start.wav"
     @EmitSound"plats/crane/vertical_stop.wav"
     if mince and mince.result
@@ -57,12 +70,15 @@ class Grinder extends ENTITY
         filter: @
         mask: MASK_NPCWORLDSTATIC
       }
-      sp = ents.Create mince.result
-      if IsValid sp
-        with sp
-          \SetPos tr.HitPos - (@GetUp! * 86) - (@GetForward! * 38) - (@GetRight! * 8)
-          \Spawn!
-          \Activate!
+      pos = tr.HitPos - (@GetUp! * 86) - (@GetForward! * 38) - (@GetRight! * 8)
+      for i=1, (mince.amount or 1)
+        sp = ents.Create mince.result
+        if IsValid sp
+          with sp
+            -- stack multiple results so they don't spawn inside each other
+            \SetPos pos + (@GetUp! * 6 * (i - 1))
+            \Spawn!
+            \Activate!
     @SetProducing""
     @SetGrinds 0
     @SetGrindsRequired 0
@@ -71,16 +87,20 @@ class Grinder extends ENTITY
   Touch: (what) =>
     return unless SERVER
     return if @GetProducing! ~= ""
-    return unless what.Mince
+    mince = what.Mince
+    if not mince and what\GetClass! == "prop_ragdoll" and what\GetNWBool"corpse"
+      mince = corpse_mince what
+    return unless mince
     return if what.Processed
     submitter = what\GetNWEntity("evilrp_submitter")
     return unless submitter and IsValid(submitter)
     what.Processed = true
     what\Submitted! if what.Submitted
     what\EmitSound what.SubmitSound if what.SubmitSound
-    @SetProducing what\GetClass!
+    @CurrentMince = mince
+    @SetProducing mince.name or what\GetClass!
     @SetGrinds 0
-    @SetGrindsRequired math.max(1, what.Mince.grinds or 10)
+    @SetGrindsRequired math.max(1, mince.grinds or 10)
     @SetWorker submitter
     @EmitSound"plats/crane/vertical_start.wav"
     what\Remove!

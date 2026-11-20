@@ -9,6 +9,9 @@ global EVIL_RECYCLING_POSITIONS = {
       * pos: Vector(-2533, 937, 90)
         ang: Angle(0, 0, 0)
         cls: "dropbox/tech"
+      * pos: Vector( 988, 643, 42 )
+        ang: Angle(0, -180, 0)
+        cls: "dropbox/canned"
       * pos: Vector( -1151, 1342, 739 )
         ang: Angle(0, 0, 0)
         cls: "dropper/bin"

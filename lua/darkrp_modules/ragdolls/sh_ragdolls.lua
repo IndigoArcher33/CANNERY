@@ -386,22 +386,22 @@ entity_take_damage = function(rag, dmg) -- 228
 	if IsValid(attacker) and attacker:IsPlayer() then -- 242
 		local decomp = rag:GetNWInt("decomp_stage") -- 243
 		local wep = attacker:GetActiveWeapon() -- 244
-		if decomp == 1 and wep.SkinHarvest then -- 245
-			local amt = math.random(1, 2) -- 246
-			for i = 1, amt do -- 247
-				rag:EmitSound("Skin_Corpse") -- 248
-				util.Effect("evilrp_blood", ed) -- 249
-				local skin = ents.Create("item/food/skin") -- 250
-				skin:SetPos(dpos) -- 252
-				skin:Spawn() -- 253
-				skin:Activate() -- 254
-			end -- 254
-			rag:SetNWInt("decomp_finish", ct) -- 255
-		end -- 245
+		if IsValid(wep) and wep.SkinHarvest and decomp < DSTAGE_BONES and not rag.Skinned then -- 246
+			rag.Skinned = true -- 247
+			rag:EmitSound("Skin_Corpse") -- 248
+			local ed = EffectData() -- 249
+			ed:SetOrigin(dpos) -- 250
+			util.Effect("evilrp_blood", ed) -- 251
+			local meat = ents.Create("item/food/mysterymeat") -- 252
+			meat:SetPos(dpos) -- 254
+			meat:Spawn() -- 255
+			meat:Activate() -- 256
+			rag:SetNWInt("decomp_finish", ct) -- 257
+		end -- 246
 	end -- 242
-	if dmg:IsDamageType(DMG_BURN) and rag:GetNWInt("corpse") and math.random(1, 5) == 3 and rag:GetNWInt("decomp_stage") < 3 then -- 257
-		rag:SetNWInt("decomp_finish", ct) -- 258
-	end -- 257
-	return -- 259
+	if dmg:IsDamageType(DMG_BURN) and rag:GetNWInt("corpse") and math.random(1, 5) == 3 and rag:GetNWInt("decomp_stage") < 3 then -- 259
+		rag:SetNWInt("decomp_finish", ct) -- 260
+	end -- 259
+	return -- 261
 end -- 228
-return hook.Add("EntityTakeDamage", "evilrp_ragdolls", entity_take_damage) -- 261
+return hook.Add("EntityTakeDamage", "evilrp_ragdolls", entity_take_damage) -- 263

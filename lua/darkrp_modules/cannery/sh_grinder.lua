@@ -1,196 +1,223 @@
 -- [yue]: darkrp_modules\cannery\sh_grinder.yue
-local Grinder -- 1
-do -- 1
-	local _class_0 -- 1
-	local _parent_0 = ENTITY -- 1
-	local _base_0 = { -- 1
-		Base = "base_anim", -- 3
-		Type = "anim", -- 4
-		PrintName = "Grinder", -- 5
-		Interesting = true, -- 7
-		Spawnable = true, -- 8
-		AdminSpawnable = true, -- 10
-		Pocketable = false, -- 12
-		GrindCooldown = 0.12, -- 14
-		SetupDataTables = function(self) -- 14
-			self:NetworkVar("String", "Producing") -- 15
-			self:NetworkVar("Int", "Grinds") -- 16
-			self:NetworkVar("Int", "GrindsRequired") -- 17
-			return self:NetworkVar("Entity", "Worker") -- 18
-		end, -- 20
-		Initialize = function(self) -- 20
-			if CLIENT then -- 21
-				return -- 21
-			end -- 21
-			self:SetUseType(SIMPLE_USE) -- 22
-			self:SetModel("models/props_c17/grinderclamp01a.mdl") -- 23
-			self:PhysicsInit(SOLID_VPHYSICS) -- 24
-			self:PhysWake() -- 25
-			self.NextGrind = 0 -- 26
-		end, -- 28
-		Use = function(self, ply) -- 28
-			if not SERVER then -- 29
-				return -- 29
-			end -- 29
-			if not (IsValid(ply) and ply:IsPlayer()) then -- 30
-				return -- 30
-			end -- 30
-			if self:GetProducing() == "" then -- 31
+local corpse_yield = { -- 2
+	4, -- 2
+	3, -- 2
+	1, -- 2
+	0 -- 2
+} -- 2
+local corpse_mince -- 4
+corpse_mince = function(rag) -- 4
+	return { -- 5
+		name = "Corpse", -- 5
+		result = "item/food/mysterymeat", -- 6
+		amount = corpse_yield[rag:GetNWInt("decomp_stage", 1)] or 0, -- 7
+		grinds = 20 -- 8
+	} -- 9
+end -- 4
+local Grinder -- 11
+do -- 11
+	local _class_0 -- 11
+	local _parent_0 = ENTITY -- 11
+	local _base_0 = { -- 11
+		Base = "base_anim", -- 13
+		Type = "anim", -- 14
+		PrintName = "Grinder", -- 15
+		Interesting = true, -- 17
+		Spawnable = true, -- 18
+		AdminSpawnable = true, -- 20
+		Pocketable = false, -- 22
+		GrindCooldown = 0.12, -- 24
+		SetupDataTables = function(self) -- 24
+			self:NetworkVar("String", "Producing") -- 25
+			self:NetworkVar("Int", "Grinds") -- 26
+			self:NetworkVar("Int", "GrindsRequired") -- 27
+			return self:NetworkVar("Entity", "Worker") -- 28
+		end, -- 30
+		Initialize = function(self) -- 30
+			if CLIENT then -- 31
 				return -- 31
 			end -- 31
-			local ct = CurTime() -- 32
-			if ct < self.NextGrind then -- 33
-				return -- 33
-			end -- 33
-			self.NextGrind = ct + self.GrindCooldown -- 34
-			local grinds = self:GetGrinds() + 1 -- 35
-			self:SetGrinds(grinds) -- 36
-			self:EmitSound("physics/flesh/flesh_squishy_impact_hard" .. tostring(math.random(1, 4)) .. ".wav", 70, math.random(85, 115)) -- 37
-			local ed = EffectData() -- 38
-			ed:SetStart(self:GetPos()) -- 40
-			ed:SetOrigin(self:GetPos() + self:GetUp() * 8) -- 41
-			ed:SetScale(1) -- 42
-			util.Effect("StunstickImpact", ed, true, true) -- 43
-			if grinds >= self:GetGrindsRequired() then -- 44
-				return self:FinishGrind(ply) -- 44
-			end -- 44
-		end, -- 46
-		FinishGrind = function(self, ply) -- 46
-			local prod = scripted_ents.Get(self:GetProducing()) -- 47
-			local mince = prod and prod.Mince -- 48
-			self:StopSound("plats/crane/vertical_start.wav") -- 49
-			self:EmitSound("plats/crane/vertical_stop.wav") -- 50
-			if mince and mince.result then -- 51
-				local start = self:GetPos() -- 52
-				local endpos = start + (self:GetUp() * 128) + (self:GetForward() * 24) -- 53
-				local tr = util.TraceLine({ -- 55
-					start = start, -- 55
-					endpos = endpos, -- 56
-					filter = self, -- 57
-					mask = MASK_NPCWORLDSTATIC -- 58
-				}) -- 54
-				local sp = ents.Create(mince.result) -- 60
-				if IsValid(sp) then -- 61
-					sp:SetPos(tr.HitPos - (self:GetUp() * 86) - (self:GetForward() * 38) - (self:GetRight() * 8)) -- 63
-					sp:Spawn() -- 64
-					sp:Activate() -- 65
-				end -- 61
-			end -- 51
-			self:SetProducing("") -- 66
-			self:SetGrinds(0) -- 67
-			self:SetGrindsRequired(0) -- 68
-			return self:SetWorker(nil) -- 69
-		end, -- 71
-		Touch = function(self, what) -- 71
-			if not SERVER then -- 72
-				return -- 72
-			end -- 72
-			if self:GetProducing() ~= "" then -- 73
-				return -- 73
-			end -- 73
-			if not what.Mince then -- 74
-				return -- 74
-			end -- 74
-			if what.Processed then -- 75
-				return -- 75
-			end -- 75
-			local submitter = what:GetNWEntity("evilrp_submitter") -- 76
-			if not (submitter and IsValid(submitter)) then -- 77
-				return -- 77
-			end -- 77
-			what.Processed = true -- 78
-			if what.Submitted then -- 79
-				what:Submitted() -- 79
-			end -- 79
-			if what.SubmitSound then -- 80
-				what:EmitSound(what.SubmitSound) -- 80
-			end -- 80
-			self:SetProducing(what:GetClass()) -- 81
-			self:SetGrinds(0) -- 82
-			self:SetGrindsRequired(math.max(1, what.Mince.grinds or 10)) -- 83
-			self:SetWorker(submitter) -- 84
-			self:EmitSound("plats/crane/vertical_start.wav") -- 85
-			return what:Remove() -- 86
-		end, -- 88
-		OnRemove = function(self) -- 88
-			return self:StopSound("plats/crane/vertical_start.wav") -- 89
-		end, -- 91
-		Draw = function(self) -- 91
-			return self:DrawModel() -- 92
-		end, -- 94
-		HUDRender = function(self) -- 94
-			local ct = { } -- 95
-			ct[#ct + 1] = self.PrintName -- 96
-			local producing = self:GetProducing() -- 97
-			if producing ~= "" then -- 98
-				local etab = scripted_ents.Get(producing) -- 99
-				local name = (etab and etab.PrintName) or producing -- 100
-				local req = math.max(1, self:GetGrindsRequired()) -- 101
-				local frac = math.Clamp(self:GetGrinds() / req, 0, 1) -- 102
-				local filled = math.floor(frac * 20) -- 103
-				ct[#ct + 1] = { -- 105
-					text = "Grinding: " .. tostring(name), -- 105
-					font = "Spleen_Label_Small" -- 106
-				} -- 104
-				ct[#ct + 1] = { -- 109
-					text = "[" .. tostring(string.rep("#", filled)) .. tostring(string.rep("-", 20 - filled)) .. "] " .. tostring(math.floor(frac * 100)) .. "%", -- 109
-					font = "Spleen_Label_Small" -- 110
-				} -- 108
-				ct[#ct + 1] = { -- 113
-					text = "Keep pressing E to grind it.", -- 113
-					font = "Spleen_Label_Small" -- 114
-				} -- 112
-			else -- 117
-				ct[#ct + 1] = { -- 118
-					text = "Certain items can be minced into more useful things with this.", -- 118
-					font = "Spleen_Label_Small" -- 119
-				} -- 117
-				ct[#ct + 1] = { -- 122
-					text = "Put something in, then keep pressing E to grind it.", -- 122
-					font = "Spleen_Label_Small" -- 123
-				} -- 121
+			self:SetUseType(SIMPLE_USE) -- 32
+			self:SetModel("models/props_c17/grinderclamp01a.mdl") -- 33
+			self:PhysicsInit(SOLID_VPHYSICS) -- 34
+			self:PhysWake() -- 35
+			self.NextGrind = 0 -- 36
+		end, -- 38
+		Use = function(self, ply) -- 38
+			if not SERVER then -- 39
+				return -- 39
+			end -- 39
+			if not (IsValid(ply) and ply:IsPlayer()) then -- 40
+				return -- 40
+			end -- 40
+			if self:GetProducing() == "" then -- 41
+				return -- 41
+			end -- 41
+			local ct = CurTime() -- 42
+			if ct < self.NextGrind then -- 43
+				return -- 43
+			end -- 43
+			self.NextGrind = ct + self.GrindCooldown -- 44
+			local grinds = self:GetGrinds() + 1 -- 45
+			self:SetGrinds(grinds) -- 46
+			self:EmitSound("physics/flesh/flesh_squishy_impact_hard" .. tostring(math.random(1, 4)) .. ".wav", 70, math.random(85, 115)) -- 47
+			local ed = EffectData() -- 48
+			ed:SetStart(self:GetPos()) -- 50
+			ed:SetOrigin(self:GetPos() + self:GetUp() * 8) -- 51
+			ed:SetScale(1) -- 52
+			util.Effect("blood_advisor_puncture", ed, true, true) -- 53
+			if grinds >= self:GetGrindsRequired() then -- 54
+				return self:FinishGrind(ply) -- 54
+			end -- 54
+		end, -- 56
+		FinishGrind = function(self, ply) -- 56
+			local mince = self.CurrentMince -- 57
+			if not mince then -- 58
+				local prod = scripted_ents.Get(self:GetProducing()) -- 59
+				mince = prod and prod.Mince -- 60
+			end -- 58
+			self.CurrentMince = nil -- 61
+			self:StopSound("plats/crane/vertical_start.wav") -- 62
+			self:EmitSound("plats/crane/vertical_stop.wav") -- 63
+			if mince and mince.result then -- 64
+				local start = self:GetPos() -- 65
+				local endpos = start + (self:GetUp() * 128) + (self:GetForward() * 24) -- 66
+				local tr = util.TraceLine({ -- 68
+					start = start, -- 68
+					endpos = endpos, -- 69
+					filter = self, -- 70
+					mask = MASK_NPCWORLDSTATIC -- 71
+				}) -- 67
+				local pos = tr.HitPos - (self:GetUp() * 86) - (self:GetForward() * 38) - (self:GetRight() * 8) -- 73
+				for i = 1, (mince.amount or 1) do -- 74
+					local sp = ents.Create(mince.result) -- 75
+					if IsValid(sp) then -- 76
+						sp:SetPos(pos + (self:GetUp() * 6 * (i - 1))) -- 79
+						sp:Spawn() -- 80
+						sp:Activate() -- 81
+					end -- 76
+				end -- 81
+			end -- 64
+			self:SetProducing("") -- 82
+			self:SetGrinds(0) -- 83
+			self:SetGrindsRequired(0) -- 84
+			return self:SetWorker(nil) -- 85
+		end, -- 87
+		Touch = function(self, what) -- 87
+			if not SERVER then -- 88
+				return -- 88
+			end -- 88
+			if self:GetProducing() ~= "" then -- 89
+				return -- 89
+			end -- 89
+			local mince = what.Mince -- 90
+			if not mince and what:GetClass() == "prop_ragdoll" and what:GetNWBool("corpse") then -- 91
+				mince = corpse_mince(what) -- 92
+			end -- 91
+			if not mince then -- 93
+				return -- 93
+			end -- 93
+			if what.Processed then -- 94
+				return -- 94
+			end -- 94
+			local submitter = what:GetNWEntity("evilrp_submitter") -- 95
+			if not (submitter and IsValid(submitter)) then -- 96
+				return -- 96
+			end -- 96
+			what.Processed = true -- 97
+			if what.Submitted then -- 98
+				what:Submitted() -- 98
 			end -- 98
-			return ct -- 125
-		end -- 1
-	} -- 1
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 125
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 1
-			_base_0[_key_0] = _val_0 -- 1
-		end -- 1
-	end -- 125
-	if _base_0.__index == nil then -- 1
-		_base_0.__index = _base_0 -- 1
-	end -- 125
-	setmetatable(_base_0, _parent_0.__base) -- 1
-	_class_0 = setmetatable({ -- 1
-		__init = function(self, ...) -- 1
-			return _class_0.__parent.__init(self, ...) -- 1
-		end, -- 1
-		__base = _base_0, -- 1
-		__name = "Grinder", -- 1
-		__parent = _parent_0 -- 1
-	}, { -- 1
-		__index = function(cls, name) -- 1
-			local val = rawget(_base_0, name) -- 1
-			if val == nil then -- 1
-				local parent = rawget(cls, "__parent") -- 1
-				if parent then -- 1
-					return parent[name] -- 1
-				end -- 1
-			else -- 1
-				return val -- 1
-			end -- 1
-		end, -- 1
-		__call = function(cls, ...) -- 1
-			local _self_0 = setmetatable({ }, _base_0) -- 1
-			cls.__init(_self_0, ...) -- 1
-			return _self_0 -- 1
-		end -- 1
-	}) -- 1
-	_base_0.__class = _class_0 -- 1
-	if _parent_0.__inherited then -- 1
-		_parent_0.__inherited(_parent_0, _class_0) -- 1
-	end -- 1
-	Grinder = _class_0 -- 1
-	return _class_0 -- 125
-end -- 125
+			if what.SubmitSound then -- 99
+				what:EmitSound(what.SubmitSound) -- 99
+			end -- 99
+			self.CurrentMince = mince -- 100
+			self:SetProducing(mince.name or what:GetClass()) -- 101
+			self:SetGrinds(0) -- 102
+			self:SetGrindsRequired(math.max(1, mince.grinds or 10)) -- 103
+			self:SetWorker(submitter) -- 104
+			self:EmitSound("plats/crane/vertical_start.wav") -- 105
+			return what:Remove() -- 106
+		end, -- 108
+		OnRemove = function(self) -- 108
+			return self:StopSound("plats/crane/vertical_start.wav") -- 109
+		end, -- 111
+		Draw = function(self) -- 111
+			return self:DrawModel() -- 112
+		end, -- 114
+		HUDRender = function(self) -- 114
+			local ct = { } -- 115
+			ct[#ct + 1] = self.PrintName -- 116
+			local producing = self:GetProducing() -- 117
+			if producing ~= "" then -- 118
+				local etab = scripted_ents.Get(producing) -- 119
+				local name = (etab and etab.PrintName) or producing -- 120
+				local req = math.max(1, self:GetGrindsRequired()) -- 121
+				local frac = math.Clamp(self:GetGrinds() / req, 0, 1) -- 122
+				local filled = math.floor(frac * 20) -- 123
+				ct[#ct + 1] = { -- 125
+					text = "Grinding: " .. tostring(name), -- 125
+					font = "Spleen_Label_Small" -- 126
+				} -- 124
+				ct[#ct + 1] = { -- 129
+					text = "[" .. tostring(string.rep("#", filled)) .. tostring(string.rep("-", 20 - filled)) .. "] " .. tostring(math.floor(frac * 100)) .. "%", -- 129
+					font = "Spleen_Label_Small" -- 130
+				} -- 128
+				ct[#ct + 1] = { -- 133
+					text = "Keep pressing E to grind it.", -- 133
+					font = "Spleen_Label_Small" -- 134
+				} -- 132
+			else -- 137
+				ct[#ct + 1] = { -- 138
+					text = "Certain items can be minced into more useful things with this.", -- 138
+					font = "Spleen_Label_Small" -- 139
+				} -- 137
+				ct[#ct + 1] = { -- 142
+					text = "Put something in, then keep pressing E to grind it.", -- 142
+					font = "Spleen_Label_Small" -- 143
+				} -- 141
+			end -- 118
+			return ct -- 145
+		end -- 11
+	} -- 11
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 145
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 11
+			_base_0[_key_0] = _val_0 -- 11
+		end -- 11
+	end -- 145
+	if _base_0.__index == nil then -- 11
+		_base_0.__index = _base_0 -- 11
+	end -- 145
+	setmetatable(_base_0, _parent_0.__base) -- 11
+	_class_0 = setmetatable({ -- 11
+		__init = function(self, ...) -- 11
+			return _class_0.__parent.__init(self, ...) -- 11
+		end, -- 11
+		__base = _base_0, -- 11
+		__name = "Grinder", -- 11
+		__parent = _parent_0 -- 11
+	}, { -- 11
+		__index = function(cls, name) -- 11
+			local val = rawget(_base_0, name) -- 11
+			if val == nil then -- 11
+				local parent = rawget(cls, "__parent") -- 11
+				if parent then -- 11
+					return parent[name] -- 11
+				end -- 11
+			else -- 11
+				return val -- 11
+			end -- 11
+		end, -- 11
+		__call = function(cls, ...) -- 11
+			local _self_0 = setmetatable({ }, _base_0) -- 11
+			cls.__init(_self_0, ...) -- 11
+			return _self_0 -- 11
+		end -- 11
+	}) -- 11
+	_base_0.__class = _class_0 -- 11
+	if _parent_0.__inherited then -- 11
+		_parent_0.__inherited(_parent_0, _class_0) -- 11
+	end -- 11
+	Grinder = _class_0 -- 11
+	return _class_0 -- 145
+end -- 145

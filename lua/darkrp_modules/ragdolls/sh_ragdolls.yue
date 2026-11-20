@@ -242,16 +242,18 @@ entity_take_damage = (rag, dmg) ->
   if IsValid(attacker) and attacker\IsPlayer!
     decomp = rag\GetNWInt"decomp_stage"
     wep = attacker\GetActiveWeapon!
-    if decomp == 1 and wep.SkinHarvest
-      amt = math.random(1,2)
-      for i=1, amt
-        rag\EmitSound"Skin_Corpse"
-        util.Effect "evilrp_blood", ed
-        skin = ents.Create"item/food/skin"
-        with skin
-          \SetPos dpos
-          \Spawn!
-          \Activate!
+    -- skinning: every slash carves off one mystery meat and rots one stage
+    if IsValid(wep) and wep.SkinHarvest and decomp < DSTAGE_BONES and not rag.Skinned
+      rag.Skinned = true
+      rag\EmitSound"Skin_Corpse"
+      ed = EffectData!
+      ed\SetOrigin dpos
+      util.Effect "evilrp_blood", ed
+      meat = ents.Create"item/food/mysterymeat"
+      with meat
+        \SetPos dpos
+        \Spawn!
+        \Activate!
       rag\SetNWInt "decomp_finish", ct
   -- burning advances decomposition    
   if dmg\IsDamageType(DMG_BURN) and rag\GetNWInt"corpse" and math.random(1,5) == 3 and rag\GetNWInt"decomp_stage" < 3

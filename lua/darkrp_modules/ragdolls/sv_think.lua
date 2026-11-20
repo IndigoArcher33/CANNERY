@@ -25,7 +25,7 @@ end -- 11
 local corpse_submitted_fleshy -- 23
 corpse_submitted_fleshy = function(self) -- 23
 	self:EmitSound("Submit_Flesh") -- 24
-	return corpse_submitted(body) -- 25
+	return corpse_submitted(self) -- 25
 end -- 23
 local corpse_think -- 27
 corpse_think = function() -- 27

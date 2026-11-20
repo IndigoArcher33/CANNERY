@@ -17,64 +17,69 @@ EVIL_RECYCLING_POSITIONS = { -- 2
 			cls = "dropbox/tech" -- 11
 		}, -- 9
 		{ -- 12
-			pos = Vector(-1151, 1342, 739), -- 12
-			ang = Angle(0, 0, 0), -- 13
-			cls = "dropper/bin" -- 14
-		} -- 12
+			pos = Vector(988, 643, 42), -- 12
+			ang = Angle(0, -180, 0), -- 13
+			cls = "dropbox/canned" -- 14
+		}, -- 12
+		{ -- 15
+			pos = Vector(-1151, 1342, 739), -- 15
+			ang = Angle(0, 0, 0), -- 16
+			cls = "dropper/bin" -- 17
+		} -- 15
 	} -- 2
 } -- 1
-local is_recycling_ent -- 17
-is_recycling_ent = function(e) -- 17
-	local cls = e:GetClass() -- 18
-	return cls:sub(1, 8) == "dropbox/" or cls == "dropper" or cls:sub(1, 8) == "dropper/" -- 19
-end -- 17
-local create_recycling -- 21
-create_recycling = function() -- 21
-	local _list_0 = ents.GetAll() -- 22
-	for _index_0 = 1, #_list_0 do -- 22
-		local e = _list_0[_index_0] -- 22
-		if IsValid(e) and is_recycling_ent(e) then -- 23
-			e:Remove() -- 23
-		end -- 23
-	end -- 23
-	local positions = EVIL_RECYCLING_POSITIONS[game.GetMap()] -- 24
-	if not positions then -- 25
-		return -- 25
-	end -- 25
-	for _index_0 = 1, #positions do -- 26
-		local v = positions[_index_0] -- 26
-		local _continue_0 = false -- 27
-		repeat -- 27
-			local sp = ents.Create(v.cls) -- 27
-			if not IsValid(sp) then -- 28
-				MsgC(Color(200, 0, 0), "recycling: couldn't create '" .. tostring(v.cls) .. "'.\n") -- 29
-				_continue_0 = true -- 30
-				break -- 30
-			end -- 28
-			do -- 31
-				sp:SetPos(v.pos) -- 32
-				sp:SetAngles(v.ang) -- 33
-				sp:Spawn() -- 34
-				sp:Activate() -- 35
-				local phys = sp:GetPhysicsObject() -- 36
-				if IsValid(phys) then -- 37
-					phys:EnableMotion(false) -- 37
-				end -- 37
+local is_recycling_ent -- 20
+is_recycling_ent = function(e) -- 20
+	local cls = e:GetClass() -- 21
+	return cls:sub(1, 8) == "dropbox/" or cls == "dropper" or cls:sub(1, 8) == "dropper/" -- 22
+end -- 20
+local create_recycling -- 24
+create_recycling = function() -- 24
+	local _list_0 = ents.GetAll() -- 25
+	for _index_0 = 1, #_list_0 do -- 25
+		local e = _list_0[_index_0] -- 25
+		if IsValid(e) and is_recycling_ent(e) then -- 26
+			e:Remove() -- 26
+		end -- 26
+	end -- 26
+	local positions = EVIL_RECYCLING_POSITIONS[game.GetMap()] -- 27
+	if not positions then -- 28
+		return -- 28
+	end -- 28
+	for _index_0 = 1, #positions do -- 29
+		local v = positions[_index_0] -- 29
+		local _continue_0 = false -- 30
+		repeat -- 30
+			local sp = ents.Create(v.cls) -- 30
+			if not IsValid(sp) then -- 31
+				MsgC(Color(200, 0, 0), "recycling: couldn't create '" .. tostring(v.cls) .. "'.\n") -- 32
+				_continue_0 = true -- 33
+				break -- 33
 			end -- 31
-			MsgC(Color(0, 200, 0), tostring(sp) .. " spawned.\n") -- 38
-			_continue_0 = true -- 27
-		until true -- 38
-		if not _continue_0 then -- 38
-			break -- 38
-		end -- 38
-	end -- 38
-	return -- 39
-end -- 21
-hook.Add("InitPostEntity", "evilrp_create_recycling", function() -- 41
-	EVIL_RECYCLING_READY = true -- 42
-	return create_recycling() -- 43
-end) -- 41
-hook.Add("PostCleanupMap", "evilrp_create_recycling", create_recycling) -- 44
-if EVIL_RECYCLING_READY then -- 46
+			do -- 34
+				sp:SetPos(v.pos) -- 35
+				sp:SetAngles(v.ang) -- 36
+				sp:Spawn() -- 37
+				sp:Activate() -- 38
+				local phys = sp:GetPhysicsObject() -- 39
+				if IsValid(phys) then -- 40
+					phys:EnableMotion(false) -- 40
+				end -- 40
+			end -- 34
+			MsgC(Color(0, 200, 0), tostring(sp) .. " spawned.\n") -- 41
+			_continue_0 = true -- 30
+		until true -- 41
+		if not _continue_0 then -- 41
+			break -- 41
+		end -- 41
+	end -- 41
+	return -- 42
+end -- 24
+hook.Add("InitPostEntity", "evilrp_create_recycling", function() -- 44
+	EVIL_RECYCLING_READY = true -- 45
 	return create_recycling() -- 46
-end -- 46
+end) -- 44
+hook.Add("PostCleanupMap", "evilrp_create_recycling", create_recycling) -- 47
+if EVIL_RECYCLING_READY then -- 49
+	return create_recycling() -- 49
+end -- 49
