@@ -32,12 +32,12 @@ do -- 1
 			Ammo = "Buckshot", -- 28
 			ClipSize = 1, -- 30
 			DefaultClip = 1, -- 31
-			Damage = 17, -- 33
-			Count = 14, -- 34
+			Damage = 4, -- 33
+			Count = 15, -- 34
 			Delay = 0.4, -- 35
-			Range = 250, -- 37
-			Accuracy = 24, -- 38
-			RangeModifier = 0.7, -- 40
+			Range = 100, -- 37
+			Accuracy = 12, -- 38
+			RangeModifier = 0.4, -- 40
 			Recoil = { -- 43
 				MinAng = Angle(17, -7, 0), -- 43
 				MaxAng = Angle(20, 7, 0), -- 44

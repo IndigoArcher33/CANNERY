@@ -23,9 +23,9 @@ do -- 1
 		HoldType = "knife", -- 26
 		LowerHoldType = "normal", -- 28
 		Primary = { -- 29
-			ChargeTime = 0.2, -- 29
+			ChargeTime = 0.4, -- 29
 			Light = { -- 32
-				Damage = 10, -- 32
+				Damage = 8, -- 32
 				DamageType = DMG_SLASH, -- 33
 				Range = 50, -- 35
 				Delay = 0.3, -- 36
@@ -36,7 +36,7 @@ do -- 1
 				} -- 40
 			}, -- 31
 			Heavy = { -- 44
-				Damage = 20, -- 44
+				Damage = 10, -- 44
 				DamageType = DMG_SLASH, -- 45
 				Range = 50, -- 47
 				Delay = 0.5, -- 48
@@ -212,10 +212,10 @@ do -- 118
 		Primary = { -- 143
 			ChargeTime = 1, -- 143
 			Light = { -- 146
-				Damage = 20, -- 146
+				Damage = 10, -- 146
 				DamageType = DMG_CLUB, -- 147
 				Range = 75, -- 149
-				Delay = 0.6, -- 150
+				Delay = 0.8, -- 150
 				Act = { -- 152
 					ACT_VM_MISSCENTER, -- 152
 					ACT_VM_MISSCENTER -- 152
@@ -226,7 +226,7 @@ do -- 118
 				} -- 154
 			}, -- 145
 			Heavy = { -- 158
-				Damage = 25, -- 158
+				Damage = 15, -- 158
 				DamageType = DMG_CLUB, -- 159
 				Range = 75, -- 161
 				Delay = 1.2, -- 162
@@ -321,7 +321,7 @@ do -- 175
 				} -- 211
 			}, -- 202
 			Heavy = { -- 215
-				Damage = 30, -- 215
+				Damage = 25, -- 215
 				DamageType = DMG_CLUB, -- 216
 				Range = 100, -- 218
 				Delay = 1, -- 219
@@ -386,7 +386,7 @@ do -- 232
 		Description = "With this you could dig outta here!\nIf you weren't surrounded by layers of concrete and steel.", -- 235
 		MineBonus = 2, -- 236
 		Slot = 0, -- 238
-		Price = 200, -- 240
+		Price = 300, -- 240
 		Spawnable = true, -- 241
 		UseHands = true, -- 243
 		ViewModelFOV = 54, -- 245
@@ -623,7 +623,7 @@ do -- 295
 		Description = "A large blade for cutting foilage. Favored by killers.", -- 299
 		TreeBonus = 2, -- 301
 		Slot = 0, -- 303
-		Price = 200, -- 305
+		Price = 300, -- 305
 		Spawnable = true, -- 306
 		UseHands = true, -- 308
 		ViewModelFOV = 54, -- 310

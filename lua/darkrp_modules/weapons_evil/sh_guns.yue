@@ -30,14 +30,14 @@ class Hosepipe extends EvilRP_Weapon
     ClipSize: 1
     DefaultClip: 1
 
-    Damage: 17
-    Count: 14
+    Damage: 4
+    Count: 15
     Delay: 0.4
 
-    Range: 250
-    Accuracy: 24
+    Range: 100
+    Accuracy: 12
 
-    RangeModifier: 0.7
+    RangeModifier: 0.4
 
     Recoil: {
       MinAng: Angle(17, -7, 0)
