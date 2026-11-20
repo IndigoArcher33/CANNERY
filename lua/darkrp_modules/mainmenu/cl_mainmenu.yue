@@ -15,7 +15,7 @@ To leave, you must purchase your freedom. Allocate your skills where they will b
 UPDATE_TITLE = "Update 0.0.1"
 UPDATE_TEXT = [[
 - added recycling plant
-- added cannery
+- added cannery (bugs, rats, and mystery meat)
 - begun playtest
 ]]
 
@@ -59,11 +59,11 @@ MakeButton = (parent, text, onClick, hoverMat) ->
       return
 
     .OnCursorEntered = ->
-      surface.PlaySound "placenta/ui/menu_hover.wav"
+      surface.PlaySound "cannery/ui/interactor_hoverover.ogg"
       return
 
     .DoClick = ->
-      surface.PlaySound "placenta/ui/menu_open.wav"
+      surface.PlaySound "cannery/ui/interactor_scrolldown.ogg"
       onClick()
       return
 
@@ -147,9 +147,9 @@ OpenMainMenu = ->
       if IsValid menuFrame
         menuFrame\Remove()
 
-  MakeButton buttonPanel, "CONVICTION", onConviction, "gamepadui/achievements/hl2_escape_apartmentraid"
-  MakeButton buttonPanel, "SENTENCE", (-> ShowText "lore", LORE_TITLE, LORE_TEXT), "gamepadui/achievements/hl2_beat_plazastandoff"
-  MakeButton buttonPanel, "UPDATE", (-> ShowText "update", UPDATE_TITLE, UPDATE_TEXT), "gamepadui/achievements/hl2_break_miniteleporter"
+  MakeButton buttonPanel, "CONVICTION", onConviction, "skeleton/icons/status/pain.png"
+  MakeButton buttonPanel, "SENTENCE", (-> ShowText "lore", LORE_TITLE, LORE_TEXT), "skeleton/icons/status/unbalance.png"
+  MakeButton buttonPanel, "UPDATE", (-> ShowText "update", UPDATE_TITLE, UPDATE_TEXT), "skeleton/icons/status/radiation.png"
 
 -- open when the player finishes loading in
 hook.Add "InitPostEntity", "MainMenu_Open", OpenMainMenu

@@ -6,10 +6,10 @@ local handframe = 1 -- 4
 local next_handframe = CurTime() -- 5
 local hand_animation = false -- 6
 local handframes = { -- 9
-	Material("placenta/cursor/hand1.png"), -- 9
-	Material("placenta/cursor/hand2.png"), -- 10
-	Material("placenta/cursor/hand3.png"), -- 11
-	Material("placenta/cursor/hand2.png") -- 12
+	Material("dysphoria/ui/icons/hand_open/1.png"), -- 9
+	Material("dysphoria/ui/icons/hand_open/2.png"), -- 10
+	Material("dysphoria/ui/icons/hand_open/7.png"), -- 11
+	Material("dysphoria/ui/icons/hand_open/8.png") -- 12
 } -- 8
 local moused = false -- 15
 get_handframe = function() -- 17
@@ -35,7 +35,7 @@ get_handframe = function() -- 17
 end -- 17
 GAMEMODE.CreatePlayerMenu = function(self) -- 31
 	local lp = LocalPlayer() -- 32
-	lp:EmitSound("placenta/ui/menu_open.wav") -- 33
+	lp:EmitSound("cannery/ui/radmenu_open.ogg") -- 33
 	ECP.pmenu = vgui.Create("DFrame") -- 35
 	local sw = ScrW() -- 36
 	local sh = ScrH() -- 37
@@ -52,7 +52,7 @@ GAMEMODE.CreatePlayerMenu = function(self) -- 31
 		_with_0:SetCursor("blank") -- 47
 	end -- 38
 	ECP.pmenu.OnClose = function(self) -- 49
-		return lp:EmitSound("placenta/ui/menu_close.wav") -- 49
+		return lp:EmitSound("cannery/ui/radmenu_cancel.ogg") -- 49
 	end -- 49
 	ECP.pmenu.content_pane = vgui.Create("DPanel", ECP.pmenu) -- 51
 	do -- 52

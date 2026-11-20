@@ -11,7 +11,7 @@ To leave, you must purchase your freedom. Allocate your skills where they will b
 ]] -- 8
 local UPDATE_TITLE = "Update 0.0.1" -- 15
 local UPDATE_TEXT = [[- added recycling plant
-- added cannery
+- added cannery (bugs, rats, and mystery meat)
 - begun playtest
 ]] -- 16
 surface.CreateFont("MM_Title", { -- 23
@@ -63,11 +63,11 @@ MakeButton = function(parent, text, onClick, hoverMat) -- 30
 		return -- 59
 	end -- 41
 	_with_0.OnCursorEntered = function() -- 61
-		surface.PlaySound("placenta/ui/menu_hover.wav") -- 62
+		surface.PlaySound("cannery/ui/interactor_hoverover.ogg") -- 62
 		return -- 63
 	end -- 61
 	_with_0.DoClick = function() -- 65
-		surface.PlaySound("placenta/ui/menu_open.wav") -- 66
+		surface.PlaySound("cannery/ui/interactor_scrolldown.ogg") -- 66
 		onClick() -- 67
 		return -- 68
 	end -- 65
@@ -149,13 +149,13 @@ OpenMainMenu = function() -- 71
 			end -- 147
 		end) -- 148
 	end -- 141
-	MakeButton(buttonPanel, "CONVICTION", onConviction, "gamepadui/achievements/hl2_escape_apartmentraid") -- 150
+	MakeButton(buttonPanel, "CONVICTION", onConviction, "skeleton/icons/status/pain.png") -- 150
 	MakeButton(buttonPanel, "SENTENCE", (function() -- 151
 		return ShowText("lore", LORE_TITLE, LORE_TEXT) -- 151
-	end), "gamepadui/achievements/hl2_beat_plazastandoff") -- 151
+	end), "skeleton/icons/status/unbalance.png") -- 151
 	return MakeButton(buttonPanel, "UPDATE", (function() -- 152
 		return ShowText("update", UPDATE_TITLE, UPDATE_TEXT) -- 152
-	end), "gamepadui/achievements/hl2_break_miniteleporter") -- 152
+	end), "skeleton/icons/status/radiation.png") -- 152
 end -- 71
 hook.Add("InitPostEntity", "MainMenu_Open", OpenMainMenu) -- 155
 return concommand.Add("mainmenu_open", OpenMainMenu) -- 158

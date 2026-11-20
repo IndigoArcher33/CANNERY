@@ -34,7 +34,7 @@ local blend_sets = { -- 3
 			local lp = LocalPlayer() -- 27
 			local team = lp:Team() -- 28
 			if team == TEAM_GHOST then -- 29
-				return 4 -- 30
+				return 1 -- 30
 			else -- 32
 				return 1 + math.floor(9 * (lp:GetDespair() * 0.01)) -- 32
 			end -- 29

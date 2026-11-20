@@ -27,7 +27,7 @@ blend_sets = {
       lp = LocalPlayer!
       team = lp\Team!
       if team == TEAM_GHOST
-        return 4
+        return 1
       else
         return 1 + math.floor(9 * (lp\GetDespair! * 0.01))
     textures: {}
