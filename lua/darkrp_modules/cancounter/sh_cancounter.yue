@@ -1,0 +1,23 @@
+CAN_PREFIX = "item/food/can/"
+
+GAMEMODE.CansStocked = -> GetGlobalInt "CANS_STOCKED"
+
+update_hostname = ->
+  cans = GAMEMODE.CansStocked!
+  noun = cans == 1 and "CAN" or "CANS"
+  RunConsoleCommand "hostname", "#{string.english_number(cans)\upper!} #{noun} STOCKED TODAY"
+
+count_can = (item) ->
+  return unless item\sub(1, #CAN_PREFIX) == CAN_PREFIX
+  SetGlobalInt "CANS_STOCKED", GAMEMODE.CansStocked! + 1
+  update_hostname!
+
+GAMEMODE.Deaths = -> GetGlobalInt "DEATH"
+
+count_death = (ply) ->
+  SetGlobalInt "DEATH", GAMEMODE.Deaths! + 1
+
+if SERVER
+  hook.Add "DoPlayerDeath", "evilrp_death", count_death
+  hook.Add "EvilRP_StockAdded", "evilrp_cancounter", count_can
+  hook.Add "InitPostEntity", "evilrp_cancounter", update_hostname

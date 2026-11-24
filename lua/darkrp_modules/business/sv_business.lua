@@ -38,17 +38,18 @@ GAMEMODE.AddStock = function(self, item) -- 6
 	end -- 18
 	net.Start("evilrp_receive_stocks") -- 19
 	net.WriteTable(self.Stocks) -- 20
-	return net.Broadcast() -- 21
+	net.Broadcast() -- 21
+	return hook.Run("EvilRP_StockAdded", item, self.Stocks[item]) -- 22
 end -- 6
-local _obj_0 = GAMEMODE -- 23
-_obj_0.taxes = _obj_0.taxes or { -- 24
-	labor = 50, -- 24
-	sales = 50 -- 25
-} -- 23
-SetGlobalInt("tax_labor", GAMEMODE.taxes.labor) -- 28
-SetGlobalInt("tax_sales", GAMEMODE.taxes.sales) -- 29
-local _obj_1 = GAMEMODE -- 31
-_obj_1.taxes_stored = _obj_1.taxes_stored or { -- 32
-	labor = 0, -- 32
-	sales = 0 -- 33
-} -- 31
+local _obj_0 = GAMEMODE -- 24
+_obj_0.taxes = _obj_0.taxes or { -- 25
+	labor = 50, -- 25
+	sales = 50 -- 26
+} -- 24
+SetGlobalInt("tax_labor", GAMEMODE.taxes.labor) -- 29
+SetGlobalInt("tax_sales", GAMEMODE.taxes.sales) -- 30
+local _obj_1 = GAMEMODE -- 32
+_obj_1.taxes_stored = _obj_1.taxes_stored or { -- 33
+	labor = 0, -- 33
+	sales = 0 -- 34
+} -- 32

@@ -19,6 +19,7 @@ GAMEMODE.AddStock = (item) =>
   net.Start"evilrp_receive_stocks"
   net.WriteTable @Stocks
   net.Broadcast!
+  hook.Run "EvilRP_StockAdded", item, @Stocks[item]
 
 GAMEMODE.taxes or= {
   labor: 50
