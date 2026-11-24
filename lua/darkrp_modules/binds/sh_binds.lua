@@ -1,5 +1,5 @@
 -- [yue]: darkrp_modules\binds\sh_binds.yue
-local default_keysens = 0.4 -- 5
+local default_keysens = 0.0 -- 5
 if CLIENT then -- 7
 	CreateClientConVar("lfr_key_sensitivity", default_keysens, true, true, "The time window for double-tapping or short presses.") -- 8
 	CreateClientConVar("lfr_autowalk", 0, true, true, "Toggle whether double-tapping a movement key will keep moving you in that direction.") -- 9

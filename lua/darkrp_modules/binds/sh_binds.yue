@@ -2,7 +2,7 @@ global KEYMODE_HOLD
 global KEYMODE_TOGGLE
 global KEYMODE_SMART
 
-default_keysens = 0.4
+default_keysens = 0.0
 
 if CLIENT
   CreateClientConVar("lfr_key_sensitivity", default_keysens, true, true, "The time window for double-tapping or short presses.")
