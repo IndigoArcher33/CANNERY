@@ -1,0 +1,56 @@
+-- EvilRP Introduce
+-- based on Luctus Introduce by OverlordAkise
+
+util.AddNetworkString "evilrp_introduce"
+
+INTRODUCE_RANGE = 256
+INTRODUCE_COOLDOWN = 1
+
+-- what the player says when introducing themself
+INTRODUCE_LINES = {
+  "Name's %s."
+  "I'm %s."
+  "Hey. %s."
+  "Call me %s."
+  "They call me %s."
+  "%s. Pleasure, I'm sure."
+  "You can call me %s."
+  "I go by %s."
+  "%s. Don't wear it out."
+  "The name's %s. Remember it."
+}
+
+-- waving gestures played on introduction
+INTRODUCE_GESTURES = {
+  ACT_GMOD_GESTURE_WAVE
+  ACT_GMOD_GESTURE_BECON
+  ACT_GMOD_GESTURE_SALUTE
+}
+
+-- returns true if the player is still on cooldownw
+global EvilRPIntroduceCD = (ply) ->
+  ct = CurTime!
+  return true if (ply.introduceCD or 0) > ct
+  ply.introduceCD = ct + INTRODUCE_COOLDOWN
+  false
+
+global EvilRPIntroduceDo = (ply, target) ->
+  return if ply == target
+  return unless ply\Alive! and target\Alive!
+  return if ply\GetPos!\DistToSqr(target\GetPos!) > INTRODUCE_RANGE ^ 2
+  ply\PlaySignal INTRODUCE_GESTURES[math.random(#INTRODUCE_GESTURES)], true
+  name = ply\Nick!
+  line = INTRODUCE_LINES[math.random(#INTRODUCE_LINES)]
+  ply\Say line\format(name)
+  net.Start "evilrp_introduce"
+  net.WriteEntity ply
+  net.Send target
+  hook.Run "EvilRPIntroduced", ply, target
+
+net.Receive "evilrp_introduce", (len, ply) ->
+  return if EvilRPIntroduceCD ply
+  target = net.ReadEntity!
+  return unless IsValid(target) and target\IsPlayer!
+  EvilRPIntroduceDo ply, target
+
+print "[evilrp_introduce] sv loaded"

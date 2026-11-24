@@ -135,6 +135,13 @@ if CLIENT
       lp\SetTyping nil
       netstream.Send "Typing", nil
 
+  -- in-character name of a chat message's sender as "Stranger" until they've introduced themselves
+  Chat.DisplayName = (data) ->
+    sender = data.sender
+    if IsValid(sender) and sender\IsPlayer! and sender.IName
+      return sender\IName!
+    data.name
+
   Chat.Receive = (name, data) ->
     data = {text: data} if isstring data
     command = Chat.list[name]
@@ -348,11 +355,11 @@ if CLIENT
   Action.OnReceive = (data) =>
     text = data.text
     text = " #{text}" if not string.match(text, "^[,.']")
-    return "<font=#{@font}><c=#{data.color}>** #{data.name}#{text}"
+    return "<font=#{@font}><c=#{data.color}>** #{Chat.DisplayName data}#{text}"
 
 if SERVER
   Action.Parse = (ply, lang, cmd, text) =>
-    return { name: ply\Name!, color: ply\getJobTable!.color, :text }
+    return { name: ply\Name!, sender: ply, color: ply\getJobTable!.color, :text }
 
 class Say extends CHAT_CMD_IC
   name: "Say"
@@ -376,7 +383,7 @@ class Say extends CHAT_CMD_IC
   Process: (ply, text) => Chat.Speech ply, text
 
 if CLIENT
-  Say.OnReceive = (data) => "<font=#{@font}><c=#{data.name_color}>#{data.name} <c=#{Color(255,255,255)}>#{@tense}, <c=#{@color}>\"#{data.text}\""
+  Say.OnReceive = (data) => "<font=#{@font}><c=#{data.name_color}>#{Chat.DisplayName data} <c=#{Color(255,255,255)}>#{@tense}, <c=#{@color}>\"#{data.text}\""
   -- UNFINISHED LANGUAGE VERSION
   -- Say.OnReceive = (data) =>
 
@@ -405,6 +412,7 @@ if SERVER
     ply\PlaySpeechSound text, SNDLVL_65DB unless @silent
     Chat.Send @name, {
       name: ply\Name!
+      sender: ply
       :name_color
       :lang
       :text

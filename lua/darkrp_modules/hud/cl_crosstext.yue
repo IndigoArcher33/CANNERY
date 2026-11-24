@@ -88,31 +88,27 @@ draw_cross_texts = ->
 
 hook.Add "HUDPaint", "evilrp_hud_crosstexts", draw_cross_texts
 
-racism = (who) ->
+-- players who share a job category respect each other
+classism = (who) ->
+  mine = lp\getJobTable!.category
   text = "Not like me."
-  text = "Brother in blood." if who\GetModel! == lp\GetModel!
+  text = "Brother in blood." if mine and mine == who\getJobTable!.category
   text = "A pitiful mortal." if lp\Team! == TEAM_GHOST
   return { :text, font: "Spleen_Label_Small" }
-  
-model_funcs = {
-  ["models/liver_failure/liverish/liverish.mdl"]: racism
-  ["models/liver_failure/kidneystani/kidneystani.mdl"]: racism
-  ["models/liver_failure/arrythmian/arrythmian.mdl"]: racism
-}
-  
+
 meta = FindMetaTable"Player"
 meta.HUDRender = =>
   ct = {}
   return if @Team! == TEAM_GHOST and lp\Team! ~= TEAM_GHOST and not lp\HasOddity(ODDITY_COTARDISM)
-  ct[] = @Name!
-  mdl = @GetModel!
+  -- strangers stay strangers until they introduce themselves (see introduce/)
+  ct[] = @IName and @IName! or @Name!
   jt = @getJobTable!
   skip_model = false
   local job_ct
   if jt.crosstext
     job_ct, skip_model = jt.crosstext @
   unless skip_model
-    ct[] = model_funcs[mdl](@) if model_funcs[mdl]
+    ct[] = classism @
   ct[] = job_ct if job_ct
   return ct
       

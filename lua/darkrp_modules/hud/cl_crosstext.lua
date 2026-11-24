@@ -98,46 +98,39 @@ draw_cross_texts = function() -- 17
 	return -- 87
 end -- 17
 hook.Add("HUDPaint", "evilrp_hud_crosstexts", draw_cross_texts) -- 89
-local racism -- 91
-racism = function(who) -- 91
-	local text = "Not like me." -- 92
-	if who:GetModel() == lp:GetModel() then -- 93
-		text = "Brother in blood." -- 93
-	end -- 93
-	if lp:Team() == TEAM_GHOST then -- 94
-		text = "A pitiful mortal." -- 94
-	end -- 94
-	return { -- 95
-		text = text, -- 95
-		font = "Spleen_Label_Small" -- 95
-	} -- 95
-end -- 91
-local model_funcs = { -- 98
-	["models/liver_failure/liverish/liverish.mdl"] = racism, -- 98
-	["models/liver_failure/kidneystani/kidneystani.mdl"] = racism, -- 99
-	["models/liver_failure/arrythmian/arrythmian.mdl"] = racism -- 100
-} -- 97
-local meta = FindMetaTable("Player") -- 103
-meta.HUDRender = function(self) -- 104
-	local ct = { } -- 105
-	if self:Team() == TEAM_GHOST and lp:Team() ~= TEAM_GHOST and not lp:HasOddity(ODDITY_COTARDISM) then -- 106
-		return -- 106
-	end -- 106
-	ct[#ct + 1] = self:Name() -- 107
-	local mdl = self:GetModel() -- 108
-	local jt = self:getJobTable() -- 109
-	local skip_model = false -- 110
-	local job_ct -- 111
-	if jt.crosstext then -- 112
-		job_ct, skip_model = jt.crosstext(self) -- 113
+local classism -- 92
+classism = function(who) -- 92
+	local mine = lp:getJobTable().category -- 93
+	local text = "Not like me." -- 94
+	if mine and mine == who:getJobTable().category then -- 95
+		text = "Brother in blood." -- 95
+	end -- 95
+	if lp:Team() == TEAM_GHOST then -- 96
+		text = "A pitiful mortal." -- 96
+	end -- 96
+	return { -- 97
+		text = text, -- 97
+		font = "Spleen_Label_Small" -- 97
+	} -- 97
+end -- 92
+local meta = FindMetaTable("Player") -- 99
+meta.HUDRender = function(self) -- 100
+	local ct = { } -- 101
+	if self:Team() == TEAM_GHOST and lp:Team() ~= TEAM_GHOST and not lp:HasOddity(ODDITY_COTARDISM) then -- 102
+		return -- 102
+	end -- 102
+	ct[#ct + 1] = self.IName and self:IName() or self:Name() -- 104
+	local jt = self:getJobTable() -- 105
+	local skip_model = false -- 106
+	local job_ct -- 107
+	if jt.crosstext then -- 108
+		job_ct, skip_model = jt.crosstext(self) -- 109
+	end -- 108
+	if not skip_model then -- 110
+		ct[#ct + 1] = classism(self) -- 111
+	end -- 110
+	if job_ct then -- 112
+		ct[#ct + 1] = job_ct -- 112
 	end -- 112
-	if not skip_model then -- 114
-		if model_funcs[mdl] then -- 115
-			ct[#ct + 1] = model_funcs[mdl](self) -- 115
-		end -- 115
-	end -- 114
-	if job_ct then -- 116
-		ct[#ct + 1] = job_ct -- 116
-	end -- 116
-	return ct -- 117
-end -- 104
+	return ct -- 113
+end -- 100

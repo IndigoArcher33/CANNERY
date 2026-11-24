@@ -1,0 +1,79 @@
+-- EvilRP Introduce
+-- based on Luctus Introduce by OverlordAkise
+--
+-- players are anonymous until they introduce themselves to you through the
+-- action menu. who you've met is remembered in your local sqlite database.
+
+global EVILRP_INTRODUCE_CACHE = EVILRP_INTRODUCE_CACHE or {}
+
+global EVILRP_INTRODUCE_UNKNOWN_NAME = EVILRP_INTRODUCE_UNKNOWN_NAME or "Stranger"
+-- true: Player:Nick() itself returns the unknown name for strangers
+-- false: only Player:IName() does, Nick() is untouched
+global EVILRP_INTRODUCE_OVERWRITE_NAME = false
+
+plymeta = FindMetaTable "Player"
+
+sql_check = (res) ->
+  if res == false
+    ErrorNoHaltWithStack sql.LastError!
+    return false
+  true
+
+sql_check sql.Query "CREATE TABLE IF NOT EXISTS evilrp_introduce(steamid TEXT UNIQUE, metDate TEXT)"
+
+global EvilRPIntroduceKnows = (ply) ->
+  -- you always know yourself
+  return true if ply == LocalPlayer!
+  EVILRP_INTRODUCE_CACHE[ply\SteamID!] == true
+
+global EvilRPIntroduceSave = (ply) ->
+  steamid = ply\SteamID!
+  return if EVILRP_INTRODUCE_CACHE[steamid]
+  EVILRP_INTRODUCE_CACHE[steamid] = true
+  sql_check sql.Query "REPLACE INTO evilrp_introduce(steamid,metDate) VALUES(#{sql.SQLStr steamid},datetime('now','localtime'))"
+  hook.Run "EvilRPIntroduced", ply, LocalPlayer!
+  notification.AddLegacy "#{ply\Nick!} introduced themself", NOTIFY_GENERIC, 3
+
+net.Receive "evilrp_introduce", ->
+  ply = net.ReadEntity!
+  return unless IsValid(ply) and ply\IsPlayer!
+  EvilRPIntroduceSave ply
+
+hook.Add "InitPostEntity", "evilrp_introduce", ->
+  -- you always know yourself
+  EVILRP_INTRODUCE_CACHE[LocalPlayer!\SteamID!] = true
+  res = sql.Query "SELECT * FROM evilrp_introduce"
+  return unless sql_check res
+  return unless res and res[1]
+  for row in *res
+    EVILRP_INTRODUCE_CACHE[row.steamid] = true
+  print "[evilrp_introduce] known players loaded, count:", #res
+
+-- action menu: look at a player and pick "Introduce Yourself"
+plymeta.Interactions = (ply) =>
+  return {} if @ == ply or not @Alive!
+  {
+    {
+      desc: "Introduce Yourself"
+      func: ->
+        return unless IsValid @
+        net.Start "evilrp_introduce"
+        net.WriteEntity @
+        net.SendToServer!
+    }
+  }
+
+if EVILRP_INTRODUCE_OVERWRITE_NAME
+  hook.Add "InitPostEntity", "evilrp_introduce_nick_overwrite", ->
+    timer.Simple 3, ->
+      plymeta.eiOldNick or= plymeta.Nick
+      plymeta.Nick = =>
+        return EVILRP_INTRODUCE_UNKNOWN_NAME unless EvilRPIntroduceKnows @
+        @eiOldNick!
+      plymeta.IName = plymeta.Nick
+else
+  plymeta.IName = =>
+    return EVILRP_INTRODUCE_UNKNOWN_NAME unless EvilRPIntroduceKnows @
+    @Nick!
+
+print "[evilrp_introduce] cl loaded"
