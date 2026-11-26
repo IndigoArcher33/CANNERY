@@ -193,7 +193,7 @@ do -- 118
 	local _parent_0 = EvilRP_Melee -- 118
 	local _base_0 = { -- 118
 		PrintName = "Pipe", -- 120
-		Description = "You're supposed to smoke it, not swing it about.", -- 122
+		Description = "Still bent.. but at least it can smash things now without breaking.", -- 122
 		Slot = 0, -- 124
 		Price = 100, -- 126
 		Spawnable = true, -- 127

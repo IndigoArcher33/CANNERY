@@ -1,0 +1,255 @@
+noise = Material"models/props_lab/eyescanner_disp"
+noise2 = Material"models/props_lab/cornerunit_cloud"
+screen = Material"glass/glasswindow017a"
+
+-- most of the code here is taken from the cooker in evilwar, but heavily mutilated with coderot - cinnamon
+
+recipes = {
+  {
+    inputs: {"metal/scrap", "metal/scrap"}
+    output: "trash/bentpipe"
+  }
+} 
+
+recipeKey = (a, b) ->
+  a, b = b, a if a > b
+  "#{a}|#{b}" -- concatenates the two inputs in order to quickly look them up in the recipe data
+
+
+RecipeOutputs = {} -- stores what two pairs of items (in string form as a key) will produce
+IsInput  = {} -- stores all of the items that have an actual recipe, use this to quickly look up if any given item is used as an input
+GetRecipe = (itemA, itemB) -> RecipeOutputs[recipeKey itemA, itemB]
+
+for recipe in *recipes
+  a, b = recipe.inputs[1], recipe.inputs[2]
+  key = recipeKey a, b
+  RecipeOutputs[key] = recipe.output
+  IsInput[a] = true
+  IsInput[b] = true
+
+class WorkBench extends ENTITY
+  Base: "base_anim"
+  Type: "anim"
+  Category: "EvilRP: Workbench"
+  PrintName: "Workbench"
+  Interesting: true
+
+  Spawnable: true
+  AdminSpawnable: true
+
+  Pocketable: false
+
+  SetupDataTables: =>
+    @NetworkVar "String", "Producing"
+    @NetworkVar "String", "Input1"
+    @NetworkVar "String", "Input2"
+    @NetworkVar "Int", "ProductionStart"
+    @NetworkVar "Int", "ProductionEnd"
+    @NetworkVar "Int", "SoundLoop"
+    @NetworkVar "Int", "Forge"
+    @NetworkVar "Entity", "Worker"
+
+
+  Initialize: =>
+    return if CLIENT
+    @SetUseType SIMPLE_USE
+    @SetModel"models/tnb/items/workbench.mdl"
+    @PhysicsInit SOLID_VPHYSICS
+    @PhysWake!
+    @SetForge 100
+
+
+  Use: (ply) =>
+    return if CLIENT
+    if @GetInput1! ~= "" and @GetInput2! == "" and @GetProducing! == ""
+      ply\ConCommand"say /me takes something out of the workbench."
+      @EmitSound"buttons/lever6.wav"
+      sp = ents.Create @GetInput1!
+      @SetInput1 ""
+      start = @GetPos!
+      endpos = start + (@GetUp! * 128) + (@GetForward! * 24)
+      tr = util.TraceLine{
+        :start
+        :endpos
+        filter: @
+        mask: MASK_NPCWORLDSTATIC
+      }
+      with sp
+        \SetPos tr.HitPos - (@GetUp! * 60) + (@GetForward! * 38) - (@GetRight! * 2)
+        \Spawn!
+        \Activate!
+
+  OnTakeDamage: (dmg) =>
+    attacker = dmg\GetAttacker!
+    if attacker and IsValid(attacker)
+      if attacker\IsPlayer!
+        if dmg\GetDamageType! == DMG_CLUB 
+          forge = @GetForge!
+          @SetForge math.max(0, forge + (dmg\GetDamage! * .7)) 
+        if @GetForge! > 100 
+          @SetForge(100)
+
+
+  Think: =>
+    return if CLIENT
+    pend = @GetProductionEnd!
+    ct = CurTime!
+    forge = @GetForge!
+    if pend > 0 and ct >= pend
+      prod = scripted_ents.Get(@GetProducing!)
+      @SetForge math.min(100, forge)
+      @EmitSound"buttons/lever6.wav"
+      @StopLoopingSound @GetSoundLoop!
+      worker = @GetWorker!
+      if worker and IsValid worker
+        start = @GetPos!
+        endpos = start + (@GetUp! * 128) + (@GetForward! * 24)
+        tr = util.TraceLine{
+          :start
+          :endpos
+          filter: @
+          mask: MASK_NPCWORLDSTATIC
+        }
+        if prod
+          sp = ents.Create @GetProducing!
+          with sp
+            \SetPos tr.HitPos - (@GetUp! * 60) + (@GetForward! * 38) - (@GetRight! * 2)
+            \Spawn!
+            \Activate!
+        @SetWorker nil
+      @SetProducing""
+      @SetInput1""
+      @SetInput2""
+      @SetProductionStart 0
+      @SetProductionEnd 0
+
+  Touch: (what) =>
+    if SERVER
+      return if @GetProductionEnd! > 0
+      return unless IsInput[what\GetClass!]
+      return if what.Processed
+      submitter = what\GetNWEntity("evilrp_submitter")
+      return unless submitter and IsValid(submitter)
+      
+
+      if @GetInput1! == "" -- checks if there has been any input before this
+        @SetInput1 what\GetClass!
+        what.Processed = true
+        what\Submitted! if what.Submitted
+        what\EmitSound what.SubmitSound if what.SubmitSound
+        what\Remove!
+        return
+      prod = GetRecipe @GetInput1!, what\GetClass!
+      return unless prod
+
+      @SetInput2 what\GetClass!
+      what.Processed = true
+      what\Submitted! if what.Submitted
+      what\EmitSound what.SubmitSound if what.SubmitSound
+      if @GetForge! >= 100 then
+       @SetProducing prod
+       @SetForge(0)
+      elseif @GetForge! ~= 100
+       submitter\Notify"<c=0,200,0>The tools are out of shape, it needs to be beaten first."
+       net.Start"evilrp_jumpscare"
+       net.Send submitter
+       sp = ents.Create @GetInput1!
+       sp2 = ents.Create @GetInput2!
+       @SetInput1 ""
+       @SetInput2 ""
+       start = @GetPos!
+       endpos = start + (@GetUp! * 128) + (@GetForward! * 24)
+       tr = util.TraceLine{
+         :start
+         :endpos
+         filter: @
+         mask: MASK_NPCWORLDSTATIC 
+       }
+       with sp
+        \SetPos tr.HitPos - (@GetUp! * 60) + (@GetForward! * 38) - (@GetRight! * 2)
+        \Spawn!
+        \Activate!
+       with sp2
+        \SetPos tr.HitPos - (@GetUp! * 60) + (@GetForward! * 38) - (@GetRight! * 2)
+        \Spawn!
+        \Activate!
+      
+      ct = CurTime!
+      @SetProductionStart ct
+      wait = 4
+      @SetProductionEnd ct + wait
+      @SetWorker submitter
+      @EmitSound"ambient/machines/machine1_hit1.wav"
+      @SetSoundLoop @StartLoopingSound"ambient/machines/diesel_1.wav"
+      ed = EffectData!
+      with ed
+        \SetStart @GetPos!
+        \SetOrigin @GetPos!
+        \SetScale 2
+      util.Effect "StunstickImpact", ed, true, true
+      what\Remove!
+  
+  Draw: =>
+    @DrawModel!
+    @Render3D2D!
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    ct[] = {
+      text: "A workbench that can assist me with improvising tools and whatever I can think of."
+      font: "Spleen_Label_Small"
+    }
+    forge = @GetForge!
+    ct[] = {
+      text: "The tools are #{forge}% beaten back into shape, they must be perfect before I start tinkering."
+      font: "Spleen_Label_Small"
+    }
+    return ct
+
+  Render3D2D: =>
+    dist_sqr = @GetPos!\DistToSqr(lp\GetPos!)
+    return unless dist_sqr < 128^2
+    font = "Spleen_Label"
+    desp = lp\GetDespair! * 0.01
+    ct = CurTime!
+    pos = @GetPos! + (@GetUp! * 80) + (@GetForward! * 20) + (@GetRight! * 15)
+    ang = @GetAngles!
+    with ang
+      \RotateAroundAxis \Up!, -90
+      \RotateAroundAxis \Forward!, 90
+      \RotateAroundAxis \Right!, 180
+    -- 3D2D start: input1
+    pos = @GetPos! + (@GetUp! * 42) + (@GetForward! * 31) + (@GetRight! * 20)
+    cam.Start3D2D pos, ang, 0.1
+    -- draw a rectangle, on which to draw the text atop
+    surface.SetMaterial noise2
+    surface.SetDrawColor Color(255,191,0,255)
+    surface.DrawTexturedRect 0, 0, 152, 38
+    -- render the name
+    txt = "awaiting."
+    input = scripted_ents.Get(@GetInput1!) if @GetInput1! != ""
+    txt = input.PrintName if input
+    input = nil
+    txt_obj = scribe.Parse "<stutter><rgb=1,1,30><wiggle=#{8 * desp},#{10 * desp}><f=#{font}><wave=#{6 * desp},#{0.38 * desp},2><ol=2>#{txt}"
+    txt_obj\Draw 8, 6, 1, TEXT_ALIGN_LEFT
+    -- 3D2D end
+    cam.End3D2D!
+    -- 3D2D start: input2
+    pos = @GetPos! + (@GetUp! * 42) + (@GetForward! * 31) + (@GetRight! * 2)
+    cam.Start3D2D pos, ang, 0.1
+    -- draw a rectangle, on which to draw the text atop
+    surface.SetMaterial noise2
+    surface.SetDrawColor Color(255,191,0,255)
+    surface.DrawTexturedRect 0, 0, 152, 38
+    -- render the name
+    txt = "awaiting."
+    input = scripted_ents.Get(@GetInput2!) if @GetInput2! != ""
+    txt = input.PrintName if input
+    input = nil
+    txt_obj = scribe.Parse "<stutter><rgb=1,1,30><wiggle=#{8 * desp},#{10 * desp}><f=#{font}><wave=#{6 * desp},#{0.38 * desp},2><ol=2>#{txt}"
+    txt_obj\Draw 8, 6, 1, TEXT_ALIGN_LEFT
+    -- 3D2D end
+    cam.End3D2D!
+
+

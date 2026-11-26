@@ -117,7 +117,7 @@ class Hammer extends EvilRP_Melee
 
 class Pipe extends EvilRP_Melee
   PrintName: "Pipe"
-  Description: "You're supposed to smoke it, not swing it about."
+  Description: "Still bent.. but at least it can smash things now without breaking."
     
   Slot: 0
 
