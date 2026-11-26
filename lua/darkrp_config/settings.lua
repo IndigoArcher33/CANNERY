@@ -255,7 +255,7 @@ GM.Config.AdminWeapons = {
 }
 
 GM.Config.DefaultLaws = {
-   "Liver Failure Forever.",
+   "The Kommission reserves the right to terminate employment at any time.",
 }
 
 GM.Config.PocketBlacklist = {

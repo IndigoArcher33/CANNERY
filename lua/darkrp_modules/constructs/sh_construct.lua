@@ -197,181 +197,172 @@ do -- 28
 						_obj_0.labor = _obj_0.labor + reward -- 106
 					end -- 106
 				end -- 103
-				what:Remove() -- 108
-				if submitter and IsValid(submitter) and submitter:IsPlayer() and submitter:Team() == TEAM_PRIVATE then -- 110
-					submitter.precursor_supplied = submitter.precursor_supplied or 0 -- 111
-					submitter.precursor_supplied = submitter.precursor_supplied + amt -- 112
-					if submitter.precursor_supplied_difference and (submitter.precursor_supplied % 50) < submitter.precursor_supplied_difference then -- 113
-						submitter:Notify("<c=0,200,0>Your work ethic makes Liver Failure proud.") -- 114
-						submitter:AddStemCells(1) -- 115
-					end -- 113
-					submitter.precursor_supplied_difference = submitter.precursor_supplied % 50 -- 116
-				end -- 110
+				return what:Remove() -- 108
 			end -- 75
-		end, -- 118
-		HUDRender = function(self) -- 118
-			local ct = { } -- 119
-			local cls = self:GetEntityClass() -- 120
-			local ent -- 121
-			if cls and cls ~= "" then -- 121
-				ent = scripted_ents.Get(cls) -- 121
-			end -- 121
-			local printName = "" -- 122
-			if ent and ent.PrintName then -- 123
-				printName = ent.PrintName -- 123
-			end -- 123
-			ct[#ct + 1] = "Constructing... " .. tostring(printName) -- 124
-			ct[#ct + 1] = "" -- 125
-			ct[#ct + 1] = { -- 126
-				text = "Supply the necessary materials.", -- 126
-				font = "Spleen_Label_Small" -- 126
-			} -- 126
-			return ct -- 127
-		end, -- 129
-		Draw = function(self) -- 129
-			self:DrawModel() -- 130
-			return self:Render3D2D() -- 131
-		end, -- 133
-		Render3D2D = function(self) -- 133
-			local cls = self:GetEntityClass() -- 134
-			local ent -- 135
-			if cls and cls ~= "" then -- 135
-				ent = scripted_ents.Get(cls) -- 135
-			end -- 135
-			local printName = ent and ent.PrintName or self.PrintName -- 136
-			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 138
-			if not (dist_sqr < 128 ^ 2) then -- 139
-				return -- 139
-			end -- 139
-			local font = "Spleen_Label" -- 140
-			local desp = lp:GetDespair() * 0.01 -- 141
-			local ct = CurTime() -- 142
-			local pos = self:GetPos() + (self:GetUp() * 6) - (self:GetForward() * 18) + (self:GetRight() * 13) -- 143
-			local ang = self:GetAngles() -- 144
-			ang:RotateAroundAxis(ang:Up(), 90) -- 146
-			ang:RotateAroundAxis(ang:Forward(), 0) -- 147
-			ang:RotateAroundAxis(ang:Right(), 0) -- 148
-			cam.Start3D2D(pos, ang, 0.1) -- 150
-			surface.SetMaterial(noise) -- 152
-			surface.SetDrawColor(Color(255, 255, 255, 255)) -- 153
-			surface.DrawTexturedRect(0, 0, 265, 38) -- 154
-			local txt = tostring(printName) -- 156
-			local txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 157
-			txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 158
-			cam.End3D2D() -- 160
-			pos = self:GetPos() + (self:GetUp() * 6) - (self:GetForward() * 7) + (self:GetRight() * 11) -- 162
-			local _list_0 = self.Precursors -- 164
-			for _index_0 = 1, #_list_0 do -- 164
-				local p = _list_0[_index_0] -- 164
-				local _continue_0 = false -- 165
-				repeat -- 165
-					if p and p.name and getCostFromCls(cls, p.name) <= 0 then -- 166
-						_continue_0 = true -- 166
-						break -- 166
-					end -- 166
-					pos = pos + (-self:GetForward() * 3) -- 167
-					cam.Start3D2D(pos, ang, 0.1) -- 168
-					local name = tostring(p.name:sub(1, 1):upper()) .. tostring(p.name:sub(2, -1)) -- 169
-					local amt = self["GetPrecursor" .. tostring(name)](self) -- 170
-					local cost = getCostFromCls(cls, p.name) -- 171
-					local amt_str -- 172
-					if amt < cost then -- 172
-						amt_str = "<c=200,0,0>" .. tostring(amt) -- 172
-					end -- 172
-					amt_str = amt_str or "<c=0,200,0>" .. tostring(amt) -- 173
-					txt = tostring(p.name:sub(1, 1):upper()) .. tostring(p.name:sub(2, -1)) .. ": " .. tostring(amt_str) .. "/" .. tostring(cost) -- 174
-					txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 175
-					txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 176
-					cam.End3D2D() -- 177
-					_continue_0 = true -- 165
-				until true -- 178
-				if not _continue_0 then -- 178
-					break -- 178
-				end -- 178
-			end -- 178
-		end, -- 180
-		Sound = "Equip_Weapon", -- 182
-		IsFinished = function(self) -- 182
-			local cls = self:GetEntityClass() -- 183
-			if not (cls and cls ~= "") then -- 184
-				return false -- 184
+		end, -- 110
+		HUDRender = function(self) -- 110
+			local ct = { } -- 111
+			local cls = self:GetEntityClass() -- 112
+			local ent -- 113
+			if cls and cls ~= "" then -- 113
+				ent = scripted_ents.Get(cls) -- 113
+			end -- 113
+			local printName = "" -- 114
+			if ent and ent.PrintName then -- 115
+				printName = ent.PrintName -- 115
+			end -- 115
+			ct[#ct + 1] = "Constructing... " .. tostring(printName) -- 116
+			ct[#ct + 1] = "" -- 117
+			ct[#ct + 1] = { -- 118
+				text = "Supply the necessary materials.", -- 118
+				font = "Spleen_Label_Small" -- 118
+			} -- 118
+			return ct -- 119
+		end, -- 121
+		Draw = function(self) -- 121
+			self:DrawModel() -- 122
+			return self:Render3D2D() -- 123
+		end, -- 125
+		Render3D2D = function(self) -- 125
+			local cls = self:GetEntityClass() -- 126
+			local ent -- 127
+			if cls and cls ~= "" then -- 127
+				ent = scripted_ents.Get(cls) -- 127
+			end -- 127
+			local printName = ent and ent.PrintName or self.PrintName -- 128
+			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 130
+			if not (dist_sqr < 128 ^ 2) then -- 131
+				return -- 131
+			end -- 131
+			local font = "Spleen_Label" -- 132
+			local desp = lp:GetDespair() * 0.01 -- 133
+			local ct = CurTime() -- 134
+			local pos = self:GetPos() + (self:GetUp() * 6) - (self:GetForward() * 18) + (self:GetRight() * 13) -- 135
+			local ang = self:GetAngles() -- 136
+			ang:RotateAroundAxis(ang:Up(), 90) -- 138
+			ang:RotateAroundAxis(ang:Forward(), 0) -- 139
+			ang:RotateAroundAxis(ang:Right(), 0) -- 140
+			cam.Start3D2D(pos, ang, 0.1) -- 142
+			surface.SetMaterial(noise) -- 144
+			surface.SetDrawColor(Color(255, 255, 255, 255)) -- 145
+			surface.DrawTexturedRect(0, 0, 265, 38) -- 146
+			local txt = tostring(printName) -- 148
+			local txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 149
+			txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 150
+			cam.End3D2D() -- 152
+			pos = self:GetPos() + (self:GetUp() * 6) - (self:GetForward() * 7) + (self:GetRight() * 11) -- 154
+			local _list_0 = self.Precursors -- 156
+			for _index_0 = 1, #_list_0 do -- 156
+				local p = _list_0[_index_0] -- 156
+				local _continue_0 = false -- 157
+				repeat -- 157
+					if p and p.name and getCostFromCls(cls, p.name) <= 0 then -- 158
+						_continue_0 = true -- 158
+						break -- 158
+					end -- 158
+					pos = pos + (-self:GetForward() * 3) -- 159
+					cam.Start3D2D(pos, ang, 0.1) -- 160
+					local name = tostring(p.name:sub(1, 1):upper()) .. tostring(p.name:sub(2, -1)) -- 161
+					local amt = self["GetPrecursor" .. tostring(name)](self) -- 162
+					local cost = getCostFromCls(cls, p.name) -- 163
+					local amt_str -- 164
+					if amt < cost then -- 164
+						amt_str = "<c=200,0,0>" .. tostring(amt) -- 164
+					end -- 164
+					amt_str = amt_str or "<c=0,200,0>" .. tostring(amt) -- 165
+					txt = tostring(p.name:sub(1, 1):upper()) .. tostring(p.name:sub(2, -1)) .. ": " .. tostring(amt_str) .. "/" .. tostring(cost) -- 166
+					txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 167
+					txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 168
+					cam.End3D2D() -- 169
+					_continue_0 = true -- 157
+				until true -- 170
+				if not _continue_0 then -- 170
+					break -- 170
+				end -- 170
+			end -- 170
+		end, -- 172
+		Sound = "Equip_Weapon", -- 174
+		IsFinished = function(self) -- 174
+			local cls = self:GetEntityClass() -- 175
+			if not (cls and cls ~= "") then -- 176
+				return false -- 176
+			end -- 176
+			local _list_0 = self.Precursors -- 178
+			for _index_0 = 1, #_list_0 do -- 178
+				local p = _list_0[_index_0] -- 178
+				local cost = getCostFromCls(cls, p.name) -- 179
+				if cost > 0 then -- 180
+					local name = tostring(p.name:sub(1, 1):upper()) .. tostring(p.name:sub(2, -1)) -- 181
+					local amt = self["GetPrecursor" .. tostring(name)](self) -- 182
+					if not amt or amt < cost then -- 183
+						return false -- 184
+					end -- 183
+				end -- 180
 			end -- 184
-			local _list_0 = self.Precursors -- 186
-			for _index_0 = 1, #_list_0 do -- 186
-				local p = _list_0[_index_0] -- 186
-				local cost = getCostFromCls(cls, p.name) -- 187
-				if cost > 0 then -- 188
-					local name = tostring(p.name:sub(1, 1):upper()) .. tostring(p.name:sub(2, -1)) -- 189
-					local amt = self["GetPrecursor" .. tostring(name)](self) -- 190
-					if not amt or amt < cost then -- 191
-						return false -- 192
-					end -- 191
-				end -- 188
-			end -- 192
-			return true -- 193
-		end, -- 195
-		Initialize = function(self) -- 195
-			self:SetModel(self.Model) -- 196
-			if SERVER then -- 197
-				self:PhysicsInit(SOLID_VPHYSICS) -- 198
-				self:SetMoveType(MOVETYPE_VPHYSICS) -- 199
-				self:SetSolid(SOLID_VPHYSICS) -- 200
-				self:PhysWake() -- 201
-			end -- 197
-			return self:SetStarted(false) -- 202
-		end, -- 204
-		OnTakeDamage = function(self, dmg) -- 204
-			return self:TakePhysicsDamage(dmg) -- 204
-		end, -- 206
-		SetConstruct = function(self, cls) -- 206
-			self:SetEntityClass(cls) -- 207
-			local _list_0 = self.Precursors -- 208
-			for _index_0 = 1, #_list_0 do -- 208
-				local p = _list_0[_index_0] -- 208
-				local name = tostring(p.name:sub(1, 1):upper()) .. tostring(p.name:sub(2, -1)) -- 209
-				local set = self["SetPrecursor" .. tostring(name)] -- 210
-				if set then -- 211
-					set(self, 0) -- 211
-				end -- 211
-			end -- 211
-		end, -- 213
-		OnUseFinish = function(self, ply) -- 213
-			self.index = self.index or 1 -- 214
-			if not self:GetStarted() then -- 215
-				if self.index >= #entity_cost then -- 216
-					self.index = 1 -- 217
-				else -- 219
-					self.index = self.index + 1 -- 219
-				end -- 216
-				self:SetConstruct(entity_cost[self.index].cls) -- 220
-				return -- 221
+			return true -- 185
+		end, -- 187
+		Initialize = function(self) -- 187
+			self:SetModel(self.Model) -- 188
+			if SERVER then -- 189
+				self:PhysicsInit(SOLID_VPHYSICS) -- 190
+				self:SetMoveType(MOVETYPE_VPHYSICS) -- 191
+				self:SetSolid(SOLID_VPHYSICS) -- 192
+				self:PhysWake() -- 193
+			end -- 189
+			return self:SetStarted(false) -- 194
+		end, -- 196
+		OnTakeDamage = function(self, dmg) -- 196
+			return self:TakePhysicsDamage(dmg) -- 196
+		end, -- 198
+		SetConstruct = function(self, cls) -- 198
+			self:SetEntityClass(cls) -- 199
+			local _list_0 = self.Precursors -- 200
+			for _index_0 = 1, #_list_0 do -- 200
+				local p = _list_0[_index_0] -- 200
+				local name = tostring(p.name:sub(1, 1):upper()) .. tostring(p.name:sub(2, -1)) -- 201
+				local set = self["SetPrecursor" .. tostring(name)] -- 202
+				if set then -- 203
+					set(self, 0) -- 203
+				end -- 203
+			end -- 203
+		end, -- 205
+		OnUseFinish = function(self, ply) -- 205
+			self.index = self.index or 1 -- 206
+			if not self:GetStarted() then -- 207
+				if self.index >= #entity_cost then -- 208
+					self.index = 1 -- 209
+				else -- 211
+					self.index = self.index + 1 -- 211
+				end -- 208
+				self:SetConstruct(entity_cost[self.index].cls) -- 212
+				return -- 213
+			end -- 207
+			if not self:IsFinished() then -- 215
+				return -- 215
 			end -- 215
-			if not self:IsFinished() then -- 223
-				return -- 223
-			end -- 223
-			_class_0.__parent.__base.OnUseFinish(self, ply) -- 225
-			if SERVER then -- 227
-				local cls = self:GetEntityClass() -- 228
-				local ent = ents.Create(cls) -- 229
-				if IsValid(ent) then -- 230
-					ent:SetPos(self:GetPos()) -- 232
-					ent:SetAngles(self:GetAngles()) -- 233
-					ent:Spawn() -- 234
-					ent:CPPISetOwner(ply) -- 235
-					ent:Activate() -- 236
-					return self:Remove() -- 237
-				end -- 230
-			end -- 227
+			_class_0.__parent.__base.OnUseFinish(self, ply) -- 217
+			if SERVER then -- 219
+				local cls = self:GetEntityClass() -- 220
+				local ent = ents.Create(cls) -- 221
+				if IsValid(ent) then -- 222
+					ent:SetPos(self:GetPos()) -- 224
+					ent:SetAngles(self:GetAngles()) -- 225
+					ent:Spawn() -- 226
+					ent:CPPISetOwner(ply) -- 227
+					ent:Activate() -- 228
+					return self:Remove() -- 229
+				end -- 222
+			end -- 219
 		end -- 28
 	} -- 28
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 237
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 229
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 28
 			_base_0[_key_0] = _val_0 -- 28
 		end -- 28
-	end -- 237
+	end -- 229
 	if _base_0.__index == nil then -- 28
 		_base_0.__index = _base_0 -- 28
-	end -- 237
+	end -- 229
 	setmetatable(_base_0, _parent_0.__base) -- 28
 	_class_0 = setmetatable({ -- 28
 		__init = function(self, ...) -- 28
@@ -405,13 +396,13 @@ do -- 28
 		_parent_0.__inherited(_parent_0, _class_0) -- 28
 	end -- 28
 	Construct = _class_0 -- 28
-end -- 237
-if SERVER then -- 239
-	local block_types = { -- 240
-		"Physgun1", -- 240
-		"Spawning1", -- 240
-		"Toolgun1" -- 240
-	} -- 240
-	FPP.AddDefaultBlocked(block_types, "evilrp/spawned/weapon") -- 241
-	return FPP.AddDefaultBlocked(block_types, "evilrp_weapon") -- 242
-end -- 239
+end -- 229
+if SERVER then -- 231
+	local block_types = { -- 232
+		"Physgun1", -- 232
+		"Spawning1", -- 232
+		"Toolgun1" -- 232
+	} -- 232
+	FPP.AddDefaultBlocked(block_types, "evilrp/spawned/weapon") -- 233
+	return FPP.AddDefaultBlocked(block_types, "evilrp_weapon") -- 234
+end -- 231

@@ -15,7 +15,7 @@ hook.Add "PlayerSetHandsModel", "evilrp_corpse_fingers", (ply, ent) ->
     \SetModel c_arms
     \SetSkin skin
     timer.Simple 1, ->
-      if string.find(ply\GetModel!, "models/liver_failure")
+      if string.find(ply\GetModel!, "models/skum")
         switch ply\GetBodygroup(9) -- hands bodygroup
           when 1, 2 -- gloves
             \SetBodygroup 1, 1

@@ -1,7 +1,7 @@
 GAMEMODE.laws or= {}
 
 GAMEMODE.default_laws = {
-  "Liver Failure Forever."
+  "Kommission Perpetua."
 }
 
 GAMEMODE.Laws = => {...@default_laws, ...@laws}

@@ -107,14 +107,6 @@ class Construct extends ITEM
 
       what\Remove!
 
-      if submitter and IsValid(submitter) and submitter\IsPlayer! and submitter\Team! == TEAM_PRIVATE
-        submitter.precursor_supplied or= 0
-        submitter.precursor_supplied += amt
-        if submitter.precursor_supplied_difference and (submitter.precursor_supplied % 50) < submitter.precursor_supplied_difference
-          submitter\Notify"<c=0,200,0>Your work ethic makes Liver Failure proud."
-          submitter\AddStemCells(1)
-        submitter.precursor_supplied_difference = submitter.precursor_supplied % 50
-
   HUDRender: =>
     ct = {}
     cls = @GetEntityClass!

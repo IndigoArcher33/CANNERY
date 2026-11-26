@@ -617,7 +617,7 @@ do -- 249
 			"boot sequence now", -- 253
 			"loading tyrant system 0.6.66", -- 254
 			"tyrant system loaded. greetings kommandant", -- 255
-			"LIVER FAILURE FOREVER" -- 256
+			"Kommission Perpetua." -- 256
 		}, -- 259
 		commands = { -- 260
 			[":help"] = { -- 261
@@ -948,168 +948,160 @@ do -- 466
 			"boot sequence now", -- 468
 			"finalizing public system", -- 469
 			"greetings citizen", -- 470
-			"LIVER FAILURE FOREVER." -- 471
+			"Kommission Perpetua." -- 471
 		}, -- 474
 		advice = { -- 475
 			"One corpse's trash is another corpse's treasure.", -- 475
 			"Bottles are useful. Don't smash them.", -- 476
 			"Snorting broken glass may give you special powers.", -- 477
 			"Burn your trash, eat your plastic, never stop smoking.", -- 478
-			"Liver Failure doesn't take kindly to slackers.", -- 479
+			"The Kommission doesn't take kindly to slackers.", -- 479
 			"You live because you are useful enough to be exploited.", -- 480
 			"Chew with your good teeth.", -- 481
 			"Violence doesn't solve every problem, only some of them.", -- 482
-			"Flesh capsules are very delicate, be careful with them.", -- 483
-			"You do not need a gun. You do not want a gun.", -- 484
-			"Don't venture too far into the tunnels.", -- 485
-			"Evil things are bad.", -- 486
-			"Play catch with people.", -- 487
-			"Playing is fun.", -- 488
-			"Play teeth. Teeth is fun.", -- 489
-			"Rules are the rules.", -- 490
-			"M y  h e a d ... M y  b r a i n ... M y  b e e r ...", -- 491
-			"Eat and drink before taking your medicine.", -- 492
-			"Bodily fluids can spread pathogens.", -- 493
-			"Your safety is not a priority.", -- 494
-			"It's what you wanted", -- 495
-			"Radar spelled backwards is Radar.", -- 496
-			"You're thinking about it, aren't you?", -- 497
-			"But seriously though,", -- 498
-			"At least you're not dead yet.", -- 499
-			"At least you're not teeth yet.", -- 500
-			"I wanna go home.", -- 501
-			"Please", -- 502
-			"You will get what you deserve.", -- 503
-			"Booze loves company.", -- 504
-			"Misery loves company.", -- 505
-			"Teeth love company.", -- 506
-			"Corpses love company.", -- 507
-			"The things you put in your mouth can hurt you.", -- 508
-			"Make sure you're ready for the hangover tomorrow.", -- 509
-			"Buying things feels so good, doesn't it?", -- 510
-			"We work until we die, and that's the way we like it.", -- 511
-			"Blood brothers protect each other.", -- 512
-			"You can't trust that people are what they say.", -- 513
-			"Some people don't look like you. This is a problem.", -- 514
-			"What's a little brawl between friends?", -- 515
-			"It's too late now.", -- 516
-			"you work to rent a bed so can rest for work tomorrow" -- 517
-		}, -- 520
-		commands = { -- 521
-			[":help"] = { -- 522
-				Callback = function(self, ply, term, args) -- 522
-					local _with_0 = gterm -- 523
-					_with_0:Broadcast(term, "  COMMANDS:") -- 526
-					for k, v in SortedPairs(self:GetCommands()) do -- 527
-						_with_0:Broadcast(term, "  * " .. tostring(k), GT_COL_INFO) -- 528
-						_with_0:Broadcast(term, "    " .. tostring(v.help)) -- 529
-					end -- 529
-					_with_0:Broadcast(term, "  end list", GT_COL_INTL) -- 530
-					return _with_0 -- 523
-				end, -- 522
-				help = "Basic usage instructions." -- 531
-			}, -- 521
-			[":cls"] = { -- 534
-				Callback = function(self, ply, term) -- 534
-					for i = 0, term.max_lines do -- 535
-						local time = math.Rand(0.01, 0.04) -- 536
-						timer.Simple(i * time, function() -- 537
-							if IsValid(term) then -- 538
-								return gterm:Broadcast(term, "", MSG_COL_NIL, i) -- 538
-							end -- 538
-						end) -- 537
-					end -- 538
-					return -- 539
-				end, -- 534
-				help = "Clear the screen." -- 540
-			}, -- 533
-			[":advice"] = { -- 543
-				Callback = function(self, ply, term) -- 543
-					local advice = self.advice[math.random(#self.advice)] -- 544
-					if IsValid(term) then -- 545
-						return gterm:Broadcast(term, advice, MSG_COL_INFO) -- 545
-					end -- 545
-				end, -- 543
-				help = "Consult the infinite wisdom." -- 546
-			}, -- 542
-			[":taxes"] = { -- 549
-				Callback = function(self, ply, term, args) -- 549
-					local taxes = GAMEMODE.taxes -- 550
-					gterm:Broadcast(term, "TAXES OF THE LAND:", GT_COL_INFO) -- 551
-					for k, v in pairs(taxes) do -- 552
-						gterm:Broadcast(term, "  " .. tostring(k) .. " tax is " .. tostring(v) .. "%", GT_COL_SUCC) -- 552
-					end -- 552
-					return gterm:Broadcast(term, "end list", GT_COL_INTL) -- 553
-				end, -- 549
-				help = "View what you people owe." -- 554
-			}, -- 548
-			[":laws"] = { -- 557
-				Callback = function(self, ply, term, args) -- 557
-					local laws = GAMEMODE:Laws() -- 558
-					gterm:Broadcast(term, "LAWS OF THE LAND:", GT_COL_INFO) -- 559
-					for k, v in ipairs(laws) do -- 560
-						gterm:Broadcast(term, "  " .. tostring(k) .. ". " .. tostring(v), GT_COL_WRN) -- 560
-					end -- 560
-					return gterm:Broadcast(term, "end list", GT_COL_INTL) -- 561
-				end, -- 557
-				help = "View the laws of this land." -- 562
-			}, -- 556
-			[":whoami"] = { -- 565
-				Callback = function(self, ply, term, args) -- 565
-					gterm:Broadcast(term, "this experimental feature is still in testing", GT_COL_WRN) -- 566
-					return gterm:Broadcast(term, "try later", GT_COL_WRN) -- 567
-				end, -- 565
-				help = "View social information." -- 568
-			} -- 564
-		}, -- 571
-		lifetime = 60 * 3, -- 572
-		Initialized = function(self, term) -- 572
-			_class_0.__parent.__base.Initialized(self, term) -- 573
-			term.live_until = CurTime() + self.lifetime -- 574
-			return gterm:Broadcast(term, "DEATH when idle time exceeds " .. tostring(string.NiceTime(self.lifetime)), GT_COL_INFO) -- 575
-		end, -- 576
-		ReceiveInput = function(self, term, ply) -- 576
-			term.live_until = CurTime() + self.lifetime -- 577
-		end, -- 578
-		Think = function(self, term) -- 578
-			local ct = CurTime() -- 579
-			if not term:GetActive() then -- 580
-				return -- 580
-			end -- 580
-			if term.warn_cooldown and ct < term.warn_cooldown then -- 581
-				return -- 581
-			end -- 581
-			if not term.live_until then -- 582
-				term.live_until = ct + self.lifetime -- 582
-			end -- 582
-			local time_left = term.live_until - CurTime() -- 583
-			if math.floor(time_left) % 60 == 0 then -- 584
-				if math.floor(time_left) <= 1 then -- 585
-					gterm:Broadcast(term, "DEATH", GT_COL_INTL) -- 586
-					return timer.Simple(math.Rand(2, 5), function() -- 587
-						if IsValid(term) and term:GetActive() then -- 588
-							for i = 0, term.max_lines do -- 589
-								if IsValid(term) then -- 590
-									gterm:Broadcast(term, "", nil, i) -- 590
-								end -- 590
-							end -- 590
-							return gterm.OS:Call(term, "ShutDown") -- 591
-						end -- 588
-					end) -- 591
-				else -- 593
-					return gterm:Broadcast(term, "DEATH in " .. tostring(string.NiceTime(time_left)), GT_COL_INFO) -- 593
-				end -- 585
-			end -- 584
+			"You do not need a gun. You do not want a gun.", -- 483
+			"Don't venture too far into the tunnels.", -- 484
+			"Evil things are bad.", -- 485
+			"Play catch with people.", -- 486
+			"Playing is fun.", -- 487
+			"Play teeth. Teeth is fun.", -- 488
+			"Rules are the rules.", -- 489
+			"M y  h e a d ... M y  b r a i n ... M y  b e e r ...", -- 490
+			"Eat and drink before taking your medicine.", -- 491
+			"Bodily fluids can spread pathogens.", -- 492
+			"Your safety is not a priority.", -- 493
+			"It's what you wanted", -- 494
+			"Radar spelled backwards is Radar.", -- 495
+			"You're thinking about it, aren't you?", -- 496
+			"But seriously though,", -- 497
+			"At least you're not dead yet.", -- 498
+			"At least you're not teeth yet.", -- 499
+			"I wanna go home.", -- 500
+			"Please", -- 501
+			"You will get what you deserve.", -- 502
+			"Booze loves company.", -- 503
+			"Misery loves company.", -- 504
+			"Teeth love company.", -- 505
+			"Corpses love company.", -- 506
+			"The things you put in your mouth can hurt you.", -- 507
+			"Make sure you're ready for the hangover tomorrow.", -- 508
+			"Buying things feels so good, doesn't it?", -- 509
+			"We work until we die, and that's the way we like it.", -- 510
+			"Blood brothers protect each other.", -- 511
+			"You can't trust that people are what they say.", -- 512
+			"Some people don't look like you. This is a problem.", -- 513
+			"What's a little brawl between friends?", -- 514
+			"It's too late now.", -- 515
+			"you work to rent a bed so can rest for work tomorrow" -- 516
+		}, -- 519
+		commands = { -- 520
+			[":help"] = { -- 521
+				Callback = function(self, ply, term, args) -- 521
+					local _with_0 = gterm -- 522
+					_with_0:Broadcast(term, "  COMMANDS:") -- 525
+					for k, v in SortedPairs(self:GetCommands()) do -- 526
+						_with_0:Broadcast(term, "  * " .. tostring(k), GT_COL_INFO) -- 527
+						_with_0:Broadcast(term, "    " .. tostring(v.help)) -- 528
+					end -- 528
+					_with_0:Broadcast(term, "  end list", GT_COL_INTL) -- 529
+					return _with_0 -- 522
+				end, -- 521
+				help = "Basic usage instructions." -- 530
+			}, -- 520
+			[":cls"] = { -- 533
+				Callback = function(self, ply, term) -- 533
+					for i = 0, term.max_lines do -- 534
+						local time = math.Rand(0.01, 0.04) -- 535
+						timer.Simple(i * time, function() -- 536
+							if IsValid(term) then -- 537
+								return gterm:Broadcast(term, "", MSG_COL_NIL, i) -- 537
+							end -- 537
+						end) -- 536
+					end -- 537
+					return -- 538
+				end, -- 533
+				help = "Clear the screen." -- 539
+			}, -- 532
+			[":advice"] = { -- 542
+				Callback = function(self, ply, term) -- 542
+					local advice = self.advice[math.random(#self.advice)] -- 543
+					if IsValid(term) then -- 544
+						return gterm:Broadcast(term, advice, MSG_COL_INFO) -- 544
+					end -- 544
+				end, -- 542
+				help = "Consult the infinite wisdom." -- 545
+			}, -- 541
+			[":taxes"] = { -- 548
+				Callback = function(self, ply, term, args) -- 548
+					local taxes = GAMEMODE.taxes -- 549
+					gterm:Broadcast(term, "TAXES OF THE LAND:", GT_COL_INFO) -- 550
+					for k, v in pairs(taxes) do -- 551
+						gterm:Broadcast(term, "  " .. tostring(k) .. " tax is " .. tostring(v) .. "%", GT_COL_SUCC) -- 551
+					end -- 551
+					return gterm:Broadcast(term, "end list", GT_COL_INTL) -- 552
+				end, -- 548
+				help = "View what you people owe." -- 553
+			}, -- 547
+			[":laws"] = { -- 556
+				Callback = function(self, ply, term, args) -- 556
+					local laws = GAMEMODE:Laws() -- 557
+					gterm:Broadcast(term, "LAWS OF THE LAND:", GT_COL_INFO) -- 558
+					for k, v in ipairs(laws) do -- 559
+						gterm:Broadcast(term, "  " .. tostring(k) .. ". " .. tostring(v), GT_COL_WRN) -- 559
+					end -- 559
+					return gterm:Broadcast(term, "end list", GT_COL_INTL) -- 560
+				end, -- 556
+				help = "View the laws of this land." -- 561
+			} -- 555
+		}, -- 564
+		lifetime = 60 * 3, -- 565
+		Initialized = function(self, term) -- 565
+			_class_0.__parent.__base.Initialized(self, term) -- 566
+			term.live_until = CurTime() + self.lifetime -- 567
+			return gterm:Broadcast(term, "DEATH when idle time exceeds " .. tostring(string.NiceTime(self.lifetime)), GT_COL_INFO) -- 568
+		end, -- 569
+		ReceiveInput = function(self, term, ply) -- 569
+			term.live_until = CurTime() + self.lifetime -- 570
+		end, -- 571
+		Think = function(self, term) -- 571
+			local ct = CurTime() -- 572
+			if not term:GetActive() then -- 573
+				return -- 573
+			end -- 573
+			if term.warn_cooldown and ct < term.warn_cooldown then -- 574
+				return -- 574
+			end -- 574
+			if not term.live_until then -- 575
+				term.live_until = ct + self.lifetime -- 575
+			end -- 575
+			local time_left = term.live_until - CurTime() -- 576
+			if math.floor(time_left) % 60 == 0 then -- 577
+				if math.floor(time_left) <= 1 then -- 578
+					gterm:Broadcast(term, "DEATH", GT_COL_INTL) -- 579
+					return timer.Simple(math.Rand(2, 5), function() -- 580
+						if IsValid(term) and term:GetActive() then -- 581
+							for i = 0, term.max_lines do -- 582
+								if IsValid(term) then -- 583
+									gterm:Broadcast(term, "", nil, i) -- 583
+								end -- 583
+							end -- 583
+							return gterm.OS:Call(term, "ShutDown") -- 584
+						end -- 581
+					end) -- 584
+				else -- 586
+					return gterm:Broadcast(term, "DEATH in " .. tostring(string.NiceTime(time_left)), GT_COL_INFO) -- 586
+				end -- 578
+			end -- 577
 		end -- 466
 	} -- 466
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 594
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 587
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 466
 			_base_0[_key_0] = _val_0 -- 466
 		end -- 466
-	end -- 594
+	end -- 587
 	if _base_0.__index == nil then -- 466
 		_base_0.__index = _base_0 -- 466
-	end -- 594
+	end -- 587
 	setmetatable(_base_0, _parent_0.__base) -- 466
 	_class_0 = setmetatable({ -- 466
 		__init = function(self, ...) -- 466
@@ -1141,94 +1133,94 @@ do -- 466
 		_parent_0.__inherited(_parent_0, _class_0) -- 466
 	end -- 466
 	Public = _class_0 -- 466
-end -- 594
-net.Receive("evilrp_terminal_endconsole", function(len, ply) -- 595
-	local idx = net.ReadUInt(16) -- 596
-	local term = Entity(idx) -- 597
-	local text = net.ReadString() -- 598
-	if not (IsValid(term) and term.GetUser) then -- 599
+end -- 587
+net.Receive("evilrp_terminal_endconsole", function(len, ply) -- 588
+	local idx = net.ReadUInt(16) -- 589
+	local term = Entity(idx) -- 590
+	local text = net.ReadString() -- 591
+	if not (IsValid(term) and term.GetUser) then -- 592
+		return -- 592
+	end -- 592
+	local user = term:GetUser() -- 593
+	if not (IsValid(user) and user == ply) then -- 594
+		return -- 594
+	end -- 594
+	if (text == "") or (text == " ") then -- 595
+		term:SetUser(nil) -- 596
+		net.Start("evilrp_terminal_endtyping") -- 597
+		net.Send(ply) -- 598
 		return -- 599
-	end -- 599
-	local user = term:GetUser() -- 600
-	if not (IsValid(user) and user == ply) then -- 601
-		return -- 601
+	end -- 595
+	gterm.OS:Call(term, "ReceiveInput", ply) -- 600
+	if term.password and not client["pass_authed_" .. tostring(idx)] then -- 601
+		if text == term.password then -- 602
+			ply["pass_authed_" .. tostring(idx)] = true -- 603
+			gterm:Broadcast(term, "password accepted", GT_COL_INFO) -- 604
+			return -- 605
+		else -- 607
+			gterm:Broadcast(term, "password required", GT_COL_INFO) -- 607
+			return -- 608
+		end -- 602
 	end -- 601
-	if (text == "") or (text == " ") then -- 602
-		term:SetUser(nil) -- 603
-		net.Start("evilrp_terminal_endtyping") -- 604
-		net.Send(ply) -- 605
-		return -- 606
-	end -- 602
-	gterm.OS:Call(term, "ReceiveInput", ply) -- 607
-	if term.password and not client["pass_authed_" .. tostring(idx)] then -- 608
-		if text == term.password then -- 609
-			ply["pass_authed_" .. tostring(idx)] = true -- 610
-			gterm:Broadcast(term, "password accepted", GT_COL_INFO) -- 611
-			return -- 612
-		else -- 614
-			gterm:Broadcast(term, "password required", GT_COL_INFO) -- 614
-			return -- 615
-		end -- 609
-	end -- 608
-	if string.sub(text, 1, 1) == ":" then -- 616
-		local sys = OS.distros[term:GetOS()] -- 617
-		if sys then -- 618
-			for k, v in pairs(sys:GetCommands()) do -- 619
-				local cmd = string.sub(string.lower(text), 1, string.len(k)) -- 620
-				if k == cmd then -- 621
-					local text2 = string.sub(text, string.len(cmd) + 2) -- 622
-					local quote = (string.sub(text2, 1, 1) ~= "\"") -- 623
-					local args = { } -- 624
-					for chunk in string.gmatch(text2, "[^\"]+") do -- 625
-						quote = not quote -- 626
-						if quote then -- 627
-							args[#args + 1] = chunk -- 628
-						else -- 630
-							for chunk in string.gmatch(chunk, "[^ ]+") do -- 630
-								args[#args + 1] = chunk -- 630
-							end -- 630
-						end -- 627
-					end -- 630
-					local success, value = pcall(v.Callback, sys, ply, term, args) -- 631
-					if success then -- 632
-						gterm:Broadcast(term, text, GT_COL_CMD) -- 633
-					else -- 635
-						gterm:Broadcast(term, value, GT_COL_ERR) -- 635
-					end -- 632
-					return -- 636
-				end -- 621
-			end -- 636
-			text = tostring(string.sub(text, 2)) .. ": command not found" -- 637
-			gterm:Broadcast(term, text, GT_COL_ERR) -- 638
-			return -- 639
-		else -- 641
-			gterm:Broadcast(term, "DEATH", GT_COL_INTL) -- 643
-		end -- 618
-		if term.accepting_input then -- 644
-			local quote = (string.sub(text, 1, 1) ~= "\"") -- 645
-			local args = { } -- 646
-			for chunk in string.match(text, "[^\"]+") do -- 647
-				quote = not quote -- 648
-				if quote then -- 649
-					args[#args + 1] = chunk -- 650
-				else -- 652
-					for chunk in string.gmatch(chunk, "[^ ]+") do -- 652
-						args[#args + 1] = chunk -- 652
-					end -- 652
-				end -- 649
-			end -- 652
-			local callback = term.input_callback -- 653
-			if callback and args then -- 654
-				callback(ply, args) -- 654
-			end -- 654
-			term.accepting_input = nil -- 655
-			term.input_callback = nil -- 656
-			return -- 657
-		end -- 644
-	end -- 616
-	local sys = OS.distros[term:GetOS()] -- 658
-	local name = sys and sys.unique_id or "unknown" -- 659
-	local finalized = tostring(("<"):Escape()) .. tostring(name) .. "@" .. tostring(term:EntIndex()) .. tostring((">"):Escape()) .. " " .. tostring(text) -- 660
-	return gterm:Broadcast(term, finalized, GT_COL_CMD) -- 661
-end) -- 595
-return MsgC(Color(255, 0, 0), "INITIALIZED EVILRP TERMINALS\n") -- 663
+	if string.sub(text, 1, 1) == ":" then -- 609
+		local sys = OS.distros[term:GetOS()] -- 610
+		if sys then -- 611
+			for k, v in pairs(sys:GetCommands()) do -- 612
+				local cmd = string.sub(string.lower(text), 1, string.len(k)) -- 613
+				if k == cmd then -- 614
+					local text2 = string.sub(text, string.len(cmd) + 2) -- 615
+					local quote = (string.sub(text2, 1, 1) ~= "\"") -- 616
+					local args = { } -- 617
+					for chunk in string.gmatch(text2, "[^\"]+") do -- 618
+						quote = not quote -- 619
+						if quote then -- 620
+							args[#args + 1] = chunk -- 621
+						else -- 623
+							for chunk in string.gmatch(chunk, "[^ ]+") do -- 623
+								args[#args + 1] = chunk -- 623
+							end -- 623
+						end -- 620
+					end -- 623
+					local success, value = pcall(v.Callback, sys, ply, term, args) -- 624
+					if success then -- 625
+						gterm:Broadcast(term, text, GT_COL_CMD) -- 626
+					else -- 628
+						gterm:Broadcast(term, value, GT_COL_ERR) -- 628
+					end -- 625
+					return -- 629
+				end -- 614
+			end -- 629
+			text = tostring(string.sub(text, 2)) .. ": command not found" -- 630
+			gterm:Broadcast(term, text, GT_COL_ERR) -- 631
+			return -- 632
+		else -- 634
+			gterm:Broadcast(term, "DEATH", GT_COL_INTL) -- 636
+		end -- 611
+		if term.accepting_input then -- 637
+			local quote = (string.sub(text, 1, 1) ~= "\"") -- 638
+			local args = { } -- 639
+			for chunk in string.match(text, "[^\"]+") do -- 640
+				quote = not quote -- 641
+				if quote then -- 642
+					args[#args + 1] = chunk -- 643
+				else -- 645
+					for chunk in string.gmatch(chunk, "[^ ]+") do -- 645
+						args[#args + 1] = chunk -- 645
+					end -- 645
+				end -- 642
+			end -- 645
+			local callback = term.input_callback -- 646
+			if callback and args then -- 647
+				callback(ply, args) -- 647
+			end -- 647
+			term.accepting_input = nil -- 648
+			term.input_callback = nil -- 649
+			return -- 650
+		end -- 637
+	end -- 609
+	local sys = OS.distros[term:GetOS()] -- 651
+	local name = sys and sys.unique_id or "unknown" -- 652
+	local finalized = tostring(("<"):Escape()) .. tostring(name) .. "@" .. tostring(term:EntIndex()) .. tostring((">"):Escape()) .. " " .. tostring(text) -- 653
+	return gterm:Broadcast(term, finalized, GT_COL_CMD) -- 654
+end) -- 588
+return MsgC(Color(255, 0, 0), "INITIALIZED EVILRP TERMINALS\n") -- 656

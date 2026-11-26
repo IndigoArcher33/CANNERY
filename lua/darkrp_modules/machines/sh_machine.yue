@@ -229,12 +229,11 @@ class Machine extends ENTITY
         else
           GAMEMODE.taxes_stored.labor += reward if reward > 0
         what\Remove!
-        if submitter and IsValid(submitter) and submitter\IsPlayer! and submitter\Team! == TEAM_PROLETARIAT
+        if submitter and IsValid(submitter) and submitter\IsPlayer! and submitter\Team! == TEAM_KONVICT
           submitter.precursor_supplied or= 0
           submitter.precursor_supplied += amt
           if submitter.precursor_supplied_difference and (submitter.precursor_supplied % 50) < submitter.precursor_supplied_difference
-            submitter\Notify"<c=0,200,0>Your work ethic makes Liver Failure proud."
-            submitter\AddStemCells(1)
+            submitter\Notify"<c=0,200,0>Your work ethic makes The Kommission proud."
           submitter.precursor_supplied_difference = submitter.precursor_supplied % 50
 
 
@@ -395,12 +394,11 @@ class Machine extends ENTITY
               \SetRadius 3
             util.Effect "Sparks", ed
           ply\AddMoney reward, "The Grind"
-          if ply\Team! == TEAM_PROLETARIAT
+          if ply\Team! == TEAM_KONVICT
             ply.buttons_pushed or= 0
             ply.buttons_pushed += 1
             if ply.buttons_pushed % 100 == 0
-              ply\Notify"<c=0,200,0>Your work ethic makes Liver Failure proud."
-              ply\AddStemCells(1)
+              ply\Notify"<c=0,200,0>Your work ethic makes The Kommission proud."
           @NewLight(ply) if (not left) or math.random(1,100) <= 50
 
   GetNearestButton: (who) =>

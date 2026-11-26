@@ -19,7 +19,7 @@ hook.Add("PlayerSetHandsModel", "evilrp_corpse_fingers", function(ply, ent) -- 7
 		ent:SetModel(c_arms) -- 15
 		ent:SetSkin(skin) -- 16
 		timer.Simple(1, function() -- 17
-			if string.find(ply:GetModel(), "models/liver_failure") then -- 18
+			if string.find(ply:GetModel(), "models/skum") then -- 18
 				local _exp_0 = ply:GetBodygroup(9) -- 19
 				if 1 == _exp_0 or 2 == _exp_0 then -- 20
 					return ent:SetBodygroup(1, 1) -- 21

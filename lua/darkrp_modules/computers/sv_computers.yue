@@ -253,7 +253,7 @@ class Tyrant extends OS
     "boot sequence now"
     "loading tyrant system 0.6.66"
     "tyrant system loaded. greetings kommandant"
-    "LIVER FAILURE FOREVER"
+    "Kommission Perpetua."
   }
     
   commands: 
@@ -468,7 +468,7 @@ class Public extends OS
     "boot sequence now"
     "finalizing public system"
     "greetings citizen"
-    "LIVER FAILURE FOREVER."
+    "Kommission Perpetua."
   }
 
   advice: {
@@ -476,11 +476,10 @@ class Public extends OS
     "Bottles are useful. Don't smash them."
     "Snorting broken glass may give you special powers."
     "Burn your trash, eat your plastic, never stop smoking."
-    "Liver Failure doesn't take kindly to slackers."
+    "The Kommission doesn't take kindly to slackers."
     "You live because you are useful enough to be exploited."
     "Chew with your good teeth."
     "Violence doesn't solve every problem, only some of them."
-    "Flesh capsules are very delicate, be careful with them."
     "You do not need a gun. You do not want a gun."
     "Don't venture too far into the tunnels."
     "Evil things are bad."
@@ -560,12 +559,6 @@ class Public extends OS
         gterm\Broadcast term, "  #{k}. #{v}", GT_COL_WRN for k, v in ipairs(laws)
         gterm\Broadcast term, "end list", GT_COL_INTL
       help: "View the laws of this land."
-    }
-    [":whoami"]: {
-      Callback: (ply, term, args) =>
-        gterm\Broadcast term, "this experimental feature is still in testing", GT_COL_WRN
-        gterm\Broadcast term, "try later", GT_COL_WRN
-      help: "View social information."
     }
 
   lifetime: 60 * 3

@@ -113,6 +113,8 @@ TEAM_BONEHEAD = DarkRP.createJob "Accident",
     switch lp\Team!
       when TEAM_KONVICT
         text = "FUCK! HELP ME!"
+      when TEAM_URCHIN
+        text = "Wouldn't have let that happen to me."
       when TEAM_SOCIOSEC
         text = "Oops, not again."
       when TEAM_SURGEON
@@ -197,6 +199,8 @@ TEAM_KONVICT = DarkRP.createJob "Konvict",
     switch lp\Team!
       when TEAM_KONVICT
         text = "United in labor?"
+      when TEAM_URCHIN
+        text = "A valuable customer."
       when TEAM_SOCIOSEC
         text = "Keep the fear\nin their hearts."
       when TEAM_SURGEON
@@ -208,8 +212,8 @@ TEAM_KONVICT = DarkRP.createJob "Konvict",
       when TEAM_BONEHEAD
         text = "SKIN...!"
     return { :text, font: "Spleen_Label_Small" }, false
-  first_names: { "Karcass", "Daimler", "Hammer", "Clay", "Coker", "Cutter", "Scrapper", "Glover", "Butcher", "Brick", "Mortar", "Slab", "Rebar", "Rotor", "Morphine", "Orphan", "Retch", "Prybar", "Heckler", "Meter", "Driver", "Strabag", "Crusher", "Rolf", "Dozer", "Ratchet", "Plier", "Loader", "Miller", "Welder", "Striker", "Grinder", "Crash", "Squibs", "Butch", "Guy", "Kyler", "Clark", "Eisen", "Elsen", "Stoker", "Twakky", "Chip", "Rick", "Klack", "Axel", "Greasy", "Sin", "Korb" }
-  last_names: { "Dynamite", "Sledge", "Stamp", "Morgue", "Graves", "Drone", "Drill", "Chain", "Forge", "Benzo", "Oxide", "Memantine", "Dextrom", "Datura", "Beatnik", "Dasa", "Dragline", "Jack", "Pan", "Pumice", "Groovelock", "Mallet", "Wright", "Timbrend", "Peat", "Typhus", "Mumps", "Diligent", "Hexogen", "Semtex", "Pentolite", "Torpex", "Guncotton", "Serf", "Pilot", "Hackbone", "Hacksalt", "Hackstone", "Lunchman", "Toolman", "Pitman", "Steele", "Swanton", "Deathtrap", "Faelyure", "Mud", "Sludge", "Greese", "Eyeshine", "Vi Cera", "Leech", "Torson", "Grusom", "Corpsington", "Cadaverelli" }
+  first_names: { "Karcass", "Milo", "Deanir", "Claytin", "Kilter", "Buddy", "Scrapen", "Galliver", "Bulken", "Satan", "Nern", "Jilm", "Bognis", "Maxium", "Buckets", "Muckey", "Queen", "Pribar", "Sil", "Tektor", "Dick", "Stryder", "Crysp", "Jeaner", "Bulli", "Kaesar", "Carp", "Randoh", "Miller", "Hienie", "Vaudka", "Olan", "Crax", "Jibs", "Billee", "Angel", "Andri", "Potluck", "Ely", "Henrey", "Kim", "Gymp", "Laytex", "Coksmoke", "Coghead", "Axel", "Greasy", "Sindy", "Bo" }
+  last_names: { "Dynamyte", "Sludge", "Armstrong", "Grzyby", "Mandeep", "Van Dyke", "Ironhead", "Columbo", "Forge", "Benzo", "Hirnandex", "Egburnt", "Shoklord", "Datura", "Hintz", "Dickson", "Dragline", "Jack", "Dog", "Pumice", "Matchlock", "Buckit", "Wright", "Timburr", "Rustur", "Typhus", "Laquer", "Dilinger", "Velvet", "Churchlynd", "Hydra", "Flatland", "Guncotton", "Serv", "Vah Lah", "Hacksaw", "Whyte", "Moopi", "Cannar", "Tooley", "Ratman", "Griffith", "Swanton", "Deathtrap", "Faelyure", "Mud", "Sludge", "Greese", "Eyeshine", "Vi Cera", "Lambda", "Torson", "Grusom" }
   special_name: "Meatwad"
   special_name_chance: 1000
   ShowSpare1: open_player_menu
@@ -279,11 +283,13 @@ TEAM_SOCIOSEC = DarkRP.createJob "SocioSec",
     text = "Don't panic."
     switch lp\Team!
       when TEAM_KONVICT
-        text = "The Cell is here."
+        text = "The Sec is here."
+      when TEAM_URCHIN
+        text = "Keep me safe, \nI'll empty your pockets."
       when TEAM_SOCIOSEC
         text = "One of my only\n friends here."
       when TEAM_SURGEON
-        text = "Beware of the PIGS."
+        text = "Oh great, these brutes."
       when TEAM_WARDEN
         text = "A tentacle of mine."
       when TEAM_GHOST
@@ -291,7 +297,7 @@ TEAM_SOCIOSEC = DarkRP.createJob "SocioSec",
       when TEAM_BONEHEAD
         text = "DANGER."
     return { :text, font: "Spleen_Label_Small" }, true
-  first_names: {"Cleaner", "Janitor", "Officer", "Sanitator", "Purifier", "Filter", "Operator", "Enforcer", "Disinfectant", "Antiseptic", "Cleanser", "Sentry", "Scrub" }
+  first_names: {"Kontractor", "Sektor Guard", "Lawbringer", "Stasis Agent", "Operator", "Sociostatikor", "Konvictor" }
   arms_model: "models/weapons/c_arms_refugee.mdl"
   GenerateName: (ply) =>
     unit_id = math.random 1, 999
@@ -369,8 +375,25 @@ TEAM_URCHIN = DarkRP.createJob "Urchin",
   hurt_sounds: ["placenta/pain/prole#{i}.wav" for i=1,5]
   become_sounds: {"kidneydagger/radio.wav"}
   death_sounds: ["placenta/death/prole#{i}.wav" for i=1,3]
-  first_names: { "Kanan", "Merce", "Ameel", "Otis", "Cedric", "Edwin", "Floy", "Benjamin", "Fortune", "William", "Thomas", "Dean", "Aurum", "Klep" }
-  last_names: { "Chapman", "Merchant", "Cash", "Keeper", "Bones", "Ryker", "Plutarch", "Nasir", "Greenback", "Grocer", "Flanders", "Hooper", "Watto", "Loman", "Stehlen", "Reichmann", "Kaufmann" } 
+  crosstext: (ply) ->
+    text = "Don't panic."
+    switch lp\Team!
+      when TEAM_KONVICT
+        text = "A merchant? Here?"
+      when TEAM_URCHIN
+        text = "Competition or comrade?"
+      when TEAM_SOCIOSEC
+        text = "Keep them alive \nand under watch."
+      when TEAM_SURGEON
+        text = "Sells medicine \nwith no prescription."
+      when TEAM_WARDEN
+        text = "Is he selling enough?"
+      when TEAM_GHOST
+        text = "A legal thief."
+      when TEAM_BONEHEAD
+        text = "ROTTEN SOUL!"
+  first_names: { "Drebin", "Bubs", "Duke", "Imp", "Beetle", "Markus", "Toeknee", "Benjamin", "Sylki", "Klaude", "Roland", "Nubb", "Stubb", "Klepto", "Yado", "Georgi" }
+  last_names: { "Kindchild", "Versace", "Von Buckingham", "Babbage", "de Maistre", "Belluci", "Minetti", "Kroner", "Greenback", "Salvation", "Nickels", "Penny", "Watto", "Barghouti", "Thompson", "Wally", "Gunhause" } 
   special_name: "Morshu Reupee"
   special_name_chance: 1000
   ShowSpare1: open_player_menu
@@ -442,6 +465,8 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
     switch lp\Team!
       when TEAM_KONVICT
         text = "Why are you even here?"
+      when TEAM_URCHIN
+        text = "Has to sell their blood \nand body to live."
       when TEAM_SOCIOSEC
         text = "Better remember\nwho lets them live."
       when TEAM_SURGEON
@@ -454,7 +479,7 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
         text = "CONFUSING."
     return { :text, font: "Spleen_Label_Small" }, true
   first_names: {"Dissector", "Retractor", "Suture", "Femur", "Cystic", "Rasp", "Ferrum", "Fascia", "Marrow", "Lienis", "Aorta", "Tunica", "Maxilla", "Sacrum", "Leach" }
-  last_names: { "Forceps", "Scalpel", "Curette", "Rongeur", "Trocar", "Babcock", "Duval", "Hemostat", "Ossis", "Caro", "Cadaver", "Sanguis", "Bilis", "Viscera", "Jugular", "Clavius" }
+  last_names: { "Forceps", "Scalpel", "Curette", "Rongeur", "Trocar", "Prizmik", "Vintchenzo", "Hemostat", "Mutatis", "Caro", "Cadaver", "Sanguis", "Sinclaire", "Viscera", "Jugular", "Clavius" }
   special_name: "Corpseman"
   special_name_chance: 1000
   ShowSpare1: open_player_menu
