@@ -95,6 +95,17 @@ class Trash extends ENTITY
       actions[] = { desc: "Pocket", func: (-> netstream.Send("PocketItem", @) ) }
     return actions
 
+class Bentpipe extends Trash
+  PrintName: "Bent Pipe"
+
+  Description: "a bent pipe salvaged from scrap metal but it's too fragile for bluntwork. \n Probably should shove it into one of those refineries to harden it."
+    
+  Model: Model"models/props_canal/mattpipe.mdl"
+  SubmitSound: "Trash_Metal"
+  Refinement:
+    result: "evilrp_melee/pipe"
+    time: 5
+    rust: 3
 
 class Fuel extends Trash
   PrintName: "Empty Jerrycan"

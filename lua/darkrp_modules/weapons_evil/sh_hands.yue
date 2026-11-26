@@ -63,11 +63,11 @@ class Hands extends EvilRP_Melee
     ChargeTime: 0.4
 
     Light: {
-      Damage: 5
+      Damage: 4
       DamageType: DMG_CLUB
 
       Range: 50
-      Delay: 0.3
+      Delay: 1.2
 
       Act: {ACT_VM_HITCENTER, ACT_VM_MISSCENTER}
 
@@ -79,7 +79,7 @@ class Hands extends EvilRP_Melee
       DamageType: DMG_CLUB
 
       Range: 70
-      Delay: 1
+      Delay: 2
 
       Act: ACT_VM_MISSCENTER
 

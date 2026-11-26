@@ -93,7 +93,7 @@ class Eyeight extends Packet
 
   Brewing: 
     result: "item/booze/eyeshine"
-    time: 1
+    time: 40
     hunger: -25
 
 class Biougar extends Packet

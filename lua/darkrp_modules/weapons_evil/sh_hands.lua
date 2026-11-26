@@ -129,10 +129,10 @@ do -- 11
 		Primary = { -- 63
 			ChargeTime = 0.4, -- 63
 			Light = { -- 66
-				Damage = 5, -- 66
+				Damage = 4, -- 66
 				DamageType = DMG_CLUB, -- 67
 				Range = 50, -- 69
-				Delay = 0.3, -- 70
+				Delay = 1.2, -- 70
 				Act = { -- 72
 					ACT_VM_HITCENTER, -- 72
 					ACT_VM_MISSCENTER -- 72
@@ -146,7 +146,7 @@ do -- 11
 				Damage = 10, -- 78
 				DamageType = DMG_CLUB, -- 79
 				Range = 70, -- 81
-				Delay = 1, -- 82
+				Delay = 2, -- 82
 				Act = ACT_VM_MISSCENTER, -- 84
 				Sound = { -- 86
 					"npc/fast_zombie/claw_strike1.wav", -- 86

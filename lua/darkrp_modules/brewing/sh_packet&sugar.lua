@@ -156,7 +156,7 @@ do -- 87
 		SubmitSound = "Trash_Metal", -- 94
 		Brewing = { -- 95
 			result = "item/booze/eyeshine", -- 95
-			time = 1, -- 96
+			time = 40, -- 96
 			hunger = -25 -- 97
 		} -- 87
 	} -- 87
