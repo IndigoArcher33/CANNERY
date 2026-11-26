@@ -33,7 +33,7 @@ for k, v in pairs({ -- 19
 			net.Send(self) -- 28
 			return timer.Simple(3, function() -- 29
 				self:Kill() -- 30
-				return self:SetHunger(60) -- 31
+				return self:SetHunger(0) -- 31
 			end) -- 31
 		else -- 33
 			local max = self:GetMaxHealth() -- 33
@@ -72,7 +72,7 @@ for k, v in pairs({ -- 19
 			return timer.Simple(3, function() -- 57
 				self.death_by_neglect = true -- 58
 				self:Kill() -- 59
-				return self:SetThirst(60) -- 60
+				return self:SetThirst(0) -- 60
 			end) -- 60
 		else -- 62
 			local max = self:GetMaxHealth() -- 62
@@ -110,7 +110,7 @@ for k, v in pairs({ -- 19
 			self.death_by_neglect = true -- 85
 			return timer.Simple(3, function() -- 86
 				self:Kill() -- 87
-				return self:SetDespair(60) -- 88
+				return self:SetDespair(0) -- 88
 			end) -- 88
 		end -- 82
 	end, -- 76

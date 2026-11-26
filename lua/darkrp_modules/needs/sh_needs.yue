@@ -28,7 +28,7 @@ meta[k] = v for k, v in pairs{
       net.Send @
       timer.Simple 3, ->
         @Kill!
-        @SetHunger 60
+        @SetHunger 0
     else
       max = @GetMaxHealth!
       hp_add = 2
@@ -57,7 +57,7 @@ meta[k] = v for k, v in pairs{
       timer.Simple 3, ->
         @death_by_neglect = true
         @Kill!
-        @SetThirst 60
+        @SetThirst 0
     else
       max = @GetMaxHealth!
       hp_add = 2
@@ -85,7 +85,7 @@ meta[k] = v for k, v in pairs{
       @death_by_neglect = true
       timer.Simple 3, ->
         @Kill!
-        @SetDespair 60
+        @SetDespair 0
   SetDespair: (amt) =>
     if SERVER
       sql.Query"UPDATE evilrp_needs SET Despair = '#{amt}' WHERE SteamID = '#{@SteamID64!}'"
