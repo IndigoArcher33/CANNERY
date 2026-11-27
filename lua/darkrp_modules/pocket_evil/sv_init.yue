@@ -11,9 +11,22 @@ hook.Add "OnPlayerChangedTeam", "evilrp_send_pocket", send_pocket_items
     
 meta = FindMetaTable"Player"
 
+-- items with `Undroppable: true` can only leave the pocket by being used
+undroppable = (item) ->
+  etab = item and scripted_ents.Get item.Class
+  return etab and etab.Undroppable
+
 -- these exist to replace the default player metatable pocket
 -- functions in default darkRP module's pocket/sv_init.lua
 meta[k] = v for k, v in pairs{
+  -- key of the most recently pocketed item that's allowed to be dropped, or 0
+  LastDroppablePocketItem: =>
+    max_k = 0
+    for k, v in pairs(@darkRPPocket or {})
+      continue if k < max_k
+      continue if undroppable v
+      max_k = k
+    return max_k
   GetPocketItems: =>
     @darkRPPocket = @darkRPPocket or {}
     res = {}
@@ -32,6 +45,10 @@ net.Receive "EvilRP_spawnPocket", (len, ply) ->
   use = net.ReadBool!
   return unless (ply.darkRPPocket and ply.darkRPPocket[item])
   return unless ply\Alive!
+  if not use and undroppable ply.darkRPPocket[item]
+    DarkRP.notify ply, 1, 4, "You can't drop that."
+    send_pocket_items ply
+    return
   can_pickup, message = hook.Call "canDropPocketItem", nil, ply, item, ply.darkRPPocket[item]
   if can_pickup == false
     DarkRP.notify ply, 1, 4, message if message
@@ -51,10 +68,7 @@ net.Receive "EvilRP_spawnPocket", (len, ply) ->
 drop_pocket_item = (ply) ->
   return unless (IsValid(ply) and ply\Alive!)
   return if ply\Team! == TEAM_GHOST
-  max_k = 0
-  for k in pairs(ply\GetPocketItems!)
-    continue if k < max_k
-    max_k = k
+  max_k = ply\LastDroppablePocketItem!
   if max_k > 0
     item = ply\dropPocketItem(max_k)
     timer.Simple(0.0666, -> ply\PickupObject(item) if item and IsValid(item) and item\GetClass!\find"trash/*")

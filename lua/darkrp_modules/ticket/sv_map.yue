@@ -1,0 +1,21 @@
+create_tickets = ->
+  EVIL_TICKET_POSITIONS = {
+    ["rp_kommission"]:
+      * pos: Vector( -656, -71, 65 )
+        ang: Angle(0, 180, 0)
+      * pos: Vector( -656, -148, 65 )
+        ang: Angle(0, 180, 0)
+    }
+  map = game.GetMap!
+  if EVIL_TICKET_POSITIONS[map]
+    for v in *EVIL_TICKET_POSITIONS[map]
+      sp = ents.Create"ticketmachine"
+      with sp
+        \SetPos v.pos
+        \SetAngles v.ang
+        \Spawn!
+        \Activate!
+        \GetPhysicsObject!\EnableMotion false
+  return
+
+hook.Add "InitPostEntity", "evilrp_create_tickets", create_tickets

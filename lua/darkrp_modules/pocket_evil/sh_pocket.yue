@@ -67,10 +67,7 @@ class Pocket extends WEAPON
     return unless SERVER
     ply = @GetOwner!
     return unless IsValid(ply)
-    max_k = 0
-    for k in pairs(ply\GetPocketItems!)
-      continue if k < max_k
-      max_k = k
+    max_k = ply\LastDroppablePocketItem!
     if max_k > 0
       item = ply\dropPocketItem(max_k)
       timer.Simple(0.0666, -> ply\PickupObject(item) if item\GetClass!\find"trash/*")

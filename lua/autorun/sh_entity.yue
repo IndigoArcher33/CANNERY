@@ -200,6 +200,7 @@ global class ITEM extends ENTITY_LONGUSE
     if @OnlyInventoryUse
       -- if we got to this point, then it's not being used from the
       -- inventory
+      ct = CurTime!
       ply.next_use_warn = ct unless ply.next_use_warn
       unless ply.next_use_warn > ct
         ply.next_use_warn = ct + 2

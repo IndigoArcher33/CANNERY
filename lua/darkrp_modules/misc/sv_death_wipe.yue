@@ -1,0 +1,17 @@
+meta = FindMetaTable"Player"
+
+meta.WipeBelongings = =>
+  @darkRPPocket = {}
+  net.Start "EvilRP_Pocket"
+  net.WriteTable {}
+  net.Send @
+  money = @getDarkRPVar"money" or 0
+  @addMoney -money if money ~= 0
+
+death_wipe = (ply, attacker, dmg) ->
+  return unless IsValid(ply) and ply\IsPlayer!
+  return if ply\Team! == TEAM_GHOST
+  ply\WipeBelongings!
+  return
+
+hook.Add "DoPlayerDeath", "evilrp_death_wipe", death_wipe

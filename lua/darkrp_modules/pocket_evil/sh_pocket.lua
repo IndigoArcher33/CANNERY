@@ -136,46 +136,32 @@ do -- 4
 			if not IsValid(ply) then -- 69
 				return -- 69
 			end -- 69
-			local max_k = 0 -- 70
-			for k in pairs(ply:GetPocketItems()) do -- 71
-				local _continue_0 = false -- 72
-				repeat -- 72
-					if k < max_k then -- 72
-						_continue_0 = true -- 72
-						break -- 72
-					end -- 72
-					max_k = k -- 73
-					_continue_0 = true -- 72
-				until true -- 73
-				if not _continue_0 then -- 73
-					break -- 73
-				end -- 73
-			end -- 73
-			if max_k > 0 then -- 74
-				local item = ply:dropPocketItem(max_k) -- 75
-				return timer.Simple(0.0666, function() -- 76
-					if item:GetClass():find("trash/*") then -- 76
-						return ply:PickupObject(item) -- 76
-					end -- 76
-				end) -- 76
-			end -- 74
-		end, -- 78
-		Reload = function(self) -- 78
-			if CLIENT then -- 79
-				if not ECP.pmenu or not ECP.pmenu:IsValid() then -- 80
-					return GAMEMODE:CreatePlayerMenu() -- 81
-				end -- 80
-			end -- 79
+			local max_k = ply:LastDroppablePocketItem() -- 70
+			if max_k > 0 then -- 71
+				local item = ply:dropPocketItem(max_k) -- 72
+				return timer.Simple(0.0666, function() -- 73
+					if item:GetClass():find("trash/*") then -- 73
+						return ply:PickupObject(item) -- 73
+					end -- 73
+				end) -- 73
+			end -- 71
+		end, -- 75
+		Reload = function(self) -- 75
+			if CLIENT then -- 76
+				if not ECP.pmenu or not ECP.pmenu:IsValid() then -- 77
+					return GAMEMODE:CreatePlayerMenu() -- 78
+				end -- 77
+			end -- 76
 		end -- 4
 	} -- 4
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 81
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 78
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 4
 			_base_0[_key_0] = _val_0 -- 4
 		end -- 4
-	end -- 81
+	end -- 78
 	if _base_0.__index == nil then -- 4
 		_base_0.__index = _base_0 -- 4
-	end -- 81
+	end -- 78
 	setmetatable(_base_0, _parent_0.__base) -- 4
 	_class_0 = setmetatable({ -- 4
 		__init = function(self, ...) -- 4
@@ -209,5 +195,5 @@ do -- 4
 		_parent_0.__inherited(_parent_0, _class_0) -- 4
 	end -- 4
 	Pocket = _class_0 -- 4
-	return _class_0 -- 81
-end -- 81
+	return _class_0 -- 78
+end -- 78

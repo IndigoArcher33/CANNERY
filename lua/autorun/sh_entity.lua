@@ -1,4 +1,4 @@
--- [yue]: /home/amanita/dev/gmod/darkrpmodification/lua/autorun/sh_entity.yue
+-- [yue]: autorun/sh_entity.yue
 local Create = ents.Create -- 1
 local Register = scripted_ents.Register -- 3
 local lower, Left = string.lower, string.Left -- 5
@@ -210,199 +210,198 @@ do -- 49
 	end -- 49
 	ENTITY_LONGUSE = _class_0 -- 49
 end -- 118
-do -- 120
-	local _class_0 -- 120
-	local _parent_0 = ENTITY_LONGUSE -- 120
-	local _base_0 = { -- 120
-		Spawnable = true, -- 125
-		Interesting = true, -- 127
-		PMRender = function(item) -- 127
-			local ct = { } -- 128
-			local wt = scripted_ents.Get(item.class) -- 129
-			ct[#ct + 1] = wt.PrintName -- 130
-			if wt.Description then -- 131
-				ct[#ct + 1] = "" -- 132
-				ct[#ct + 1] = { -- 133
-					text = wt.Description, -- 133
-					font = "Spleen_Label_Small" -- 133
-				} -- 133
-			end -- 131
-			return ct -- 134
-		end, -- 136
-		HUDRender = function(self) -- 136
-			local ct = { } -- 137
-			ct[#ct + 1] = self.PrintName -- 138
-			if self.Description then -- 139
-				ct[#ct + 1] = "" -- 140
-				ct[#ct + 1] = { -- 141
-					text = self.Description, -- 141
-					font = "Spleen_Label_Small" -- 141
-				} -- 141
-			end -- 139
-			return ct -- 142
-		end, -- 144
-		Initialize = function(self) -- 144
-			self:SetModel(self.Model) -- 145
-			if SERVER then -- 146
-				self:PhysicsInit(SOLID_VPHYSICS) -- 147
-				self:SetMoveType(MOVETYPE_VPHYSICS) -- 148
-				self:SetSolid(SOLID_VPHYSICS) -- 149
-				return self:PhysWake() -- 150
-			end -- 146
-		end, -- 152
-		Trash = function(self) -- 152
-			local cls = self.TrashClass -- 153
-			local pos = self:GetPos() -- 154
-			local ang = self:GetAngles() -- 155
-			self:Remove() -- 156
-			if cls then -- 157
-				local trash = ents.Create(cls) -- 158
-				trash:SetPos(pos) -- 160
-				trash:SetAngles(ang) -- 161
-				trash:Spawn() -- 162
-				trash:Activate() -- 163
-				return trash -- 159
-			end -- 157
-		end, -- 165
-		OnUseFinish = function(self, ply) -- 165
-			if self.Sound then -- 166
-				ply:EmitSound(self.Sound) -- 166
-			end -- 166
-			if self.UseText then -- 167
-				return ply:ConCommand("say /me " .. tostring(self.UseText[math.random(1, #self.UseText)])) -- 168
-			end -- 167
-		end, -- 170
-		OnUseStart = function(self, ply) end, -- 172
-		OnUseCancel = function(self, ply, end_time) -- 172
-			local time_left = end_time - CurTime() -- 174
-			if (self.Pocketable ~= false) and time_left >= self.TimeToUse * .9 then -- 175
-				local can_pickup, message = hook.Call("canPocket", GAMEMODE, ply, self) -- 176
-				if not can_pickup then -- 177
-					if message and SERVER then -- 178
-						ply:Notify(message) -- 178
-					end -- 178
-					return -- 179
-				end -- 177
-				ply:DoAnimationEvent(ACT_GMOD_GESTURE_ITEM_GIVE) -- 180
-				if SERVER then -- 181
-					ply:EmitSound("Pocket_Item") -- 182
-					return ply:addPocketItem(self) -- 183
-				end -- 181
-			end -- 175
-		end, -- 185
-		Model = Model("models/Gibs/HGIBS.mdl"), -- 186
-		Spawnable = true, -- 188
-		Sound = Sound("vo/k_lab/kl_fiddlesticks.wav"), -- 190
-		OnlyInventoryUse = false, -- 192
-		OnTakeDamage = function(self, dmg) -- 192
-			return self:TakePhysicsDamage(dmg) -- 193
-		end, -- 195
-		Use = function(self, ply) -- 195
-			if self.inventory_use then -- 196
-				self:OnUseFinish(ply) -- 197
-				self.inventory_use = nil -- 198
-				return -- 199
-			end -- 196
-			if self.OnlyInventoryUse then -- 200
-				if not ply.next_use_warn then -- 203
-					ply.next_use_warn = ct -- 203
-				end -- 203
-				if not (ply.next_use_warn > ct) then -- 204
-					ply.next_use_warn = ct + 2 -- 205
-					local failtext = "Put it in your pockets first!" -- 206
-					net.Start("evilrp_use_fail") -- 207
-					net.WriteString(failtext) -- 208
-					net.Send(ply) -- 209
-				end -- 204
-				return -- 210
-			end -- 200
-			return _class_0.__parent.__base.Use(self, ply) -- 211
-		end, -- 213
-		PhysicsCollide = function(self, data, physobj) -- 213
-			local prop1 = util.GetSurfaceData(data.OurSurfaceProps) -- 214
-			local prop2 = util.GetSurfaceData(data.TheirSurfaceProps) -- 215
-			if data.Speed >= 75 and ((self.LastImpact or 0) + 0.1 < CurTime()) then -- 216
-				self.LastImpact = CurTime() -- 217
-				local snd -- 218
-				do -- 218
-					local _exp_0 = type(self.ImpactSound) -- 218
-					if "table" == _exp_0 then -- 219
-						snd = self.ImpactSound.hard -- 220
-					elseif "string" == _exp_0 then -- 221
-						snd = self.ImpactSound -- 222
-					elseif "nil" == _exp_0 then -- 223
-						snd = prop1.impactHardSound -- 224
-					end -- 224
-				end -- 224
-				return self:EmitSound(snd) -- 225
-			elseif data.Speed >= 25 and ((self.LastImpact or 0) + 0.1 < CurTime()) then -- 227
-				self.LastImpact = CurTime() -- 228
-				local snd -- 229
-				do -- 229
-					local _exp_0 = type(self.ImpactSound) -- 229
-					if "table" == _exp_0 then -- 230
-						snd = self.ImpactSound.soft -- 231
-					elseif "string" == _exp_0 then -- 232
-						snd = self.ImpactSound -- 233
-					elseif "nil" == _exp_0 then -- 234
-						snd = prop1.impactSoftSound -- 235
-					end -- 235
-				end -- 235
-				return self:EmitSound(snd) -- 236
-			end -- 216
-		end, -- 239
-		Interactions = function(self, ply) -- 239
-			local actions = { } -- 240
-			if (self.Pocketable ~= false) then -- 241
-				actions[#actions + 1] = { -- 242
-					desc = "Pocket", -- 242
-					func = (function() -- 242
-						return netstream.Send("PocketItem", self) -- 242
-					end) -- 242
-				} -- 242
-			end -- 241
-			return actions -- 243
-		end -- 120
-	} -- 120
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 243
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 120
-			_base_0[_key_0] = _val_0 -- 120
-		end -- 120
-	end -- 243
-	if _base_0.__index == nil then -- 120
-		_base_0.__index = _base_0 -- 120
-	end -- 243
-	setmetatable(_base_0, _parent_0.__base) -- 120
-	_class_0 = setmetatable({ -- 120
-		__init = function(self, ...) -- 120
-			return _class_0.__parent.__init(self, ...) -- 120
-		end, -- 120
-		__base = _base_0, -- 120
-		__name = "ITEM", -- 120
-		__parent = _parent_0 -- 120
-	}, { -- 120
-		__index = function(cls, name) -- 120
-			local val = rawget(_base_0, name) -- 120
-			if val == nil then -- 120
-				local parent = rawget(cls, "__parent") -- 120
-				if parent then -- 120
-					return parent[name] -- 120
-				end -- 120
-			else -- 120
-				return val -- 120
-			end -- 120
-		end, -- 120
-		__call = function(cls, ...) -- 120
-			local _self_0 = setmetatable({ }, _base_0) -- 120
-			cls.__init(_self_0, ...) -- 120
-			return _self_0 -- 120
-		end -- 120
-	}) -- 120
-	_base_0.__class = _class_0 -- 120
-	local self = _class_0; -- 120
-	self.__entity = "item" -- 121
-	if _parent_0.__inherited then -- 120
-		_parent_0.__inherited(_parent_0, _class_0) -- 120
+local _class_0 -- 120
+local _parent_0 = ENTITY_LONGUSE -- 120
+local _base_0 = { -- 120
+	Spawnable = true, -- 125
+	Interesting = true, -- 127
+	PMRender = function(item) -- 127
+		local ct = { } -- 128
+		local wt = scripted_ents.Get(item.class) -- 129
+		ct[#ct + 1] = wt.PrintName -- 130
+		if wt.Description then -- 131
+			ct[#ct + 1] = "" -- 132
+			ct[#ct + 1] = { -- 133
+				text = wt.Description, -- 133
+				font = "Spleen_Label_Small" -- 133
+			} -- 133
+		end -- 131
+		return ct -- 134
+	end, -- 136
+	HUDRender = function(self) -- 136
+		local ct = { } -- 137
+		ct[#ct + 1] = self.PrintName -- 138
+		if self.Description then -- 139
+			ct[#ct + 1] = "" -- 140
+			ct[#ct + 1] = { -- 141
+				text = self.Description, -- 141
+				font = "Spleen_Label_Small" -- 141
+			} -- 141
+		end -- 139
+		return ct -- 142
+	end, -- 144
+	Initialize = function(self) -- 144
+		self:SetModel(self.Model) -- 145
+		if SERVER then -- 146
+			self:PhysicsInit(SOLID_VPHYSICS) -- 147
+			self:SetMoveType(MOVETYPE_VPHYSICS) -- 148
+			self:SetSolid(SOLID_VPHYSICS) -- 149
+			return self:PhysWake() -- 150
+		end -- 146
+	end, -- 152
+	Trash = function(self) -- 152
+		local cls = self.TrashClass -- 153
+		local pos = self:GetPos() -- 154
+		local ang = self:GetAngles() -- 155
+		self:Remove() -- 156
+		if cls then -- 157
+			local trash = ents.Create(cls) -- 158
+			trash:SetPos(pos) -- 160
+			trash:SetAngles(ang) -- 161
+			trash:Spawn() -- 162
+			trash:Activate() -- 163
+			return trash -- 159
+		end -- 157
+	end, -- 165
+	OnUseFinish = function(self, ply) -- 165
+		if self.Sound then -- 166
+			ply:EmitSound(self.Sound) -- 166
+		end -- 166
+		if self.UseText then -- 167
+			return ply:ConCommand("say /me " .. tostring(self.UseText[math.random(1, #self.UseText)])) -- 168
+		end -- 167
+	end, -- 170
+	OnUseStart = function(self, ply) end, -- 172
+	OnUseCancel = function(self, ply, end_time) -- 172
+		local time_left = end_time - CurTime() -- 174
+		if (self.Pocketable ~= false) and time_left >= self.TimeToUse * .9 then -- 175
+			local can_pickup, message = hook.Call("canPocket", GAMEMODE, ply, self) -- 176
+			if not can_pickup then -- 177
+				if message and SERVER then -- 178
+					ply:Notify(message) -- 178
+				end -- 178
+				return -- 179
+			end -- 177
+			ply:DoAnimationEvent(ACT_GMOD_GESTURE_ITEM_GIVE) -- 180
+			if SERVER then -- 181
+				ply:EmitSound("Pocket_Item") -- 182
+				return ply:addPocketItem(self) -- 183
+			end -- 181
+		end -- 175
+	end, -- 185
+	Model = Model("models/Gibs/HGIBS.mdl"), -- 186
+	Spawnable = true, -- 188
+	Sound = Sound("vo/k_lab/kl_fiddlesticks.wav"), -- 190
+	OnlyInventoryUse = false, -- 192
+	OnTakeDamage = function(self, dmg) -- 192
+		return self:TakePhysicsDamage(dmg) -- 193
+	end, -- 195
+	Use = function(self, ply) -- 195
+		if self.inventory_use then -- 196
+			self:OnUseFinish(ply) -- 197
+			self.inventory_use = nil -- 198
+			return -- 199
+		end -- 196
+		if self.OnlyInventoryUse then -- 200
+			local ct = CurTime() -- 203
+			if not ply.next_use_warn then -- 204
+				ply.next_use_warn = ct -- 204
+			end -- 204
+			if not (ply.next_use_warn > ct) then -- 205
+				ply.next_use_warn = ct + 2 -- 206
+				local failtext = "Put it in your pockets first!" -- 207
+				net.Start("evilrp_use_fail") -- 208
+				net.WriteString(failtext) -- 209
+				net.Send(ply) -- 210
+			end -- 205
+			return -- 211
+		end -- 200
+		return _class_0.__parent.__base.Use(self, ply) -- 212
+	end, -- 214
+	PhysicsCollide = function(self, data, physobj) -- 214
+		local prop1 = util.GetSurfaceData(data.OurSurfaceProps) -- 215
+		local prop2 = util.GetSurfaceData(data.TheirSurfaceProps) -- 216
+		if data.Speed >= 75 and ((self.LastImpact or 0) + 0.1 < CurTime()) then -- 217
+			self.LastImpact = CurTime() -- 218
+			local snd -- 219
+			do -- 219
+				local _exp_0 = type(self.ImpactSound) -- 219
+				if "table" == _exp_0 then -- 220
+					snd = self.ImpactSound.hard -- 221
+				elseif "string" == _exp_0 then -- 222
+					snd = self.ImpactSound -- 223
+				elseif "nil" == _exp_0 then -- 224
+					snd = prop1.impactHardSound -- 225
+				end -- 225
+			end -- 225
+			return self:EmitSound(snd) -- 226
+		elseif data.Speed >= 25 and ((self.LastImpact or 0) + 0.1 < CurTime()) then -- 228
+			self.LastImpact = CurTime() -- 229
+			local snd -- 230
+			do -- 230
+				local _exp_0 = type(self.ImpactSound) -- 230
+				if "table" == _exp_0 then -- 231
+					snd = self.ImpactSound.soft -- 232
+				elseif "string" == _exp_0 then -- 233
+					snd = self.ImpactSound -- 234
+				elseif "nil" == _exp_0 then -- 235
+					snd = prop1.impactSoftSound -- 236
+				end -- 236
+			end -- 236
+			return self:EmitSound(snd) -- 237
+		end -- 217
+	end, -- 240
+	Interactions = function(self, ply) -- 240
+		local actions = { } -- 241
+		if (self.Pocketable ~= false) then -- 242
+			actions[#actions + 1] = { -- 243
+				desc = "Pocket", -- 243
+				func = (function() -- 243
+					return netstream.Send("PocketItem", self) -- 243
+				end) -- 243
+			} -- 243
+		end -- 242
+		return actions -- 244
 	end -- 120
-	ITEM = _class_0 -- 120
-end -- 243
+} -- 120
+for _key_0, _val_0 in pairs(_parent_0.__base) do -- 244
+	if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 120
+		_base_0[_key_0] = _val_0 -- 120
+	end -- 120
+end -- 244
+if _base_0.__index == nil then -- 120
+	_base_0.__index = _base_0 -- 120
+end -- 244
+setmetatable(_base_0, _parent_0.__base) -- 120
+_class_0 = setmetatable({ -- 120
+	__init = function(self, ...) -- 120
+		return _class_0.__parent.__init(self, ...) -- 120
+	end, -- 120
+	__base = _base_0, -- 120
+	__name = "ITEM", -- 120
+	__parent = _parent_0 -- 120
+}, { -- 120
+	__index = function(cls, name) -- 120
+		local val = rawget(_base_0, name) -- 120
+		if val == nil then -- 120
+			local parent = rawget(cls, "__parent") -- 120
+			if parent then -- 120
+				return parent[name] -- 120
+			end -- 120
+		else -- 120
+			return val -- 120
+		end -- 120
+	end, -- 120
+	__call = function(cls, ...) -- 120
+		local _self_0 = setmetatable({ }, _base_0) -- 120
+		cls.__init(_self_0, ...) -- 120
+		return _self_0 -- 120
+	end -- 120
+}) -- 120
+_base_0.__class = _class_0 -- 120
+local self = _class_0; -- 120
+self.__entity = "item" -- 121
+if _parent_0.__inherited then -- 120
+	_parent_0.__inherited(_parent_0, _class_0) -- 120
+end -- 120
+ITEM = _class_0 -- 120

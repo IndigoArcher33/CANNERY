@@ -1,0 +1,95 @@
+class Ticket extends ITEM
+  PrintName: "Ticket"
+  Description: "A one-way ticket out of here.\nUse it from your pockets. You can't take anything with you."
+  Model: Model"models/props_c17/paper01.mdl"
+  Category: "EvilRP: Items"
+  Spawnable: true
+  AdminOnly: true
+  Interesting: true
+
+  OnlyInventoryUse: true
+  Undroppable: true
+  Sound: Sound"ambient/machines/teleport1.wav"
+  StemCells: 2
+
+  UseText: {
+    "punches their ticket."
+    "tears their ticket in half."
+    "grasps for freedom."
+    "is finally free."
+  }
+
+  OnUseFinish: (ply) =>
+    if ply\Team! == TEAM_GHOST or not ply\Alive!
+      -- tells pocket_evil to put the ticket back in the pocket
+      @SetNWBool "usefail", true
+      ply\Notify"<c=200,0,0>You're already dead."
+      return
+    pos = ply\GetPos!
+    ang = ply\EyeAngles!
+    unless ply\changeTeam TEAM_GHOST, true
+      @SetNWBool "usefail", true
+      return
+    super ply
+    ply\WipeBelongings!
+    ply\Spawn!
+    ply\SetPos pos
+    ply\SetEyeAngles ang
+    ply\AddStemCells @StemCells
+    @Remove!
+
+class TicketMachine extends ENTITY
+  Base: "base_anim"
+  Type: "anim"
+  PrintName: "Ticket Machine"
+  Category: "EvilRP: Devices"
+  Spawnable: true
+  AdminSpawnable: true
+  Interesting: true
+  Pocketable: false
+
+  Price: 1000
+
+  Initialize: =>
+    return if CLIENT
+    @SetUseType SIMPLE_USE
+    @SetModel"models/props_equipment/ticketmachine.mdl"
+    @PhysicsInit SOLID_VPHYSICS
+    @PhysWake!
+    @GetPhysicsObject!\EnableMotion false
+
+  Use: (ply) =>
+    return if CLIENT
+    return unless IsValid(ply) and ply\IsPlayer! and ply\Alive!
+    return if ply\Team! == TEAM_GHOST
+    ct = CurTime!
+    return if ct < (@next_purchase or 0)
+    @next_purchase = ct + 1
+    max_items = ply\getJobTable!.maxpocket or GAMEMODE.Config.pocketitems
+    if table.Count(ply.darkRPPocket or {}) >= max_items
+      ply\Notify"<c=200,0,0>Your pockets are full."
+      @EmitSound"buttons/weapon_cant_buy.wav"
+      return
+    if (ply\getDarkRPVar"money" or 0) < @Price
+      ply\Notify"<c=200,0,0>A ticket costs $#{@Price}. You can't afford it."
+      @EmitSound"buttons/weapon_cant_buy.wav"
+      ply\ConCommand"say /me grimaces."
+      ply\AddDespair 10
+      return
+    ply\AddMoney -@Price, "Ticket"
+    ticket = ents.Create Ticket.__barcode
+    with ticket
+      \SetPos @GetPos! + @GetUp! * 40
+      \Spawn!
+      \Activate!
+    @EmitSound"buttons/weapon_confirm.wav"
+    ply\DoAnimationEvent ACT_GMOD_GESTURE_ITEM_GIVE
+    ply\EmitSound"Pocket_Item"
+    ply\addPocketItem ticket
+
+  HUDRender: =>
+    {
+      @PrintName
+      { text: "A one-way ticket out, for $#{@Price}.", font: "Spleen_Label_Small" }
+      { text: "Grants #{Ticket.StemCells} stem cells.", font: "Spleen_Label_Small" }
+    }
