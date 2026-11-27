@@ -1,6 +1,14 @@
 GAMEMODE.Stocks = {
-  "evilrp_melee/pipe": 5
+  "evilrp_melee/hammer": 5
   "evilrp_melee/knife": 3
+  "item/food/joychips": 10
+  "item/food/joywafer": 10
+  "item/food/ration": 10
+  "item/food/moldmelon": 20
+  "item/food/drink/smearbeer": 20
+  "item/food/drink/fearbeer": 20
+  "item/food/drink/twitchel": 20
+  "packet/eyeight": 20
 } unless GAMEMODE.Stocks
 
 
