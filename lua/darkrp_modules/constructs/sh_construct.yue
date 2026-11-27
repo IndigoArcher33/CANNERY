@@ -11,9 +11,9 @@ entity_cost = {
       metal: 5
   }
   {
-    cls: "trash/fuel"
+    cls: "workbench"
     precursors:
-      metal: 2
+    metal: 10
   }
 }
 

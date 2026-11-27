@@ -63,9 +63,9 @@ local entity_cost = { -- 8
 		} -- 10
 	}, -- 8
 	{ -- 14
-		cls = "trash/fuel", -- 14
+		cls = "workbench", -- 14
 		precursors = { -- 16
-			metal = 2 -- 16
+			metal = 10 -- 16
 		} -- 15
 	} -- 13
 } -- 7
