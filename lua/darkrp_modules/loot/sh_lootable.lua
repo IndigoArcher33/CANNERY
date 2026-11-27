@@ -512,20 +512,28 @@ do -- 279
 			"item/food/slopskull", -- 290
 			"item/food/slopskull", -- 291
 			"item/food/slopskull", -- 292
-			"item/food/ribbone", -- 293
-			"item/food/ribbone", -- 294
-			"item/food/ribbone", -- 295
-			"item/food/ribbone" -- 296
+			"item/food/slopegg", -- 293
+			"item/food/slopegg", -- 294
+			"item/food/slopegg", -- 295
+			"item/food/slopegg", -- 296
+			"item/food/slopegg", -- 297
+			"item/food/slopegg", -- 298
+			"item/food/ribbone", -- 299
+			"item/food/ribbone", -- 300
+			"item/food/ribbone", -- 301
+			"item/food/ribbone", -- 302
+			"packet/eyeight", -- 303
+			"packet/eyeight" -- 304
 		} -- 279
 	} -- 279
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 296
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 304
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 279
 			_base_0[_key_0] = _val_0 -- 279
 		end -- 279
-	end -- 296
+	end -- 304
 	if _base_0.__index == nil then -- 279
 		_base_0.__index = _base_0 -- 279
-	end -- 296
+	end -- 304
 	setmetatable(_base_0, _parent_0.__base) -- 279
 	_class_0 = setmetatable({ -- 279
 		__init = function(self, ...) -- 279
@@ -557,5 +565,5 @@ do -- 279
 		_parent_0.__inherited(_parent_0, _class_0) -- 279
 	end -- 279
 	Nest = _class_0 -- 279
-	return _class_0 -- 296
-end -- 296
+	return _class_0 -- 304
+end -- 304

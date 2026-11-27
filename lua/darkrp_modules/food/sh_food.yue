@@ -118,6 +118,26 @@ class SlopSkull extends Food
     result: "item/food/mincemeat/bugguts"
     grinds: 6   -- E presses needed, defaults to 10
 
+class SlopEgg extends Food
+  PrintName: "Gunk Egg"
+  Model: Model"models/gibs/antlionegg01_chunk02a.mdl"
+  Hunger: -2
+  Despair: -2
+  Description: "A slimey bug egg.\nInside it is pure life essence."
+  RotTime: 120
+
+  UseText: {
+    "munches and crunches on a bug egg."
+    "digs around in a bug egg with their tongue."
+    "cracks open a bug egg and slurps the syrup out."
+  }
+
+  Precursor:
+    biomass: 1
+  Mince:
+    result: "packet/biougar"
+    grinds: 4   -- E presses needed, defaults to 10
+
 class RatMeat extends Food
   PrintName: "Rat Meat"
   Model: Model"models/in/gibs/human/mgib_07.mdl"
