@@ -58,6 +58,66 @@ class Knife extends EvilRP_Melee
     Ang: Angle 0, -35, 0
   }
 
+class Shiv extends EvilRP_Melee
+  PrintName: "Sharpened shiv"
+  Description: "Not the best, but it can kill and cut now.."
+    
+  Slot: 0
+
+  Price: 150
+
+  SkinHarvest: true
+    
+  Spawnable: true
+  UseHands: true
+
+  ViewModelFOV: 54
+
+  ViewModel: Model("models/tnb/weapons/c_shank.mdl")
+  WorldModel: Model("models/tnb/weapons/w_shank.mdl")
+
+  ViewModelAppearance:
+    Material: "metal/metalwall029a"
+  WorldModelAppearance:
+    Material: "metal/metalwall029a"
+
+
+  HoldType: "knife"
+  LowerHoldType: "normal"
+    
+  Primary: {
+    ChargeTime: 0.4
+
+    Light: {
+      Damage: 5
+      DamageType: DMG_SLASH
+
+      Range: 50
+      Delay: 0.5
+
+      Act: ACT_VM_MISSCENTER
+
+      Sound: {"weapons/knife/knife_hit1.wav", "weapons/knife/knife_slash1.wav"}
+    },
+
+    Heavy: {
+      Damage: 8,
+      DamageType: DMG_SLASH
+
+      Range: 50
+      Delay: 0.8
+
+      Act: ACT_VM_MISSCENTER
+
+      Sound: {"weapons/knife/knife_hit1.wav", "weapons/knife/knife_slash1.wav"}
+    }
+  }
+
+  ChargeOffset: {
+    Pos: Vector 0, 0, 0
+    Ang: Angle 0, -35, 0
+  }
+
 class Hammer extends EvilRP_Melee
   PrintName: "Hammer"
   Description: "A handy blunt tool.\nThey were used to build, now they destroy."

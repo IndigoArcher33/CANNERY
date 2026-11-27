@@ -1,5 +1,6 @@
 GAMEMODE.Stocks = {
   "evilrp_melee/pipe": 5
+  "evilrp_melee/knife": 3
 } unless GAMEMODE.Stocks
 
 
@@ -22,8 +23,8 @@ GAMEMODE.AddStock = (item) =>
   hook.Run "EvilRP_StockAdded", item, @Stocks[item]
 
 GAMEMODE.taxes or= {
-  labor: 50
-  sales: 50
+  labor: 0
+  sales: 0
 }
 
 SetGlobalInt("tax_labor", GAMEMODE.taxes.labor)

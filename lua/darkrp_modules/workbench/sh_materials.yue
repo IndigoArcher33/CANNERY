@@ -1,0 +1,201 @@
+-- purpose of this is to not flood trash with stuff from workbench - cinnamon
+class Material extends ENTITY
+  Base: "base_anim"
+  Type: "anim"
+
+  Spawnable: true
+  AdminSpawnable: true
+
+  Category: "EvilRP: Materials"
+    
+  Interesting: true
+    
+  PrintName: "Material"
+    
+  Description: "You shouldn't be seeing this"
+
+  Submitted: =>
+    pos = @GetPos!
+    ed = EffectData!
+    with ed
+      \SetOrigin pos
+      \SetScale 1
+      \SetMagnitude 1
+      \SetRadius 3
+    util.Effect "Sparks", ed
+
+  OnTakeDamage: (dmg) =>
+    @TakePhysicsDamage dmg
+
+  PhysicsCollide: (data, physobj) =>
+    prop1 = util.GetSurfaceData(data.OurSurfaceProps)
+    prop2 = util.GetSurfaceData(data.TheirSurfaceProps)
+    if data.Speed >= 75 and ((@LastImpact or 0) + 0.1 < CurTime!)
+      @LastImpact = CurTime!
+      snd = switch type(@ImpactSound)
+        when "table"
+          @ImpactSound.hard
+        when "string"
+          @ImpactSound
+        when "nil"
+          prop1.impactHardSound
+      @EmitSound snd
+      -- @SetCollisionGroup COLLISION_GROUP_WEAPON if @SizeClass <= SIZE_SMALL
+    elseif data.Speed >= 25 and ((@LastImpact or 0) + 0.1 < CurTime!)
+      @LastImpact = CurTime!
+      snd = switch type(@ImpactSound)
+        when "table"
+          @ImpactSound.soft
+        when "string"
+          @ImpactSound
+        when "nil"
+          prop1.impactSoftSound
+      @EmitSound snd
+      -- @SetCollisionGroup COLLISION_GROUP_WEAPON if @SizeClass <= SIZE_SMALL
+  SubmitSound: "Trash_Cardboard"
+
+  Initialize: =>
+    @SetModel @Model
+    if SERVER
+      @PhysicsInit SOLID_VPHYSICS
+      @SetMoveType MOVETYPE_VPHYSICS
+      @SetSolid SOLID_VPHYSICS
+      @SetUseType SIMPLE_USE
+      @PhysWake!
+
+  Use: (ply) =>
+    if @IsPlayerHolding! and ply == @ply
+      ply\DropObject!
+    else
+      @ply = ply
+      ply\PickupObject(@)
+      @SetNWEntity("evilrp_submitter", ply)
+  
+  PMRender: (item) ->
+    ct = {}
+    wt = scripted_ents.Get item.class
+    ct[] = wt.PrintName
+    if wt.Description
+      ct[] = ""
+      ct[] = { text: wt.Description, font: "Spleen_Label_Small" }
+    return ct
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    if @Description
+      ct[] = ""
+      ct[] = { text: @Description, font: "Spleen_Label_Small" }
+    return ct
+
+  Interactions: (ply) =>
+    actions = {}
+    if (@Pocketable ~= false)
+      actions[] = { desc: "Pocket", func: (-> netstream.Send("PocketItem", @) ) }
+    return actions
+
+class Dullshiv extends Material
+  PrintName: "Dull shiv"
+
+  Description: "This shiv is too dull for any use, violence or work. Unfortunately, there doesn't seem to be any sharpeners around. \n but maybe you could just.. refine it and hope for the best."
+    
+  Model: Model"models/tnb/weapons/w_shank.mdl"
+  
+  SubmitSound: "Trash_Metal"
+  
+  Refinement:
+    result: "evilrp_melee/shiv"
+    time: 5
+    rust: 3
+
+class Bentpipe extends Material
+  PrintName: "Bent Pipe"
+
+  Description: "A bent pipe salvaged from scrap metal but it's too fragile for bluntwork. \n Probably could shove it into one of those refineries to harden it, or could make a good barrel for a gun, but it'll need some compoments."
+    
+  Model: Model"models/props_canal/mattpipe.mdl"
+  
+  SubmitSound: "Trash_Metal"
+  
+  Refinement:
+    result: "evilrp_melee/pipe"
+    time: 5
+    rust: 3
+
+class Frame extends Material
+  PrintName: "Makeshift Frame"
+
+  Description: "A makeshift gun frame that can easily be formed into whatever shape a improvised weapon needs. \n Just shove whatever you can find onto it, something for the bullets to fly out of."
+    
+  Model: Model"models/weapons/w_eq_eholster_elite.mdl"
+  
+  SubmitSound: "Trash_Metal"
+
+class RemnChop extends Material
+  PrintName: "Chopper Remnants"
+
+  Description: "Remnants of a ''chopper'', it needs a proper cleaning from a refinery before it can be used."
+    
+  Model: Model"models/weapons/w_eq_eholster_elite.mdl"
+  
+  SubmitSound: "Trash_Metal"
+
+  Refinement:
+    result: "evilrp_weapon/chopper"
+    time: 5
+    rust: 3
+  
+class RemnPop extends Material
+  PrintName: "Popper Remnants"
+
+  Description: "Remnants of a ''popper'', it'll need some proper refined rifling before it can be used."
+    
+  Model: Model"models/weapons/w_eq_eholster.mdl"
+  
+  SubmitSound: "Trash_Metal"
+
+  Refinement:
+    result: "evilrp_weapon/popper"
+    time: 5
+    rust: 3
+
+class ImpHosepipe extends Material
+  PrintName: "Fragmented Hosepipe"
+
+  Description: "This hosepipe doesn't even have any ports for the ammo.. and just doesn't even work. \n Probably throw it into the river or the trash, not a refinery since that would be highly illegal."
+    
+  Model: Model"models/tnb/weapons/w_sawnoff.mdl"
+  
+  SubmitSound: "Trash_Metal"
+
+  Refinement:
+    result: "evilrp_weapon/hosepipe"
+    time: 5
+    rust: 3
+
+class Impstirner extends Material
+  PrintName: "Bent Stirner"
+
+  Description: "Well.. it's all bent to shit so its useless, but maybe something could refine it into not being so bent up. "
+    
+  Model: Model"models/tnb/weapons/w_winchester.mdl"
+  
+  SubmitSound: "Trash_Metal"
+
+  Refinement:
+    result: "evilrp_weapon/stirner"
+    time: 5
+    rust: 3
+
+class WoodenBoard extends Material
+  PrintName: "Wooden 2x4"
+
+  Description: "Some scrap wood nailed together to make some sort of 2x4. \n Could probably make a good stock on a gun.. just need all the other stuff in a gun.. like a barrel."
+    
+  Model: Model"models/props_debris/wood_board04a.mdl"
+  
+  SubmitSound: "Submit_Wood"
+  
+  Precursor:
+    wood: 3
+

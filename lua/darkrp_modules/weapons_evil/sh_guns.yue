@@ -254,7 +254,7 @@ class Stirner extends EvilRP_Weapon
     ClipSize: 1
     DefaultClip: 3
 
-    Damage: 50
+    Damage: 40
     Delay: 3
       
     Range: 300

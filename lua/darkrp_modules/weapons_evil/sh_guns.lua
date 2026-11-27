@@ -487,7 +487,7 @@ do -- 229
 			Ammo = "AR2", -- 252
 			ClipSize = 1, -- 254
 			DefaultClip = 3, -- 255
-			Damage = 50, -- 257
+			Damage = 40, -- 257
 			Delay = 3, -- 258
 			Range = 300, -- 260
 			Accuracy = 24, -- 261

@@ -76,7 +76,7 @@ do -- 3
 				end -- 56
 				local who = dmg:GetAttacker() -- 62
 				if (who and IsValid(who) and who:IsPlayer() and who:Alive()) then -- 63
-					local reward = 24 + math.random(19) -- 64
+					local reward = 6 + math.random(5) -- 64
 					who:AddMoney(reward, "The Toil") -- 65
 				end -- 63
 				for i = 1, math.random(1, 3) do -- 66

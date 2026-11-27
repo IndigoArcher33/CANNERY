@@ -63,7 +63,7 @@ class Hands extends EvilRP_Melee
     ChargeTime: 0.4
 
     Light: {
-      Damage: 4
+      Damage: 2
       DamageType: DMG_CLUB
 
       Range: 50
@@ -75,7 +75,7 @@ class Hands extends EvilRP_Melee
     },
 
     Heavy: {
-      Damage: 10
+      Damage: 7
       DamageType: DMG_CLUB
 
       Range: 70

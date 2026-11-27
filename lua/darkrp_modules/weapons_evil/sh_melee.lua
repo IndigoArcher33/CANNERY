@@ -92,76 +92,74 @@ do -- 1
 	end -- 1
 	Knife = _class_0 -- 1
 end -- 59
-local Hammer -- 61
+local Shiv -- 61
 do -- 61
 	local _class_0 -- 61
 	local _parent_0 = EvilRP_Melee -- 61
 	local _base_0 = { -- 61
-		PrintName = "Hammer", -- 63
-		Description = "A handy blunt tool.\nThey were used to build, now they destroy.", -- 65
+		PrintName = "Sharpened shiv", -- 63
+		Description = "Not the best, but it can kill and cut now..", -- 65
 		Slot = 0, -- 67
-		Price = 50, -- 69
-		Spawnable = true, -- 70
-		UseHands = true, -- 72
-		ViewModelFOV = 54, -- 74
-		ViewModel = Model("models/tnb/weapons/c_hammer.mdl"), -- 75
-		WorldModel = Model("models/tnb/weapons/w_hammer.mdl"), -- 77
-		ViewModelAppearance = { -- 78
-			Material = "dev/dev_lowermetaldoor02a" -- 78
-		}, -- 79
-		WorldModelAppearance = { -- 80
-			Material = "dev/dev_lowermetaldoor02a" -- 80
-		}, -- 82
-		HoldType = "melee", -- 83
-		LowerHoldType = "normal", -- 85
-		Primary = { -- 86
-			ChargeTime = 0.4, -- 86
-			Light = { -- 89
-				Damage = 10, -- 89
-				DamageType = DMG_CLUB, -- 90
-				Range = 40, -- 92
-				Delay = 0.4, -- 93
-				Act = { -- 95
-					ACT_VM_MISSCENTER, -- 95
-					ACT_VM_MISSCENTER -- 95
-				}, -- 95
-				Sound = { -- 97
-					"placenta/weapons/shovel_hit.ogg", -- 97
-					"placenta/weapons/shovel_hit3.ogg" -- 97
-				} -- 97
-			}, -- 88
-			Heavy = { -- 101
-				Damage = 25, -- 101
-				DamageType = DMG_CLUB, -- 102
-				Range = 75, -- 104
-				Delay = 1, -- 105
-				Act = ACT_VM_MISSCENTER, -- 107
-				Sound = { -- 109
-					"placenta/weapons/melee_frying_pan_01.wav", -- 109
-					"placenta/weapons/melee_frying_pan_04.wav" -- 109
-				} -- 109
-			} -- 100
-		}, -- 113
-		ChargeOffset = { -- 114
-			Pos = Vector(-15, 0, -10), -- 114
-			Ang = Angle(-35, 0, 0) -- 115
+		Price = 150, -- 69
+		SkinHarvest = true, -- 71
+		Spawnable = true, -- 72
+		UseHands = true, -- 74
+		ViewModelFOV = 54, -- 76
+		ViewModel = Model("models/tnb/weapons/c_shank.mdl"), -- 77
+		WorldModel = Model("models/tnb/weapons/w_shank.mdl"), -- 79
+		ViewModelAppearance = { -- 80
+			Material = "metal/metalwall029a" -- 80
+		}, -- 81
+		WorldModelAppearance = { -- 82
+			Material = "metal/metalwall029a" -- 82
+		}, -- 85
+		HoldType = "knife", -- 86
+		LowerHoldType = "normal", -- 88
+		Primary = { -- 89
+			ChargeTime = 0.4, -- 89
+			Light = { -- 92
+				Damage = 5, -- 92
+				DamageType = DMG_SLASH, -- 93
+				Range = 50, -- 95
+				Delay = 0.5, -- 96
+				Act = ACT_VM_MISSCENTER, -- 98
+				Sound = { -- 100
+					"weapons/knife/knife_hit1.wav", -- 100
+					"weapons/knife/knife_slash1.wav" -- 100
+				} -- 100
+			}, -- 91
+			Heavy = { -- 104
+				Damage = 8, -- 104
+				DamageType = DMG_SLASH, -- 105
+				Range = 50, -- 107
+				Delay = 0.8, -- 108
+				Act = ACT_VM_MISSCENTER, -- 110
+				Sound = { -- 112
+					"weapons/knife/knife_hit1.wav", -- 112
+					"weapons/knife/knife_slash1.wav" -- 112
+				} -- 112
+			} -- 103
+		}, -- 116
+		ChargeOffset = { -- 117
+			Pos = Vector(0, 0, 0), -- 117
+			Ang = Angle(0, -35, 0) -- 118
 		} -- 61
 	} -- 61
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 116
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 119
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 61
 			_base_0[_key_0] = _val_0 -- 61
 		end -- 61
-	end -- 116
+	end -- 119
 	if _base_0.__index == nil then -- 61
 		_base_0.__index = _base_0 -- 61
-	end -- 116
+	end -- 119
 	setmetatable(_base_0, _parent_0.__base) -- 61
 	_class_0 = setmetatable({ -- 61
 		__init = function(self, ...) -- 61
 			return _class_0.__parent.__init(self, ...) -- 61
 		end, -- 61
 		__base = _base_0, -- 61
-		__name = "Hammer", -- 61
+		__name = "Shiv", -- 61
 		__parent = _parent_0 -- 61
 	}, { -- 61
 		__index = function(cls, name) -- 61
@@ -185,534 +183,629 @@ do -- 61
 	if _parent_0.__inherited then -- 61
 		_parent_0.__inherited(_parent_0, _class_0) -- 61
 	end -- 61
-	Hammer = _class_0 -- 61
-end -- 116
-local Pipe -- 118
-do -- 118
-	local _class_0 -- 118
-	local _parent_0 = EvilRP_Melee -- 118
-	local _base_0 = { -- 118
-		PrintName = "Pipe", -- 120
-		Description = "Still bent.. but at least it can smash things now without breaking.", -- 122
-		Slot = 0, -- 124
-		Price = 100, -- 126
-		Spawnable = true, -- 127
-		UseHands = true, -- 129
-		ViewModelFOV = 54, -- 131
-		ViewModel = Model("models/tnb/weapons/c_pipe.mdl"), -- 132
-		WorldModel = Model("models/props_canal/mattpipe.mdl"), -- 134
-		ViewModelAppearance = { -- 135
-			Material = "vehicle/metaltrain001d" -- 135
-		}, -- 136
-		WorldModelAppearance = { -- 137
-			Material = "vehicle/metaltrain001d" -- 137
+	Shiv = _class_0 -- 61
+end -- 119
+local Hammer -- 121
+do -- 121
+	local _class_0 -- 121
+	local _parent_0 = EvilRP_Melee -- 121
+	local _base_0 = { -- 121
+		PrintName = "Hammer", -- 123
+		Description = "A handy blunt tool.\nThey were used to build, now they destroy.", -- 125
+		Slot = 0, -- 127
+		Price = 50, -- 129
+		Spawnable = true, -- 130
+		UseHands = true, -- 132
+		ViewModelFOV = 54, -- 134
+		ViewModel = Model("models/tnb/weapons/c_hammer.mdl"), -- 135
+		WorldModel = Model("models/tnb/weapons/w_hammer.mdl"), -- 137
+		ViewModelAppearance = { -- 138
+			Material = "dev/dev_lowermetaldoor02a" -- 138
 		}, -- 139
-		HoldType = "melee", -- 140
-		LowerHoldType = "normal", -- 142
-		Primary = { -- 143
-			ChargeTime = 1, -- 143
-			Light = { -- 146
-				Damage = 10, -- 146
-				DamageType = DMG_CLUB, -- 147
-				Range = 75, -- 149
-				Delay = 0.8, -- 150
-				Act = { -- 152
-					ACT_VM_MISSCENTER, -- 152
-					ACT_VM_MISSCENTER -- 152
-				}, -- 152
-				Sound = { -- 154
-					"Weapon_Crowbar.Melee_Hit", -- 154
-					"Weapon_Crowbar.Single" -- 154
-				} -- 154
-			}, -- 145
-			Heavy = { -- 158
-				Damage = 15, -- 158
-				DamageType = DMG_CLUB, -- 159
-				Range = 75, -- 161
-				Delay = 1.2, -- 162
-				Act = ACT_VM_MISSCENTER, -- 164
-				Sound = { -- 166
-					"Weapon_Crowbar.Melee_Hit", -- 166
-					"Weapon_Crowbar.Single" -- 166
-				} -- 166
-			} -- 157
-		}, -- 170
-		ChargeOffset = { -- 171
-			Pos = Vector(-15, 0, -10), -- 171
-			Ang = Angle(-35, 0, 0) -- 172
-		} -- 118
-	} -- 118
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 173
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 118
-			_base_0[_key_0] = _val_0 -- 118
-		end -- 118
-	end -- 173
-	if _base_0.__index == nil then -- 118
-		_base_0.__index = _base_0 -- 118
-	end -- 173
-	setmetatable(_base_0, _parent_0.__base) -- 118
-	_class_0 = setmetatable({ -- 118
-		__init = function(self, ...) -- 118
-			return _class_0.__parent.__init(self, ...) -- 118
-		end, -- 118
-		__base = _base_0, -- 118
-		__name = "Pipe", -- 118
-		__parent = _parent_0 -- 118
-	}, { -- 118
-		__index = function(cls, name) -- 118
-			local val = rawget(_base_0, name) -- 118
-			if val == nil then -- 118
-				local parent = rawget(cls, "__parent") -- 118
-				if parent then -- 118
-					return parent[name] -- 118
-				end -- 118
-			else -- 118
-				return val -- 118
-			end -- 118
-		end, -- 118
-		__call = function(cls, ...) -- 118
-			local _self_0 = setmetatable({ }, _base_0) -- 118
-			cls.__init(_self_0, ...) -- 118
-			return _self_0 -- 118
-		end -- 118
-	}) -- 118
-	_base_0.__class = _class_0 -- 118
-	if _parent_0.__inherited then -- 118
-		_parent_0.__inherited(_parent_0, _class_0) -- 118
-	end -- 118
-	Pipe = _class_0 -- 118
-end -- 173
-local Bat -- 175
-do -- 175
-	local _class_0 -- 175
-	local _parent_0 = EvilRP_Melee -- 175
-	local _base_0 = { -- 175
-		PrintName = "Bat", -- 177
-		Description = "An ancient tool for breaking things open.\nUsed to be part of a death game.", -- 179
-		Slot = 0, -- 181
-		Price = 150, -- 183
-		Spawnable = true, -- 184
-		UseHands = true, -- 186
-		ViewModelFOV = 54, -- 188
-		ViewModel = Model("models/tnb/weapons/c_baseballbat.mdl"), -- 189
-		WorldModel = Model("models/tnb/weapons/w_bat.mdl"), -- 191
-		ViewModelAppearance = { -- 192
-			Material = "metal/citadel_tilefloor016a" -- 192
-		}, -- 193
-		WorldModelAppearance = { -- 194
-			Material = "metal/citadel_tilefloor016a" -- 194
+		WorldModelAppearance = { -- 140
+			Material = "dev/dev_lowermetaldoor02a" -- 140
+		}, -- 142
+		HoldType = "melee", -- 143
+		LowerHoldType = "normal", -- 145
+		Primary = { -- 146
+			ChargeTime = 0.4, -- 146
+			Light = { -- 149
+				Damage = 10, -- 149
+				DamageType = DMG_CLUB, -- 150
+				Range = 40, -- 152
+				Delay = 0.4, -- 153
+				Act = { -- 155
+					ACT_VM_MISSCENTER, -- 155
+					ACT_VM_MISSCENTER -- 155
+				}, -- 155
+				Sound = { -- 157
+					"placenta/weapons/shovel_hit.ogg", -- 157
+					"placenta/weapons/shovel_hit3.ogg" -- 157
+				} -- 157
+			}, -- 148
+			Heavy = { -- 161
+				Damage = 25, -- 161
+				DamageType = DMG_CLUB, -- 162
+				Range = 75, -- 164
+				Delay = 1, -- 165
+				Act = ACT_VM_MISSCENTER, -- 167
+				Sound = { -- 169
+					"placenta/weapons/melee_frying_pan_01.wav", -- 169
+					"placenta/weapons/melee_frying_pan_04.wav" -- 169
+				} -- 169
+			} -- 160
+		}, -- 173
+		ChargeOffset = { -- 174
+			Pos = Vector(-15, 0, -10), -- 174
+			Ang = Angle(-35, 0, 0) -- 175
+		} -- 121
+	} -- 121
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 176
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 121
+			_base_0[_key_0] = _val_0 -- 121
+		end -- 121
+	end -- 176
+	if _base_0.__index == nil then -- 121
+		_base_0.__index = _base_0 -- 121
+	end -- 176
+	setmetatable(_base_0, _parent_0.__base) -- 121
+	_class_0 = setmetatable({ -- 121
+		__init = function(self, ...) -- 121
+			return _class_0.__parent.__init(self, ...) -- 121
+		end, -- 121
+		__base = _base_0, -- 121
+		__name = "Hammer", -- 121
+		__parent = _parent_0 -- 121
+	}, { -- 121
+		__index = function(cls, name) -- 121
+			local val = rawget(_base_0, name) -- 121
+			if val == nil then -- 121
+				local parent = rawget(cls, "__parent") -- 121
+				if parent then -- 121
+					return parent[name] -- 121
+				end -- 121
+			else -- 121
+				return val -- 121
+			end -- 121
+		end, -- 121
+		__call = function(cls, ...) -- 121
+			local _self_0 = setmetatable({ }, _base_0) -- 121
+			cls.__init(_self_0, ...) -- 121
+			return _self_0 -- 121
+		end -- 121
+	}) -- 121
+	_base_0.__class = _class_0 -- 121
+	if _parent_0.__inherited then -- 121
+		_parent_0.__inherited(_parent_0, _class_0) -- 121
+	end -- 121
+	Hammer = _class_0 -- 121
+end -- 176
+local Pipe -- 178
+do -- 178
+	local _class_0 -- 178
+	local _parent_0 = EvilRP_Melee -- 178
+	local _base_0 = { -- 178
+		PrintName = "Pipe", -- 180
+		Description = "Still bent.. but at least it can smash things now without breaking.", -- 182
+		Slot = 0, -- 184
+		Price = 100, -- 186
+		Spawnable = true, -- 187
+		UseHands = true, -- 189
+		ViewModelFOV = 54, -- 191
+		ViewModel = Model("models/tnb/weapons/c_pipe.mdl"), -- 192
+		WorldModel = Model("models/props_canal/mattpipe.mdl"), -- 194
+		ViewModelAppearance = { -- 195
+			Material = "vehicle/metaltrain001d" -- 195
 		}, -- 196
-		HoldType = "melee2", -- 197
-		LowerHoldType = "normal", -- 199
-		Primary = { -- 200
-			ChargeTime = 1, -- 200
-			Light = { -- 203
-				Damage = 20, -- 203
-				DamageType = DMG_CLUB, -- 204
-				Range = 75, -- 206
-				Delay = 0.8, -- 207
-				Act = { -- 209
-					ACT_VM_MISSCENTER, -- 209
-					ACT_VM_MISSCENTER -- 209
-				}, -- 209
-				Sound = { -- 211
-					"placenta/weapons/pan_impact_world1.wav", -- 211
-					"placenta/weapons/pan_impact_world2.wav" -- 211
-				} -- 211
-			}, -- 202
-			Heavy = { -- 215
-				Damage = 25, -- 215
-				DamageType = DMG_CLUB, -- 216
-				Range = 100, -- 218
-				Delay = 1, -- 219
-				Act = ACT_VM_MISSCENTER, -- 221
-				Sound = { -- 223
-					"placenta/weapons/melee_frying_pan_01.wav", -- 223
-					"placenta/weapons/melee_frying_pan_04.wav" -- 223
-				} -- 223
-			} -- 214
-		}, -- 227
-		ChargeOffset = { -- 228
-			Pos = Vector(-15, 0, -10), -- 228
-			Ang = Angle(-35, 0, 0) -- 229
-		} -- 175
-	} -- 175
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 230
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 175
-			_base_0[_key_0] = _val_0 -- 175
-		end -- 175
-	end -- 230
-	if _base_0.__index == nil then -- 175
-		_base_0.__index = _base_0 -- 175
-	end -- 230
-	setmetatable(_base_0, _parent_0.__base) -- 175
-	_class_0 = setmetatable({ -- 175
-		__init = function(self, ...) -- 175
-			return _class_0.__parent.__init(self, ...) -- 175
-		end, -- 175
-		__base = _base_0, -- 175
-		__name = "Bat", -- 175
-		__parent = _parent_0 -- 175
-	}, { -- 175
-		__index = function(cls, name) -- 175
-			local val = rawget(_base_0, name) -- 175
-			if val == nil then -- 175
-				local parent = rawget(cls, "__parent") -- 175
-				if parent then -- 175
-					return parent[name] -- 175
-				end -- 175
-			else -- 175
-				return val -- 175
-			end -- 175
-		end, -- 175
-		__call = function(cls, ...) -- 175
-			local _self_0 = setmetatable({ }, _base_0) -- 175
-			cls.__init(_self_0, ...) -- 175
-			return _self_0 -- 175
-		end -- 175
-	}) -- 175
-	_base_0.__class = _class_0 -- 175
-	if _parent_0.__inherited then -- 175
-		_parent_0.__inherited(_parent_0, _class_0) -- 175
-	end -- 175
-	Bat = _class_0 -- 175
-end -- 230
-local Shovel -- 232
-do -- 232
-	local _class_0 -- 232
-	local _parent_0 = EvilRP_Melee -- 232
-	local _base_0 = { -- 232
-		PrintName = "Shovel", -- 234
-		Description = "With this you could dig outta here!\nIf you weren't surrounded by layers of concrete and steel.", -- 235
-		MineBonus = 2, -- 236
-		Slot = 0, -- 238
-		Price = 300, -- 240
-		Spawnable = true, -- 241
-		UseHands = true, -- 243
-		ViewModelFOV = 54, -- 245
-		ViewModel = Model("models/tnb/weapons/c_shovel.mdl"), -- 246
-		WorldModel = Model("models/tnb/weapons/w_shovel.mdl"), -- 248
-		ViewModelAppearance = { -- 249
-			Material = "metal/metalpipe_vent001c" -- 249
-		}, -- 250
-		WorldModelAppearance = { -- 251
-			Material = "metal/metalpipe_vent001c" -- 251
+		WorldModelAppearance = { -- 197
+			Material = "vehicle/metaltrain001d" -- 197
+		}, -- 199
+		HoldType = "melee", -- 200
+		LowerHoldType = "normal", -- 202
+		Primary = { -- 203
+			ChargeTime = 1, -- 203
+			Light = { -- 206
+				Damage = 10, -- 206
+				DamageType = DMG_CLUB, -- 207
+				Range = 75, -- 209
+				Delay = 0.8, -- 210
+				Act = { -- 212
+					ACT_VM_MISSCENTER, -- 212
+					ACT_VM_MISSCENTER -- 212
+				}, -- 212
+				Sound = { -- 214
+					"Weapon_Crowbar.Melee_Hit", -- 214
+					"Weapon_Crowbar.Single" -- 214
+				} -- 214
+			}, -- 205
+			Heavy = { -- 218
+				Damage = 15, -- 218
+				DamageType = DMG_CLUB, -- 219
+				Range = 75, -- 221
+				Delay = 1.2, -- 222
+				Act = ACT_VM_MISSCENTER, -- 224
+				Sound = { -- 226
+					"Weapon_Crowbar.Melee_Hit", -- 226
+					"Weapon_Crowbar.Single" -- 226
+				} -- 226
+			} -- 217
+		}, -- 230
+		ChargeOffset = { -- 231
+			Pos = Vector(-15, 0, -10), -- 231
+			Ang = Angle(-35, 0, 0) -- 232
+		} -- 178
+	} -- 178
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 233
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 178
+			_base_0[_key_0] = _val_0 -- 178
+		end -- 178
+	end -- 233
+	if _base_0.__index == nil then -- 178
+		_base_0.__index = _base_0 -- 178
+	end -- 233
+	setmetatable(_base_0, _parent_0.__base) -- 178
+	_class_0 = setmetatable({ -- 178
+		__init = function(self, ...) -- 178
+			return _class_0.__parent.__init(self, ...) -- 178
+		end, -- 178
+		__base = _base_0, -- 178
+		__name = "Pipe", -- 178
+		__parent = _parent_0 -- 178
+	}, { -- 178
+		__index = function(cls, name) -- 178
+			local val = rawget(_base_0, name) -- 178
+			if val == nil then -- 178
+				local parent = rawget(cls, "__parent") -- 178
+				if parent then -- 178
+					return parent[name] -- 178
+				end -- 178
+			else -- 178
+				return val -- 178
+			end -- 178
+		end, -- 178
+		__call = function(cls, ...) -- 178
+			local _self_0 = setmetatable({ }, _base_0) -- 178
+			cls.__init(_self_0, ...) -- 178
+			return _self_0 -- 178
+		end -- 178
+	}) -- 178
+	_base_0.__class = _class_0 -- 178
+	if _parent_0.__inherited then -- 178
+		_parent_0.__inherited(_parent_0, _class_0) -- 178
+	end -- 178
+	Pipe = _class_0 -- 178
+end -- 233
+local Bat -- 235
+do -- 235
+	local _class_0 -- 235
+	local _parent_0 = EvilRP_Melee -- 235
+	local _base_0 = { -- 235
+		PrintName = "Bat", -- 237
+		Description = "An ancient tool for breaking things open.\nUsed to be part of a death game.", -- 239
+		Slot = 0, -- 241
+		Price = 150, -- 243
+		Spawnable = true, -- 244
+		UseHands = true, -- 246
+		ViewModelFOV = 54, -- 248
+		ViewModel = Model("models/tnb/weapons/c_baseballbat.mdl"), -- 249
+		WorldModel = Model("models/tnb/weapons/w_bat.mdl"), -- 251
+		ViewModelAppearance = { -- 252
+			Material = "metal/citadel_tilefloor016a" -- 252
 		}, -- 253
-		HoldType = "melee2", -- 254
-		LowerHoldType = "normal", -- 256
-		Primary = { -- 257
-			ChargeTime = 2, -- 257
-			Light = { -- 260
-				Damage = 20, -- 260
-				DamageType = DMG_CLUB, -- 261
-				Range = 120, -- 263
-				Delay = 1, -- 264
-				Act = { -- 266
-					ACT_VM_MISSCENTER, -- 266
-					ACT_VM_MISSCENTER -- 266
-				}, -- 266
-				Sound = { -- 268
-					"Weapon_Crowbar.Melee_Hit", -- 268
-					"Weapon_Crowbar.Single" -- 268
-				} -- 268
-			}, -- 259
-			Heavy = { -- 272
-				Damage = 30, -- 272
-				DamageType = DMG_CLUB, -- 273
-				Range = 120, -- 275
-				Delay = 2, -- 276
-				Act = ACT_VM_MISSCENTER, -- 278
-				Sound = { -- 280
-					"Weapon_Crowbar.Melee_Hit", -- 280
-					"Weapon_Crowbar.Single" -- 280
-				} -- 280
-			} -- 271
-		}, -- 284
-		ChargeOffset = { -- 285
-			Pos = Vector(-15, 0, -10), -- 285
-			Ang = Angle(-35, 0, 0) -- 286
-		} -- 232
-	} -- 232
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 287
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 232
-			_base_0[_key_0] = _val_0 -- 232
-		end -- 232
-	end -- 287
-	if _base_0.__index == nil then -- 232
-		_base_0.__index = _base_0 -- 232
-	end -- 287
-	setmetatable(_base_0, _parent_0.__base) -- 232
-	_class_0 = setmetatable({ -- 232
-		__init = function(self, ...) -- 232
-			return _class_0.__parent.__init(self, ...) -- 232
-		end, -- 232
-		__base = _base_0, -- 232
-		__name = "Shovel", -- 232
-		__parent = _parent_0 -- 232
-	}, { -- 232
-		__index = function(cls, name) -- 232
-			local val = rawget(_base_0, name) -- 232
-			if val == nil then -- 232
-				local parent = rawget(cls, "__parent") -- 232
-				if parent then -- 232
-					return parent[name] -- 232
-				end -- 232
-			else -- 232
-				return val -- 232
-			end -- 232
-		end, -- 232
-		__call = function(cls, ...) -- 232
-			local _self_0 = setmetatable({ }, _base_0) -- 232
-			cls.__init(_self_0, ...) -- 232
-			return _self_0 -- 232
-		end -- 232
-	}) -- 232
-	_base_0.__class = _class_0 -- 232
-	if _parent_0.__inherited then -- 232
-		_parent_0.__inherited(_parent_0, _class_0) -- 232
-	end -- 232
-	Shovel = _class_0 -- 232
-end -- 287
-local AxeSwing -- 289
-do -- 289
-	local _class_0 -- 289
-	local _parent_0 = SOUND -- 289
-	local _base_0 = { -- 289
-		sound = "placenta/weapons/axe_swing.wav" -- 289
-	} -- 289
+		WorldModelAppearance = { -- 254
+			Material = "metal/citadel_tilefloor016a" -- 254
+		}, -- 256
+		HoldType = "melee2", -- 257
+		LowerHoldType = "normal", -- 259
+		Primary = { -- 260
+			ChargeTime = 1, -- 260
+			Light = { -- 263
+				Damage = 20, -- 263
+				DamageType = DMG_CLUB, -- 264
+				Range = 75, -- 266
+				Delay = 0.8, -- 267
+				Act = { -- 269
+					ACT_VM_MISSCENTER, -- 269
+					ACT_VM_MISSCENTER -- 269
+				}, -- 269
+				Sound = { -- 271
+					"placenta/weapons/pan_impact_world1.wav", -- 271
+					"placenta/weapons/pan_impact_world2.wav" -- 271
+				} -- 271
+			}, -- 262
+			Heavy = { -- 275
+				Damage = 25, -- 275
+				DamageType = DMG_CLUB, -- 276
+				Range = 100, -- 278
+				Delay = 1, -- 279
+				Act = ACT_VM_MISSCENTER, -- 281
+				Sound = { -- 283
+					"placenta/weapons/melee_frying_pan_01.wav", -- 283
+					"placenta/weapons/melee_frying_pan_04.wav" -- 283
+				} -- 283
+			} -- 274
+		}, -- 287
+		ChargeOffset = { -- 288
+			Pos = Vector(-15, 0, -10), -- 288
+			Ang = Angle(-35, 0, 0) -- 289
+		} -- 235
+	} -- 235
 	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 290
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 289
-			_base_0[_key_0] = _val_0 -- 289
-		end -- 289
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 235
+			_base_0[_key_0] = _val_0 -- 235
+		end -- 235
 	end -- 290
-	if _base_0.__index == nil then -- 289
-		_base_0.__index = _base_0 -- 289
+	if _base_0.__index == nil then -- 235
+		_base_0.__index = _base_0 -- 235
 	end -- 290
-	setmetatable(_base_0, _parent_0.__base) -- 289
-	_class_0 = setmetatable({ -- 289
-		__init = function(self, ...) -- 289
-			return _class_0.__parent.__init(self, ...) -- 289
-		end, -- 289
-		__base = _base_0, -- 289
-		__name = "AxeSwing", -- 289
-		__parent = _parent_0 -- 289
-	}, { -- 289
-		__index = function(cls, name) -- 289
-			local val = rawget(_base_0, name) -- 289
-			if val == nil then -- 289
-				local parent = rawget(cls, "__parent") -- 289
-				if parent then -- 289
-					return parent[name] -- 289
-				end -- 289
-			else -- 289
-				return val -- 289
-			end -- 289
-		end, -- 289
-		__call = function(cls, ...) -- 289
-			local _self_0 = setmetatable({ }, _base_0) -- 289
-			cls.__init(_self_0, ...) -- 289
-			return _self_0 -- 289
-		end -- 289
-	}) -- 289
-	_base_0.__class = _class_0 -- 289
-	if _parent_0.__inherited then -- 289
-		_parent_0.__inherited(_parent_0, _class_0) -- 289
-	end -- 289
-	AxeSwing = _class_0 -- 289
+	setmetatable(_base_0, _parent_0.__base) -- 235
+	_class_0 = setmetatable({ -- 235
+		__init = function(self, ...) -- 235
+			return _class_0.__parent.__init(self, ...) -- 235
+		end, -- 235
+		__base = _base_0, -- 235
+		__name = "Bat", -- 235
+		__parent = _parent_0 -- 235
+	}, { -- 235
+		__index = function(cls, name) -- 235
+			local val = rawget(_base_0, name) -- 235
+			if val == nil then -- 235
+				local parent = rawget(cls, "__parent") -- 235
+				if parent then -- 235
+					return parent[name] -- 235
+				end -- 235
+			else -- 235
+				return val -- 235
+			end -- 235
+		end, -- 235
+		__call = function(cls, ...) -- 235
+			local _self_0 = setmetatable({ }, _base_0) -- 235
+			cls.__init(_self_0, ...) -- 235
+			return _self_0 -- 235
+		end -- 235
+	}) -- 235
+	_base_0.__class = _class_0 -- 235
+	if _parent_0.__inherited then -- 235
+		_parent_0.__inherited(_parent_0, _class_0) -- 235
+	end -- 235
+	Bat = _class_0 -- 235
 end -- 290
-local AxeHitBody -- 291
-do -- 291
-	local _class_0 -- 291
-	local _parent_0 = SOUND -- 291
-	local _base_0 = { -- 291
-		sound = "placenta/weapons/axe_hitbody.wav" -- 291
-	} -- 291
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 292
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 291
-			_base_0[_key_0] = _val_0 -- 291
-		end -- 291
+local Shovel -- 292
+do -- 292
+	local _class_0 -- 292
+	local _parent_0 = EvilRP_Melee -- 292
+	local _base_0 = { -- 292
+		PrintName = "Shovel", -- 294
+		Description = "With this you could dig outta here!\nIf you weren't surrounded by layers of concrete and steel.", -- 295
+		MineBonus = 2, -- 296
+		Slot = 0, -- 298
+		Price = 300, -- 300
+		Spawnable = true, -- 301
+		UseHands = true, -- 303
+		ViewModelFOV = 54, -- 305
+		ViewModel = Model("models/tnb/weapons/c_shovel.mdl"), -- 306
+		WorldModel = Model("models/tnb/weapons/w_shovel.mdl"), -- 308
+		ViewModelAppearance = { -- 309
+			Material = "metal/metalpipe_vent001c" -- 309
+		}, -- 310
+		WorldModelAppearance = { -- 311
+			Material = "metal/metalpipe_vent001c" -- 311
+		}, -- 313
+		HoldType = "melee2", -- 314
+		LowerHoldType = "normal", -- 316
+		Primary = { -- 317
+			ChargeTime = 2, -- 317
+			Light = { -- 320
+				Damage = 20, -- 320
+				DamageType = DMG_CLUB, -- 321
+				Range = 120, -- 323
+				Delay = 1, -- 324
+				Act = { -- 326
+					ACT_VM_MISSCENTER, -- 326
+					ACT_VM_MISSCENTER -- 326
+				}, -- 326
+				Sound = { -- 328
+					"Weapon_Crowbar.Melee_Hit", -- 328
+					"Weapon_Crowbar.Single" -- 328
+				} -- 328
+			}, -- 319
+			Heavy = { -- 332
+				Damage = 30, -- 332
+				DamageType = DMG_CLUB, -- 333
+				Range = 120, -- 335
+				Delay = 2, -- 336
+				Act = ACT_VM_MISSCENTER, -- 338
+				Sound = { -- 340
+					"Weapon_Crowbar.Melee_Hit", -- 340
+					"Weapon_Crowbar.Single" -- 340
+				} -- 340
+			} -- 331
+		}, -- 344
+		ChargeOffset = { -- 345
+			Pos = Vector(-15, 0, -10), -- 345
+			Ang = Angle(-35, 0, 0) -- 346
+		} -- 292
+	} -- 292
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 347
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 292
+			_base_0[_key_0] = _val_0 -- 292
+		end -- 292
+	end -- 347
+	if _base_0.__index == nil then -- 292
+		_base_0.__index = _base_0 -- 292
+	end -- 347
+	setmetatable(_base_0, _parent_0.__base) -- 292
+	_class_0 = setmetatable({ -- 292
+		__init = function(self, ...) -- 292
+			return _class_0.__parent.__init(self, ...) -- 292
+		end, -- 292
+		__base = _base_0, -- 292
+		__name = "Shovel", -- 292
+		__parent = _parent_0 -- 292
+	}, { -- 292
+		__index = function(cls, name) -- 292
+			local val = rawget(_base_0, name) -- 292
+			if val == nil then -- 292
+				local parent = rawget(cls, "__parent") -- 292
+				if parent then -- 292
+					return parent[name] -- 292
+				end -- 292
+			else -- 292
+				return val -- 292
+			end -- 292
+		end, -- 292
+		__call = function(cls, ...) -- 292
+			local _self_0 = setmetatable({ }, _base_0) -- 292
+			cls.__init(_self_0, ...) -- 292
+			return _self_0 -- 292
+		end -- 292
+	}) -- 292
+	_base_0.__class = _class_0 -- 292
+	if _parent_0.__inherited then -- 292
+		_parent_0.__inherited(_parent_0, _class_0) -- 292
 	end -- 292
-	if _base_0.__index == nil then -- 291
-		_base_0.__index = _base_0 -- 291
-	end -- 292
-	setmetatable(_base_0, _parent_0.__base) -- 291
-	_class_0 = setmetatable({ -- 291
-		__init = function(self, ...) -- 291
-			return _class_0.__parent.__init(self, ...) -- 291
-		end, -- 291
-		__base = _base_0, -- 291
-		__name = "AxeHitBody", -- 291
-		__parent = _parent_0 -- 291
-	}, { -- 291
-		__index = function(cls, name) -- 291
-			local val = rawget(_base_0, name) -- 291
-			if val == nil then -- 291
-				local parent = rawget(cls, "__parent") -- 291
-				if parent then -- 291
-					return parent[name] -- 291
-				end -- 291
-			else -- 291
-				return val -- 291
-			end -- 291
-		end, -- 291
-		__call = function(cls, ...) -- 291
-			local _self_0 = setmetatable({ }, _base_0) -- 291
-			cls.__init(_self_0, ...) -- 291
-			return _self_0 -- 291
-		end -- 291
-	}) -- 291
-	_base_0.__class = _class_0 -- 291
-	if _parent_0.__inherited then -- 291
-		_parent_0.__inherited(_parent_0, _class_0) -- 291
-	end -- 291
-	AxeHitBody = _class_0 -- 291
-end -- 292
-local AxeHitWall -- 293
-do -- 293
-	local _class_0 -- 293
-	local _parent_0 = SOUND -- 293
-	local _base_0 = { -- 293
-		sound = "placenta/weapons/axe_hitwall.wav" -- 293
-	} -- 293
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 294
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 293
-			_base_0[_key_0] = _val_0 -- 293
-		end -- 293
-	end -- 294
-	if _base_0.__index == nil then -- 293
-		_base_0.__index = _base_0 -- 293
-	end -- 294
-	setmetatable(_base_0, _parent_0.__base) -- 293
-	_class_0 = setmetatable({ -- 293
-		__init = function(self, ...) -- 293
-			return _class_0.__parent.__init(self, ...) -- 293
-		end, -- 293
-		__base = _base_0, -- 293
-		__name = "AxeHitWall", -- 293
-		__parent = _parent_0 -- 293
-	}, { -- 293
-		__index = function(cls, name) -- 293
-			local val = rawget(_base_0, name) -- 293
-			if val == nil then -- 293
-				local parent = rawget(cls, "__parent") -- 293
-				if parent then -- 293
-					return parent[name] -- 293
-				end -- 293
-			else -- 293
-				return val -- 293
-			end -- 293
-		end, -- 293
-		__call = function(cls, ...) -- 293
-			local _self_0 = setmetatable({ }, _base_0) -- 293
-			cls.__init(_self_0, ...) -- 293
-			return _self_0 -- 293
-		end -- 293
-	}) -- 293
-	_base_0.__class = _class_0 -- 293
-	if _parent_0.__inherited then -- 293
-		_parent_0.__inherited(_parent_0, _class_0) -- 293
-	end -- 293
-	AxeHitWall = _class_0 -- 293
-end -- 294
-local Axe -- 295
-do -- 295
-	local _class_0 -- 295
-	local _parent_0 = EvilRP_Melee -- 295
-	local _base_0 = { -- 295
-		PrintName = "Machete", -- 297
-		Description = "A large blade for cutting foilage. Favored by killers.", -- 299
-		TreeBonus = 2, -- 301
-		Slot = 0, -- 303
-		Price = 300, -- 305
-		Spawnable = true, -- 306
-		UseHands = true, -- 308
-		ViewModelFOV = 54, -- 310
-		ViewModel = Model("models/tnb/weapons/c_machete.mdl"), -- 311
-		WorldModel = Model("models/tnb/weapons/w_machete.mdl"), -- 313
-		ViewModelAppearance = { -- 314
-			Material = "metal/metalwall029a" -- 314
-		}, -- 315
-		WorldModelAppearance = { -- 316
-			Material = "metal/metalwall029a" -- 316
-		}, -- 318
-		HoldType = "melee", -- 319
-		LowerHoldType = "normal", -- 321
-		Primary = { -- 322
-			ChargeTime = 2, -- 322
-			Light = { -- 325
-				Damage = 20, -- 325
-				DamageType = DMG_SLASH, -- 326
-				Range = 120, -- 328
-				Delay = 1, -- 329
-				Act = { -- 331
-					ACT_VM_MISSCENTER, -- 331
-					ACT_VM_MISSCENTER -- 331
-				}, -- 331
-				Sound = { -- 333
-					"AxeHitBody", -- 333
-					"AxeSwing", -- 333
-					"AxeHitWall" -- 333
-				} -- 333
-			}, -- 324
-			Heavy = { -- 337
-				Damage = 30, -- 337
-				DamageType = DMG_SLASH, -- 338
-				Range = 120, -- 340
-				Delay = 2, -- 341
-				Act = ACT_VM_MISSCENTER, -- 343
-				Sound = { -- 345
-					"AxeHitBody", -- 345
-					"AxeSwing", -- 345
-					"AxeHitWall" -- 345
-				} -- 345
-			} -- 336
-		}, -- 349
-		ViewOffset = { -- 350
-			Pos = Vector(-6, 0, 6) -- 350
-		}, -- 353
-		ChargeOffset = { -- 354
-			Pos = Vector(-15, 0, -10), -- 354
-			Ang = Angle(-35, 0, 0) -- 355
-		} -- 295
-	} -- 295
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 356
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 295
-			_base_0[_key_0] = _val_0 -- 295
-		end -- 295
-	end -- 356
-	if _base_0.__index == nil then -- 295
-		_base_0.__index = _base_0 -- 295
-	end -- 356
-	setmetatable(_base_0, _parent_0.__base) -- 295
-	_class_0 = setmetatable({ -- 295
-		__init = function(self, ...) -- 295
-			return _class_0.__parent.__init(self, ...) -- 295
-		end, -- 295
-		__base = _base_0, -- 295
-		__name = "Axe", -- 295
-		__parent = _parent_0 -- 295
-	}, { -- 295
-		__index = function(cls, name) -- 295
-			local val = rawget(_base_0, name) -- 295
-			if val == nil then -- 295
-				local parent = rawget(cls, "__parent") -- 295
-				if parent then -- 295
-					return parent[name] -- 295
-				end -- 295
-			else -- 295
-				return val -- 295
-			end -- 295
-		end, -- 295
-		__call = function(cls, ...) -- 295
-			local _self_0 = setmetatable({ }, _base_0) -- 295
-			cls.__init(_self_0, ...) -- 295
-			return _self_0 -- 295
-		end -- 295
-	}) -- 295
-	_base_0.__class = _class_0 -- 295
-	if _parent_0.__inherited then -- 295
-		_parent_0.__inherited(_parent_0, _class_0) -- 295
-	end -- 295
-	Axe = _class_0 -- 295
-	return _class_0 -- 356
-end -- 356
+	Shovel = _class_0 -- 292
+end -- 347
+local AxeSwing -- 349
+do -- 349
+	local _class_0 -- 349
+	local _parent_0 = SOUND -- 349
+	local _base_0 = { -- 349
+		sound = "placenta/weapons/axe_swing.wav" -- 349
+	} -- 349
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 350
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 349
+			_base_0[_key_0] = _val_0 -- 349
+		end -- 349
+	end -- 350
+	if _base_0.__index == nil then -- 349
+		_base_0.__index = _base_0 -- 349
+	end -- 350
+	setmetatable(_base_0, _parent_0.__base) -- 349
+	_class_0 = setmetatable({ -- 349
+		__init = function(self, ...) -- 349
+			return _class_0.__parent.__init(self, ...) -- 349
+		end, -- 349
+		__base = _base_0, -- 349
+		__name = "AxeSwing", -- 349
+		__parent = _parent_0 -- 349
+	}, { -- 349
+		__index = function(cls, name) -- 349
+			local val = rawget(_base_0, name) -- 349
+			if val == nil then -- 349
+				local parent = rawget(cls, "__parent") -- 349
+				if parent then -- 349
+					return parent[name] -- 349
+				end -- 349
+			else -- 349
+				return val -- 349
+			end -- 349
+		end, -- 349
+		__call = function(cls, ...) -- 349
+			local _self_0 = setmetatable({ }, _base_0) -- 349
+			cls.__init(_self_0, ...) -- 349
+			return _self_0 -- 349
+		end -- 349
+	}) -- 349
+	_base_0.__class = _class_0 -- 349
+	if _parent_0.__inherited then -- 349
+		_parent_0.__inherited(_parent_0, _class_0) -- 349
+	end -- 349
+	AxeSwing = _class_0 -- 349
+end -- 350
+local AxeHitBody -- 351
+do -- 351
+	local _class_0 -- 351
+	local _parent_0 = SOUND -- 351
+	local _base_0 = { -- 351
+		sound = "placenta/weapons/axe_hitbody.wav" -- 351
+	} -- 351
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 352
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 351
+			_base_0[_key_0] = _val_0 -- 351
+		end -- 351
+	end -- 352
+	if _base_0.__index == nil then -- 351
+		_base_0.__index = _base_0 -- 351
+	end -- 352
+	setmetatable(_base_0, _parent_0.__base) -- 351
+	_class_0 = setmetatable({ -- 351
+		__init = function(self, ...) -- 351
+			return _class_0.__parent.__init(self, ...) -- 351
+		end, -- 351
+		__base = _base_0, -- 351
+		__name = "AxeHitBody", -- 351
+		__parent = _parent_0 -- 351
+	}, { -- 351
+		__index = function(cls, name) -- 351
+			local val = rawget(_base_0, name) -- 351
+			if val == nil then -- 351
+				local parent = rawget(cls, "__parent") -- 351
+				if parent then -- 351
+					return parent[name] -- 351
+				end -- 351
+			else -- 351
+				return val -- 351
+			end -- 351
+		end, -- 351
+		__call = function(cls, ...) -- 351
+			local _self_0 = setmetatable({ }, _base_0) -- 351
+			cls.__init(_self_0, ...) -- 351
+			return _self_0 -- 351
+		end -- 351
+	}) -- 351
+	_base_0.__class = _class_0 -- 351
+	if _parent_0.__inherited then -- 351
+		_parent_0.__inherited(_parent_0, _class_0) -- 351
+	end -- 351
+	AxeHitBody = _class_0 -- 351
+end -- 352
+local AxeHitWall -- 353
+do -- 353
+	local _class_0 -- 353
+	local _parent_0 = SOUND -- 353
+	local _base_0 = { -- 353
+		sound = "placenta/weapons/axe_hitwall.wav" -- 353
+	} -- 353
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 354
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 353
+			_base_0[_key_0] = _val_0 -- 353
+		end -- 353
+	end -- 354
+	if _base_0.__index == nil then -- 353
+		_base_0.__index = _base_0 -- 353
+	end -- 354
+	setmetatable(_base_0, _parent_0.__base) -- 353
+	_class_0 = setmetatable({ -- 353
+		__init = function(self, ...) -- 353
+			return _class_0.__parent.__init(self, ...) -- 353
+		end, -- 353
+		__base = _base_0, -- 353
+		__name = "AxeHitWall", -- 353
+		__parent = _parent_0 -- 353
+	}, { -- 353
+		__index = function(cls, name) -- 353
+			local val = rawget(_base_0, name) -- 353
+			if val == nil then -- 353
+				local parent = rawget(cls, "__parent") -- 353
+				if parent then -- 353
+					return parent[name] -- 353
+				end -- 353
+			else -- 353
+				return val -- 353
+			end -- 353
+		end, -- 353
+		__call = function(cls, ...) -- 353
+			local _self_0 = setmetatable({ }, _base_0) -- 353
+			cls.__init(_self_0, ...) -- 353
+			return _self_0 -- 353
+		end -- 353
+	}) -- 353
+	_base_0.__class = _class_0 -- 353
+	if _parent_0.__inherited then -- 353
+		_parent_0.__inherited(_parent_0, _class_0) -- 353
+	end -- 353
+	AxeHitWall = _class_0 -- 353
+end -- 354
+local Axe -- 355
+do -- 355
+	local _class_0 -- 355
+	local _parent_0 = EvilRP_Melee -- 355
+	local _base_0 = { -- 355
+		PrintName = "Machete", -- 357
+		Description = "A large blade for cutting foilage. Favored by killers.", -- 359
+		TreeBonus = 2, -- 361
+		Slot = 0, -- 363
+		Price = 300, -- 365
+		Spawnable = true, -- 366
+		UseHands = true, -- 368
+		ViewModelFOV = 54, -- 370
+		ViewModel = Model("models/tnb/weapons/c_machete.mdl"), -- 371
+		WorldModel = Model("models/tnb/weapons/w_machete.mdl"), -- 373
+		ViewModelAppearance = { -- 374
+			Material = "metal/metalwall029a" -- 374
+		}, -- 375
+		WorldModelAppearance = { -- 376
+			Material = "metal/metalwall029a" -- 376
+		}, -- 378
+		HoldType = "melee", -- 379
+		LowerHoldType = "normal", -- 381
+		Primary = { -- 382
+			ChargeTime = 2, -- 382
+			Light = { -- 385
+				Damage = 20, -- 385
+				DamageType = DMG_SLASH, -- 386
+				Range = 120, -- 388
+				Delay = 1, -- 389
+				Act = { -- 391
+					ACT_VM_MISSCENTER, -- 391
+					ACT_VM_MISSCENTER -- 391
+				}, -- 391
+				Sound = { -- 393
+					"AxeHitBody", -- 393
+					"AxeSwing", -- 393
+					"AxeHitWall" -- 393
+				} -- 393
+			}, -- 384
+			Heavy = { -- 397
+				Damage = 30, -- 397
+				DamageType = DMG_SLASH, -- 398
+				Range = 120, -- 400
+				Delay = 2, -- 401
+				Act = ACT_VM_MISSCENTER, -- 403
+				Sound = { -- 405
+					"AxeHitBody", -- 405
+					"AxeSwing", -- 405
+					"AxeHitWall" -- 405
+				} -- 405
+			} -- 396
+		}, -- 409
+		ViewOffset = { -- 410
+			Pos = Vector(-6, 0, 6) -- 410
+		}, -- 413
+		ChargeOffset = { -- 414
+			Pos = Vector(-15, 0, -10), -- 414
+			Ang = Angle(-35, 0, 0) -- 415
+		} -- 355
+	} -- 355
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 416
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 355
+			_base_0[_key_0] = _val_0 -- 355
+		end -- 355
+	end -- 416
+	if _base_0.__index == nil then -- 355
+		_base_0.__index = _base_0 -- 355
+	end -- 416
+	setmetatable(_base_0, _parent_0.__base) -- 355
+	_class_0 = setmetatable({ -- 355
+		__init = function(self, ...) -- 355
+			return _class_0.__parent.__init(self, ...) -- 355
+		end, -- 355
+		__base = _base_0, -- 355
+		__name = "Axe", -- 355
+		__parent = _parent_0 -- 355
+	}, { -- 355
+		__index = function(cls, name) -- 355
+			local val = rawget(_base_0, name) -- 355
+			if val == nil then -- 355
+				local parent = rawget(cls, "__parent") -- 355
+				if parent then -- 355
+					return parent[name] -- 355
+				end -- 355
+			else -- 355
+				return val -- 355
+			end -- 355
+		end, -- 355
+		__call = function(cls, ...) -- 355
+			local _self_0 = setmetatable({ }, _base_0) -- 355
+			cls.__init(_self_0, ...) -- 355
+			return _self_0 -- 355
+		end -- 355
+	}) -- 355
+	_base_0.__class = _class_0 -- 355
+	if _parent_0.__inherited then -- 355
+		_parent_0.__inherited(_parent_0, _class_0) -- 355
+	end -- 355
+	Axe = _class_0 -- 355
+	return _class_0 -- 416
+end -- 416

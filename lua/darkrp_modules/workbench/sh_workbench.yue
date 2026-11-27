@@ -7,7 +7,35 @@ screen = Material"glass/glasswindow017a"
 recipes = {
   {
     inputs: {"metal/scrap", "metal/scrap"}
-    output: "trash/bentpipe"
+    output: "material/bentpipe"
+  }
+  {
+    inputs: {"metal/metalcan", "metal/sheet"}
+    output: "material/frame"
+  }
+  {
+    inputs: {"metal/metalcan", "material/frame"}
+    output: "material/remnchop"
+  }
+  {
+    inputs: {"material/frame", "material/bentpipe"}
+    output: "material/remnpop"
+  }
+  {
+    inputs: {"material/bentpipe", "material/bentpipe"}
+    output: "material/impstirner"
+  }
+  {
+    inputs: {"wood/scrap", "wood/scrap"}
+    output: "material/woodenboard"
+  }
+  {
+    inputs: {"polymer/thermoplastic", "metal/scrap"}
+    output: "material/dullshiv"
+  }
+  {
+    inputs: {"wood/scrap", "material/bentpipe"}
+    output: "material/imphosepipe"
   }
 } 
 
