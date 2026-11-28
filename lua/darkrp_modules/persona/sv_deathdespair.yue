@@ -1,0 +1,80 @@
+-- murder despair tiers
+-- each persona/oddity leans a killer one way: -1 toward depraved, +1 toward distraught.
+-- Anything not listed counts as 0
+persona_lean = {
+  [PERSONA_KOMMANDER]: -1
+  [PERSONA_LOGIKANT]: -1
+  [PERSONA_NARCISSIST]: -1
+  [PERSONA_DELUSIONIST]: -1
+  [PERSONA_IDEALIST]: 1
+  [PERSONA_ALTRUIST]: 1
+  [PERSONA_FAMILYMAN]: 1
+  [PERSONA_CEO]: 1
+}
+
+oddity_lean = {
+  [ODDITY_NECROPHILIA]: -1
+  [ODDITY_CANNIBALISM]: -1
+  [ODDITY_DELINQUENCY]: -1
+  [ODDITY_COTARDISM]: 1
+  [ODDITY_DEPRESSION]: 1
+}
+
+TIERS = {
+  distraught: {
+    despair: 70
+    frighten: true
+    lines: {
+      "<c=120,120,255>What have I done... I can still see their eyes."
+      "<c=120,120,255>No, no, no. I didn't mean it. I didn't MEAN it."
+      "<c=120,120,255>I'm a monster. They're going to come for me next."
+      "<c=120,120,255>I can't stop shaking. Please, someone, make it stop."
+    }
+  }
+  disturbed: {
+    despair: 40
+    frighten: false
+    lines: {
+      "<c=180,180,180>It went quiet so fast. Too fast."
+      "<c=180,180,180>The warmth left them while I watched."
+      "<c=180,180,180>Something in me went cold just now."
+      "<c=180,180,180>One less heartbeat in this place."
+    }
+  }
+  depraved: {
+    despair: 20
+    frighten: false
+    lines: {
+      "<c=200,0,0>Flesh. That's all they ever were."
+      "<c=200,0,0>Another one for the pile. Who's next?"
+      "<c=200,0,0>I felt nothing. I'd do it again."
+      "<c=200,0,0>They should have stayed out of my way."
+    }
+  }
+}
+
+tier_for = (ply) ->
+  lean = 0
+  for persona, v in pairs persona_lean
+    lean += v if ply\HasPersona persona
+  for oddity, v in pairs oddity_lean
+    lean += v if ply\HasOddity oddity
+  return TIERS.depraved if lean < 0
+  return TIERS.distraught if lean > 0
+  return TIERS.disturbed
+
+murder_despair = (attacker) ->
+  tier = tier_for attacker
+  attacker\AddDespair tier.despair
+  attacker\Notify tier.lines[math.random(#tier.lines)]
+  if tier.frighten
+    net.Start"evilrp_frighten"
+    net.Send attacker
+
+death_despair = (ply, attacker, dmg) ->
+  return if ply\Team! == TEAM_GHOST
+  return unless IsValid(attacker) and attacker\IsPlayer!
+  return if attacker == ply
+  murder_despair attacker
+
+hook.Add "DoPlayerDeath", "death_despair", death_despair
