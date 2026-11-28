@@ -128,79 +128,82 @@ do -- 14
 				return -- 120
 			end -- 114
 			local patient = self:GetPatient() -- 121
-			local cost = self:CostFor(ply) -- 122
-			if ply:getDarkRPVar("money") < cost and not IsValid(self:GetPatient()) then -- 123
-				ply:Notify("<c=200,0,0>It sucks to be poor. A healing trip costs $" .. tostring(cost) .. ".") -- 125
-				net.Start("evilrp_frighten") -- 126
-				net.Send(ply) -- 127
-				self:EmitSound("items/medshotno1.wav") -- 128
-				return -- 129
+			if IsValid(patient) and patient == ply then -- 123
+				return -- 123
 			end -- 123
-			if IsValid(patient) and patient ~= ply then -- 130
-				ply:Notify("<c=200,0,0>Wait your turn.") -- 132
-				net.Start("evilrp_frighten") -- 133
-				net.Send(ply) -- 134
-				self:EmitSound("items/medshotno1.wav") -- 135
-				return -- 136
-			end -- 130
-			self:SetCharges(self:GetCharges() - 1) -- 139
-			self:SetPatient(ply) -- 140
-			ply:SetNWEntity("evilrp_autostitcher", self) -- 141
-			ply:AddMoney(-cost, "Masshiroi mezame") -- 142
-			self:EmitSound("items/medshot4.wav") -- 143
-			net.Start("evilrp_autostitcher") -- 144
-			net.Send(ply) -- 145
-			net.Start("evilrp_music_start") -- 146
-			return net.Send(ply) -- 147
-		end, -- 149
-		Draw = function(self) -- 149
-			self:DrawModel() -- 150
-			local patient = self:GetPatient() -- 151
-			if patient and IsValid(patient) then -- 152
-				render.SetMaterial(cable) -- 153
-				local pos_start = patient:EyePos() + (patient:GetForward() * 2) + (patient:GetUp() * -16) + (self:GetUp() * 1) -- 154
-				local pos_end = self:GetPos() + (self:GetForward() * 6) + (self:GetRight() * 2.4) -- 155
-				local ct = CurTime() -- 156
-				return render.DrawBeam(pos_start, pos_end, 2 + (1 * math.cos(ct)), math.abs(12 * math.sin(ct * .3)), math.abs(10 * math.cos(ct * .2)), Color(255, 255, 255, 255)) -- 162
-			end -- 152
-		end, -- 164
-		HUDRender = function(self) -- 164
-			local ct = { } -- 165
-			local patient = self:GetPatient() -- 166
-			if lp == patient then -- 167
-				ct[#ct + 1] = "Ohh YES!..." -- 168
-			else -- 170
-				ct[#ct + 1] = "Autostitcher" -- 170
-				ct[#ct + 1] = "Charges: " .. tostring(self:GetCharges()) .. "/" .. tostring(self.MaxCharges) -- 171
-				if lp:Team() == TEAM_SURGEON then -- 172
-					ct[#ct + 1] = { -- 173
-						text = "Use it with your L.R.D. equipped to recharge it.", -- 173
-						font = "Spleen_Label_Small" -- 174
-					} -- 173
-				else -- 176
-					ct[#ct + 1] = { -- 176
-						text = "This will heal you for the low price of $" .. tostring(self:CostFor(lp)) .. ".", -- 176
-						font = "Spleen_Label_Small" -- 177
-					} -- 176
-					if self:GetCharges() >= 0 then -- 178
-						ct[#ct + 1] = { -- 179
-							text = "...or rather, it would heal you if it weren't EMPTY.", -- 179
-							font = "Spleen_Label_Small" -- 180
-						} -- 179
-					end -- 178
-				end -- 172
-			end -- 167
-			return ct -- 181
+			local cost = self:CostFor(ply) -- 124
+			if (ply:getDarkRPVar("money") or 0) < cost then -- 125
+				ply:Notify("<c=200,0,0>It sucks to be poor. A healing trip costs $" .. tostring(cost) .. ".") -- 127
+				net.Start("evilrp_frighten") -- 128
+				net.Send(ply) -- 129
+				self:EmitSound("items/medshotno1.wav") -- 130
+				return -- 131
+			end -- 125
+			if IsValid(patient) and patient ~= ply then -- 132
+				ply:Notify("<c=200,0,0>Wait your turn.") -- 134
+				net.Start("evilrp_frighten") -- 135
+				net.Send(ply) -- 136
+				self:EmitSound("items/medshotno1.wav") -- 137
+				return -- 138
+			end -- 132
+			self:SetCharges(self:GetCharges() - 1) -- 141
+			self:SetPatient(ply) -- 142
+			ply:SetNWEntity("evilrp_autostitcher", self) -- 143
+			ply:AddMoney(-cost, "Masshiroi mezame") -- 144
+			self:EmitSound("items/medshot4.wav") -- 145
+			net.Start("evilrp_autostitcher") -- 146
+			net.Send(ply) -- 147
+			net.Start("evilrp_music_start") -- 148
+			return net.Send(ply) -- 149
+		end, -- 151
+		Draw = function(self) -- 151
+			self:DrawModel() -- 152
+			local patient = self:GetPatient() -- 153
+			if patient and IsValid(patient) then -- 154
+				render.SetMaterial(cable) -- 155
+				local pos_start = patient:EyePos() + (patient:GetForward() * 2) + (patient:GetUp() * -16) + (self:GetUp() * 1) -- 156
+				local pos_end = self:GetPos() + (self:GetForward() * 6) + (self:GetRight() * 2.4) -- 157
+				local ct = CurTime() -- 158
+				return render.DrawBeam(pos_start, pos_end, 2 + (1 * math.cos(ct)), math.abs(12 * math.sin(ct * .3)), math.abs(10 * math.cos(ct * .2)), Color(255, 255, 255, 255)) -- 164
+			end -- 154
+		end, -- 166
+		HUDRender = function(self) -- 166
+			local ct = { } -- 167
+			local patient = self:GetPatient() -- 168
+			if lp == patient then -- 169
+				ct[#ct + 1] = "Ohh YES!..." -- 170
+			else -- 172
+				ct[#ct + 1] = "Autostitcher" -- 172
+				ct[#ct + 1] = "Charges: " .. tostring(self:GetCharges()) .. "/" .. tostring(self.MaxCharges) -- 173
+				if lp:Team() == TEAM_SURGEON then -- 174
+					ct[#ct + 1] = { -- 175
+						text = "Use it with your L.R.D. equipped to recharge it.", -- 175
+						font = "Spleen_Label_Small" -- 176
+					} -- 175
+				else -- 178
+					ct[#ct + 1] = { -- 178
+						text = "This will heal you for the low price of $" .. tostring(self:CostFor(lp)) .. ".", -- 178
+						font = "Spleen_Label_Small" -- 179
+					} -- 178
+					if self:GetCharges() >= 0 then -- 180
+						ct[#ct + 1] = { -- 181
+							text = "...or rather, it would heal you if it weren't EMPTY.", -- 181
+							font = "Spleen_Label_Small" -- 182
+						} -- 181
+					end -- 180
+				end -- 174
+			end -- 169
+			return ct -- 183
 		end -- 14
 	} -- 14
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 181
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 183
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 14
 			_base_0[_key_0] = _val_0 -- 14
 		end -- 14
-	end -- 181
+	end -- 183
 	if _base_0.__index == nil then -- 14
 		_base_0.__index = _base_0 -- 14
-	end -- 181
+	end -- 183
 	setmetatable(_base_0, _parent_0.__base) -- 14
 	_class_0 = setmetatable({ -- 14
 		__init = function(self, ...) -- 14
@@ -232,5 +235,5 @@ do -- 14
 		_parent_0.__inherited(_parent_0, _class_0) -- 14
 	end -- 14
 	Autostitcher = _class_0 -- 14
-	return _class_0 -- 181
-end -- 181
+	return _class_0 -- 183
+end -- 183

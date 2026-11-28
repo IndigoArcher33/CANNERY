@@ -101,7 +101,7 @@ do -- 41
 				return -- 54
 			end -- 54
 			self:SetUseType(SIMPLE_USE) -- 55
-			self:SetModel("models/props_interiors/VendingMachineSoda01a.mdl") -- 56
+			self:SetModel("models/props_combine/combine_intmonitor001.mdl") -- 56
 			self:PhysicsInit(SOLID_VPHYSICS) -- 57
 			self:PhysWake() -- 58
 			return self:GetPhysicsObject():EnableMotion(false) -- 59

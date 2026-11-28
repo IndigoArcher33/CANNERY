@@ -932,297 +932,302 @@ TEAM_URCHIN = DarkRP.createJob("Urchin", { -- 350
 			15 -- 432
 		} -- 432
 		ply:SetSkin(skins[math.random(1, #skins)]) -- 433
-		return false -- 434
+		local money = ply:getDarkRPVar("money") or 0 -- 434
+		if money < 150 then -- 435
+			ply:addMoney(150 - money) -- 435
+		end -- 435
+		return false -- 436
 	end -- 403
 }) -- 349
-TEAM_SURGEON = DarkRP.createJob("Surgeon", { -- 437
-	color = Color(79, 150, 150), -- 437
-	model = { -- 438
-		"models/skum/player/scurvy.mdl", -- 438
-		"models/skum/player/dementia.mdl", -- 439
-		"models/skum/player/leprosy.mdl", -- 440
-		"models/skum/player/cirrhosis.mdl" -- 441
-	}, -- 438
-	description = "You keep people alive in this prison.\nYou're still an inmate, self-preservation above all.", -- 442
-	weapons = { -- 443
-		"evilrp/medkit" -- 443
-	}, -- 443
-	command = "medic", -- 444
-	salary = 1, -- 445
-	max = 3, -- 446
-	hasLicense = false, -- 447
-	medic = true, -- 448
-	category = "Indebted Inmates", -- 449
-	speech_sounds = function(ply) -- 450
-		local sounds -- 451
-		do -- 451
-			local _exp_0 = ply:GetModel() -- 451
-			if "models/skum/player/scurvy.mdl" == _exp_0 then -- 452
-				do -- 453
-					local _accum_0 = { } -- 453
-					local _len_0 = 1 -- 453
-					for i = 1, 3 do -- 453
-						_accum_0[_len_0] = "placenta/speech/korps" .. tostring(i) .. ".wav" -- 453
-						_len_0 = _len_0 + 1 -- 453
-					end -- 453
-					sounds = _accum_0 -- 453
-				end -- 453
-			elseif "models/skum/player/dementia.mdl" == _exp_0 then -- 454
+TEAM_SURGEON = DarkRP.createJob("Surgeon", { -- 439
+	color = Color(79, 150, 150), -- 439
+	model = { -- 440
+		"models/skum/player/scurvy.mdl", -- 440
+		"models/skum/player/dementia.mdl", -- 441
+		"models/skum/player/leprosy.mdl", -- 442
+		"models/skum/player/cirrhosis.mdl" -- 443
+	}, -- 440
+	description = "You keep people alive in this prison.\nYou're still an inmate, self-preservation above all.", -- 444
+	weapons = { -- 445
+		"evilrp/medkit" -- 445
+	}, -- 445
+	command = "medic", -- 446
+	salary = 1, -- 447
+	max = 3, -- 448
+	hasLicense = false, -- 449
+	medic = true, -- 450
+	category = "Indebted Inmates", -- 451
+	speech_sounds = function(ply) -- 452
+		local sounds -- 453
+		do -- 453
+			local _exp_0 = ply:GetModel() -- 453
+			if "models/skum/player/scurvy.mdl" == _exp_0 then -- 454
 				do -- 455
 					local _accum_0 = { } -- 455
 					local _len_0 = 1 -- 455
 					for i = 1, 4 do -- 455
-						_accum_0[_len_0] = "placenta/speech/sentinel" .. tostring(i) .. ".wav" -- 455
+						_accum_0[_len_0] = "cannery/vocal/speech/sepsis_vox" .. tostring(i) .. ".wav" -- 455
 						_len_0 = _len_0 + 1 -- 455
 					end -- 455
 					sounds = _accum_0 -- 455
 				end -- 455
-			elseif "models/skum/player/leprosy.mdl" == _exp_0 then -- 456
+			elseif "models/skum/player/dementia.mdl" == _exp_0 then -- 456
 				do -- 457
 					local _accum_0 = { } -- 457
 					local _len_0 = 1 -- 457
 					for i = 1, 4 do -- 457
-						_accum_0[_len_0] = "placenta/speech/cult" .. tostring(i) .. ".wav" -- 457
+						_accum_0[_len_0] = "cannery/vocal/speech/gruffprole_" .. tostring(i) .. ".wav" -- 457
 						_len_0 = _len_0 + 1 -- 457
 					end -- 457
 					sounds = _accum_0 -- 457
 				end -- 457
-			elseif "models/skum/player/cirrhosis.mdl" == _exp_0 then -- 458
+			elseif "models/skum/player/leprosy.mdl" == _exp_0 then -- 458
 				do -- 459
 					local _accum_0 = { } -- 459
 					local _len_0 = 1 -- 459
 					for i = 1, 4 do -- 459
-						_accum_0[_len_0] = "placenta/speech/prisoner" .. tostring(i) .. ".wav" -- 459
+						_accum_0[_len_0] = "cannery/vocal/speech/oldprole_" .. tostring(i) .. ".wav" -- 459
 						_len_0 = _len_0 + 1 -- 459
 					end -- 459
 					sounds = _accum_0 -- 459
 				end -- 459
-			end -- 459
-		end -- 459
-	end, -- 450
-	hurt_sounds = (function() -- 460
-		local _accum_0 = { } -- 460
-		local _len_0 = 1 -- 460
-		for i = 1, 4 do -- 460
-			_accum_0[_len_0] = "placenta/pain/sanitar" .. tostring(i) .. ".wav" -- 460
-			_len_0 = _len_0 + 1 -- 460
-		end -- 460
-		return _accum_0 -- 460
-	end)(), -- 460
-	become_sounds = { -- 461
-		"items/suitchargeok1.wav" -- 461
-	}, -- 461
-	death_sounds = (function() -- 462
-		local _accum_0 = { } -- 462
-		local _len_0 = 1 -- 462
-		for i = 1, 3 do -- 462
-			_accum_0[_len_0] = "placenta/death/prole" .. tostring(i) .. ".wav" -- 462
-			_len_0 = _len_0 + 1 -- 462
-		end -- 462
-		return _accum_0 -- 462
-	end)(), -- 462
-	crosstext = function(ply) -- 463
-		local text = "Don't panic." -- 464
-		do -- 465
-			local _exp_0 = lp:Team() -- 465
-			if TEAM_KONVICT == _exp_0 then -- 466
-				text = "Why are you even here?" -- 467
-			elseif TEAM_URCHIN == _exp_0 then -- 468
-				text = "Has to sell their blood \nand body to live." -- 469
-			elseif TEAM_SOCIOSEC == _exp_0 then -- 470
-				text = "Better remember\nwho lets them live." -- 471
-			elseif TEAM_SURGEON == _exp_0 then -- 472
-				text = "Something to\nbe happy about." -- 473
-			elseif TEAM_WARDEN == _exp_0 then -- 474
-				text = "What a strange,\nselfless thing." -- 475
-			elseif TEAM_GHOST == _exp_0 then -- 476
-				text = "A respectable mortal." -- 477
-			elseif TEAM_BONEHEAD == _exp_0 then -- 478
-				text = "CONFUSING." -- 479
-			end -- 479
-		end -- 479
-		return { -- 480
-			text = text, -- 480
-			font = "Spleen_Label_Small" -- 480
-		}, true -- 480
-	end, -- 463
-	first_names = { -- 481
-		"Dissector", -- 481
-		"Retractor", -- 481
-		"Suture", -- 481
-		"Femur", -- 481
-		"Cystic", -- 481
-		"Rasp", -- 481
-		"Ferrum", -- 481
-		"Fascia", -- 481
-		"Marrow", -- 481
-		"Lienis", -- 481
-		"Aorta", -- 481
-		"Tunica", -- 481
-		"Maxilla", -- 481
-		"Sacrum", -- 481
-		"Leach" -- 481
-	}, -- 481
-	last_names = { -- 482
-		"Forceps", -- 482
-		"Scalpel", -- 482
-		"Curette", -- 482
-		"Rongeur", -- 482
-		"Trocar", -- 482
-		"Prizmik", -- 482
-		"Vintchenzo", -- 482
-		"Hemostat", -- 482
-		"Mutatis", -- 482
-		"Caro", -- 482
-		"Cadaver", -- 482
-		"Sanguis", -- 482
-		"Sinclaire", -- 482
-		"Viscera", -- 482
-		"Jugular", -- 482
-		"Clavius" -- 482
-	}, -- 482
-	special_name = "Corpseman", -- 483
-	special_name_chance = 1000, -- 484
-	ShowSpare1 = open_player_menu, -- 485
-	ShowSpare2 = open_action_menu, -- 486
-	bar_names = { -- 488
-		health = "Bio-reserves" -- 488
-	}, -- 487
-	PlayerLoadout = function(ply) -- 489
-		ply:ClearOddities() -- 490
-		ply:AddOddity(ODDITY.list[math.random(#ODDITY.list)]) -- 491
-		ply:ClearPersonas() -- 492
-		ply:AddPersona(PERSONA.list[math.random(#PERSONA.list)]) -- 493
-		if ply:HasOddity(ODDITY_SKUMBORN) then -- 494
-			ply:SetModel("models/skum/player/sepsis.mdl") -- 495
-		end -- 494
-		ply:SetSkin(19) -- 496
-		for slot, val in pairs({ -- 499
-			[0] = 0, -- 499
-			[1] = 0, -- 501
-			[2] = 0, -- 503
-			[3] = 0, -- 505
-			[4] = 0, -- 507
-			[5] = { -- 509
-				0, -- 509
-				2, -- 509
-				3, -- 509
-				4 -- 509
-			}, -- 509
-			[6] = 0, -- 511
-			[7] = 0, -- 513
-			[8] = { -- 515
-				0, -- 515
-				5 -- 515
-			}, -- 515
-			[9] = { -- 517
-				0, -- 517
-				1 -- 517
-			} -- 517
-		}) do -- 518
-			set_bodygroup(ply, slot, val) -- 497
+			elseif "models/skum/player/cirrhosis.mdl" == _exp_0 then -- 460
+				do -- 461
+					local _accum_0 = { } -- 461
+					local _len_0 = 1 -- 461
+					for i = 1, 4 do -- 461
+						_accum_0[_len_0] = "placenta/speech/prisoner" .. tostring(i) .. ".wav" -- 461
+						_len_0 = _len_0 + 1 -- 461
+					end -- 461
+					sounds = _accum_0 -- 461
+				end -- 461
+			end -- 461
+		end -- 461
+		return sounds[math.random(1, #sounds)] -- 462
+	end, -- 452
+	hurt_sounds = (function() -- 463
+		local _accum_0 = { } -- 463
+		local _len_0 = 1 -- 463
+		for i = 1, 4 do -- 463
+			_accum_0[_len_0] = "placenta/pain/sanitar" .. tostring(i) .. ".wav" -- 463
+			_len_0 = _len_0 + 1 -- 463
+		end -- 463
+		return _accum_0 -- 463
+	end)(), -- 463
+	become_sounds = { -- 464
+		"items/suitchargeok1.wav" -- 464
+	}, -- 464
+	death_sounds = (function() -- 465
+		local _accum_0 = { } -- 465
+		local _len_0 = 1 -- 465
+		for i = 1, 3 do -- 465
+			_accum_0[_len_0] = "placenta/death/prole" .. tostring(i) .. ".wav" -- 465
+			_len_0 = _len_0 + 1 -- 465
+		end -- 465
+		return _accum_0 -- 465
+	end)(), -- 465
+	crosstext = function(ply) -- 466
+		local text = "Don't panic." -- 467
+		do -- 468
+			local _exp_0 = lp:Team() -- 468
+			if TEAM_KONVICT == _exp_0 then -- 469
+				text = "Why are you even here?" -- 470
+			elseif TEAM_URCHIN == _exp_0 then -- 471
+				text = "Has to sell their blood \nand body to live." -- 472
+			elseif TEAM_SOCIOSEC == _exp_0 then -- 473
+				text = "Better remember\nwho lets them live." -- 474
+			elseif TEAM_SURGEON == _exp_0 then -- 475
+				text = "Something to\nbe happy about." -- 476
+			elseif TEAM_WARDEN == _exp_0 then -- 477
+				text = "What a strange,\nselfless thing." -- 478
+			elseif TEAM_GHOST == _exp_0 then -- 479
+				text = "A respectable mortal." -- 480
+			elseif TEAM_BONEHEAD == _exp_0 then -- 481
+				text = "CONFUSING." -- 482
+			end -- 482
+		end -- 482
+		return { -- 483
+			text = text, -- 483
+			font = "Spleen_Label_Small" -- 483
+		}, true -- 483
+	end, -- 466
+	first_names = { -- 484
+		"Dissector", -- 484
+		"Retractor", -- 484
+		"Suture", -- 484
+		"Femur", -- 484
+		"Cystic", -- 484
+		"Rasp", -- 484
+		"Ferrum", -- 484
+		"Fascia", -- 484
+		"Marrow", -- 484
+		"Lienis", -- 484
+		"Aorta", -- 484
+		"Tunica", -- 484
+		"Maxilla", -- 484
+		"Sacrum", -- 484
+		"Leach" -- 484
+	}, -- 484
+	last_names = { -- 485
+		"Forceps", -- 485
+		"Scalpel", -- 485
+		"Curette", -- 485
+		"Rongeur", -- 485
+		"Trocar", -- 485
+		"Prizmik", -- 485
+		"Vintchenzo", -- 485
+		"Hemostat", -- 485
+		"Mutatis", -- 485
+		"Caro", -- 485
+		"Cadaver", -- 485
+		"Sanguis", -- 485
+		"Sinclaire", -- 485
+		"Viscera", -- 485
+		"Jugular", -- 485
+		"Clavius" -- 485
+	}, -- 485
+	special_name = "Corpseman", -- 486
+	special_name_chance = 1000, -- 487
+	ShowSpare1 = open_player_menu, -- 488
+	ShowSpare2 = open_action_menu, -- 489
+	bar_names = { -- 491
+		health = "Bio-reserves" -- 491
+	}, -- 490
+	PlayerLoadout = function(ply) -- 492
+		ply:ClearOddities() -- 493
+		ply:AddOddity(ODDITY.list[math.random(#ODDITY.list)]) -- 494
+		ply:ClearPersonas() -- 495
+		ply:AddPersona(PERSONA.list[math.random(#PERSONA.list)]) -- 496
+		if ply:HasOddity(ODDITY_SKUMBORN) then -- 497
+			ply:SetModel("models/skum/player/sepsis.mdl") -- 498
 		end -- 497
-		return false -- 519
-	end -- 489
-}) -- 436
-TEAM_WARDEN = DarkRP.createJob("Warden", { -- 522
-	color = Color(150, 20, 20), -- 522
-	model = { -- 523
-		"models/skum/player/scurvy.mdl", -- 523
-		"models/skum/player/dementia.mdl", -- 524
-		"models/skum/player/leprosy.mdl", -- 525
-		"models/skum/player/cirrhosis.mdl" -- 526
-	}, -- 523
-	description = "Rule with an iron fist.", -- 527
-	command = "Warden", -- 528
-	salary = 1, -- 529
-	weapons = { -- 530
-		"evilrp_weapon/novoluger" -- 530
-	}, -- 530
-	max = 1, -- 531
-	weapons = { }, -- 532
-	hasLicense = true, -- 533
-	mayor = true, -- 534
-	category = "Bureaukracy", -- 535
-	speech_sounds = (function() -- 536
-		local _accum_0 = { } -- 536
-		local _len_0 = 1 -- 536
-		for i = 1, 15 do -- 536
-			_accum_0[_len_0] = "placenta/speech/chatter" .. tostring(i) .. ".ogg" -- 536
-			_len_0 = _len_0 + 1 -- 536
-		end -- 536
-		return _accum_0 -- 536
-	end)(), -- 536
-	become_sounds = { -- 537
-		"kidneydagger/broadcast1.wav" -- 537
-	}, -- 537
-	crosstext = function(ply) -- 538
-		local text = "Don't panic." -- 539
-		do -- 540
-			local _exp_0 = lp:Team() -- 540
-			if TEAM_KONVICT == _exp_0 then -- 541
-				text = "Listen carefully." -- 542
-			elseif TEAM_SOCIOSEC == _exp_0 then -- 543
-				text = "Hail, hail!" -- 544
-			elseif TEAM_SURGEON == _exp_0 then -- 545
-				text = "Is he feeling okay?" -- 546
-			elseif TEAM_WARDEN == _exp_0 then -- 547
-				text = "Our strength\nshall prevail." -- 548
-			elseif TEAM_GHOST == _exp_0 then -- 549
-				text = "So full of lies." -- 550
-			elseif TEAM_BONEHEAD == _exp_0 then -- 551
-				text = "THERE HE IS!!" -- 552
-			end -- 552
-		end -- 552
-		return { -- 553
-			text = text, -- 553
-			font = "Spleen_Label_Small" -- 553
-		}, true -- 553
-	end, -- 538
-	first_names = ("Kommandant"), -- 554
-	special_name = "Kamdonot", -- 555
-	special_name_chance = 1000, -- 556
-	ShowSpare1 = open_player_menu, -- 557
-	ShowSpare2 = open_action_menu, -- 558
-	bar_names = { -- 560
-		health = "PRIDE" -- 560
-	}, -- 559
-	PlayerLoadout = function(ply) -- 561
-		ply:ClearOddities() -- 562
-		local oddities -- 563
-		do -- 563
-			local _accum_0 = { } -- 563
-			local _len_0 = 1 -- 563
-			for k, v in pairs(ODDITY.list) do -- 563
-				if v ~= ODDITY_ILLITERACY then -- 563
-					_accum_0[_len_0] = v -- 563
-					_len_0 = _len_0 + 1 -- 563
-				end -- 563
-			end -- 563
-			oddities = _accum_0 -- 563
-		end -- 563
-		ply:AddOddity(oddities[math.random(#oddities)]) -- 564
-		for slot, val in pairs({ -- 567
-			[0] = 0, -- 567
-			[1] = 3, -- 569
-			[2] = 21, -- 571
-			[3] = 16, -- 573
-			[4] = 0, -- 575
-			[5] = 0, -- 577
-			[6] = 8, -- 579
-			[7] = 0, -- 581
-			[8] = 0, -- 583
-			[9] = 2 -- 585
-		}) do -- 586
-			set_bodygroup(ply, slot, val) -- 565
-		end -- 565
-		ply:SetNWInt("evilrp_gasmask", 4) -- 587
-		ply:Give("evilrp_weapon/novoluger") -- 588
-		return false -- 589
-	end -- 561
-}) -- 521
-GAMEMODE.CivilProtection = { -- 592
-	[TEAM_SOCIOSEC] = true, -- 592
-	[TEAM_WARDEN] = true -- 593
-} -- 591
-GAMEMODE.DefaultTeam = TEAM_GHOST -- 595
+		ply:SetSkin(19) -- 499
+		for slot, val in pairs({ -- 502
+			[0] = 0, -- 502
+			[1] = 0, -- 504
+			[2] = 0, -- 506
+			[3] = 0, -- 508
+			[4] = 0, -- 510
+			[5] = { -- 512
+				0, -- 512
+				2, -- 512
+				3, -- 512
+				4 -- 512
+			}, -- 512
+			[6] = 0, -- 514
+			[7] = 0, -- 516
+			[8] = { -- 518
+				0, -- 518
+				5 -- 518
+			}, -- 518
+			[9] = { -- 520
+				0, -- 520
+				1 -- 520
+			} -- 520
+		}) do -- 521
+			set_bodygroup(ply, slot, val) -- 500
+		end -- 500
+		return false -- 522
+	end -- 492
+}) -- 438
+TEAM_WARDEN = DarkRP.createJob("Warden", { -- 525
+	color = Color(150, 20, 20), -- 525
+	model = { -- 526
+		"models/skum/player/scurvy.mdl", -- 526
+		"models/skum/player/dementia.mdl", -- 527
+		"models/skum/player/leprosy.mdl", -- 528
+		"models/skum/player/cirrhosis.mdl" -- 529
+	}, -- 526
+	description = "Rule with an iron fist.", -- 530
+	command = "Warden", -- 531
+	salary = 1, -- 532
+	weapons = { -- 533
+		"evilrp_weapon/novoluger" -- 533
+	}, -- 533
+	max = 1, -- 534
+	weapons = { }, -- 535
+	hasLicense = true, -- 536
+	mayor = true, -- 537
+	category = "Bureaukracy", -- 538
+	speech_sounds = (function() -- 539
+		local _accum_0 = { } -- 539
+		local _len_0 = 1 -- 539
+		for i = 1, 15 do -- 539
+			_accum_0[_len_0] = "placenta/speech/chatter" .. tostring(i) .. ".ogg" -- 539
+			_len_0 = _len_0 + 1 -- 539
+		end -- 539
+		return _accum_0 -- 539
+	end)(), -- 539
+	become_sounds = { -- 540
+		"kidneydagger/broadcast1.wav" -- 540
+	}, -- 540
+	crosstext = function(ply) -- 541
+		local text = "Don't panic." -- 542
+		do -- 543
+			local _exp_0 = lp:Team() -- 543
+			if TEAM_KONVICT == _exp_0 then -- 544
+				text = "Listen carefully." -- 545
+			elseif TEAM_SOCIOSEC == _exp_0 then -- 546
+				text = "Hail, hail!" -- 547
+			elseif TEAM_SURGEON == _exp_0 then -- 548
+				text = "Is he feeling okay?" -- 549
+			elseif TEAM_WARDEN == _exp_0 then -- 550
+				text = "Our strength\nshall prevail." -- 551
+			elseif TEAM_GHOST == _exp_0 then -- 552
+				text = "So full of lies." -- 553
+			elseif TEAM_BONEHEAD == _exp_0 then -- 554
+				text = "THERE HE IS!!" -- 555
+			end -- 555
+		end -- 555
+		return { -- 556
+			text = text, -- 556
+			font = "Spleen_Label_Small" -- 556
+		}, true -- 556
+	end, -- 541
+	first_names = ("Kommandant"), -- 557
+	special_name = "Kamdonot", -- 558
+	special_name_chance = 1000, -- 559
+	ShowSpare1 = open_player_menu, -- 560
+	ShowSpare2 = open_action_menu, -- 561
+	bar_names = { -- 563
+		health = "PRIDE" -- 563
+	}, -- 562
+	PlayerLoadout = function(ply) -- 564
+		ply:ClearOddities() -- 565
+		local oddities -- 566
+		do -- 566
+			local _accum_0 = { } -- 566
+			local _len_0 = 1 -- 566
+			for k, v in pairs(ODDITY.list) do -- 566
+				if v ~= ODDITY_ILLITERACY then -- 566
+					_accum_0[_len_0] = v -- 566
+					_len_0 = _len_0 + 1 -- 566
+				end -- 566
+			end -- 566
+			oddities = _accum_0 -- 566
+		end -- 566
+		ply:AddOddity(oddities[math.random(#oddities)]) -- 567
+		for slot, val in pairs({ -- 570
+			[0] = 0, -- 570
+			[1] = 3, -- 572
+			[2] = 21, -- 574
+			[3] = 16, -- 576
+			[4] = 0, -- 578
+			[5] = 0, -- 580
+			[6] = 8, -- 582
+			[7] = 0, -- 584
+			[8] = 0, -- 586
+			[9] = 2 -- 588
+		}) do -- 589
+			set_bodygroup(ply, slot, val) -- 568
+		end -- 568
+		ply:SetNWInt("evilrp_gasmask", 4) -- 590
+		ply:Give("evilrp_weapon/novoluger") -- 591
+		return false -- 592
+	end -- 564
+}) -- 524
+GAMEMODE.CivilProtection = { -- 595
+	[TEAM_SOCIOSEC] = true, -- 595
+	[TEAM_WARDEN] = true -- 596
+} -- 594
+GAMEMODE.DefaultTeam = TEAM_GHOST -- 598

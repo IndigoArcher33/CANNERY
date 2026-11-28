@@ -53,7 +53,7 @@ class TicketMachine extends ENTITY
   Initialize: =>
     return if CLIENT
     @SetUseType SIMPLE_USE
-    @SetModel"models/props_interiors/VendingMachineSoda01a.mdl"
+    @SetModel"models/props_combine/combine_intmonitor001.mdl"
     @PhysicsInit SOLID_VPHYSICS
     @PhysWake!
     @GetPhysicsObject!\EnableMotion false

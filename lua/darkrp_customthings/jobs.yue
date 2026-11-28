@@ -431,6 +431,8 @@ TEAM_URCHIN = DarkRP.createJob "Urchin",
     }
     skins = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
     ply\SetSkin skins[math.random(1, #skins)]
+    money = ply\getDarkRPVar"money" or 0
+    ply\addMoney 150 - money if money < 150
     return false
 
 TEAM_SURGEON = DarkRP.createJob "Surgeon",
@@ -450,13 +452,14 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
   speech_sounds: (ply) ->
     sounds = switch ply\GetModel!
       when "models/skum/player/scurvy.mdl"
-        ["placenta/speech/korps#{i}.wav" for i=1,3]
+        ["cannery/vocal/speech/sepsis_vox#{i}.wav" for i=1,4]
       when "models/skum/player/dementia.mdl"
-        ["placenta/speech/sentinel#{i}.wav" for i=1,4]
+        ["cannery/vocal/speech/gruffprole_#{i}.wav" for i=1,4]
       when "models/skum/player/leprosy.mdl"
-        ["placenta/speech/cult#{i}.wav" for i=1,4]
+        ["cannery/vocal/speech/oldprole_#{i}.wav" for i=1,4]
       when "models/skum/player/cirrhosis.mdl"
         ["placenta/speech/prisoner#{i}.wav" for i=1,4]
+    return sounds[math.random(1,#sounds)]
   hurt_sounds: ["placenta/pain/sanitar#{i}.wav" for i=1,4]
   become_sounds: {"items/suitchargeok1.wav"}
   death_sounds: ["placenta/death/prole#{i}.wav" for i=1,3]

@@ -119,8 +119,10 @@ class Autostitcher extends ENTITY
       @EmitSound"items/medshotno1.wav"
       return
     patient = @GetPatient!
+    -- already hooked up to it, don't charge again
+    return if IsValid(patient) and patient == ply
     cost = @CostFor ply
-    if ply\getDarkRPVar"money" < cost and not IsValid(@GetPatient!)
+    if (ply\getDarkRPVar"money" or 0) < cost
       -- not enough money to use it
       ply\Notify"<c=200,0,0>It sucks to be poor. A healing trip costs $#{cost}."
       net.Start "evilrp_frighten"
