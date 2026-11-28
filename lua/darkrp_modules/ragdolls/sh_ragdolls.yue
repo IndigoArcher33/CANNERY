@@ -172,20 +172,32 @@ GAMEMODE[k] = v for k, v in pairs{
 
       util.Blood rag\GetBonePosition(bidx), math.random(12,16), Vector(0,0, 1 + math.random(2)), 128
 
-      for i=1,6 do
-        gib = ents.Create"gib"
-        with gib
-          \SetModel"models/mosi/fnv/props/gore/gorehead0#{i}.mdl"
-          \SetPos rag\GetBonePosition bidx
-          \SetCollisionGroup COLLISION_GROUP_WEAPON
-          \SetMoveType MOVETYPE_VPHYSICS
-          \Spawn!
-            
-        phys = gib\GetPhysicsObject!
-        if IsValid(phys)
-          phys\SetVelocity Vector(math.Rand(-1,1), math.Rand(-1,1), math.Rand(-1,1)) * math.random(100,200)
-            
-        SafeRemoveEntityDelayed gib, math.random(55, 65)
+      head_pos = rag\GetBonePosition bidx
+      timer.Simple 0, ->
+        for i=1,6 do
+          gib = ents.Create"gib"
+          continue unless IsValid gib
+          mdl = "models/in/gibs/human/head_gib#{i}.mdl"
+          with gib
+            \SetModel mdl
+            \SetPos head_pos + VectorRand! * 4
+            \SetAngles AngleRand!
+            -- same order as the blast gibs, which do fall properly
+            \SetMoveType MOVETYPE_VPHYSICS
+            \PhysicsInit SOLID_VPHYSICS
+            \Spawn!
+            \Activate!
+            \SetCollisionGroup COLLISION_GROUP_DEBRIS
+
+          phys = gib\GetPhysicsObject!
+          if IsValid(phys)
+            phys\EnableMotion true
+            phys\EnableGravity true
+            phys\Wake!
+            phys\SetVelocity VectorRand! * math.random(100,200)
+            phys\AddAngleVelocity VectorRand! * 200
+            timer.Simple 0.5, ->
+          SafeRemoveEntityDelayed gib, math.random(55, 65)
       
 }
 

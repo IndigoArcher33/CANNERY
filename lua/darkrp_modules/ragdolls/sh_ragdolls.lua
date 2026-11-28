@@ -251,157 +251,180 @@ for k, v in pairs({ -- 156
 				end -- 169
 			end) -- 168
 			util.Blood(rag:GetBonePosition(bidx), math.random(12, 16), Vector(0, 0, 1 + math.random(2)), 128) -- 173
-			for i = 1, 6 do -- 175
-				local gib = ents.Create("gib") -- 176
-				gib:SetModel("models/mosi/fnv/props/gore/gorehead0" .. tostring(i) .. ".mdl") -- 178
-				gib:SetPos(rag:GetBonePosition(bidx)) -- 179
-				gib:SetCollisionGroup(COLLISION_GROUP_WEAPON) -- 180
-				gib:SetMoveType(MOVETYPE_VPHYSICS) -- 181
-				gib:Spawn() -- 182
-				local phys = gib:GetPhysicsObject() -- 184
-				if IsValid(phys) then -- 185
-					phys:SetVelocity(Vector(math.Rand(-1, 1), math.Rand(-1, 1), math.Rand(-1, 1)) * math.random(100, 200)) -- 186
-				end -- 185
-				SafeRemoveEntityDelayed(gib, math.random(55, 65)) -- 188
-			end -- 189
+			local head_pos = rag:GetBonePosition(bidx) -- 175
+			return timer.Simple(0, function() -- 176
+				for i = 1, 6 do -- 177
+					local _continue_0 = false -- 178
+					repeat -- 178
+						local gib = ents.Create("gib") -- 178
+						if not IsValid(gib) then -- 179
+							_continue_0 = true -- 179
+							break -- 179
+						end -- 179
+						local mdl = "models/in/gibs/human/head_gib" .. tostring(i) .. ".mdl" -- 180
+						gib:SetModel(mdl) -- 182
+						gib:SetPos(head_pos + VectorRand() * 4) -- 183
+						gib:SetAngles(AngleRand()) -- 184
+						gib:SetMoveType(MOVETYPE_VPHYSICS) -- 186
+						gib:PhysicsInit(SOLID_VPHYSICS) -- 187
+						gib:Spawn() -- 188
+						gib:Activate() -- 189
+						gib:SetCollisionGroup(COLLISION_GROUP_DEBRIS) -- 190
+						local phys = gib:GetPhysicsObject() -- 192
+						if IsValid(phys) then -- 193
+							phys:EnableMotion(true) -- 194
+							phys:EnableGravity(true) -- 195
+							phys:Wake() -- 196
+							phys:SetVelocity(VectorRand() * math.random(100, 200)) -- 197
+							phys:AddAngleVelocity(VectorRand() * 200) -- 198
+							timer.Simple(0.5, function() end) -- 199
+						end -- 193
+						SafeRemoveEntityDelayed(gib, math.random(55, 65)) -- 200
+						_continue_0 = true -- 178
+					until true -- 201
+					if not _continue_0 then -- 201
+						break -- 201
+					end -- 201
+				end -- 201
+			end) -- 201
 		end -- 157
 	end -- 156
-}) do -- 190
+}) do -- 202
 	GAMEMODE[k] = v -- 155
 end -- 155
-local do_player_death -- 192
-do_player_death = function(ply, attacker, dmg) -- 192
-	local rag = ply:DeathRagdoll(dmg) -- 193
-	local wep = ply:GetActiveWeapon() -- 194
-	local can_drop = hook.Call("canDropWeapon", self, ply, weapon) -- 195
-	if (GAMEMODE.Config.dropweapondeath or ply.dropWeaponOnDeath) and wep:IsValid() and can_drop then -- 196
-		ply:dropDRPWeapon(wep) -- 197
-	end -- 196
-	if dmg:IsDamageType(DMG_BLAST) and dmg:GetDamage() > 30 then -- 199
-		timer.Simple(0.02, function() -- 200
-			rag = ply:Ragdoll() -- 201
-			local pos = rag:GetPos() -- 202
-			local vel = rag:GetVelocity() -- 203
-			local where = rag:GetPos() -- 204
-			rag:Remove() -- 205
-			for i = 1, #gibs do -- 206
-				local gib = ents.Create("gib") -- 207
-				gib:SetModel(gibs[i]) -- 209
-				gib:SetPos(pos) -- 210
-				gib:SetCollisionGroup(COLLISION_GROUP_NONE) -- 211
-				gib:SetMoveType(MOVETYPE_VPHYSICS) -- 212
-				gib:PhysicsInit(SOLID_VPHYSICS) -- 213
-				gib:Spawn() -- 214
-				local phys = gib:GetPhysicsObject() -- 215
-				if IsValid(phys) then -- 216
-					phys:SetVelocity(vel) -- 216
-				end -- 216
-				SafeRemoveEntityDelayed(gib, math.random(55, 65)) -- 217
-			end -- 217
-			ply:changeTeam(TEAM_GHOST) -- 218
-			ply:Spawn() -- 219
-			return ply:SetPos(where) -- 220
-		end) -- 200
-	end -- 199
-	return -- 221
-end -- 192
-hook.Add("DoPlayerDeath", "evilrp_ragdolls", do_player_death) -- 223
-local Skin_Corpse -- 225
-do -- 225
-	local _class_0 -- 225
-	local _parent_0 = SOUND -- 225
-	local _base_0 = { -- 225
-		sound = (function() -- 226
-			local _accum_0 = { } -- 226
-			local _len_0 = 1 -- 226
-			for i = 1, 3 do -- 226
-				_accum_0[_len_0] = "physics/flesh/flesh_bloody_impact_hard" .. tostring(i) .. ".wav" -- 226
-				_len_0 = _len_0 + 1 -- 226
-			end -- 226
-			return _accum_0 -- 226
-		end)() -- 225
-	} -- 225
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 226
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 225
-			_base_0[_key_0] = _val_0 -- 225
-		end -- 225
-	end -- 226
-	if _base_0.__index == nil then -- 225
-		_base_0.__index = _base_0 -- 225
-	end -- 226
-	setmetatable(_base_0, _parent_0.__base) -- 225
-	_class_0 = setmetatable({ -- 225
-		__init = function(self, ...) -- 225
-			return _class_0.__parent.__init(self, ...) -- 225
-		end, -- 225
-		__base = _base_0, -- 225
-		__name = "Skin_Corpse", -- 225
-		__parent = _parent_0 -- 225
-	}, { -- 225
-		__index = function(cls, name) -- 225
-			local val = rawget(_base_0, name) -- 225
-			if val == nil then -- 225
-				local parent = rawget(cls, "__parent") -- 225
-				if parent then -- 225
-					return parent[name] -- 225
-				end -- 225
-			else -- 225
-				return val -- 225
-			end -- 225
-		end, -- 225
-		__call = function(cls, ...) -- 225
-			local _self_0 = setmetatable({ }, _base_0) -- 225
-			cls.__init(_self_0, ...) -- 225
-			return _self_0 -- 225
-		end -- 225
-	}) -- 225
-	_base_0.__class = _class_0 -- 225
-	if _parent_0.__inherited then -- 225
-		_parent_0.__inherited(_parent_0, _class_0) -- 225
-	end -- 225
-	Skin_Corpse = _class_0 -- 225
-end -- 226
-local entity_take_damage -- 228
-entity_take_damage = function(rag, dmg) -- 228
-	if not (rag:GetClass() == "prop_ragdoll") then -- 229
-		return -- 229
-	end -- 229
-	if not rag:GetNWBool("corpse") then -- 230
-		return -- 230
-	end -- 230
-	local ct = CurTime() -- 231
-	local bidx = rag:LookupBone("ValveBiped.Bip01_Head1") -- 233
-	local dpos = dmg:GetDamagePosition() -- 234
-	local fdir = dmg:GetDamageForce() -- 235
-	if not fdir then -- 236
-		fdir = VectorRand() * 80 -- 236
-	end -- 236
-	util.Blood(dpos, (dmg:GetDamage() / 4), fdir, dmg:GetDamage() * 2) -- 237
-	if bidx and (not rag:GetNWBool("headless")) and dpos:DistToSqr(rag:GetBonePosition(bidx)) < 40 then -- 238
-		if math.random(100) <= dmg:GetDamage() then -- 239
-			GAMEMODE:ExplodeHead(rag, bidx) -- 239
-		end -- 239
+local do_player_death -- 204
+do_player_death = function(ply, attacker, dmg) -- 204
+	local rag = ply:DeathRagdoll(dmg) -- 205
+	local wep = ply:GetActiveWeapon() -- 206
+	local can_drop = hook.Call("canDropWeapon", self, ply, weapon) -- 207
+	if (GAMEMODE.Config.dropweapondeath or ply.dropWeaponOnDeath) and wep:IsValid() and can_drop then -- 208
+		ply:dropDRPWeapon(wep) -- 209
+	end -- 208
+	if dmg:IsDamageType(DMG_BLAST) and dmg:GetDamage() > 30 then -- 211
+		timer.Simple(0.02, function() -- 212
+			rag = ply:Ragdoll() -- 213
+			local pos = rag:GetPos() -- 214
+			local vel = rag:GetVelocity() -- 215
+			local where = rag:GetPos() -- 216
+			rag:Remove() -- 217
+			for i = 1, #gibs do -- 218
+				local gib = ents.Create("gib") -- 219
+				gib:SetModel(gibs[i]) -- 221
+				gib:SetPos(pos) -- 222
+				gib:SetCollisionGroup(COLLISION_GROUP_NONE) -- 223
+				gib:SetMoveType(MOVETYPE_VPHYSICS) -- 224
+				gib:PhysicsInit(SOLID_VPHYSICS) -- 225
+				gib:Spawn() -- 226
+				local phys = gib:GetPhysicsObject() -- 227
+				if IsValid(phys) then -- 228
+					phys:SetVelocity(vel) -- 228
+				end -- 228
+				SafeRemoveEntityDelayed(gib, math.random(55, 65)) -- 229
+			end -- 229
+			ply:changeTeam(TEAM_GHOST) -- 230
+			ply:Spawn() -- 231
+			return ply:SetPos(where) -- 232
+		end) -- 212
+	end -- 211
+	return -- 233
+end -- 204
+hook.Add("DoPlayerDeath", "evilrp_ragdolls", do_player_death) -- 235
+local Skin_Corpse -- 237
+do -- 237
+	local _class_0 -- 237
+	local _parent_0 = SOUND -- 237
+	local _base_0 = { -- 237
+		sound = (function() -- 238
+			local _accum_0 = { } -- 238
+			local _len_0 = 1 -- 238
+			for i = 1, 3 do -- 238
+				_accum_0[_len_0] = "physics/flesh/flesh_bloody_impact_hard" .. tostring(i) .. ".wav" -- 238
+				_len_0 = _len_0 + 1 -- 238
+			end -- 238
+			return _accum_0 -- 238
+		end)() -- 237
+	} -- 237
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 238
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 237
+			_base_0[_key_0] = _val_0 -- 237
+		end -- 237
 	end -- 238
-	local attacker = dmg:GetAttacker() -- 241
-	if IsValid(attacker) and attacker:IsPlayer() then -- 242
-		local decomp = rag:GetNWInt("decomp_stage") -- 243
-		local wep = attacker:GetActiveWeapon() -- 244
-		if IsValid(wep) and wep.SkinHarvest and decomp < DSTAGE_BONES and not rag.Skinned then -- 246
-			rag.Skinned = true -- 247
-			rag:EmitSound("Skin_Corpse") -- 248
-			local ed = EffectData() -- 249
-			ed:SetOrigin(dpos) -- 250
-			util.Effect("evilrp_blood", ed) -- 251
-			local meat = ents.Create("item/food/mysterymeat") -- 252
-			meat:SetPos(dpos) -- 254
-			meat:Spawn() -- 255
-			meat:Activate() -- 256
-			rag:SetNWInt("decomp_finish", ct) -- 257
-		end -- 246
+	if _base_0.__index == nil then -- 237
+		_base_0.__index = _base_0 -- 237
+	end -- 238
+	setmetatable(_base_0, _parent_0.__base) -- 237
+	_class_0 = setmetatable({ -- 237
+		__init = function(self, ...) -- 237
+			return _class_0.__parent.__init(self, ...) -- 237
+		end, -- 237
+		__base = _base_0, -- 237
+		__name = "Skin_Corpse", -- 237
+		__parent = _parent_0 -- 237
+	}, { -- 237
+		__index = function(cls, name) -- 237
+			local val = rawget(_base_0, name) -- 237
+			if val == nil then -- 237
+				local parent = rawget(cls, "__parent") -- 237
+				if parent then -- 237
+					return parent[name] -- 237
+				end -- 237
+			else -- 237
+				return val -- 237
+			end -- 237
+		end, -- 237
+		__call = function(cls, ...) -- 237
+			local _self_0 = setmetatable({ }, _base_0) -- 237
+			cls.__init(_self_0, ...) -- 237
+			return _self_0 -- 237
+		end -- 237
+	}) -- 237
+	_base_0.__class = _class_0 -- 237
+	if _parent_0.__inherited then -- 237
+		_parent_0.__inherited(_parent_0, _class_0) -- 237
+	end -- 237
+	Skin_Corpse = _class_0 -- 237
+end -- 238
+local entity_take_damage -- 240
+entity_take_damage = function(rag, dmg) -- 240
+	if not (rag:GetClass() == "prop_ragdoll") then -- 241
+		return -- 241
+	end -- 241
+	if not rag:GetNWBool("corpse") then -- 242
+		return -- 242
 	end -- 242
-	if dmg:IsDamageType(DMG_BURN) and rag:GetNWInt("corpse") and math.random(1, 5) == 3 and rag:GetNWInt("decomp_stage") < 3 then -- 259
-		rag:SetNWInt("decomp_finish", ct) -- 260
-	end -- 259
-	return -- 261
-end -- 228
-return hook.Add("EntityTakeDamage", "evilrp_ragdolls", entity_take_damage) -- 263
+	local ct = CurTime() -- 243
+	local bidx = rag:LookupBone("ValveBiped.Bip01_Head1") -- 245
+	local dpos = dmg:GetDamagePosition() -- 246
+	local fdir = dmg:GetDamageForce() -- 247
+	if not fdir then -- 248
+		fdir = VectorRand() * 80 -- 248
+	end -- 248
+	util.Blood(dpos, (dmg:GetDamage() / 4), fdir, dmg:GetDamage() * 2) -- 249
+	if bidx and (not rag:GetNWBool("headless")) and dpos:DistToSqr(rag:GetBonePosition(bidx)) < 40 then -- 250
+		if math.random(100) <= dmg:GetDamage() then -- 251
+			GAMEMODE:ExplodeHead(rag, bidx) -- 251
+		end -- 251
+	end -- 250
+	local attacker = dmg:GetAttacker() -- 253
+	if IsValid(attacker) and attacker:IsPlayer() then -- 254
+		local decomp = rag:GetNWInt("decomp_stage") -- 255
+		local wep = attacker:GetActiveWeapon() -- 256
+		if IsValid(wep) and wep.SkinHarvest and decomp < DSTAGE_BONES and not rag.Skinned then -- 258
+			rag.Skinned = true -- 259
+			rag:EmitSound("Skin_Corpse") -- 260
+			local ed = EffectData() -- 261
+			ed:SetOrigin(dpos) -- 262
+			util.Effect("evilrp_blood", ed) -- 263
+			local meat = ents.Create("item/food/mysterymeat") -- 264
+			meat:SetPos(dpos) -- 266
+			meat:Spawn() -- 267
+			meat:Activate() -- 268
+			rag:SetNWInt("decomp_finish", ct) -- 269
+		end -- 258
+	end -- 254
+	if dmg:IsDamageType(DMG_BURN) and rag:GetNWInt("corpse") and math.random(1, 5) == 3 and rag:GetNWInt("decomp_stage") < 3 then -- 271
+		rag:SetNWInt("decomp_finish", ct) -- 272
+	end -- 271
+	return -- 273
+end -- 240
+return hook.Add("EntityTakeDamage", "evilrp_ragdolls", entity_take_damage) -- 275

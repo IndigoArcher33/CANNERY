@@ -29,7 +29,7 @@ do -- 1
 				ed:SetScale(8) -- 20
 				util.Effect("BloodImpact", ed, true, true) -- 21
 				util.Decal("Blood", data.HitPos - data.HitNormal, data.HitPos + data.HitNormal) -- 22
-				if self:GetModel() == "models/in/player/head.mdl" then -- 25
+				if self:GetModel() == "models/skum/player" then -- 25
 					return self:EmitSound("physics/flesh/flesh_squishy_impact_hard" .. tostring(math.random(1, 4)) .. ".wav", 60, math.random(70, 110)) -- 28
 				else -- 30
 					return self:EmitSound("physics/flesh/flesh_bloody_impact_hard1.wav", 60, math.random(70, 110)) -- 32
@@ -39,7 +39,7 @@ do -- 1
 		OnTakeDamage = function(self, dmg) -- 33
 			self:TakePhysicsDamage(dmg) -- 34
 			local dt = dmg:GetDamageType() -- 35
-			if (self:GetModel() ~= "models/in/player/head.mdl") and (dt == DMG_SLASH or dt == DMG_CLUB) then -- 36
+			if (self:GetModel() ~= "models/skum/player") and (dt == DMG_SLASH or dt == DMG_CLUB) then -- 36
 				local ed = EffectData() -- 37
 				ed:SetStart(self:GetPos()) -- 39
 				ed:SetOrigin(self:GetPos()) -- 40
