@@ -316,8 +316,32 @@ class extends CHAT_CMD
   OnReceive: (data) => string.format("<font=%s><c=%s>%s", @font, @color, data.text)
 
 class extends CHAT_CMD
+  name: "SMALL"
+  color: Color(200, 200, 200)
+  font: "Spleen_Label_Small"
+  OnReceive: (data) => string.format("<font=%s><c=%s>%s", @font, @color, data.text)
+
+class extends CHAT_CMD
   name: "NOTICE"
   color: Color(229, 201, 98)
+  font: "Spleen_Chat"
+  OnReceive: (data) => string.format("<font=%s><c=%s>%s", @font, @color, data.text)
+
+class extends CHAT_CMD
+  name: "SUCCESS"
+  color: Color(5, 210, 5)
+  font: "Spleen_Chat"
+  OnReceive: (data) => string.format("<font=%s><c=%s>%s", @font, @color, data.text)
+
+class extends CHAT_CMD
+  name: "XOMBOKOM"
+  color: Color(230, 10, 10)
+  font: "Spleen_Chat"
+  OnReceive: (data) => string.format("<font=%s><c=%s>%s", @font, @color, data.text)
+
+class extends CHAT_CMD
+  name: "RADIO"
+  color: Color(230, 10, 10)
   font: "Spleen_Chat"
   OnReceive: (data) => string.format("<font=%s><c=%s>%s", @font, @color, data.text)
 
@@ -372,8 +396,8 @@ class Say extends CHAT_CMD_IC
   use_language: true
   hearable: true
 
-  range: 400
-  range_muffled: 150
+  range: 500
+  range_muffled: 200
 
   font: "Spleen_Chat"
 
@@ -466,33 +490,146 @@ class Whisper extends Say
   color: Color(151, 151, 151)
   color_lang: Color(255, 167, 73)
 
+class Radio extends Say
+  name: "Radio"
+  desc: "Call your squad."
+  typing: "Chattering..."
+  tense: "called"
+
+  silent: true
+
+  font: "Spleen_Chat_Small"
+
+  commands: {"radio", "r"}
+
+  tabs: TAB_RADIO
+  log_category: "radio"
+
+  range: 1500
+  range_muffled: 0
+
+  color: Color(151, 151, 151)
+  color_lang: Color(255, 167, 73)
+
+if SERVER
+  Radio.Parse = (ply, lang, cmd, text) =>
+    my_category = ply\getJobTable!.category
+    valid = {}
+    for _, target in pairs(player.GetAll!)
+      continue unless target\getJobTable!.category == my_category
+      valid[] = target
+    -- TODO: LOG CHAT HERE
+    name_color = ply\getJobTable!.color
+    text = @Process ply, text
+    Chat.Send @name, {
+      name: ply\Name!
+      :name_color
+      :lang
+      :text
+    }, valid
+
 class XOMBOKOM extends SOUND
   level: SNDLVL_NONE
   sound: ["kidneydagger/broadcast#{i}.wav" for i=1,7]
+
+class ADVERTKOM extends SOUND
+  level: SNDLVL_NONE
+  sound: ["cannery/xombocom/advertkom#{i}.ogg" for i=1,5]
+
+class DEUS extends SOUND
+  level: SNDLVL_NONE
+  sound: ["changes#{i}.ogg" for i=1,2]
+
+class Advertcast extends CHAT_CMD_IC
+  name: "ADVERTKOM"
+  color: Color(210, 100, 0)
+  font: "Spleen_Chat"
+  cost: 50
+
+  Handle: (ply, lang, cmd, text) =>
+    unless ply\Team! == TEAM_URCHIN
+      ply\Notify"<c=200,0,0>This power is NOT FOR YOU."
+      return
+    if (ply\getDarkRPVar"money" or 0) < @cost
+      ply\Notify"<c=200,0,0>Advertising costs #{@cost}. You're poor."
+      return
+    super ply, lang, cmd, text
+
+  Process: (ply, text) => Chat.Autopretty ply, text\upper!
+
+class Xombocast extends CHAT_CMD_IC
+  name: "XOMBOKOM"
+  color: Color(210, 0, 0)
+  font: "Spleen_Chat"
+
+  Handle: (ply, lang, cmd, text) =>
+    unless ply\Team! == TEAM_WARDEN
+      ply\Notify"<c=200,0,0>This power is NOT FOR YOU."
+      return
+    super ply, lang, cmd, text
+  
+  Process: (ply, text) => Chat.Autopretty ply, text\upper!
 
 class Broadcast extends CHAT_CMD_IC
   name: "Broadcast"
   desc: "Make them all listen."
   typing: "Decreeing..."
 
+  commands: {"broadcast", "ad"}
+
   color: Color(200, 0, 0)
+
+  font: "Spleen_Chat"
+
+  Handle: (ply, lang, cmd, text) =>
+    switch ply\Team!
+      when TEAM_URCHIN
+        Advertcast\Handle ply, lang, cmd, text
+      when TEAM_WARDEN
+        Xombocast\Handle ply, lang, cmd, text
+
+class Godcast extends CHAT_CMD_IC
+  name: "Godcast"
+  desc: "Make them all listen."
+  typing: "Decreeing..."
+
+  commands: {"godcast", "god"}
+
+  color: Color(0, 0, 0)
 
   font: "Spleen_Chat"
 
   Process: (ply, text) => Chat.Autopretty ply, text\upper!
 
   Handle: (ply, lang, cmd, text) =>
-    unless ply\Team! == TEAM_KOMMANDANT
+    unless ply\IsSuperAdmin!
       ply\Notify"<c=200,0,0>This power is NOT FOR YOU."
       return
     super ply, lang, cmd, text
 
 if CLIENT
-  Broadcast.OnReceive = (data) => "<font=#{@font}><c=#{@color}>[XOMBOKOM] <wiggle>#{data.text}"
+  Xombocast.OnReceive = (data) => "<font=#{@font}><c=#{@color}>[XOMBOKOM] <wiggle>#{data.text}"
+  Godcast.OnReceive = (data) => "<font=#{@font}><c=#{@color}>[ORACLEKOM] <wiggle>#{data.text}"
+  Advertcast.OnReceive = (data) => "<font=#{@font}><c=#{@color}>[AD] <wiggle>#{data.text}"
 if SERVER
-  Broadcast.Parse = (ply, lang, cmd, text) =>
+  Xombocast.Parse = (ply, lang, cmd, text) =>
     text = @Process ply, text
     ply\EmitSound"XOMBOKOM"
+    return { :text }
+
+  Advertcast.Parse = (ply, lang, cmd, text) =>
+    text = @Process ply, text
+    ply\AddMoney -@cost, "Advertisement"
+    ply\EmitSound"ADVERTKOM"
+    return { :text }
+  
+  Godcast.Parse = (ply, lang, cmd, text) =>
+    text = @Process ply, text
+    ply\EmitSound"DEUS"
+    ply\AddDespair 5
+    net.Start"evilrp_frighten"
+    net.Send ply
+    ply\Notify"<c=200,0,0> #{text}."
     return { :text }
   -- OOC.WriteLog = (data, ply) =>
 
