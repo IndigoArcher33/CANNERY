@@ -2,16 +2,52 @@ justice = (ply, attacker, dmg) ->
   return unless ply and IsValid(ply)
   return unless ply\IsPlayer!
   return unless ply\Wanted!
-  ply\Notify"<c=0,200,0>Despicable criminal #{ply\Name!} was slain. Good riddance!"
+  Chat.Announce("GENERIC","<c=230,0,0>Despicable criminal #{ply\Name!} was slain. Good riddance!")
   ply\MakeUnwanted!
   return unless attacker and IsValid(attacker)
   return unless attacker\IsPlayer!
   return if attacker\Wanted!
-  return unless attacker\Team! == TEAM_SANITAR
+  return unless Gamemode.CivilProtection[attacker\Team!]
   return if attacker == ply
+  attacker\Notify"<c=0,200,0>You have executed a criminal."
+  attacker\AddMoney(200)
   cells = ply\GetStemCells!
   return unless cells > 0
   ply\AddStemCells(-1)
   ply\Notify"<c=200,0,0>The long tentacle of the law got you."
 
+assassination = (ply, attacker, dmg) ->
+  return unless (attacker\IsPlayer! and attacker\Alive!)
+  return unless ply\IsPlayer! and ply\Team! == TEAM_WARDEN
+  if attacker\Wanted!
+    return if attacker\WantedLength! <= CRIMES.assassination.duration
+  
+  CRIMES.assassination\CommittedBy(attacker, ply)
+
+assault_and_battery = (ent, dmg) ->
+  return unless (ent\IsPlayer! and ent\Alive!)
+  attacker = dmg\GetAttacker!
+  return unless (attacker and IsValid(attacker))
+  return unless attacker\IsPlayer!
+  return if ent\Wanted!
+  return if ent\Team! == TEAM_WARDEN
+  if attacker\Wanted!
+    return if attacker\WantedLength! <= CRIMES.assault.duration
+  CRIMES.assault\CommittedBy(attacker, ent)
+
+destruction = (ply, dmg) ->
+  return unless (ply\IsPlayer! and ply\Alive!)
+  return unless ply\IsPlayer! and ply\Team! == TEAM_WARDEN
+  attacker = dmg\GetAttacker!
+  return unless (attacker and IsValid(attacker))
+  return unless attacker\IsPlayer!
+  if attacker\Wanted!
+    return if attacker\WantedLength! <= CRIMES.destruction.duration
+  CRIMES.destruction\CommittedBy(attacker, ent)
+
+hook.Add "EntityTakeDamage", "evilrp_assault_and_battery", assault_and_battery
+hook.Add "EntityTakeDamage", "evilrp_destruction", destruction
+
+
 hook.Add "DoPlayerDeath", "evilrp_justice", justice
+hook.Add "DoPlayerDeath", "evilrp_assassination", assassination

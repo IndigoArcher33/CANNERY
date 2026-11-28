@@ -14,7 +14,7 @@ class CRIME
     for ply in *player.GetAll!
       continue if ply == who
       team = ply\Team!
-      continue unless (team == TEAM_SANITAR or team == TEAM_KOMMANDANT)
+      continue unless (team == TEAM_WARDEN)
       if ply\CanSee(who) and ply\LookingInDirection(who\EyePos!, 0.6)
         who\MakeWanted(@duration, @name)
         return true
@@ -33,6 +33,23 @@ class Assault extends CRIME
     return if who == victim
     return super who
 
+class Destruction extends CRIME
+  name: "destruction of kommission property"
+  duration: 500
+  CommittedBy: (who, victim) =>
+    return if who == victim
+    return super who
+
 class Murder extends CRIME
   name: "murder"
   duration: 300
+  CommittedBy: (who, victim) =>
+    return if who == victim
+    return super who
+
+class Assassination extends CRIME
+  name: "assassination"
+  duration: 1000
+  CommittedBy: (who, victim) =>
+    return if who == victim
+    return super who
