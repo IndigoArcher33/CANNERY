@@ -40,4 +40,47 @@ lose_stem_cells_on_death = function(ply, attacker, dmg) -- 13
 		end) -- 27
 	end -- 21
 end -- 13
-return hook.Add("DoPlayerDeath", "evilrp_lose_stem_cells_on_death", lose_stem_cells_on_death) -- 29
+local reward_stem_cells_on_kill -- 29
+reward_stem_cells_on_kill = function(ply, attacker, dmg) -- 29
+	if ply:Team() == TEAM_GHOST then -- 30
+		return -- 30
+	end -- 30
+	if not attacker or not attacker:IsPlayer() then -- 31
+		return -- 31
+	end -- 31
+	if attacker == ply then -- 32
+		return -- 32
+	end -- 32
+	local attackerJob = RPExtraTeams[attacker:Team()] -- 33
+	if not (attackerJob.category == "Kommission") then -- 34
+		return -- 34
+	end -- 34
+	local plyJob = RPExtraTeams[ply:Team()] -- 35
+	if attackerJob.category == plyJob.category then -- 36
+		if attackerJob.category == "Kommission" then -- 37
+			if ply:Team() == TEAM_WARDEN then -- 38
+				local amount = -50 -- 39
+				attacker:AddStemCells(amount) -- 40
+				attacker:Notify("<c=200,0,0>MY LEADER! MY STEM CELLS!!!") -- 41
+				attacker:AddDespair(60) -- 42
+				net.Start("evilrp_frighten") -- 43
+				net.Send(attacker) -- 44
+				return -- 45
+			end -- 38
+		end -- 37
+		if attacker:Team() == TEAM_WARDEN then -- 46
+			attacker:Notify("<c=0,200,0>Bad dogs must be put down.") -- 47
+			return -- 48
+		end -- 46
+		local amount = -2 -- 49
+		attacker:AddStemCells(amount) -- 50
+		attacker:Notify("<c=200,0,0>I HAVE KILLED MY OWN BROTHER.") -- 51
+		net.Start("evilrp_frighten") -- 52
+		net.Send(attacker) -- 53
+		return -- 54
+	end -- 36
+	local amount = 1 -- 56
+	return attacker:AddStemCells(amount) -- 57
+end -- 29
+hook.Add("DoPlayerDeath", "evilrp_lose_stem_cells_on_death", lose_stem_cells_on_death) -- 59
+return hook.Add("DoPlayerDeath", "evilrp_reward_stem_cells_on_kill", reward_stem_cells_on_kill) -- 60
