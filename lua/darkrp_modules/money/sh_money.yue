@@ -1,6 +1,7 @@
 meta = FindMetaTable"Player"
 meta.AddMoney = (amt, src="From thin air") =>
   @addMoney amt
+  hook.Run "EvilRP_MoneyChanged", @, amt, src if SERVER
   amt_str = #{amt}
   if amt > 0
     amt_str = "<c=0,200,0>+" .. amt

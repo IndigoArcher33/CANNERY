@@ -1,0 +1,27 @@
+global GOALS = {}
+global GOAL_TICKET_STEM_CELLS = 5
+global class GOAL
+  @__inherited: (child) =>
+    @index += 1
+    GOALS[2^@index] = child
+    child.index = 2^@index
+    @list[] = child.index
+
+  @index: 0
+  @list: {}
+
+  name: ""
+  desc: "Something you must do before you leave."
+  target: 1 -- progress needed to complete the goal
+
+  GetDesc: (ply) => @desc
+
+  GetProgressText: (ply) =>
+    "Progress: #{math.min(ply\GoalProgress(@index), @target)}/#{@target}"
+
+  Inform: (ply) =>
+    ply\Notify"<c=128,128,128>\"#{@GetDesc ply}\""
+
+  OnComplete: (ply) =>
+    ply\Notify"<c=0,200,0>GOAL COMPLETE: #{@name}. Your ticket is worth more stem cells."
+    ply\EmitSound"buttons/bell1.wav"

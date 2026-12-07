@@ -1,0 +1,106 @@
+GOAL.index = 0
+GOAL.list = {}
+
+class Canman extends GOAL
+  name: "Can Man"
+  desc: "You were born with the superhuman ability to expertly jam meat into cans. Produce 30 cans before leaving."
+  target: 30
+global GOAL_CANMAN = Canman.index
+
+class Ratslayer extends GOAL
+  name: "Ratslayer"
+  desc: "You were a professional exterminator before your konviction. You must honor your family's name as the RATSLAYER. Kill 30 rats before departing."
+  target: 30
+global GOAL_RATSLAYER = Ratslayer.index
+
+class Shopaholic extends GOAL
+  name: "Shopaholic"
+  desc: "Money comes and goes, but possessions are forever. Spend 500 kronor."
+  target: 500
+  GetProgressText: (ply) =>
+    "Spent: #{math.min(ply\GoalProgress(@index), @target)}/#{@target} kronor"
+global GOAL_SHOPAHOLIC = Shopaholic.index
+
+class Hoarder extends GOAL
+  name: "Hoarder"
+  desc: "Kant Station has many interesting trinkets. Leave with 8 items or more in your inventory."
+  target: 8
+  -- only checked when the player uses their ticket
+  GetProgressText: (ply) => "Checked when you use your ticket."
+global GOAL_HOARDER = Hoarder.index
+
+progress_key = (goal) -> "evilrp_goal_progress_#{goal}"
+
+meta = FindMetaTable"Player"
+meta[k] = v for k, v in pairs{
+  Goals: => @GetNWInt("evilrp_goals", 0)
+  GoalList: =>
+    returns = {}
+    for k, v in pairs(GOALS)
+      returns[] = v if @HasGoal k
+    return returns
+  HasGoal: (goal) => bit.Check(@Goals!, goal)
+  ClearGoals: =>
+    @SetNWInt("evilrp_goals", 0)
+    @SetNWInt("evilrp_goals_done", 0)
+    @SetNWInt(progress_key(goal), 0) for goal in pairs GOALS
+  AddGoal: (goal) =>
+    return if @HasGoal(goal)
+    odds = bit.Set(@Goals!, goal)
+    @SetNWInt("evilrp_goals", odds)
+    timer.Simple( 1, -> GOALS[goal]\Inform @ if IsValid @ )
+    return odds
+  RemoveGoal: (goal) =>
+    return unless @HasGoal(goal)
+    odds = bit.Unset(@Goals!, goal)
+    @SetNWInt("evilrp_goals", odds)
+    return odds
+
+  -- completion
+  GoalsCompleted: => @GetNWInt("evilrp_goals_done", 0)
+  HasCompletedGoal: (goal) => bit.Check(@GoalsCompleted!, goal)
+  HasCompletedAnyGoal: => bit.band(@Goals!, @GoalsCompleted!) ~= 0
+  CompleteGoal: (goal) =>
+    return unless SERVER
+    return unless @HasGoal(goal)
+    return if @HasCompletedGoal(goal)
+    @SetNWInt("evilrp_goals_done", bit.Set(@GoalsCompleted!, goal))
+    GOALS[goal]\OnComplete @
+    hook.Run "EvilRP_GoalCompleted", @, goal
+
+  -- progress
+  GoalProgress: (goal) => @GetNWInt(progress_key(goal), 0)
+  SetGoalProgress: (goal, amt) =>
+    return unless SERVER
+    return unless @HasGoal(goal)
+    return if @HasCompletedGoal(goal)
+    @SetNWInt(progress_key(goal), amt)
+    @CompleteGoal goal if amt >= GOALS[goal].target
+  AddGoalProgress: (goal, amt = 1) =>
+    @SetGoalProgress goal, @GoalProgress(goal) + amt
+}
+
+-- tracking
+return unless SERVER
+
+-- Can Man: canned food made from mincemeat the player threw in
+hook.Add "EvilRP_FoodCanned", "evilrp_goal_canman", (submitter, canned) ->
+  return unless IsValid(submitter) and submitter\IsPlayer!
+  submitter\AddGoalProgress GOAL_CANMAN, 1
+
+-- Ratslayer: rats killed by the player
+hook.Add "OnNPCKilled", "evilrp_goal_ratslayer", (npc, attacker) ->
+  return unless IsValid(npc) and npc\GetClass! == "rat"
+  return unless IsValid(attacker) and attacker\IsPlayer!
+  attacker\AddGoalProgress GOAL_RATSLAYER, 1
+
+-- Shopaholic: money spent; dropping money and buying the ticket don't count
+SHOPAHOLIC_IGNORED = { Dropped: true, Ticket: true }
+hook.Add "EvilRP_MoneyChanged", "evilrp_goal_shopaholic", (ply, amt, src) ->
+  return unless amt < 0
+  return if SHOPAHOLIC_IGNORED[src]
+  ply\AddGoalProgress GOAL_SHOPAHOLIC, -amt
+
+-- Hoarder: items in pockets at the moment the player leaves
+hook.Add "EvilRP_PlayerLeaving", "evilrp_goal_hoarder", (ply) ->
+  ply\SetGoalProgress GOAL_HOARDER, table.Count(ply.darkRPPocket or {})

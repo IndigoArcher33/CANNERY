@@ -78,6 +78,7 @@ TEAM_GHOST = DarkRP.createJob "Ghost",
     ply\ClearOddities!
     ply\SetNWInt "evilrp_gasmask", 0
     return true
+  Reflection: "i'm a lost soul looking for purpose. the glow of life is inviting, may i be reborn into this putrid world."
   ColorMod: (ply) ->
     import abs, cos, sin from math
     ct = CurTime!
@@ -158,6 +159,7 @@ TEAM_BONEHEAD = DarkRP.createJob "Accident",
   ShowSpare2: ->
     if CLIENT
       GAMEMODE\Frighten!
+  Reflection: "KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. KILL THE KONVICT, SKIN THE SOCIOSEC, CHOKE THE URCHIN. "
   PlayerLoadout: (ply) ->
     ply\SetNWInt "evilrp_gasmask", 0
     ply\Give("evilrp_melee/hands/boneclaws")
@@ -218,11 +220,14 @@ TEAM_KONVICT = DarkRP.createJob "Konvict",
   special_name_chance: 1000
   ShowSpare1: open_player_menu
   ShowSpare2: open_action_menu
+  Reflection: "I am a Konvict. In order to gain my freedom, I have to purchase a train ticket out of here. It doesn't matter where I work, I just need 1000 kroner, and to stay alive until I can escape."
   PlayerLoadout: (ply) ->
     ply\ClearOddities!
     ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
     ply\ClearPersonas!
     ply\AddPersona PERSONA.list[math.random(#PERSONA.list)]
+    ply\ClearGoals!
+    ply\AddGoal GOAL.list[math.random(#GOAL.list)]
     if ply\HasOddity(ODDITY_SKUMBORN)
      ply\SetModel "models/skum/player/sepsis.mdl"
     set_bodygroup(ply, slot, val) for slot, val in pairs {
@@ -233,7 +238,7 @@ TEAM_KONVICT = DarkRP.createJob "Konvict",
       -- torso
       [2]: 0
       -- headgear
-      [3]: {0, 2, 6, 9}
+      [3]: 0
       -- bandana
       [4]: 0
       -- mask
@@ -243,7 +248,7 @@ TEAM_KONVICT = DarkRP.createJob "Konvict",
       -- fullmask
       [7]: 0
       -- glasses
-      [8]: {0, 1, 2, 3, 4, 5}
+      [8]: 0
       -- hands
       [9]: 0
     }
@@ -310,6 +315,7 @@ TEAM_SOCIOSEC = DarkRP.createJob "SocioSec",
     return @first_names[math.random(1,#@first_names)] .. " #" .. unit_id
   ShowSpare1: open_player_menu
   ShowSpare2: open_action_menu
+  Reflection: "I am a part of SocioSec, The Kommission's top security force. In order to gain my freedom, I have to purchase a train ticket out of here. I must maintain the equipment and protect Kommission property, human or mechanical. I am equiped with a firearm and a baton, capable of blasting off rust or putting down a violent criminal."
   bar_names:
     health: "resolve"
   PlayerLoadout: (ply) ->
@@ -398,6 +404,7 @@ TEAM_URCHIN = DarkRP.createJob "Urchin",
   special_name_chance: 1000
   ShowSpare1: open_player_menu
   ShowSpare2: open_action_menu
+  Reflection: "I am an Urchin, a Kommission sponsored merchant. In order to gain my freedom, I have to purchase a train ticket out of here. Everyone is a client and everything can be sold. The power of the free market allows me the abilites to import of goods into the prison, build equipment to produce goods, and sell items directly."
   bar_names:
     health: "insurance"
   PlayerLoadout: (ply) ->
@@ -487,6 +494,7 @@ TEAM_SURGEON = DarkRP.createJob "Surgeon",
   special_name_chance: 1000
   ShowSpare1: open_player_menu
   ShowSpare2: open_action_menu
+  Reflection: "I am a Surgeon. In order to gain my freedom, I have to purchase a train ticket out of here. I must give my blood to protect the inhabitants of the prison by using my L.R.D. and filling the autostitchers. I'm still a Konvict, but those above me respect my kind more."
   bar_names:
     health: "Bio-reserves"  
   PlayerLoadout: (ply) ->

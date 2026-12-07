@@ -11,6 +11,12 @@ class Ticket extends ITEM
   Undroppable: true
   Sound: Sound"ambient/machines/teleport1.wav"
   StemCells: 2
+  GoalStemCells: GOAL_TICKET_STEM_CELLS -- granted instead if the player completed their goal
+
+  GetStemCells: (ply) =>
+    if IsValid(ply) and ply.HasCompletedAnyGoal and ply\HasCompletedAnyGoal!
+      return @GoalStemCells
+    return @StemCells
 
   UseText: {
     "punches their ticket."
@@ -25,6 +31,9 @@ class Ticket extends ITEM
       @SetNWBool "usefail", true
       ply\Notify"<c=200,0,0>You're already dead."
       return
+    -- last chance for goals that are judged on what you leave with
+    hook.Run "EvilRP_PlayerLeaving", ply
+    cells = @GetStemCells ply
     pos = ply\GetPos!
     ang = ply\EyeAngles!
     unless ply\changeTeam TEAM_GHOST, true
@@ -35,7 +44,7 @@ class Ticket extends ITEM
     ply\Spawn!
     ply\SetPos pos
     ply\SetEyeAngles ang
-    ply\AddStemCells @StemCells
+    ply\AddStemCells cells
     @Remove!
 
 class TicketMachine extends ENTITY
@@ -91,5 +100,5 @@ class TicketMachine extends ENTITY
     {
       @PrintName
       { text: "A one-way ticket out, for $#{@Price}.", font: "Spleen_Label_Small" }
-      { text: "Grants #{Ticket.StemCells} stem cells.", font: "Spleen_Label_Small" }
+      { text: "Grants #{Ticket.StemCells} stem cells, or #{Ticket.GoalStemCells} if you completed your goal.", font: "Spleen_Label_Small" }
     }
