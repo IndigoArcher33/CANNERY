@@ -8,16 +8,27 @@ LORE_TITLE = "YOUR SENTENCE."
 LORE_TEXT = [[
 Welcome to Kant Station.
 
-You are an EMPLOYEE of the Kommission. Due to your transgressions against the Kommission, you have been incarcerated and deemed a KONVICT.
-To leave, you must purchase your freedom. Allocate your skills where they will be best utilized and work hard.
+Very far into the future, humanity has spread out far across the galaxy, and left Earth in a state of decay. Those who remained on Earth lived in only a few controlled territories due to global warming causing all of Earth’s ice to melt. Soon, the leaders who remained on Earth were given a deal by a collection of oligarchs and businessmen. 
+The Earth will be made into a hub for manufacturing, the factories left by those who departed will be operational again, and the profits will be large. Those who are left will be employed, free to leave if they can afford it, and those who come will either be employed or become investors. After this deal was made the Earth metamorphosed into something unrecognizable. An industrial hub that was oiled by the blood of those who worked there. 
+Eventually people stopped coming, stopped repopulating, and stopped working. The Earth and the Kommission would fall if this persisted, they needed a way to gain a constant stream of employment. They took prisoners from all across the territories and began running trials.
 ]]
 
-UPDATE_TITLE = "Update 0.0.1"
+UPDATE_TITLE = "Trial 2"
 UPDATE_TEXT = [[
-- added recycling plant
-- added cannery (bugs, rats, and mystery meat)
-- begun playtest
+- regurgitator
+- goals and rewards
+- urchin imports
+- guilt
+- pause menu
+- sweatshop
+- 2 gas masks
+- 4 hats
+- 6 jackets
+- suit and sunglasses
+- air exchange
 ]]
+
+DISCORD_URL = "https://discord.gg/9NYaMUCUyK"
 
 
 surface.CreateFont "MM_Title", {font: "HorrorScribbles", size: ScreenScale(28), weight: 800}
@@ -26,6 +37,30 @@ surface.CreateFont "MM_Header", {font: "Smash Regular", size: ScreenScale(14), w
 surface.CreateFont "MM_Body", {font: "Smash Regular", size: ScreenScale(8), weight: 400}
 
 BUTTON_SHAKE = ScreenScale(0.6) -- max pixels the text jitters while hovered
+
+MAX_LABEL_BYTES = 900
+
+AddBodyText = (parent, body, font) ->
+  body = body\gsub "%s+$", ""
+  for line in *string.Explode "\n", body
+    line = " " if line == ""
+    while #line > 0
+      cut = #line
+      if cut > MAX_LABEL_BYTES
+        cut = MAX_LABEL_BYTES
+        while cut > 1 and line\sub(cut, cut) != " "
+          cut -= 1
+        cut = MAX_LABEL_BYTES if cut <= 1
+      chunk = line\sub 1, cut
+      line = line\sub cut + 1
+      with vgui.Create "DLabel", parent
+        \Dock TOP
+        \SetFont font
+        \SetText chunk
+        \SetTextColor color_white
+        \SetWrap true
+        \SetAutoStretchVertical true
+  return
 
 MakeButton = (parent, text, onClick, hoverMat) ->
   if isstring hoverMat
@@ -130,13 +165,7 @@ OpenMainMenu = ->
     scroll\Dock FILL
     scroll\DockMargin 24, 0, 24, 20
 
-    label = vgui.Create "DLabel", scroll
-    label\Dock TOP
-    label\SetFont "MM_Body"
-    label\SetText body
-    label\SetTextColor color_white
-    label\SetWrap true
-    label\SetAutoStretchVertical true
+    AddBodyText scroll, body, "MM_Body"
 
   onConviction = ->
     net.Start "MainMenu_RequestSpawn"
@@ -150,6 +179,7 @@ OpenMainMenu = ->
   MakeButton buttonPanel, "CONVICTION", onConviction, "skeleton/icons/status/pain.png"
   MakeButton buttonPanel, "SENTENCE", (-> ShowText "lore", LORE_TITLE, LORE_TEXT), "skeleton/icons/status/unbalance.png"
   MakeButton buttonPanel, "UPDATE", (-> ShowText "update", UPDATE_TITLE, UPDATE_TEXT), "skeleton/icons/status/radiation.png"
+  MakeButton buttonPanel, "DISCORD", (-> gui.OpenURL DISCORD_URL), "skeleton/icons/prompt/message.png"
 
 -- open when the player finishes loading in
 hook.Add "InitPostEntity", "MainMenu_Open", OpenMainMenu

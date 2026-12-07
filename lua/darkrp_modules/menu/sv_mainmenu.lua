@@ -1,4 +1,4 @@
--- [yue]: darkrp_modules\mainmenu\sv_mainmenu.yue
+-- [yue]: darkrp_modules\menu\sv_mainmenu.yue
 if CLIENT then -- 1
 	return -- 2
 end -- 1

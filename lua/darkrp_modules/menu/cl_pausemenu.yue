@@ -1,0 +1,252 @@
+if SERVER
+  return
+
+-- CONFIG
+PAUSE_TITLE = "PAUSED"
+DISCORD_URL = "https://discord.gg/9NYaMUCUyK"
+NO_GOAL_TEXT = "You have no goal. Work hard and await instruction from the Kommission."
+
+
+surface.CreateFont "PM_Title", {font: "HorrorScribbles", size: ScreenScale(28), weight: 800}
+surface.CreateFont "PM_Button", {font: "Smash Regular", size: ScreenScale(11), weight: 600}
+surface.CreateFont "PM_Header", {font: "Smash Regular", size: ScreenScale(14), weight: 700}
+surface.CreateFont "PM_Body", {font: "Smash Regular", size: ScreenScale(8), weight: 400}
+
+BUTTON_SHAKE = ScreenScale(0.6) -- max pixels the text jitters while hovered
+
+MAX_LABEL_BYTES = 900
+
+AddBodyText = (parent, body, font) ->
+  body = body\gsub "%s+$", ""
+  for line in *string.Explode "\n", body
+    line = " " if line == ""
+    while #line > 0
+      cut = #line
+      if cut > MAX_LABEL_BYTES
+        cut = MAX_LABEL_BYTES
+        while cut > 1 and line\sub(cut, cut) != " "
+          cut -= 1
+        cut = MAX_LABEL_BYTES if cut <= 1
+      chunk = line\sub 1, cut
+      line = line\sub cut + 1
+      with vgui.Create "DLabel", parent
+        \Dock TOP
+        \SetFont font
+        \SetText chunk
+        \SetTextColor color_white
+        \SetWrap true
+        \SetAutoStretchVertical true
+  return
+
+local pauseFrame
+local skipPauseHook 
+
+MakeButton = (parent, text, onClick, hoverMat) ->
+  if isstring hoverMat
+    hoverMat = Material hoverMat, "smooth mips"
+
+  with vgui.Create "DButton", parent
+    \SetText ""
+    \Dock TOP
+    \SetTall ScrH() * 0.07
+    \DockMargin 0, 0, 0, ScrH() * 0.015
+
+    .hoverAlpha = 0
+    .Paint = (w, h) =>
+      target = @\IsHovered() and 1 or 0
+      @hoverAlpha = Lerp FrameTime() * 12, @hoverAlpha, target
+
+      draw.RoundedBox 6, 0, 0, w, h, Color(20, 20, 20, 200)
+      draw.RoundedBox 6, 0, 0, w * (0.02 + 0.98 * @hoverAlpha), h,
+        Color(65, 158, 89, 120 + 100 * @hoverAlpha)
+
+      if hoverMat and not hoverMat\IsError() and @hoverAlpha > 0.01
+        size = h * 0.8
+        surface.SetMaterial hoverMat
+        surface.SetDrawColor 255, 255, 255, 255 * @hoverAlpha
+        surface.DrawTexturedRect w - size - h * 0.1, (h - size) / 2, size, size
+
+      shake = BUTTON_SHAKE * @hoverAlpha
+      ox, oy = math.Rand(-shake, shake), math.Rand(-shake, shake)
+      draw.SimpleText text, "PM_Button", w * 0.08 + ox, h / 2 + oy,
+        color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER
+      return
+
+    .OnCursorEntered = ->
+      surface.PlaySound "cannery/ui/interactor_hoverover.ogg"
+      return
+
+    .DoClick = ->
+      surface.PlaySound "cannery/ui/interactor_scrolldown.ogg"
+      onClick()
+      return
+
+
+GOAL_COLOR = Color(220, 60, 60)
+GOAL_DONE_COLOR = Color(65, 200, 89)
+
+-- description plus a progress or completion line for one goal
+GoalBody = (ply, goal) ->
+  desc = goal.GetDesc and goal\GetDesc(ply) or goal.desc
+  if ply.HasCompletedGoal and ply\HasCompletedGoal goal.index
+    cells = GOAL_TICKET_STEM_CELLS or 5
+    return "#{desc}\n\nGOAL COMPLETE. Your ticket will now grant #{cells} stem cells."
+  progress = goal.GetProgressText and goal\GetProgressText ply
+  return progress and "#{desc}\n\n#{progress}" or desc
+
+-- returns title, body, color for the player's current goal(s)
+GetGoalText = (ply) ->
+  goals = (GOALS and ply.GoalList) and ply\GoalList! or {}
+  if #goals == 0
+    return "NO GOAL.", NO_GOAL_TEXT, GOAL_COLOR
+
+  done = ply.HasCompletedAnyGoal and ply\HasCompletedAnyGoal!
+  color = done and GOAL_DONE_COLOR or GOAL_COLOR
+
+  if #goals == 1
+    goal = goals[1]
+    return string.upper(goal.name), GoalBody(ply, goal), color
+
+  lines = for goal in *goals
+    "#{string.upper goal.name}\n#{GoalBody ply, goal}"
+  return "YOUR GOALS.", table.concat(lines, "\n\n"), color
+
+-- changes whenever goal progress or completion changes, so the open tab can refresh
+GoalStateKey = (ply) ->
+  return "" unless GOALS and ply.GoalProgress
+  parts = { ply\Goals!, ply\GoalsCompleted! }
+  parts[] = ply\GoalProgress goal.index for goal in *ply\GoalList!
+  return table.concat parts, ","
+
+
+-- returns title, body, color for the player's job
+GetJobText = (ply) ->
+  job = RPExtraTeams and RPExtraTeams[ply\Team!]
+  unless job
+    return string.upper(team.GetName ply\Team!), "", team.GetColor ply\Team!
+
+  lines = {}
+  lines[] = job.description if job.description and job.description != ""
+  if job.Reflection and job.Reflection != ""
+    lines[] = "" if #lines > 0
+    lines[] = "\"#{job.Reflection}\""
+  return string.upper(job.name), table.concat(lines, "\n"), job.color
+
+
+ClosePauseMenu = ->
+  if IsValid pauseFrame
+    pauseFrame\Remove()
+  pauseFrame = nil
+
+
+OpenPauseMenu = ->
+  ClosePauseMenu()
+
+  sw, sh = ScrW(), ScrH()
+
+  pauseFrame = vgui.Create "DFrame"
+  pauseFrame\SetSize sw, sh
+  pauseFrame\SetPos 0, 0
+  pauseFrame\SetTitle ""
+  pauseFrame\ShowCloseButton false
+  pauseFrame\SetDraggable false
+  pauseFrame\MakePopup()
+  pauseFrame\SetKeyboardInputEnabled false
+  pauseFrame.Paint = (w, h) =>
+    surface.SetDrawColor 49, 74, 56, 240
+    surface.DrawRect 0, 0, w, h
+    draw.SimpleText PAUSE_TITLE, "PM_Title", w * 0.06, h * 0.12,
+      color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER
+    return
+
+  -- buttons
+  buttonPanel = vgui.Create "DPanel", pauseFrame
+  buttonPanel\SetPos sw * 0.06, sh * 0.25
+  buttonPanel\SetSize sw * 0.25, sh * 0.6
+  buttonPanel.Paint = nil
+
+  -- right side content area
+  content = vgui.Create "DPanel", pauseFrame
+  content\SetPos sw * 0.38, sh * 0.2
+  content\SetSize sw * 0.55, sh * 0.65
+  content\SetVisible false
+  content.Paint = (w, h) =>
+    draw.RoundedBox 8, 0, 0, w, h, Color(0, 0, 0, 190)
+    return
+
+  currentTab = nil
+  ShowText = (tabName, title, body, titleColor = Color(220, 60, 60), refresh) ->
+    -- clicking the same button again closes the panel
+    if not refresh and currentTab == tabName and content\IsVisible()
+      content\SetVisible false
+      currentTab = nil
+      return
+    currentTab = tabName
+
+    content\Clear()
+    content\SetVisible true
+
+    header = vgui.Create "DLabel", content
+    header\Dock TOP
+    header\DockMargin 24, 20, 24, 10
+    header\SetFont "PM_Header"
+    header\SetText title
+    header\SetTextColor titleColor
+    header\SizeToContents()
+
+    scroll = vgui.Create "DScrollPanel", content
+    scroll\Dock FILL
+    scroll\DockMargin 24, 0, 24, 20
+
+    AddBodyText scroll, body, "PM_Body"
+
+  goalState = nil
+  showGoal = (refresh) ->
+    lp = LocalPlayer!
+    goalState = GoalStateKey lp
+    title, body, color = GetGoalText lp
+    ShowText "goal", title, body, color, refresh
+
+  pauseFrame.Think = =>
+    vgui.GetControlTable("DFrame").Think @
+    return unless currentTab == "goal" and content\IsVisible()
+    showGoal(true) if GoalStateKey(LocalPlayer!) != goalState
+
+  showJob = ->
+    title, body, color = GetJobText LocalPlayer!
+    ShowText "job", title, body, color
+
+  openGameMenu = ->
+    ClosePauseMenu()
+    skipPauseHook = true
+    gui.ActivateGameUI()
+    timer.Simple 0, -> skipPauseHook = nil
+
+  MakeButton buttonPanel, "RESUME", ClosePauseMenu, "skeleton/icons/status/pain.png"
+  MakeButton buttonPanel, "GOAL", (-> showGoal!), "skeleton/icons/prompt/lightbulb-on.png"
+  MakeButton buttonPanel, "JOB", showJob, "skeleton/icons/prompt/badge-account-horizontal.png"
+  MakeButton buttonPanel, "OPTIONS", openGameMenu, "skeleton/icons/status/radiation.png"
+  MakeButton buttonPanel, "DISCORD", (-> gui.OpenURL DISCORD_URL), "skeleton/icons/prompt/message.png"
+
+  -- show the goal straight away
+  showGoal()
+
+
+-- escape opens (or closes) the pause menu instead of the default game menu
+hook.Add "OnPauseMenuShow", "PauseMenu_Open", ->
+  return if skipPauseHook
+
+  if IsValid pauseFrame
+    ClosePauseMenu()
+    return false
+
+  lp = LocalPlayer!
+  -- leave the main menu and other text-input popups alone
+  return if not IsValid(lp) or lp.InMainMenu
+  focus = vgui.GetKeyboardFocus()
+  return if IsValid focus
+
+  OpenPauseMenu()
+  return false
+
+concommand.Add "pausemenu_open", OpenPauseMenu
