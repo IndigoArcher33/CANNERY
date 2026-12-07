@@ -20,6 +20,10 @@ get_intrinsic_actions = ->
   wep = lp\GetActiveWeapon!
   if wep\IsValid! and wep\GetModel! ~= ""
     actions[] = { desc: "Drop #{wep.PrintName}", func: (-> netstream.Send"DropWeapon" ) }
+  door = GAMEMODE.action_menu.target
+  if IsValid(door) and door\isDoor! and door\isKeysOwnedBy lp
+    desc = door\GetNWBool("evilrp_locked") and "Unlock" or "Lock"
+    actions[] = { :desc, func: (-> netstream.Send "ToggleDoorLock", door ) }
   actions[] = { desc: "Payment", func: (-> netstream.Send"BeginPaying" ) }
   if lp\CanBuild!
     actions[] = { desc: "Build", func: (-> netstream.Send"BeginBuild" ) }

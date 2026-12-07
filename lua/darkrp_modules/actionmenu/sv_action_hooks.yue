@@ -8,3 +8,21 @@ netstream.Hook "PocketItem", (ply, item) ->
   ply\EmitSound"Pocket_Item"
   ply\addPocketItem(item)
   
+
+-- lock or unlock a door the player owns
+netstream.Hook "ToggleDoorLock", (ply, door) ->
+  return unless IsValid(door) and door\isDoor!
+  return unless door\isKeysOwnedBy ply
+  return unless ply\Alive! and ply\EyePos!\DistToSqr(door\NearestPoint ply\EyePos!) <= 120^2
+  locked = door\GetInternalVariable "m_bLocked"
+  if locked
+    door\keysUnLock!
+  else
+    door\keysLock!
+  door\SetNWBool "evilrp_locked", not locked
+  ply\EmitSound "doors/door_latch3.wav"
+  ply\PlaySignal ACT_GMOD_GESTURE_ITEM_PLACE, true
+
+
+hook.Add "onKeysLocked", "evilrp_door_lockstate", (door) -> door\SetNWBool "evilrp_locked", true
+hook.Add "onKeysUnlocked", "evilrp_door_lockstate", (door) -> door\SetNWBool "evilrp_locked", false
