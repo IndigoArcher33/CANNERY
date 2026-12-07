@@ -53,3 +53,11 @@ class Assassination extends CRIME
   CommittedBy: (who, victim) =>
     return if who == victim
     return super who
+
+class Misappropriation extends CRIME
+  name: "misappropriating company resources"
+  duration: 180
+  CommittedBy: (who) =>
+    return unless IsValid(who) and who\IsPlayer!
+    return if who\Wanted! and who\WantedLength! >= @duration
+    return super who

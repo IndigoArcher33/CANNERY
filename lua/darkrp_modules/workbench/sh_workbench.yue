@@ -22,15 +22,15 @@ recipes = {
   }
   {
     inputs: {"metal/metalcan", "material/frame"}
-    output: "material/remnchop"
+    output: "evilrp_weapon/chopper"
   }
   {
     inputs: {"material/frame", "material/bentpipe"}
-    output: "material/remnpop"
+    output: "evilrp_weapon/popper"
   }
   {
     inputs: {"material/bentpipe", "material/bentpipe"}
-    output: "material/impstirner"
+    output: "evilrp_weapon/stirner"
   }
   {
     inputs: {"wood/scrap", "wood/scrap"}
@@ -38,11 +38,11 @@ recipes = {
   }
   {
     inputs: {"polymer/thermoplastic", "metal/scrap"}
-    output: "material/dullshiv"
+    output: "evilrp_melee/shiv"
   }
   {
     inputs: {"wood/scrap", "material/bentpipe"}
-    output: "material/imphosepipe"
+    output: "evilrp_weapon/hosepipe"
   }
   {
     inputs: {"cloth/ratfur", "cloth/ratfur"}
@@ -58,7 +58,7 @@ recipes = {
   }
   {
     inputs: {"cloth/leather", "cloth/scrap"}
-    output: random_registered "eq/torso/jacket/" -- random hat
+    output: random_registered "eq/torso/jacket/" -- random jacket
   }
 } 
 
@@ -147,7 +147,8 @@ class WorkBench extends ENTITY
     ct = CurTime!
     forge = @GetForge!
     if pend > 0 and ct >= pend
-      prod = scripted_ents.Get(@GetProducing!)
+      cls = @GetProducing!
+      wep = weapons.Get cls
       @SetForge math.min(100, forge)
       @EmitSound"buttons/lever6.wav"
       @StopLoopingSound @GetSoundLoop!
@@ -161,8 +162,14 @@ class WorkBench extends ENTITY
           filter: @
           mask: MASK_NPCWORLDSTATIC
         }
-        if prod
-          sp = ents.Create @GetProducing!
+        -- weapons come out as spawned weapons, same as the refinery
+        sp = if wep
+          with ents.Create "evilrp/spawned/weapon"
+            \SetModel wep.WorldModel
+            \SetWeaponClass cls
+        elseif scripted_ents.Get cls
+          ents.Create cls
+        if IsValid sp
           with sp
             \SetPos tr.HitPos - (@GetUp! * 60) + (@GetForward! * 38) - (@GetRight! * 2)
             \Spawn!
@@ -201,6 +208,8 @@ class WorkBench extends ENTITY
       if @GetForge! >= 100 then
        @SetProducing prod
        @SetForge(0)
+       -- crafting weapons is a crime
+       CRIMES.misappropriation\CommittedBy(submitter) if weapons.Get prod
       elseif @GetForge! ~= 100
        submitter\Notify"<c=0,200,0>The tools are out of shape, it needs to be beaten first."
        net.Start"evilrp_jumpscare"

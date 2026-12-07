@@ -328,5 +328,62 @@ do -- 50
 		_parent_0.__inherited(_parent_0, _class_0) -- 50
 	end -- 50
 	Assassination = _class_0 -- 50
-	return _class_0 -- 55
 end -- 55
+local Misappropriation -- 57
+do -- 57
+	local _class_0 -- 57
+	local _parent_0 = CRIME -- 57
+	local _base_0 = { -- 57
+		name = "misappropriating company resources", -- 59
+		duration = 180, -- 60
+		CommittedBy = function(self, who) -- 60
+			if not (IsValid(who) and who:IsPlayer()) then -- 61
+				return -- 61
+			end -- 61
+			if who:Wanted() and who:WantedLength() >= self.duration then -- 62
+				return -- 62
+			end -- 62
+			return _class_0.__parent.__base.CommittedBy(self, who) -- 63
+		end -- 57
+	} -- 57
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 63
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 57
+			_base_0[_key_0] = _val_0 -- 57
+		end -- 57
+	end -- 63
+	if _base_0.__index == nil then -- 57
+		_base_0.__index = _base_0 -- 57
+	end -- 63
+	setmetatable(_base_0, _parent_0.__base) -- 57
+	_class_0 = setmetatable({ -- 57
+		__init = function(self, ...) -- 57
+			return _class_0.__parent.__init(self, ...) -- 57
+		end, -- 57
+		__base = _base_0, -- 57
+		__name = "Misappropriation", -- 57
+		__parent = _parent_0 -- 57
+	}, { -- 57
+		__index = function(cls, name) -- 57
+			local val = rawget(_base_0, name) -- 57
+			if val == nil then -- 57
+				local parent = rawget(cls, "__parent") -- 57
+				if parent then -- 57
+					return parent[name] -- 57
+				end -- 57
+			else -- 57
+				return val -- 57
+			end -- 57
+		end, -- 57
+		__call = function(cls, ...) -- 57
+			local _self_0 = setmetatable({ }, _base_0) -- 57
+			cls.__init(_self_0, ...) -- 57
+			return _self_0 -- 57
+		end -- 57
+	}) -- 57
+	_base_0.__class = _class_0 -- 57
+	if _parent_0.__inherited then -- 57
+		_parent_0.__inherited(_parent_0, _class_0) -- 57
+	end -- 57
+	Misappropriation = _class_0 -- 57
+	return _class_0 -- 63
+end -- 63

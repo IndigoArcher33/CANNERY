@@ -125,131 +125,134 @@ do -- 3
 			self:SetFuel(self:GetFuel() - 1) -- 96
 			self:EmitSound("ambient/water/water_spray1.wav", 75, 80) -- 97
 			if result == self.FullBottle then -- 98
-				return full:EmitSound("physics/glass/glass_bottle_impact_hard" .. tostring(math.random(1, 3)) .. ".wav") -- 99
-			else -- 101
-				return full:EmitSound("physics/metal/metal_canister_impact_hard" .. tostring(math.random(1, 3)) .. ".wav") -- 101
+				if IsValid(submitter) and submitter:IsPlayer() then -- 100
+					CRIMES.misappropriation:CommittedBy(submitter) -- 100
+				end -- 100
+				return full:EmitSound("physics/glass/glass_bottle_impact_hard" .. tostring(math.random(1, 3)) .. ".wav") -- 101
+			else -- 103
+				return full:EmitSound("physics/metal/metal_canister_impact_hard" .. tostring(math.random(1, 3)) .. ".wav") -- 103
 			end -- 98
-		end, -- 103
-		Feed = function(self, what) -- 103
-			if what.Processed then -- 104
-				return -- 104
-			end -- 104
-			if not what.Precursor then -- 105
-				return -- 105
-			end -- 105
-			local amt = what.Precursor.biomass -- 106
-			if not amt then -- 107
+		end, -- 105
+		Feed = function(self, what) -- 105
+			if what.Processed then -- 106
+				return -- 106
+			end -- 106
+			if not what.Precursor then -- 107
 				return -- 107
 			end -- 107
-			if isfunction(amt) then -- 108
-				amt = amt(what) -- 108
-			end -- 108
-			if not (amt and amt > 0) then -- 109
+			local amt = what.Precursor.biomass -- 108
+			if not amt then -- 109
 				return -- 109
 			end -- 109
-			local submitter = what:GetNWEntity("evilrp_submitter", NULL) -- 110
-			if not IsValid(submitter) then -- 111
+			if isfunction(amt) then -- 110
+				amt = amt(what) -- 110
+			end -- 110
+			if not (amt and amt > 0) then -- 111
 				return -- 111
 			end -- 111
-			if self:IsFull() then -- 112
-				if (what.next_full_notice or 0) > CurTime() then -- 113
-					return -- 113
-				end -- 113
-				what.next_full_notice = CurTime() + 2 -- 114
-				if submitter:IsPlayer() then -- 115
-					submitter:Notify("<c=200,0,0>The Regurgitator is full. Drain it with a fluid container.") -- 115
+			local submitter = what:GetNWEntity("evilrp_submitter", NULL) -- 112
+			if not IsValid(submitter) then -- 113
+				return -- 113
+			end -- 113
+			if self:IsFull() then -- 114
+				if (what.next_full_notice or 0) > CurTime() then -- 115
+					return -- 115
 				end -- 115
-				return -- 116
-			end -- 112
-			what.Processed = true -- 117
-			if what.Submitted then -- 118
-				what:Submitted() -- 118
-			end -- 118
-			if what.SubmitSound then -- 119
-				what:EmitSound(what.SubmitSound) -- 119
-			end -- 119
-			self:EmitSound("physics/flesh/flesh_bloody_break.wav", 75, math.random(70, 90)) -- 120
-			self:AddProgress(amt * self.ProgressPerBiomass) -- 121
-			return what:Remove() -- 122
-		end, -- 124
-		Touch = function(self, what) -- 124
-			if not SERVER then -- 125
-				return -- 125
-			end -- 125
-			if not IsValid(what) then -- 126
-				return -- 126
-			end -- 126
-			if what:GetClass() == self.EmptyCan then -- 127
-				return self:FillCan(what, self.FullCan) -- 128
-			elseif self:IsEmptyBottle(what) then -- 129
-				return self:FillCan(what, self.FullBottle) -- 130
-			else -- 132
-				return self:Feed(what) -- 132
+				what.next_full_notice = CurTime() + 2 -- 116
+				if submitter:IsPlayer() then -- 117
+					submitter:Notify("<c=200,0,0>The Regurgitator is full. Drain it with a fluid container.") -- 117
+				end -- 117
+				return -- 118
+			end -- 114
+			what.Processed = true -- 119
+			if what.Submitted then -- 120
+				what:Submitted() -- 120
+			end -- 120
+			if what.SubmitSound then -- 121
+				what:EmitSound(what.SubmitSound) -- 121
+			end -- 121
+			self:EmitSound("physics/flesh/flesh_bloody_break.wav", 75, math.random(70, 90)) -- 122
+			self:AddProgress(amt * self.ProgressPerBiomass) -- 123
+			return what:Remove() -- 124
+		end, -- 126
+		Touch = function(self, what) -- 126
+			if not SERVER then -- 127
+				return -- 127
 			end -- 127
-		end, -- 134
-		Draw = function(self) -- 134
-			self:DrawModel() -- 135
-			return self:Render3D2D() -- 136
-		end, -- 138
-		HUDRender = function(self) -- 138
-			local ct = { } -- 139
-			ct[#ct + 1] = self.PrintName -- 140
-			ct[#ct + 1] = { -- 142
-				text = "It slowly digests filth into biofuel.\nIt's hungry.", -- 142
-				font = "Spleen_Label_Small" -- 143
-			} -- 141
-			ct[#ct + 1] = { -- 146
-				text = "Touch a fluid container to it to fill it.", -- 146
-				font = "Spleen_Label_Small" -- 147
-			} -- 145
-			return ct -- 149
-		end, -- 151
-		Render3D2D = function(self) -- 151
-			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 152
-			if not (dist_sqr < 128 ^ 2) then -- 153
-				return -- 153
-			end -- 153
-			local font = "Spleen_Label" -- 154
-			local desp = lp:GetDespair() * 0.01 -- 155
-			local ct = CurTime() -- 156
-			local pos = self:GetPos() + (self:GetUp() * 80) + (self:GetForward() * 10) + (self:GetRight() * -70) -- 157
-			local ang = self:GetAngles() -- 158
-			ang:RotateAroundAxis(ang:Up(), -90) -- 160
-			ang:RotateAroundAxis(ang:Forward(), 90) -- 161
-			ang:RotateAroundAxis(ang:Right(), 90) -- 162
-			cam.Start3D2D(pos, ang, 0.1) -- 164
-			surface.SetMaterial(noise) -- 165
-			surface.SetDrawColor(Color(255, 255, 255, 255)) -- 166
-			surface.DrawTexturedRect(0, 0, 152, 38) -- 167
-			local txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(self.PrintName)) -- 168
-			txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 169
-			cam.End3D2D() -- 170
-			pos = self:GetPos() + (self:GetUp() * 40) + (self:GetForward() * 8) + (self:GetRight() * -80) -- 172
-			cam.Start3D2D(pos, ang, 0.1) -- 173
-			local fuel = self:GetFuel() -- 174
-			surface.SetDrawColor(0, 0, 0, 255) -- 175
-			surface.DrawRect(0, 0, 152, 78) -- 176
-			if self:IsFull() then -- 177
-				local txt = "FULL" -- 178
-				surface.SetDrawColor(150 + (100 * math.cos(ct * 4)), 0, 0, 255) -- 179
-				surface.DrawRect(0, 0, 152, 78) -- 180
-			else -- 182
-				local progress = self:GetProgress() -- 182
-				local txt = tostring(math.floor(progress)) .. "%" -- 183
-				surface.SetDrawColor(90, 120 + (20 * math.cos(ct)), 20, 255) -- 184
-				surface.DrawRect(0, 0, 152 * math.Clamp(progress / 100, 0, 1), 78) -- 185
-			end -- 177
-			return cam.End3D2D() -- 186
+			if not IsValid(what) then -- 128
+				return -- 128
+			end -- 128
+			if what:GetClass() == self.EmptyCan then -- 129
+				return self:FillCan(what, self.FullCan) -- 130
+			elseif self:IsEmptyBottle(what) then -- 131
+				return self:FillCan(what, self.FullBottle) -- 132
+			else -- 134
+				return self:Feed(what) -- 134
+			end -- 129
+		end, -- 136
+		Draw = function(self) -- 136
+			self:DrawModel() -- 137
+			return self:Render3D2D() -- 138
+		end, -- 140
+		HUDRender = function(self) -- 140
+			local ct = { } -- 141
+			ct[#ct + 1] = self.PrintName -- 142
+			ct[#ct + 1] = { -- 144
+				text = "It slowly digests filth into biofuel.\nIt's hungry.", -- 144
+				font = "Spleen_Label_Small" -- 145
+			} -- 143
+			ct[#ct + 1] = { -- 148
+				text = "Touch a fluid container to it to fill it.", -- 148
+				font = "Spleen_Label_Small" -- 149
+			} -- 147
+			return ct -- 151
+		end, -- 153
+		Render3D2D = function(self) -- 153
+			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 154
+			if not (dist_sqr < 128 ^ 2) then -- 155
+				return -- 155
+			end -- 155
+			local font = "Spleen_Label" -- 156
+			local desp = lp:GetDespair() * 0.01 -- 157
+			local ct = CurTime() -- 158
+			local pos = self:GetPos() + (self:GetUp() * 80) + (self:GetForward() * 10) + (self:GetRight() * -70) -- 159
+			local ang = self:GetAngles() -- 160
+			ang:RotateAroundAxis(ang:Up(), -90) -- 162
+			ang:RotateAroundAxis(ang:Forward(), 90) -- 163
+			ang:RotateAroundAxis(ang:Right(), 90) -- 164
+			cam.Start3D2D(pos, ang, 0.1) -- 166
+			surface.SetMaterial(noise) -- 167
+			surface.SetDrawColor(Color(255, 255, 255, 255)) -- 168
+			surface.DrawTexturedRect(0, 0, 152, 38) -- 169
+			local txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(self.PrintName)) -- 170
+			txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 171
+			cam.End3D2D() -- 172
+			pos = self:GetPos() + (self:GetUp() * 40) + (self:GetForward() * 8) + (self:GetRight() * -80) -- 174
+			cam.Start3D2D(pos, ang, 0.1) -- 175
+			local fuel = self:GetFuel() -- 176
+			surface.SetDrawColor(0, 0, 0, 255) -- 177
+			surface.DrawRect(0, 0, 152, 78) -- 178
+			if self:IsFull() then -- 179
+				local txt = "FULL" -- 180
+				surface.SetDrawColor(150 + (100 * math.cos(ct * 4)), 0, 0, 255) -- 181
+				surface.DrawRect(0, 0, 152, 78) -- 182
+			else -- 184
+				local progress = self:GetProgress() -- 184
+				local txt = tostring(math.floor(progress)) .. "%" -- 185
+				surface.SetDrawColor(90, 120 + (20 * math.cos(ct)), 20, 255) -- 186
+				surface.DrawRect(0, 0, 152 * math.Clamp(progress / 100, 0, 1), 78) -- 187
+			end -- 179
+			return cam.End3D2D() -- 188
 		end -- 3
 	} -- 3
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 186
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 188
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 3
 			_base_0[_key_0] = _val_0 -- 3
 		end -- 3
-	end -- 186
+	end -- 188
 	if _base_0.__index == nil then -- 3
 		_base_0.__index = _base_0 -- 3
-	end -- 186
+	end -- 188
 	setmetatable(_base_0, _parent_0.__base) -- 3
 	_class_0 = setmetatable({ -- 3
 		__init = function(self, ...) -- 3
@@ -281,5 +284,5 @@ do -- 3
 		_parent_0.__inherited(_parent_0, _class_0) -- 3
 	end -- 3
 	Regurgitator = _class_0 -- 3
-	return _class_0 -- 186
-end -- 186
+	return _class_0 -- 188
+end -- 188

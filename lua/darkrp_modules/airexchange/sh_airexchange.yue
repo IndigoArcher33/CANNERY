@@ -101,6 +101,10 @@ class AirExchange extends ENTITY
   -- only firebombs hurt it: the bottle hitting it, or its fire
   OnTakeDamage: (dmg) =>
     return if @GetBroken!
+    -- attacking it is a crime
+    attacker = dmg\GetAttacker!
+    if IsValid(attacker) and attacker\IsPlayer! and not (attacker\Wanted! and attacker\WantedLength! >= CRIMES.destruction.duration)
+      CRIMES.destruction\CommittedBy attacker, @
     inflictor = dmg\GetInflictor!
     from_bottle = IsValid(inflictor) and inflictor\GetClass! == "fuelbottle"
     return unless from_bottle or dmg\IsDamageType DMG_BURN

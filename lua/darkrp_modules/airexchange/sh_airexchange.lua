@@ -122,113 +122,117 @@ do -- 12
 			if self:GetBroken() then -- 103
 				return -- 103
 			end -- 103
-			local inflictor = dmg:GetInflictor() -- 104
-			local from_bottle = IsValid(inflictor) and inflictor:GetClass() == "fuelbottle" -- 105
-			if not (from_bottle or dmg:IsDamageType(DMG_BURN)) then -- 106
-				return -- 106
+			local attacker = dmg:GetAttacker() -- 105
+			if IsValid(attacker) and attacker:IsPlayer() and not (attacker:Wanted() and attacker:WantedLength() >= CRIMES.destruction.duration) then -- 106
+				CRIMES.destruction:CommittedBy(attacker, self) -- 107
 			end -- 106
-			self:SetHP(math.max(0, self:GetHP() - math.ceil(dmg:GetDamage()))) -- 107
-			self:EmitSound("physics/metal/metal_box_impact_hard" .. tostring(math.random(1, 3)) .. ".wav") -- 108
-			if self:GetHP() <= 0 then -- 109
-				return self:Break(dmg:GetAttacker()) -- 109
-			end -- 109
-		end, -- 111
-		Touch = function(self, what) -- 111
-			if not SERVER then -- 112
-				return -- 112
-			end -- 112
-			if not self:GetBroken() then -- 113
-				return -- 113
+			local inflictor = dmg:GetInflictor() -- 108
+			local from_bottle = IsValid(inflictor) and inflictor:GetClass() == "fuelbottle" -- 109
+			if not (from_bottle or dmg:IsDamageType(DMG_BURN)) then -- 110
+				return -- 110
+			end -- 110
+			self:SetHP(math.max(0, self:GetHP() - math.ceil(dmg:GetDamage()))) -- 111
+			self:EmitSound("physics/metal/metal_box_impact_hard" .. tostring(math.random(1, 3)) .. ".wav") -- 112
+			if self:GetHP() <= 0 then -- 113
+				return self:Break(dmg:GetAttacker()) -- 113
 			end -- 113
-			if not what.Precursor then -- 114
-				return -- 114
-			end -- 114
-			if what.Processed then -- 115
-				return -- 115
-			end -- 115
-			local submitter = what:GetNWEntity("evilrp_submitter") -- 116
-			if not IsValid(submitter) then -- 117
+		end, -- 115
+		Touch = function(self, what) -- 115
+			if not SERVER then -- 116
+				return -- 116
+			end -- 116
+			if not self:GetBroken() then -- 117
 				return -- 117
 			end -- 117
-			for key, need in pairs(self.RepairCost) do -- 118
-				local _continue_0 = false -- 119
-				repeat -- 119
-					local amt = what.Precursor[key] -- 119
-					if not amt then -- 120
-						_continue_0 = true -- 120
-						break -- 120
-					end -- 120
-					if isfunction(amt) then -- 121
-						amt = amt(self) -- 121
-					end -- 121
-					if not (amt and amt > 0) then -- 122
-						_continue_0 = true -- 122
-						break -- 122
-					end -- 122
-					local var = key == "tech" and "RepairTech" or "RepairRefined" -- 123
-					local have = self["Get" .. tostring(var)](self) -- 124
-					if have >= need then -- 125
-						_continue_0 = true -- 125
-						break -- 125
+			if not what.Precursor then -- 118
+				return -- 118
+			end -- 118
+			if what.Processed then -- 119
+				return -- 119
+			end -- 119
+			local submitter = what:GetNWEntity("evilrp_submitter") -- 120
+			if not IsValid(submitter) then -- 121
+				return -- 121
+			end -- 121
+			for key, need in pairs(self.RepairCost) do -- 122
+				local _continue_0 = false -- 123
+				repeat -- 123
+					local amt = what.Precursor[key] -- 123
+					if not amt then -- 124
+						_continue_0 = true -- 124
+						break -- 124
+					end -- 124
+					if isfunction(amt) then -- 125
+						amt = amt(self) -- 125
 					end -- 125
-					what.Processed = true -- 126
-					if what.Submitted then -- 127
-						what:Submitted() -- 127
-					end -- 127
-					if what.SubmitSound then -- 128
-						what:EmitSound(what.SubmitSound) -- 128
-					end -- 128
-					self["Set" .. tostring(var)](self, math.min(need, have + math.floor(amt))) -- 129
-					what:Remove() -- 130
-					if self:GetRepairTech() >= self.RepairCost.tech and self:GetRepairRefined() >= self.RepairCost.refined then -- 131
-						self:Repair(submitter) -- 132
+					if not (amt and amt > 0) then -- 126
+						_continue_0 = true -- 126
+						break -- 126
+					end -- 126
+					local var = key == "tech" and "RepairTech" or "RepairRefined" -- 127
+					local have = self["Get" .. tostring(var)](self) -- 128
+					if have >= need then -- 129
+						_continue_0 = true -- 129
+						break -- 129
+					end -- 129
+					what.Processed = true -- 130
+					if what.Submitted then -- 131
+						what:Submitted() -- 131
 					end -- 131
-					do -- 133
-						return -- 133
-					end -- 133
-					_continue_0 = true -- 119
-				until true -- 133
-				if not _continue_0 then -- 133
-					break -- 133
-				end -- 133
-			end -- 133
-		end, -- 145
-		Draw = function(self) -- 145
-			return self:DrawModel() -- 146
-		end, -- 148
-		HUDRender = function(self) -- 148
-			local ct = { } -- 149
-			ct[#ct + 1] = self.PrintName -- 150
-			if self:GetBroken() then -- 151
-				ct[#ct + 1] = { -- 152
-					text = "It's broken. The air is turning to poison.", -- 152
-					font = "Spleen_Label_Small" -- 152
-				} -- 152
-				ct[#ct + 1] = { -- 154
-					text = "Repair it: " .. tostring(self:GetRepairTech()) .. "/" .. tostring(self.RepairCost.tech) .. " tech, " .. tostring(self:GetRepairRefined()) .. "/" .. tostring(self.RepairCost.refined) .. " refined.", -- 154
-					font = "Spleen_Label_Small" -- 155
-				} -- 153
-			else -- 158
+					if what.SubmitSound then -- 132
+						what:EmitSound(what.SubmitSound) -- 132
+					end -- 132
+					self["Set" .. tostring(var)](self, math.min(need, have + math.floor(amt))) -- 133
+					what:Remove() -- 134
+					if self:GetRepairTech() >= self.RepairCost.tech and self:GetRepairRefined() >= self.RepairCost.refined then -- 135
+						self:Repair(submitter) -- 136
+					end -- 135
+					do -- 137
+						return -- 137
+					end -- 137
+					_continue_0 = true -- 123
+				until true -- 137
+				if not _continue_0 then -- 137
+					break -- 137
+				end -- 137
+			end -- 137
+		end, -- 149
+		Draw = function(self) -- 149
+			return self:DrawModel() -- 150
+		end, -- 152
+		HUDRender = function(self) -- 152
+			local ct = { } -- 153
+			ct[#ct + 1] = self.PrintName -- 154
+			if self:GetBroken() then -- 155
+				ct[#ct + 1] = { -- 156
+					text = "It's broken. The air is turning to poison.", -- 156
+					font = "Spleen_Label_Small" -- 156
+				} -- 156
 				ct[#ct + 1] = { -- 158
-					text = "Keeps the station's air breathable.", -- 158
-					font = "Spleen_Label_Small" -- 158
-				} -- 158
-				ct[#ct + 1] = { -- 159
-					text = "Condition: " .. tostring(math.ceil(100 * self:GetHP() / self.MaxHealth)) .. "%", -- 159
+					text = "Repair it: " .. tostring(self:GetRepairTech()) .. "/" .. tostring(self.RepairCost.tech) .. " tech, " .. tostring(self:GetRepairRefined()) .. "/" .. tostring(self.RepairCost.refined) .. " refined.", -- 158
 					font = "Spleen_Label_Small" -- 159
-				} -- 159
-			end -- 151
-			return ct -- 160
+				} -- 157
+			else -- 162
+				ct[#ct + 1] = { -- 162
+					text = "Keeps the station's air breathable.", -- 162
+					font = "Spleen_Label_Small" -- 162
+				} -- 162
+				ct[#ct + 1] = { -- 163
+					text = "Condition: " .. tostring(math.ceil(100 * self:GetHP() / self.MaxHealth)) .. "%", -- 163
+					font = "Spleen_Label_Small" -- 163
+				} -- 163
+			end -- 155
+			return ct -- 164
 		end -- 12
 	} -- 12
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 160
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 164
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 12
 			_base_0[_key_0] = _val_0 -- 12
 		end -- 12
-	end -- 160
+	end -- 164
 	if _base_0.__index == nil then -- 12
 		_base_0.__index = _base_0 -- 12
-	end -- 160
+	end -- 164
 	setmetatable(_base_0, _parent_0.__base) -- 12
 	_class_0 = setmetatable({ -- 12
 		__init = function(self, ...) -- 12
@@ -258,124 +262,124 @@ do -- 12
 	_base_0.__class = _class_0 -- 12
 	local self = _class_0; -- 12
 	self.__entity = "airexchange" -- 13
-	self.UpdateGlobal = function() -- 136
-		if not SERVER then -- 137
-			return -- 137
-		end -- 137
-		local broken = false -- 138
-		local _list_0 = ents.FindByClass("airexchange") -- 139
-		for _index_0 = 1, #_list_0 do -- 139
-			local ent = _list_0[_index_0] -- 139
-			if ent.GetBroken and ent:GetBroken() then -- 140
-				broken = true -- 141
-				break -- 142
-			end -- 140
-		end -- 142
-		return SetGlobalBool("evilrp_air_broken", broken) -- 143
-	end -- 136
+	self.UpdateGlobal = function() -- 140
+		if not SERVER then -- 141
+			return -- 141
+		end -- 141
+		local broken = false -- 142
+		local _list_0 = ents.FindByClass("airexchange") -- 143
+		for _index_0 = 1, #_list_0 do -- 143
+			local ent = _list_0[_index_0] -- 143
+			if ent.GetBroken and ent:GetBroken() then -- 144
+				broken = true -- 145
+				break -- 146
+			end -- 144
+		end -- 146
+		return SetGlobalBool("evilrp_air_broken", broken) -- 147
+	end -- 140
 	if _parent_0.__inherited then -- 12
 		_parent_0.__inherited(_parent_0, _class_0) -- 12
 	end -- 12
 	AirExchange = _class_0 -- 12
-end -- 160
-if SERVER then -- 163
-	hook.Add("EvilRP_FirebombShatter", "evilrp_airexchange_firebomb", function(bottle, pos, thrower) -- 165
-		local _list_0 = ents.FindInSphere(pos, AirExchange.FirebombRadius) -- 166
-		for _index_0 = 1, #_list_0 do -- 166
-			local ent = _list_0[_index_0] -- 166
-			local _continue_0 = false -- 167
-			repeat -- 167
-				if not (ent:GetClass() == "airexchange") then -- 167
-					_continue_0 = true -- 167
-					break -- 167
-				end -- 167
-				do -- 168
-					local dmg = DamageInfo() -- 168
-					dmg:SetDamage(AirExchange.FirebombDamage) -- 169
-					dmg:SetDamageType(DMG_BURN) -- 170
-					dmg:SetAttacker(IsValid(thrower) and thrower or bottle) -- 171
-					dmg:SetInflictor(bottle) -- 172
-					dmg:SetDamagePosition(pos) -- 173
-					ent:TakeDamageInfo(dmg) -- 174
-				end -- 168
-				_continue_0 = true -- 167
-			until true -- 174
-			if not _continue_0 then -- 174
-				break -- 174
-			end -- 174
-		end -- 174
-	end) -- 165
-	timer.Create("evilrp_airexchange_toxic", AIR_TOXIC_INTERVAL, 0, function() -- 177
-		if not AirExchangeBroken() then -- 178
-			return -- 178
+end -- 164
+if SERVER then -- 167
+	hook.Add("EvilRP_FirebombShatter", "evilrp_airexchange_firebomb", function(bottle, pos, thrower) -- 169
+		local _list_0 = ents.FindInSphere(pos, AirExchange.FirebombRadius) -- 170
+		for _index_0 = 1, #_list_0 do -- 170
+			local ent = _list_0[_index_0] -- 170
+			local _continue_0 = false -- 171
+			repeat -- 171
+				if not (ent:GetClass() == "airexchange") then -- 171
+					_continue_0 = true -- 171
+					break -- 171
+				end -- 171
+				do -- 172
+					local dmg = DamageInfo() -- 172
+					dmg:SetDamage(AirExchange.FirebombDamage) -- 173
+					dmg:SetDamageType(DMG_BURN) -- 174
+					dmg:SetAttacker(IsValid(thrower) and thrower or bottle) -- 175
+					dmg:SetInflictor(bottle) -- 176
+					dmg:SetDamagePosition(pos) -- 177
+					ent:TakeDamageInfo(dmg) -- 178
+				end -- 172
+				_continue_0 = true -- 171
+			until true -- 178
+			if not _continue_0 then -- 178
+				break -- 178
+			end -- 178
 		end -- 178
-		local _list_0 = player.GetAll() -- 179
-		for _index_0 = 1, #_list_0 do -- 179
-			local ply = _list_0[_index_0] -- 179
-			local _continue_0 = false -- 180
-			repeat -- 180
-				if not ply:Alive() then -- 180
-					_continue_0 = true -- 180
-					break -- 180
-				end -- 180
-				if ply:Team() == TEAM_GHOST then -- 181
-					_continue_0 = true -- 181
-					break -- 181
-				end -- 181
-				if ply:HasOddity(ODDITY_SKUMBORN) then -- 182
-					_continue_0 = true -- 182
-					break -- 182
-				end -- 182
-				if IsValid(EQUIPMENT:GetEquipped(ply, "mask")) then -- 183
-					_continue_0 = true -- 183
-					break -- 183
-				end -- 183
-				do -- 184
-					local dmg = DamageInfo() -- 184
-					dmg:SetDamage(AIR_TOXIC_DAMAGE) -- 185
-					dmg:SetDamageType(DMG_NERVEGAS) -- 186
-					dmg:SetAttacker(game.GetWorld()) -- 187
-					dmg:SetInflictor(game.GetWorld()) -- 188
-					ply:TakeDamageInfo(dmg) -- 189
+	end) -- 169
+	timer.Create("evilrp_airexchange_toxic", AIR_TOXIC_INTERVAL, 0, function() -- 181
+		if not AirExchangeBroken() then -- 182
+			return -- 182
+		end -- 182
+		local _list_0 = player.GetAll() -- 183
+		for _index_0 = 1, #_list_0 do -- 183
+			local ply = _list_0[_index_0] -- 183
+			local _continue_0 = false -- 184
+			repeat -- 184
+				if not ply:Alive() then -- 184
+					_continue_0 = true -- 184
+					break -- 184
 				end -- 184
-				ply:Notify("<c=128,128,128>You choke on the thick air.") -- 190
-				_continue_0 = true -- 180
-			until true -- 190
-			if not _continue_0 then -- 190
-				break -- 190
-			end -- 190
-		end -- 190
-	end) -- 177
-	hook.Add("InitPostEntity", "evilrp_airexchange_global", function() -- 192
-		return AirExchange.UpdateGlobal() -- 192
-	end) -- 192
-end -- 163
-if CLIENT then -- 195
-	local fog_level = 0 -- 196
-	hook.Add("Think", "evilrp_airexchange_fog", function() -- 198
-		local target = AirExchangeBroken() and 1 or 0 -- 199
-		fog_level = math.Approach(fog_level, target, FrameTime() / AIR_FOG_RAMP) -- 200
-		return -- 201
-	end) -- 198
-	local apply_fog -- 203
-	apply_fog = function(scale) -- 203
-		if scale == nil then -- 203
-			scale = 1 -- 203
-		end -- 203
-		if fog_level <= 0 then -- 204
-			return -- 204
-		end -- 204
-		render.FogMode(MATERIAL_FOG_LINEAR) -- 205
-		render.FogStart(0) -- 206
-		render.FogEnd(Lerp(fog_level, 8000, AIR_FOG_END) * scale) -- 207
-		render.FogMaxDensity(Lerp(fog_level, 0.2, AIR_FOG_DENSITY)) -- 208
-		render.FogColor(AIR_FOG_COLOR.r, AIR_FOG_COLOR.g, AIR_FOG_COLOR.b) -- 209
-		return true -- 210
-	end -- 203
-	hook.Add("SetupWorldFog", "evilrp_airexchange_fog", function() -- 212
-		return apply_fog() -- 212
-	end) -- 212
-	return hook.Add("SetupSkyboxFog", "evilrp_airexchange_fog", function(scale) -- 213
-		return apply_fog(scale) -- 213
-	end) -- 213
-end -- 195
+				if ply:Team() == TEAM_GHOST then -- 185
+					_continue_0 = true -- 185
+					break -- 185
+				end -- 185
+				if ply:HasOddity(ODDITY_SKUMBORN) then -- 186
+					_continue_0 = true -- 186
+					break -- 186
+				end -- 186
+				if IsValid(EQUIPMENT:GetEquipped(ply, "mask")) then -- 187
+					_continue_0 = true -- 187
+					break -- 187
+				end -- 187
+				do -- 188
+					local dmg = DamageInfo() -- 188
+					dmg:SetDamage(AIR_TOXIC_DAMAGE) -- 189
+					dmg:SetDamageType(DMG_NERVEGAS) -- 190
+					dmg:SetAttacker(game.GetWorld()) -- 191
+					dmg:SetInflictor(game.GetWorld()) -- 192
+					ply:TakeDamageInfo(dmg) -- 193
+				end -- 188
+				ply:Notify("<c=128,128,128>You choke on the thick air.") -- 194
+				_continue_0 = true -- 184
+			until true -- 194
+			if not _continue_0 then -- 194
+				break -- 194
+			end -- 194
+		end -- 194
+	end) -- 181
+	hook.Add("InitPostEntity", "evilrp_airexchange_global", function() -- 196
+		return AirExchange.UpdateGlobal() -- 196
+	end) -- 196
+end -- 167
+if CLIENT then -- 199
+	local fog_level = 0 -- 200
+	hook.Add("Think", "evilrp_airexchange_fog", function() -- 202
+		local target = AirExchangeBroken() and 1 or 0 -- 203
+		fog_level = math.Approach(fog_level, target, FrameTime() / AIR_FOG_RAMP) -- 204
+		return -- 205
+	end) -- 202
+	local apply_fog -- 207
+	apply_fog = function(scale) -- 207
+		if scale == nil then -- 207
+			scale = 1 -- 207
+		end -- 207
+		if fog_level <= 0 then -- 208
+			return -- 208
+		end -- 208
+		render.FogMode(MATERIAL_FOG_LINEAR) -- 209
+		render.FogStart(0) -- 210
+		render.FogEnd(Lerp(fog_level, 8000, AIR_FOG_END) * scale) -- 211
+		render.FogMaxDensity(Lerp(fog_level, 0.2, AIR_FOG_DENSITY)) -- 212
+		render.FogColor(AIR_FOG_COLOR.r, AIR_FOG_COLOR.g, AIR_FOG_COLOR.b) -- 213
+		return true -- 214
+	end -- 207
+	hook.Add("SetupWorldFog", "evilrp_airexchange_fog", function() -- 216
+		return apply_fog() -- 216
+	end) -- 216
+	return hook.Add("SetupSkyboxFog", "evilrp_airexchange_fog", function(scale) -- 217
+		return apply_fog(scale) -- 217
+	end) -- 217
+end -- 199
