@@ -1,0 +1,8 @@
+-- only superadmins can spawn props (and prop-like ragdolls and effects)
+superadmins_only = (ply) ->
+  return false unless ply\IsSuperAdmin!
+  return
+
+hook.Add "PlayerSpawnProp", "evilrp_superadmin_props", superadmins_only
+hook.Add "PlayerSpawnRagdoll", "evilrp_superadmin_props", superadmins_only
+hook.Add "PlayerSpawnEffect", "evilrp_superadmin_props", superadmins_only

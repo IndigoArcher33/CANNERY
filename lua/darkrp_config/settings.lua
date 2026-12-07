@@ -204,9 +204,6 @@ GM.Config.DisallowDrop = {
 
 GM.Config.DefaultWeapons = {
    "evilrp_melee/hands",
-   "keys",
-   "gmod_tool",
-   "weapon_physgun",
 }
 
 GM.Config.CategoryOverride = {

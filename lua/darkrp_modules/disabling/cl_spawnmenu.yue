@@ -1,0 +1,3 @@
+-- only superadmins get the spawn menu
+hook.Add "SpawnMenuOpen", "evilrp_superadmin_spawnmenu", ->
+  return false unless LocalPlayer!\IsSuperAdmin!
