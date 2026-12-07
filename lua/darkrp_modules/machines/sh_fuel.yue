@@ -62,3 +62,155 @@ class Fuel extends ITEM
       ignition = true if victim\GetClass! == "prop_physics"
       victim\Ignite math.random(5,10) if ignition
     @Remove!
+
+class FuelBottle extends ITEM
+  @__entity: "fuelbottle"
+  Spawnable: true
+
+  Model: Model"models/props_junk/garbage_glassbottle002a.mdl"
+
+  PrintName: "Firebomb"
+  Description: "A glass bottle full of biofuel. Don't drop it!"
+  UseText: {
+    "attempts amateur firespitting."
+    "gulps down a bottle of flaming biofuel."
+  }
+
+  FuelAdd: 5
+
+  TrashClass: "trash/bottle"
+
+  OnlyInventoryUse: false
+
+  Sound: "DrinkFluid"
+
+  OnUseFinish: (ply) =>
+    super ply
+    dmg = DamageInfo!
+    with dmg
+      \SetDamage 25
+      \SetDamageType DMG_NERVEGAS
+      \SetAttacker ply
+      \SetInflictor @
+      \SetDamagePosition ply\EyePos!
+    ply\TakeDamageInfo dmg
+    @Trash!
+
+  ImpactThreshold: 256
+
+  FireSpots: 6 -- how many patches of fire a shatter leaves
+  FireRadius: 96 
+  FireDuration: {5, 15} 
+
+  Initialize: =>
+    super!
+    @PrecacheGibs! if SERVER
+
+  OnTakeDamage: (dmg) =>
+    super dmg
+    types = DMG_CLUB + DMG_SLASH + DMG_BULLET + DMG_CRUSH
+    attacker = dmg\GetAttacker!
+    @Shatter(dmg\GetDamageForce!, attacker) if dmg\GetDamage! > 10 and dmg\IsDamageType(types)
+    if attacker and IsValid(attacker) and attacker\IsPlayer!
+      if attacker\HasOddity(ODDITY_DELINQUENCY)
+        attacker\AddDespair(-math.random(2,4))
+
+  PhysicsCollide: (data) =>
+    super data
+    return if CLIENT
+    if data.Speed > @ImpactThreshold
+      if data.HitEntity and IsValid(data.HitEntity)
+        attacker = @GetNWEntity"evilrp_submitter"
+        with dmg = DamageInfo!
+          \SetDamage 25
+          \SetAttacker attacker if IsValid(attacker)
+          \SetInflictor @
+          \SetDamageType DMG_SLASH
+          \SetDamagePosition data.HitPos
+          data.HitEntity\TakeDamageInfo dmg
+      force = data.OurNewVelocity
+      @Shatter force
+
+  Shatter: (force, attacker=@GetNWEntity"evilrp_submitter") =>
+    return if @broken
+    @broken = true
+    pos = @GetPos!
+    for ply in *player.GetAll!
+      continue unless ply\HasOddity(ODDITY_DELINQUENCY)
+      if ply\CanSee(@) and ply\LookingInDirection(pos)
+        ply\AddDespair(-math.random(2,4))
+    with ed = EffectData!
+      \SetStart pos
+      \SetOrigin pos
+      \SetScale 8
+      util.Effect "GlassImpact", ed, true, true
+    @EmitSound "BottleSmash"
+    @SpreadFire pos, attacker
+    hook.Run "EvilRP_FirebombShatter", @, pos, attacker
+    @GibBreakServer force if force
+    @Remove!
+
+  -- thrower is whoever threw or broke the bottle; burn damage is credited to them
+  SpreadFire: (pos, thrower) =>
+    thrower = nil unless IsValid(thrower) and thrower\IsPlayer!
+    @EmitSound "ambient/fire/ignite.wav", 80, math.random(90, 110)
+    spots = { pos }
+    for i=1, @FireSpots - 1
+      dir = Vector(math.Rand(-1, 1), math.Rand(-1, 1), 0)
+      dir\Normalize!
+      side = util.TraceLine{
+        start: pos
+        endpos: pos + dir * math.Rand(@FireRadius * 0.3, @FireRadius)
+        filter: @
+        mask: MASK_SOLID_BRUSHONLY
+      }
+      spots[] = side.HitPos - dir * 4
+    for spot in *spots
+      down = util.TraceLine{
+        start: spot + Vector(0, 0, 8)
+        endpos: spot - Vector(0, 0, 128)
+        filter: @
+        mask: MASK_SOLID_BRUSHONLY
+      }
+      fire_ent = ents.Create "env_fire"
+      continue unless IsValid fire_ent
+      with fire_ent
+        \SetPos down.HitPos
+        \SetKeyValue "spawnflags", "1"
+        \SetKeyValue "attack", tostring(math.random(4, 8))
+        \SetKeyValue "firesize", tostring(math.random(48, 80))
+        \Spawn!
+        \Activate!
+        \Fire "StartFire"
+      fire_ent.firebomb_thrower = thrower
+      SafeRemoveEntityDelayed fire_ent, math.random(@FireDuration[1], @FireDuration[2])
+    for victim in *ents.FindInSphere(pos, @FireRadius)
+      continue if victim == @
+      ignite = (victim\IsPlayer! and victim\Alive!) or victim\GetClass! == "prop_physics" or victim\GetClass! == "prop_ragdoll"
+      continue unless ignite
+      burn = math.random(4, 7)
+      victim\Ignite burn
+      if thrower
+        victim.firebomb_thrower = thrower
+        victim.firebomb_until = CurTime! + burn + 1
+
+if SERVER
+  -- Hand the credit back to whoever threw the bottle.
+  firebomb_credit = (victim, dmg) ->
+    return unless dmg\IsDamageType DMG_BURN
+    attacker = dmg\GetAttacker!
+    return if IsValid(attacker) and attacker\IsPlayer!
+    thrower = nil
+    for source in *{attacker, dmg\GetInflictor!}
+      if IsValid(source) and IsValid(source.firebomb_thrower)
+        thrower = source.firebomb_thrower
+        -- standing in a firebomb patch keeps the afterburn credited too
+        victim.firebomb_thrower = thrower
+        victim.firebomb_until = CurTime! + 8
+        break
+    if not thrower and IsValid(victim.firebomb_thrower) and (victim.firebomb_until or 0) > CurTime!
+      thrower = victim.firebomb_thrower
+    dmg\SetAttacker thrower if thrower
+    return
+
+  hook.Add "EntityTakeDamage", "evilrp_firebomb_credit", firebomb_credit

@@ -1,0 +1,186 @@
+noise = Material"models/props_lab/eyescanner_disp"
+
+class Regurgitator extends ENTITY
+  Base: "base_anim"
+  Type: "anim"
+  PrintName: "Regurgitator"
+  Interesting: true
+
+  Spawnable: true
+  AdminSpawnable: true
+
+  Pocketable: false
+
+  Model: "models/props_silo/rocket_engine.mdl"
+
+  ProgressPerSecond: 1
+  ProgressPerBiomass: 2 
+  MaxFuel: 10
+  EmptyCan: "trash/fuel"
+  FullCan: "fuel" -- biofuel
+  EmptyBottle: "trash/bottle"
+  FullBottle: "fuelbottle" -- firebomb
+
+  SetupDataTables: =>
+    @NetworkVar "Float", "Progress"
+    @NetworkVar "Int", "Fuel"
+
+  Initialize: =>
+    return if CLIENT
+    @SetUseType SIMPLE_USE
+    @SetModel @Model
+    @PhysicsInit SOLID_VPHYSICS
+    @PhysWake!
+    @SetProgress 0
+    @SetFuel 0
+
+  IsFull: => @GetFuel! >= @MaxFuel
+
+  AddProgress: (amt) =>
+    return if @IsFull!
+    progress = @GetProgress! + amt
+    made = 0
+    while progress >= 100 and (@GetFuel! + made) < @MaxFuel
+      progress -= 100
+      made += 1
+    if made > 0
+      @SetFuel @GetFuel! + made
+      @EmitSound"ambient/levels/canals/toxic_slime_sizzle1.wav"
+    progress = 0 if @IsFull!
+    @SetProgress progress
+
+  UpdateLoop: =>
+    if @IsFull!
+      if @loop
+        @StopLoopingSound @loop
+        @loop = nil
+    else
+      @loop or= @StartLoopingSound"ambient/levels/citadel/datatransmission01_loop.wav"
+
+  Think: =>
+    return if CLIENT
+    @AddProgress @ProgressPerSecond
+    @UpdateLoop!
+    @NextThink CurTime! + 1
+    return true
+
+  OnRemove: =>
+    @StopLoopingSound @loop if @loop
+
+  IsEmptyBottle: (what) =>
+    cls = what\GetClass!
+    cls == @EmptyBottle or string.StartWith(cls, @EmptyBottle .. "/")
+
+  FillCan: (can, result=@FullCan) =>
+    return if can.Processed
+    if @GetFuel! <= 0
+      return if (can.next_empty_notice or 0) > CurTime!
+      can.next_empty_notice = CurTime! + 2
+      submitter = can\GetNWEntity "evilrp_submitter", NULL
+      submitter\Notify"<c=200,0,0>The Regurgitator has nothing to give." if IsValid(submitter) and submitter\IsPlayer!
+      return
+    can.Processed = true
+    submitter = can\GetNWEntity "evilrp_submitter", NULL
+    pos, ang = can\GetPos!, can\GetAngles!
+    holding = IsValid(submitter) and submitter\IsPlayer! and can\IsPlayerHolding!
+    can\Remove!
+    full = ents.Create result
+    return unless IsValid full
+    with full
+      \SetPos pos
+      \SetAngles ang
+      \Spawn!
+      \Activate!
+      \SetNWEntity "evilrp_submitter", submitter if IsValid(submitter)
+    submitter\PickupObject full if holding
+    @SetFuel(@GetFuel! - 1)
+    @EmitSound "ambient/water/water_spray1.wav", 75, 80
+    if result == @FullBottle
+      full\EmitSound "physics/glass/glass_bottle_impact_hard#{math.random(1,3)}.wav"
+    else
+      full\EmitSound "physics/metal/metal_canister_impact_hard#{math.random(1,3)}.wav"
+
+  Feed: (what) =>
+    return if what.Processed
+    return unless what.Precursor
+    amt = what.Precursor.biomass
+    return unless amt
+    amt = amt(what) if isfunction(amt)
+    return unless amt and amt > 0
+    submitter = what\GetNWEntity "evilrp_submitter", NULL
+    return unless IsValid(submitter)
+    if @IsFull!
+      return if (what.next_full_notice or 0) > CurTime!
+      what.next_full_notice = CurTime! + 2
+      submitter\Notify"<c=200,0,0>The Regurgitator is full. Drain it with a fluid container." if submitter\IsPlayer!
+      return
+    what.Processed = true
+    what\Submitted! if what.Submitted
+    what\EmitSound what.SubmitSound if what.SubmitSound
+    @EmitSound "physics/flesh/flesh_bloody_break.wav", 75, math.random(70, 90)
+    @AddProgress amt * @ProgressPerBiomass
+    what\Remove!
+
+  Touch: (what) =>
+    return unless SERVER
+    return unless IsValid(what)
+    if what\GetClass! == @EmptyCan
+      @FillCan what, @FullCan
+    elseif @IsEmptyBottle what
+      @FillCan what, @FullBottle
+    else
+      @Feed what
+
+  Draw: =>
+    @DrawModel!
+    @Render3D2D!
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    ct[] = {
+      text: "It slowly digests filth into biofuel.\nIt's hungry."
+      font: "Spleen_Label_Small"
+    }
+    ct[] = {
+      text: "Touch a fluid container to it to fill it."
+      font: "Spleen_Label_Small"
+    }
+    return ct
+
+  Render3D2D: =>
+    dist_sqr = @GetPos!\DistToSqr(lp\GetPos!)
+    return unless dist_sqr < 128^2
+    font = "Spleen_Label"
+    desp = lp\GetDespair! * 0.01
+    ct = CurTime!
+    pos = @GetPos! + (@GetUp! * 80) + (@GetForward! * 10) + (@GetRight! * -70)
+    ang = @GetAngles!
+    with ang
+      \RotateAroundAxis \Up!, -90
+      \RotateAroundAxis \Forward!, 90
+      \RotateAroundAxis \Right!, 90
+    -- 3D2D start: name
+    cam.Start3D2D pos, ang, 0.1
+    surface.SetMaterial noise
+    surface.SetDrawColor Color(255,255,255,255)
+    surface.DrawTexturedRect 0, 0, 152, 38
+    txt_obj = scribe.Parse "<stutter><rgb=1,1,30><wiggle=#{8 * desp},#{10 * desp}><f=#{font}><wave=#{6 * desp},#{0.38 * desp},2><ol=2>#{@PrintName}"
+    txt_obj\Draw 8, 6, 1, TEXT_ALIGN_LEFT
+    cam.End3D2D!
+    -- 3D2D start: digestion progress / stored fuel
+    pos = @GetPos! + (@GetUp! * 40) + (@GetForward! * 8) + (@GetRight! * -80)
+    cam.Start3D2D pos, ang, 0.1
+    fuel = @GetFuel!
+    surface.SetDrawColor 0, 0, 0, 255
+    surface.DrawRect 0, 0, 152, 78
+    if @IsFull!
+      txt = "FULL"
+      surface.SetDrawColor 150 + (100 * math.cos(ct * 4)), 0, 0, 255
+      surface.DrawRect 0, 0, 152, 78
+    else
+      progress = @GetProgress!
+      txt = "#{math.floor progress}%"
+      surface.SetDrawColor 90, 120 + (20 * math.cos(ct)), 20, 255
+      surface.DrawRect 0, 0, 152 * math.Clamp(progress / 100, 0, 1), 78
+    cam.End3D2D!
