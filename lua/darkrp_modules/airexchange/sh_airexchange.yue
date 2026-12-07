@@ -1,0 +1,213 @@
+-- CONFIG
+AIR_TOXIC_INTERVAL = 60 -- seconds between choking damage while the air exchange is broken
+AIR_TOXIC_DAMAGE = 10
+AIR_FOG_RAMP = 10 -- seconds for the fog to fully thicken / clear
+AIR_FOG_COLOR = Color(22, 26, 20)
+AIR_FOG_END = 250 -- how far you can see at full thickness
+AIR_FOG_DENSITY = 0.97
+
+-- true while any air exchange on the map is broken
+global AirExchangeBroken = -> GetGlobalBool "evilrp_air_broken", false
+
+class AirExchange extends ENTITY
+  @__entity: "airexchange"
+  Base: "base_anim"
+  Type: "anim"
+  PrintName: "Air Exchange"
+  Category: "EvilRP: Devices"
+  Spawnable: true
+  AdminSpawnable: true
+  Interesting: true
+  Pocketable: false
+
+  Model: "models/props/cs_assault/acunit01.mdl"
+  LoopSound: "ambient/machines/city_ventpump_loop1.wav"
+
+  MaxHealth: 200
+  FirebombDamage: 75 -- extra damage from a firebomb shattering nearby
+  FirebombRadius: 128
+
+  -- precursor needed to repair it once broken
+  RepairCost:
+    tech: 5
+    refined: 5
+
+  SetupDataTables: =>
+    @NetworkVar "Bool", "Broken"
+    @NetworkVar "Int", "SoundLoop"
+    @NetworkVar "Int", "RepairTech"
+    @NetworkVar "Int", "RepairRefined"
+    @NetworkVar "Int", "HP"
+
+  Initialize: =>
+    return if CLIENT
+    @SetUseType SIMPLE_USE
+    @SetModel @Model
+    @PhysicsInit SOLID_VPHYSICS
+    @SetMoveType MOVETYPE_NONE
+    phys = @GetPhysicsObject!
+    phys\EnableMotion false if IsValid phys
+    @TurnOn!
+
+  OnRemove: =>
+    return if CLIENT
+    @StopLoop!
+    timer.Simple 0, -> AirExchange.UpdateGlobal!
+
+  StartLoop: =>
+    return if @GetSoundLoop! > 0
+    @SetSoundLoop @StartLoopingSound @LoopSound
+
+  StopLoop: =>
+    loop = @GetSoundLoop!
+    return unless loop > 0
+    @StopLoopingSound loop
+    @SetSoundLoop 0
+
+  TurnOn: =>
+    @SetBroken false
+    @SetHP @MaxHealth
+    @SetRepairTech 0
+    @SetRepairRefined 0
+    @StartLoop!
+    AirExchange.UpdateGlobal!
+
+  Break: (attacker) =>
+    return if @GetBroken!
+    @SetBroken true
+    @SetHP 0
+    @StopLoop!
+    @EmitSound "ambient/machines/thumper_shutdown1.wav", 90
+    @EmitSound "ambient/explosions/explode_7.wav", 80
+    with ed = EffectData!
+      \SetOrigin @WorldSpaceCenter!
+      \SetMagnitude 4
+      \SetScale 2
+      \SetRadius 8
+      util.Effect "Sparks", ed, true, true
+    for ply in *player.GetAll!
+      ply\Notify "<c=200,0,0>The air exchange has failed. The air grows thick."
+    AirExchange.UpdateGlobal!
+    hook.Run "EvilRP_AirExchangeBroken", @, attacker
+
+  Repair: (ply) =>
+    @EmitSound "buttons/lever7.wav"
+    @EmitSound "ambient/machines/thumper_startup1.wav", 90
+    @TurnOn!
+    for p in *player.GetAll!
+      p\Notify "<c=0,200,0>The air exchange is running again."
+    hook.Run "EvilRP_AirExchangeRepaired", @, ply
+
+  -- only firebombs hurt it: the bottle hitting it, or its fire
+  OnTakeDamage: (dmg) =>
+    return if @GetBroken!
+    inflictor = dmg\GetInflictor!
+    from_bottle = IsValid(inflictor) and inflictor\GetClass! == "fuelbottle"
+    return unless from_bottle or dmg\IsDamageType DMG_BURN
+    @SetHP math.max(0, @GetHP! - math.ceil(dmg\GetDamage!))
+    @EmitSound "physics/metal/metal_box_impact_hard#{math.random(1, 3)}.wav"
+    @Break dmg\GetAttacker! if @GetHP! <= 0
+
+  Touch: (what) =>
+    return unless SERVER
+    return unless @GetBroken!
+    return unless what.Precursor
+    return if what.Processed
+    submitter = what\GetNWEntity "evilrp_submitter"
+    return unless IsValid submitter
+    for key, need in pairs @RepairCost
+      amt = what.Precursor[key]
+      continue unless amt
+      amt = amt(@) if isfunction amt
+      continue unless amt and amt > 0
+      var = key == "tech" and "RepairTech" or "RepairRefined"
+      have = @["Get#{var}"] @
+      continue if have >= need
+      what.Processed = true
+      what\Submitted! if what.Submitted
+      what\EmitSound what.SubmitSound if what.SubmitSound
+      @["Set#{var}"] @, math.min(need, have + math.floor(amt))
+      what\Remove!
+      if @GetRepairTech! >= @RepairCost.tech and @GetRepairRefined! >= @RepairCost.refined
+        @Repair submitter
+      return
+
+  -- sets the global broken flag from every air exchange on the map
+  @UpdateGlobal: ->
+    return unless SERVER
+    broken = false
+    for ent in *ents.FindByClass "airexchange"
+      if ent.GetBroken and ent\GetBroken!
+        broken = true
+        break
+    SetGlobalBool "evilrp_air_broken", broken
+
+  Draw: =>
+    @DrawModel!
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    if @GetBroken!
+      ct[] = { text: "It's broken. The air is turning to poison.", font: "Spleen_Label_Small" }
+      ct[] = {
+        text: "Repair it: #{@GetRepairTech!}/#{@RepairCost.tech} tech, #{@GetRepairRefined!}/#{@RepairCost.refined} refined."
+        font: "Spleen_Label_Small"
+      }
+    else
+      ct[] = { text: "Keeps the station's air breathable.", font: "Spleen_Label_Small" }
+      ct[] = { text: "Condition: #{math.ceil(100 * @GetHP! / @MaxHealth)}%", font: "Spleen_Label_Small" }
+    return ct
+
+
+if SERVER
+  -- a firebomb shattering nearby scorches the air exchange
+  hook.Add "EvilRP_FirebombShatter", "evilrp_airexchange_firebomb", (bottle, pos, thrower) ->
+    for ent in *ents.FindInSphere pos, AirExchange.FirebombRadius
+      continue unless ent\GetClass! == "airexchange"
+      with dmg = DamageInfo!
+        \SetDamage AirExchange.FirebombDamage
+        \SetDamageType DMG_BURN
+        \SetAttacker IsValid(thrower) and thrower or bottle
+        \SetInflictor bottle
+        \SetDamagePosition pos
+        ent\TakeDamageInfo dmg
+
+  -- everyone without skumborn or a gas mask takes damage
+  timer.Create "evilrp_airexchange_toxic", AIR_TOXIC_INTERVAL, 0, ->
+    return unless AirExchangeBroken!
+    for ply in *player.GetAll!
+      continue unless ply\Alive!
+      continue if ply\Team! == TEAM_GHOST
+      continue if ply\HasOddity ODDITY_SKUMBORN
+      continue if IsValid EQUIPMENT\GetEquipped(ply, "mask")
+      with dmg = DamageInfo!
+        \SetDamage AIR_TOXIC_DAMAGE
+        \SetDamageType DMG_NERVEGAS
+        \SetAttacker game.GetWorld!
+        \SetInflictor game.GetWorld!
+        ply\TakeDamageInfo dmg
+      ply\Notify "<c=128,128,128>You choke on the thick air."
+
+  hook.Add "InitPostEntity", "evilrp_airexchange_global", -> AirExchange.UpdateGlobal!
+
+
+if CLIENT
+  fog_level = 0
+
+  hook.Add "Think", "evilrp_airexchange_fog", ->
+    target = AirExchangeBroken! and 1 or 0
+    fog_level = math.Approach fog_level, target, FrameTime! / AIR_FOG_RAMP
+    return
+
+  apply_fog = (scale = 1) ->
+    return if fog_level <= 0
+    render.FogMode MATERIAL_FOG_LINEAR
+    render.FogStart 0
+    render.FogEnd Lerp(fog_level, 8000, AIR_FOG_END) * scale
+    render.FogMaxDensity Lerp(fog_level, 0.2, AIR_FOG_DENSITY)
+    render.FogColor AIR_FOG_COLOR.r, AIR_FOG_COLOR.g, AIR_FOG_COLOR.b
+    return true
+
+  hook.Add "SetupWorldFog", "evilrp_airexchange_fog", -> apply_fog!
+  hook.Add "SetupSkyboxFog", "evilrp_airexchange_fog", (scale) -> apply_fog scale

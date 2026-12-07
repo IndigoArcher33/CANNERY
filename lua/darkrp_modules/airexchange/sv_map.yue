@@ -1,0 +1,19 @@
+create_hvac = ->
+  EVIL_HVAC_POSITIONS = {
+    ["rp_kommission"]:
+      * pos: Vector( 988, 428, 334 )
+        ang: Angle(0, -180, 0)
+    }
+  map = game.GetMap!
+  if EVIL_HVAC_POSITIONS[map]
+    for v in *EVIL_HVAC_POSITIONS[map]
+      sp = ents.Create"airexchange"
+      with sp
+        \SetPos v.pos
+        \SetAngles v.ang
+        \Spawn!
+        \Activate!
+        \GetPhysicsObject!\EnableMotion false
+  return
+
+hook.Add "InitPostEntity", "evilrp_create_hvac", create_hvac
