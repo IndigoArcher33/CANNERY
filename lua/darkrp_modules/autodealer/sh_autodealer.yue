@@ -139,7 +139,7 @@ class Autodealer extends ENTITY
   UseText:
     * "purchases something."
     * "exchanges money for goods and/or services."
-    * "wastes bones on a capitalist device."
+    * "wastes kronor on a capitalist device."
     * "buys something from a kapitalist kiosk."
     * "purchases a product."
     * "feeds money to a capitalist machine."
@@ -155,8 +155,8 @@ class Autodealer extends ENTITY
     * "Buy more stuff"
     * "I love you"
     * "Keep spending"
-    * "More bones now"
-    * "Give more bones"
+    * "More krona now"
+    * "Give more krona"
     * "Stay obedient"
     * "Again please"
     * "Please buy stuff"
@@ -233,7 +233,7 @@ class Autodealer extends ENTITY
         price = etab.Price or 10
         taxed = math.floor(price * (GetGlobalInt("tax_sales") / 100))
         price += taxed
-        cost = "#{price} bones"
+        cost = "#{price} krona"
         if amount <= 0
           cost = "OUT OF STOCK"
         elseif CurTime! < @GetCantPurchaseUntil!

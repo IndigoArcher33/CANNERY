@@ -107,7 +107,7 @@ class Refinery extends ENTITY
     if attacker and IsValid(attacker)
       if attacker\IsPlayer!
         switch attacker\Team!
-          when TEAM_SANITAR
+          when TEAM_SOCIOSEC
             rust = @GetRust!
             @SetRust math.max(0, rust - (dmg\GetDamage! * .2))
             reward = math.floor(math.abs(rust - @GetRust!) * 2.3)

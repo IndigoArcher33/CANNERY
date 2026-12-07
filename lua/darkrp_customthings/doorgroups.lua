@@ -12,4 +12,4 @@ AddDoorGroup("NAME OF THE GROUP HERE, you will see this when looking at a door",
 -- Example: AddDoorGroup("Cops and Mayor only", TEAM_CHIEF, TEAM_POLICE, TEAM_MAYOR)
 -- Example: AddDoorGroup("Gundealer only", TEAM_GUN)
 
-AddDoorGroup("SS RESTRICTION - KEEP OUT", TEAM_SANITAR, TEAM_KOMMANDANT)
+AddDoorGroup("SOCIOSEC PERSONEL ONLY - KEEP OUT", TEAM_SOCIOSEC, TEAM_WARDEN)

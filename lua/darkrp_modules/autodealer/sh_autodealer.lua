@@ -310,7 +310,7 @@ do -- 129
 		UseText = { -- 140
 			"purchases something.", -- 140
 			"exchanges money for goods and/or services.", -- 141
-			"wastes bones on a capitalist device.", -- 142
+			"wastes kronor on a capitalist device.", -- 142
 			"buys something from a kapitalist kiosk.", -- 143
 			"purchases a product.", -- 144
 			"feeds money to a capitalist machine.", -- 145
@@ -326,8 +326,8 @@ do -- 129
 			"Buy more stuff", -- 155
 			"I love you", -- 156
 			"Keep spending", -- 157
-			"More bones now", -- 158
-			"Give more bones", -- 159
+			"More krona now", -- 158
+			"Give more krona", -- 159
 			"Stay obedient", -- 160
 			"Again please", -- 161
 			"Please buy stuff", -- 162
@@ -420,7 +420,7 @@ do -- 129
 						local price = etab.Price or 10 -- 233
 						local taxed = math.floor(price * (GetGlobalInt("tax_sales") / 100)) -- 234
 						price = price + taxed -- 235
-						local cost = tostring(price) .. " bones" -- 236
+						local cost = tostring(price) .. " krona" -- 236
 						if amount <= 0 then -- 237
 							cost = "OUT OF STOCK" -- 238
 						elseif CurTime() < self:GetCantPurchaseUntil() then -- 239

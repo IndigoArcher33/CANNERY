@@ -8,7 +8,7 @@ if SERVER then -- 2
 		local money = ply:getDarkRPVar("money") -- 6
 		local cost = 100 -- 7
 		if money < cost then -- 8
-			ply:Notify("<color=210, 0, 0>You need " .. tostring(cost) .. " bones, asshole.</color>") -- 9
+			ply:Notify("<color=210, 0, 0>You need " .. tostring(cost) .. " krona, asshole.</color>") -- 9
 			net.Start("evilrp_frighten") -- 10
 			net.Send(ply) -- 11
 			ply:ConCommand("say /me grimaces.") -- 12

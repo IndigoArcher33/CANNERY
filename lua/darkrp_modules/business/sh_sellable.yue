@@ -43,7 +43,7 @@ class Sellable extends ITEM
     if etab.Description
       ct[] = ""
       ct[] = { text: etab.Description, font: "Spleen_Label_Small" }
-      ct[] = { text: "You can buy this from #{@GetSeller!\Name!} for " .. @GetPrice! .. " bones", font: "Spleen_Label_Small" }
+      ct[] = { text: "You can buy this from #{@GetSeller!\Name!} for " .. @GetPrice! .. " krona", font: "Spleen_Label_Small" }
     return ct
   
   Sound: "Equip_Weapon"

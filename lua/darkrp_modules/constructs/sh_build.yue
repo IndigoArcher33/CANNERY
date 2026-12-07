@@ -6,7 +6,7 @@ if SERVER
     money = ply\getDarkRPVar"money"
     cost = 100
     if money < cost
-      ply\Notify"<color=210, 0, 0>You need #{cost} bones, asshole.</color>"
+      ply\Notify"<color=210, 0, 0>You need #{cost} krona, asshole.</color>"
       net.Start"evilrp_frighten"
       net.Send ply
       ply\ConCommand"say /me grimaces."

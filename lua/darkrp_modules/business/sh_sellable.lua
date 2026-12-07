@@ -107,7 +107,7 @@ do -- 4
 					font = "Spleen_Label_Small" -- 45
 				} -- 45
 				ct[#ct + 1] = { -- 46
-					text = "You can buy this from " .. tostring(self:GetSeller():Name()) .. " for " .. self:GetPrice() .. " bones", -- 46
+					text = "You can buy this from " .. tostring(self:GetSeller():Name()) .. " for " .. self:GetPrice() .. " krona", -- 46
 					font = "Spleen_Label_Small" -- 46
 				} -- 46
 			end -- 43

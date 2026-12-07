@@ -502,7 +502,7 @@ do -- 49
 			if attacker and IsValid(attacker) then -- 294
 				if attacker:IsPlayer() then -- 295
 					local _exp_0 = attacker:Team() -- 296
-					if TEAM_SANITAR == _exp_0 then -- 297
+					if TEAM_SOCIOSEC == _exp_0 then -- 297
 						local rust = self:GetRust() -- 298
 						self:SetRust(math.max(0, rust - (dmg:GetDamage() * .2))) -- 299
 						local reward = math.floor(math.abs(rust - self:GetRust()) * 3) -- 300
