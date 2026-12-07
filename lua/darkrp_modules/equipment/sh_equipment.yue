@@ -1,10 +1,15 @@
-BG_CATEGORY_EYES = 8  
+BG_CATEGORY_PANTS = 1
+BG_CATEGORY_TORSO = 2
+BG_CATEGORY_HEADGEAR = 3
+BG_CATEGORY_MASK = 5
+BG_CATEGORY_EYES = 8
 
 
 global EQUIP_SLOTS =
   * "torso"
   * "mask"
   * "eyes"
+  * "head"
 
 dequip = (ply, cmd, args) ->
   unless #args > 0
@@ -15,16 +20,12 @@ dequip = (ply, cmd, args) ->
       return
   else
     slot = args[1]
-    equipped = EQUIPMENT\GetEquipped(ply, slot)
-    unless IsValid(equipped)
+    unless EQUIPMENT\GetEquippedClass(ply, slot)
       if CLIENT
         MsgC Color(200,0,0), "No equipment found in slot '", Color(200,200,200), slot, Color(200,0,0), "'.\n"
       return
     else
-      if CLIENT
-        net.Start"evilrp_dequip"
-        net.WriteString slot
-        net.SendToServer!
+      EQUIPMENT\RequestUnequip slot if CLIENT
 
 concommand.Add "dequip", dequip
 
@@ -34,7 +35,14 @@ if SERVER
     slot = net.ReadString!
     equipped = EQUIPMENT\GetEquipped(ply, slot)
     return unless IsValid(equipped)
-    EQUIPMENT\Unequip equipped
+    return unless EQUIPMENT\Unequip equipped
+    -- back into the pockets if there's room, otherwise onto the floor
+    max_items = ply\getJobTable!.maxpocket or GAMEMODE.Config.pocketitems
+    if table.Count(ply.darkRPPocket or {}) < max_items
+      ply\addPocketItem equipped
+      ply\EmitSound "Pocket_Item"
+      return
+    ply\Notify "<c=200,0,0>Your pockets are full."
     start = ply\EyePos!
     tr = util.TraceLine
       :start
@@ -48,16 +56,33 @@ global class EQUIPMENT extends ITEM
   @GetEquipped: (ply, slot) =>
     return ply\GetNWEntity("evilrp_equipped_#{slot}")
 
+  -- class of what's in the slot, or nil. Reliable on the client even when the
+  -- equipped entity itself hasn't been networked
+  @GetEquippedClass: (ply, slot) =>
+    cls = ply\GetNWString("evilrp_equipped_class_#{slot}", "")
+    return cls ~= "" and cls or nil
+
+  -- client: ask the server to take off whatever is in the slot
+  @RequestUnequip: (slot) =>
+    return unless CLIENT
+    net.Start"evilrp_dequip"
+    net.WriteString slot
+    net.SendToServer!
+
   @Equip: (ply, ent) =>
     return unless SERVER
     return unless ent.EquipSlot
     slot = ent.EquipSlot
     return if IsValid(@GetEquipped ply, slot)
     ply\SetNWEntity "evilrp_equipped_#{slot}", ent
+    ply\SetNWString "evilrp_equipped_class_#{slot}", ent\GetClass!
     ply\DeleteOnRemove ent
     with ent
       \SetParent ply
-      \SetNoDraw true
+      -- not SetNoDraw: EF_NODRAW stops the entity being networked, which
+      -- hides it from the client (screen effects, equipment lists). Draw
+      -- below skips it while it's worn instead
+      \DrawShadow false
       \SetCollisionGroup COLLISION_GROUP_IN_VEHICLE
       \OnEquip ply
       \SetPos Vector!
@@ -69,15 +94,23 @@ global class EQUIPMENT extends ITEM
     ply = ent\GetParent!
     return unless IsValid ply
     ply\SetNWEntity "evilrp_equipped_#{slot}", NULL
+    ply\SetNWString "evilrp_equipped_class_#{slot}", ""
     ply\DontDeleteOnRemove ent
     with ent
       \SetParent nil
-      \SetNoDraw false
+      \DrawShadow true
       \SetCollisionGroup COLLISION_GROUP_WEAPON
       \OnUnequip ply
-    table.Empty ent.StoreData
+    table.Empty ent.StoreData if ent.StoreData
+    return true
 
   EquipSlot: "torso"
+
+  -- hidden while worn
+  Draw: =>
+    parent = @GetParent!
+    return if IsValid(parent) and parent\IsPlayer!
+    @DrawModel!
 
   Sound: Sound"foley/alyx_hug_eli.wav"
 
@@ -94,13 +127,13 @@ global class EQUIPMENT extends ITEM
     if IsValid(equipped)
       return if equipped\GetClass! == @GetClass!
       return unless equipped\CanUnequip(ply)
-      EQUIPMENT\Unequip equipped
-      with equipped
-        \SetPos @GetPos! + Vector(0,0,1)
-        \SetAngles @Getangles!
-        \PhysWake!
+      if EQUIPMENT\Unequip equipped
+        with equipped
+          \SetPos @GetPos! + Vector(0,0,1)
+          \SetAngles @GetAngles!
+          \PhysWake!
     EQUIPMENT\Equip ply, @
-    super!
+    super ply
 
 
   OnEquip: (ply) =>
@@ -201,7 +234,7 @@ class Glasses extends Eyes
       ["$pp_colour_addr"]: 0
       ["$pp_colour_addg"]: 0
       ["$pp_colour_addb"]: 0
-      ["$pp_colour_brightness"]: -0.05
+      ["$pp_colour_brightness"]: -0.25
       ["$pp_colour_contrast"]: 1.5
       ["$pp_colour_colour"]: 1.9
       ["$pp_colour_mulr"]: 0
@@ -227,7 +260,216 @@ class UKRN extends Glasses
 
  Description: "Glasses that melt your thoughts into the ancient power of the markets.. \n According to the advertisements of said glasses.."
   
+
  Bodygroups:
     [BG_CATEGORY_EYES]: 3
-  
 
+class Mask extends EQUIPMENT
+ EquipSlot: "mask"
+
+class GasMask extends Mask
+
+  Model: Model"models/betaroyale/gasmask.mdl"
+
+  Sound: Sound"foley/alyx_hug_eli.wav"
+
+  Category: "EvilRP: Mask"
+
+  RenderScreenspaceEffects: =>
+    import abs, cos, sin from math
+    ct = CurTime!
+    lp = LocalPlayer!
+    return unless lp\GetViewEntity! == lp
+    return if cookie.GetNumber("evilrp_thirdperson", 0) == 1
+    tab =
+      ["$pp_colour_addr"]: 0
+      ["$pp_colour_addg"]: 0
+      ["$pp_colour_addb"]: 0
+      ["$pp_colour_brightness"]: -0.05
+      ["$pp_colour_contrast"]: 1.5
+      ["$pp_colour_colour"]: 1.9
+      ["$pp_colour_mulr"]: 0
+      ["$pp_colour_mulg"]: 0
+      ["$pp_colour_mulb"]: 0
+    DrawColorModify tab
+
+class KonvictMask extends GasMask
+ PrintName: "Respirator"
+
+ Category: "EvilRP: Mask"
+
+ Description: "A mask for employees in hazardous enviornments.\nCan withstand toxic fumes."
+
+ Bodygroups:
+    [BG_CATEGORY_MASK]: 4 
+
+class SecMask extends GasMask
+ PrintName: "SocioSec Purification Mask"
+
+ Category: "EvilRP: Mask"
+
+ Description: "A mask for employees in combat enviornments.\nCan withstand nerve agent."
+
+ Bodygroups:
+    [BG_CATEGORY_MASK]: 3 
+
+class Torso extends EQUIPMENT
+ EquipSlot: "torso"
+
+class Outfit extends Torso
+
+  Model: Model"models/props_junk/cardboard_box003b.mdl"
+
+  Sound: Sound"foley/alyx_hug_eli.wav"
+
+  Category: "EvilRP: Outfit"
+
+class Jacket extends Torso
+
+  Model: Model"models/props_junk/cardboard_box003b.mdl"
+
+  Sound: Sound"foley/alyx_hug_eli.wav"
+
+  Category: "EvilRP: Jacket"
+
+class Suit extends Outfit
+ PrintName: "Sleek Suit"
+
+ Category: "EvilRP: Outfit"
+
+ Description: "Clothes of the rich and powerful, tell the world you earned your wealth."
+
+ Bodygroups:
+    [BG_CATEGORY_TORSO]: 15 
+    [BG_CATEGORY_PANTS]: 1 
+
+class RatJacket extends Jacket
+ PrintName: "Rat Jacket"
+
+ Category: "EvilRP: Jacket"
+
+ Description: "A jacket made from rat hides. Subpar materials lead to itchiness."
+
+ Price: 100
+
+ Bodygroups:
+    [BG_CATEGORY_TORSO]: 1
+
+class HoodJacket extends Jacket
+ PrintName: "Hooded Jacket"
+
+ Category: "EvilRP: Jacket"
+
+ Description: "A jacket with a hood on it. Nothing more, nothing less."
+
+ Price: 150
+
+ Bodygroups:
+    [BG_CATEGORY_TORSO]: 2
+
+class LeatherJacket extends Jacket
+ PrintName: "Leather Jacket"
+
+ Category: "EvilRP: Jacket"
+
+ Description: "A jacket made from tanned hide. Worn by hoodlums and gangsters."
+
+ Price: 200
+
+ Bodygroups:
+    [BG_CATEGORY_TORSO]: 6
+
+class PaddedJacket extends Jacket
+ PrintName: "Padded Jacket"
+
+ Category: "EvilRP: Jacket"
+
+ Description: "A thick jacket. Might stop a knife.\nMIGHT..."
+
+ Price: 150
+
+ Bodygroups:
+    [BG_CATEGORY_TORSO]: 7
+
+class LayeredJacket extends Jacket
+ PrintName: "Layered Jacket"
+
+ Category: "EvilRP: Jacket"
+
+ Description: "A thicker jacket. Prolonged use might cause heatstroke."
+
+ Price: 150
+
+ Bodygroups:
+    [BG_CATEGORY_TORSO]: 8
+
+class UtilityJacket extends Jacket
+ PrintName: "Utility Jacket"
+
+ Category: "EvilRP: Jacket"
+
+ Description: "A useful jacket. Fitted with deep pockets."
+
+ Price: 150
+
+ Bodygroups:
+    [BG_CATEGORY_TORSO]: 9
+
+class Head extends EQUIPMENT
+ EquipSlot: "head"
+
+class Hat extends Head
+
+  Model: Model"models/props_junk/cardboard_box004a.mdl"
+
+  Sound: Sound"foley/alyx_hug_eli.wav"
+
+  Category: "EvilRP: Hat"
+
+class Beanie extends Hat
+ PrintName: "Green Beanie"
+
+ Category: "EvilRP: Hat"
+
+ Description: "A green beanie, keeps your head warm."
+
+ Price: 50
+
+ Bodygroups:
+    [BG_CATEGORY_HEADGEAR]: 2
+
+class BrimBeanie extends Hat
+ PrintName: "Brimmed Beanie"
+
+ Category: "EvilRP: Hat"
+
+ Description: "A brimmed beanie, keeps your head warm\nand keeps the sun out."
+
+ Price: 50
+
+ Bodygroups:
+    [BG_CATEGORY_HEADGEAR]: 4
+
+class Cap extends Hat
+ PrintName: "Cap"
+
+ Category: "EvilRP: Hat"
+
+ Description: "A basic cap. Keeps the light out."
+
+ Price: 50
+
+ Bodygroups:
+    [BG_CATEGORY_HEADGEAR]: 5
+
+class Ushanka extends Hat
+ PrintName: "Ushanka"
+
+ Category: "EvilRP: Hat"
+
+ Description: "A winter hat, keeps your head warm.\nFavored by anti-Kommission terrorists."
+
+ Price: 100
+
+ Bodygroups:
+    [BG_CATEGORY_HEADGEAR]: 9

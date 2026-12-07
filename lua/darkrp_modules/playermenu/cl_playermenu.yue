@@ -28,6 +28,20 @@ global get_handframe = ->
       handframe = 1 if handframe >= #handframes
   return handframes[handframe]
 
+-- top to bottom order of the worn equipment column
+WORN_ICON_ORDER = { "head", "mask", "eyes", "torso" }
+
+equip_icon_frames = {
+  head: [Material("dysphoria/ui/icons/eq_cranium/b/#{i}.png") for i=1,4]
+  mask: [Material("dysphoria/ui/icons/eq_face/b/#{i}.png") for i=1,4]
+  eyes: [Material("dysphoria/ui/icons/eq_eyes/b/#{i}.png") for i=1,4]
+  torso: [Material("dysphoria/ui/icons/eq_exo/b/#{i}.png") for i=1,4]
+}
+
+-- changes whenever the player's worn equipment changes
+worn_key = (ply) ->
+  table.concat [EQUIPMENT\GetEquippedClass(ply, slot) or "" for slot in *EQUIP_SLOTS], ","
+
 GAMEMODE.CreatePlayerMenu = =>
   lp = LocalPlayer!
   lp\EmitSound"cannery/ui/radmenu_open.ogg"
@@ -71,6 +85,14 @@ GAMEMODE.CreatePlayerMenu = =>
           hand_animation = true
           sent = scripted_ents.Get i.item.class
           @menu_hover.text = sent.PMRender i.item
+          @menu_hover.alpha = Lerp 0.05, @menu_hover.alpha, 1
+          y += 32
+    if ECP.pmenu.worn_icons
+      for i in *ECP.pmenu.worn_icons
+        if IsValid(i) and i\IsHovered!
+          moused = true
+          hand_animation = true
+          @menu_hover.text = i.hover_text
           @menu_hover.alpha = Lerp 0.05, @menu_hover.alpha, 1
           y += 32
     desp = (lp\GetDespair! * 0.01)
@@ -124,16 +146,17 @@ GAMEMODE.CreatePlayerMenu = =>
           lp\EmitSound(snd, 80, math.random(95, 110)))
       @FOV = 40
     .DoRightClick = =>
-      equipment = lp\GetAllEquipment!
       equip_dmenu = DermaMenu!
-      if (not equipment) or not (#equipment > 0)
-        equip_dmenu\AddOption("No removable equipment!")
-      else
-        for eq in *equipment
-          opt = equip_dmenu\AddOption("#{eq.PrintName}", ->
-            lp\ConCommand"dequip #{eq.EquipSlot}"
-            ECP.pmenu\KILL!)
-          opt\SetIcon("icon16/disconnect.png")
+      any = false
+      for slot in *EQUIP_SLOTS
+        cls = EQUIPMENT\GetEquippedClass lp, slot
+        continue unless cls
+        any = true
+        sent = scripted_ents.Get cls
+        name = sent and sent.PrintName or cls
+        opt = equip_dmenu\AddOption(name, -> EQUIPMENT\RequestUnequip slot)
+        opt\SetIcon("icon16/disconnect.png")
+      equip_dmenu\AddOption("No removable equipment!") unless any
       equip_dmenu\Open!
     .PaintOver = => draw.CustomCursor @, get_handframe!
     .Think = =>
@@ -142,6 +165,13 @@ GAMEMODE.CreatePlayerMenu = =>
       @SetColor Color(255, 255, 255, 255)
       @FOV = Lerp(0.1, @FOV, 35)
       @SetFOV @FOV
+      -- mirror the player's skin and bodygroups so equipment changes show up
+      ent = @Entity
+      if IsValid ent
+        ent\SetSkin lp\GetSkin! if ent\GetSkin! ~= lp\GetSkin!
+        for i=1,20
+          bg = lp\GetBodygroup i
+          ent\SetBodygroup i, bg if ent\GetBodygroup(i) ~= bg
     .PostDrawModel = (ent) =>
       outfits = part.Get(ent)
       if outfits
@@ -171,6 +201,54 @@ GAMEMODE.CreatePlayerMenu = =>
     \SetCamPos Vector(50, 0, 60)
     \SetLookAt Vector(-80, 0, 10)
     \SetCursor"blank"
+
+  -- worn equipment: a column beside the character, click one to take it off
+  ECP.pmenu.BuildWornIcons = =>
+    if @worn_icons
+      for i in *@worn_icons
+        i\Remove! if IsValid i
+    @worn_icons = {}
+    @worn_key = worn_key lp
+    x = @GetWide! / 2 + 120
+    y = @GetTall! / 5 + 40
+    for slot in *WORN_ICON_ORDER
+      cls = EQUIPMENT\GetEquippedClass lp, slot
+      continue unless cls
+      sent = scripted_ents.Get cls
+      continue unless sent
+      frames = equip_icon_frames[slot]
+      continue unless frames
+      icon = vgui.Create "DButton", @content_pane
+      with icon
+        \SetText ""
+        \SetCursor"blank"
+        \SetSize 64, 64
+        \SetPos x, y
+        \SetDrawOnTop true
+        .frame = 1
+        .next_frame = 0
+        .Paint = (w, h) =>
+          -- animates while hovered, rests on the first frame otherwise
+          ct = CurTime!
+          if @IsHovered!
+            if ct >= @next_frame
+              @next_frame = ct + .2
+              @frame = (@frame % #frames) + 1
+          else
+            @frame = 1
+          surface.SetMaterial frames[@frame]
+          surface.SetDrawColor 255, 255, 255, 255
+          surface.DrawTexturedRect 0, 0, w, h
+          return true
+        .hover_text = {
+          "#{sent.PrintName or cls}"
+          { text: "Worn. Click to take it off.", font: "Spleen_Label_Small" }
+        }
+        .DoClick = => EQUIPMENT\RequestUnequip slot
+        .PaintOver = => draw.CustomCursor @, get_handframe!
+      @worn_icons[] = icon
+      y += 72
+  ECP.pmenu\BuildWornIcons!
 
   ECP.pmenu.Paint = =>
     ct = CurTime!
@@ -227,7 +305,7 @@ GAMEMODE.CreatePlayerMenu = =>
         y += txt_h
     -- display money
     money = lp\getDarkRPVar"money"
-    txt = "i have #{money} Bones in my body"
+    txt = "i have #{money} Krona in my body"
     -- create scribe object
     txt_obj = scribe.Parse "<stutter><col=0,200,0><wiggle=#{5 * desp},#{10 * desp}><f=#{font}><wave=#{6 * desp},#{0.38 * desp},2><ol=2>#{txt}", nil
     txt_w = txt_obj\GetWide!
@@ -271,6 +349,8 @@ GAMEMODE.CreatePlayerMenu = =>
         item = v.item
         unless moused
           v\SetPos (@GetWide! / 2.05) - hx, (@GetTall! / 2.15) - hy
+    -- rebuild the worn column when equipment changes
+    @BuildWornIcons! if @worn_key ~= worn_key lp
     ct = CurTime!
     @TryClose = ct + 0.2 unless @TryClose
     if ct >= @TryClose

@@ -4,6 +4,13 @@ screen = Material"glass/glasswindow017a"
 
 -- most of the code here is taken from the cooker in evilwar, but heavily mutilated with coderot - cinnamon
 
+-- a random entity class whose name starts with prefix, e.g. every hat
+random_registered = (prefix) -> ->
+  choices = [cls for cls in pairs ENTITY.registered when cls\sub(1, #prefix) == prefix]
+  return nil if #choices == 0
+  choices[math.random(#choices)]
+
+-- an output is an entity class, or a function returning one when crafting starts
 recipes = {
   {
     inputs: {"metal/scrap", "metal/scrap"}
@@ -36,6 +43,22 @@ recipes = {
   {
     inputs: {"wood/scrap", "material/bentpipe"}
     output: "material/imphosepipe"
+  }
+  {
+    inputs: {"cloth/ratfur", "cloth/ratfur"}
+    output: "eq/torso/jacket/ratjacket"
+  }
+  {
+    inputs: {"cloth/leather", "cloth/leather"}
+    output: "eq/torso/jacket/leatherjacket"
+  }
+  {
+    inputs: {"cloth/scrap", "cloth/scrap"}
+    output: random_registered "eq/head/hat/" -- random hat
+  }
+  {
+    inputs: {"cloth/leather", "cloth/scrap"}
+    output: random_registered "eq/torso/jacket/" -- random hat
   }
 } 
 
@@ -168,6 +191,7 @@ class WorkBench extends ENTITY
         what\Remove!
         return
       prod = GetRecipe @GetInput1!, what\GetClass!
+      prod = prod! if isfunction prod
       return unless prod
 
       @SetInput2 what\GetClass!

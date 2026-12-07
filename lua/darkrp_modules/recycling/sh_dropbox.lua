@@ -379,5 +379,111 @@ do -- 118
 		_parent_0.__inherited(_parent_0, _class_0) -- 118
 	end -- 118
 	Canned = _class_0 -- 118
-	return _class_0 -- 128
 end -- 128
+local Clothes -- 130
+do -- 130
+	local _class_0 -- 130
+	local _parent_0 = Dropbox -- 130
+	local _base_0 = { -- 130
+		PrintName = "Clothes", -- 132
+		Description = "Feed me new clothes. Ready for distribution.", -- 133
+		Spawnable = true, -- 134
+		AdminSpawnable = true, -- 135
+		Accepts = { -- 135
+			"eq/torso/jacket", -- 135
+			"eq/head/hat" -- 135
+		}, -- 136
+		Rate = 30, -- 138
+		Rates = { -- 139
+			{ -- 139
+				prefix = "eq/torso/jacket", -- 139
+				rate = 60, -- 139
+				name = "jacket" -- 139
+			}, -- 139
+			{ -- 140
+				prefix = "eq/head/hat", -- 140
+				rate = 30, -- 140
+				name = "hat" -- 140
+			} -- 140
+		}, -- 143
+		ValueOf = function(self, what) -- 143
+			local cls = what:GetClass() -- 144
+			local _list_0 = self.Rates -- 145
+			for _index_0 = 1, #_list_0 do -- 145
+				local r = _list_0[_index_0] -- 145
+				if cls == r.prefix or cls:sub(1, #r.prefix + 1) == tostring(r.prefix) .. "/" then -- 146
+					return r.rate -- 146
+				end -- 146
+			end -- 146
+			return _class_0.__parent.__base.ValueOf(self, what) -- 147
+		end, -- 149
+		HUDRender = function(self) -- 149
+			local ct = { } -- 150
+			ct[#ct + 1] = self.PrintName -- 151
+			ct[#ct + 1] = { -- 152
+				text = self.Description, -- 152
+				font = "Spleen_Label_Small" -- 152
+			} -- 152
+			local rates -- 153
+			do -- 153
+				local _accum_0 = { } -- 153
+				local _len_0 = 1 -- 153
+				local _list_0 = self.Rates -- 153
+				for _index_0 = 1, #_list_0 do -- 153
+					local r = _list_0[_index_0] -- 153
+					_accum_0[_len_0] = "$" .. tostring(r.rate) .. " per " .. tostring(r.name) -- 153
+					_len_0 = _len_0 + 1 -- 153
+				end -- 153
+				rates = _accum_0 -- 153
+			end -- 153
+			ct[#ct + 1] = { -- 154
+				text = "Pays " .. tostring(table.concat(rates, ', ')) .. ", minus labor tax.", -- 154
+				font = "Spleen_Label_Small" -- 154
+			} -- 154
+			return ct -- 155
+		end, -- 158
+		OnDeposited = function(self, what, submitter) -- 158
+			return GAMEMODE:AddStock(what:GetClass()) -- 159
+		end -- 130
+	} -- 130
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 159
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 130
+			_base_0[_key_0] = _val_0 -- 130
+		end -- 130
+	end -- 159
+	if _base_0.__index == nil then -- 130
+		_base_0.__index = _base_0 -- 130
+	end -- 159
+	setmetatable(_base_0, _parent_0.__base) -- 130
+	_class_0 = setmetatable({ -- 130
+		__init = function(self, ...) -- 130
+			return _class_0.__parent.__init(self, ...) -- 130
+		end, -- 130
+		__base = _base_0, -- 130
+		__name = "Clothes", -- 130
+		__parent = _parent_0 -- 130
+	}, { -- 130
+		__index = function(cls, name) -- 130
+			local val = rawget(_base_0, name) -- 130
+			if val == nil then -- 130
+				local parent = rawget(cls, "__parent") -- 130
+				if parent then -- 130
+					return parent[name] -- 130
+				end -- 130
+			else -- 130
+				return val -- 130
+			end -- 130
+		end, -- 130
+		__call = function(cls, ...) -- 130
+			local _self_0 = setmetatable({ }, _base_0) -- 130
+			cls.__init(_self_0, ...) -- 130
+			return _self_0 -- 130
+		end -- 130
+	}) -- 130
+	_base_0.__class = _class_0 -- 130
+	if _parent_0.__inherited then -- 130
+		_parent_0.__inherited(_parent_0, _class_0) -- 130
+	end -- 130
+	Clothes = _class_0 -- 130
+	return _class_0 -- 159
+end -- 159

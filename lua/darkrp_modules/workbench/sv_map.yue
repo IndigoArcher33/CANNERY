@@ -1,0 +1,29 @@
+create_sweatshop = ->
+  EVIL_SWEATSHOP_POSITIONS = {
+    ["rp_kommission"]:
+      * pos: Vector( 812, 1200, 60 )
+        ang: Angle(0, 180, 0)
+      * pos: Vector( 812, 1100, 60 )
+        ang: Angle(0, 180, 0)
+      * pos: Vector( 812, 1000, 60 )
+        ang: Angle(0, 180, 0)
+      * pos: Vector( 660, 1200, 60 )
+        ang: Angle(0, 0, 0)
+      * pos: Vector( 660, 1100, 60 )
+        ang: Angle(0, 0, 0)
+      * pos: Vector( 660, 1000, 60 )
+        ang: Angle(0, 0, 0)
+    }
+  map = game.GetMap!
+  if EVIL_SWEATSHOP_POSITIONS[map]
+    for v in *EVIL_SWEATSHOP_POSITIONS[map]
+      sp = ents.Create"workbench"
+      with sp
+        \SetPos v.pos
+        \SetAngles v.ang
+        \Spawn!
+        \Activate!
+        \GetPhysicsObject!\EnableMotion false
+  return
+
+hook.Add "InitPostEntity", "evilrp_create_sweatshop", create_sweatshop

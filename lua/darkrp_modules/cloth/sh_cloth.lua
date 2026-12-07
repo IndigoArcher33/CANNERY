@@ -132,29 +132,75 @@ do -- 38
 	local _class_0 -- 38
 	local _parent_0 = Cloth -- 38
 	local _base_0 = { -- 38
-		Model = Model("models/gibs/antlion_gib_small_3.mdl"), -- 41
+		Model = Model("models/mosi/fnv/props/junk/hide.mdl"), -- 41
 		PrintName = "Rat Fur", -- 42
 		Description = "A piece of rat flesh.\nRefine it or burn it.", -- 43
 		UseText = { -- 44
-			"%s cuts their tongue eating the sharp metal.", -- 44
-			"%s disfigures themselves enjoying a nice chunk of metal.", -- 45
-			"%s lets the sharp metal wreak havoc on their stomach.", -- 46
-			"%s pierces their cheeks trying to eat scrap metal." -- 47
-		}, -- 50
-		BiteDamage = 5, -- 52
-		Refinement = { -- 53
-			result = "cloth/scrap", -- 53
-			time = 2 -- 54
-		} -- 38
+			"Chews on a rat pelt." -- 44
+		}, -- 47
+		BiteDamage = 5, -- 49
+		Refinement = { -- 50
+			result = "cloth/scrap", -- 50
+			time = 1 -- 51
+		}, -- 53
+		BurnResult = "cloth/leather", -- 54
+		BurnTime = 3, -- 56
+		OnTakeDamage = function(self, dmg) -- 56
+			_class_0.__parent.__base.OnTakeDamage(self, dmg) -- 57
+			if SERVER and dmg:IsDamageType(DMG_BURN) and not self:IsOnFire() then -- 59
+				return self:Ignite(10) -- 59
+			end -- 59
+		end, -- 61
+		Think = function(self) -- 61
+			_class_0.__parent.__base.Think(self) -- 62
+			if SERVER then -- 63
+				if self:IsOnFire() then -- 64
+					self.burn_start = self.burn_start or CurTime() -- 65
+					if CurTime() - self.burn_start >= self.BurnTime then -- 66
+						self:Tan() -- 66
+					end -- 66
+				else -- 68
+					self.burn_start = nil -- 68
+				end -- 64
+			end -- 63
+			return true -- 69
+		end, -- 71
+		Tan = function(self) -- 71
+			if self.tanned then -- 72
+				return -- 72
+			end -- 72
+			self.tanned = true -- 73
+			local leather = ents.Create(self.BurnResult) -- 74
+			if not IsValid(leather) then -- 75
+				return -- 75
+			end -- 75
+			do -- 76
+				leather:SetPos(self:GetPos()) -- 77
+				leather:SetAngles(self:GetAngles()) -- 78
+				leather:Spawn() -- 79
+				leather:Activate() -- 80
+				local submitter = self:GetNWEntity("evilrp_submitter") -- 81
+				if IsValid(submitter) then -- 82
+					leather:SetNWEntity("evilrp_submitter", submitter) -- 82
+				end -- 82
+				leather:EmitSound("ambient/fire/ignite.wav", 70, math.random(90, 110)) -- 83
+			end -- 76
+			local phys = leather:GetPhysicsObject() -- 84
+			if IsValid(phys) then -- 85
+				phys:SetVelocity(self:GetVelocity()) -- 85
+			end -- 85
+			self:Extinguish() -- 86
+			return self:Remove() -- 87
+		end -- 38
 	} -- 38
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 54
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 87
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 38
 			_base_0[_key_0] = _val_0 -- 38
 		end -- 38
-	end -- 54
+	end -- 87
 	if _base_0.__index == nil then -- 38
 		_base_0.__index = _base_0 -- 38
-	end -- 54
+	end -- 87
 	setmetatable(_base_0, _parent_0.__base) -- 38
 	_class_0 = setmetatable({ -- 38
 		__init = function(self, ...) -- 38
@@ -186,116 +232,111 @@ do -- 38
 		_parent_0.__inherited(_parent_0, _class_0) -- 38
 	end -- 38
 	RatFur = _class_0 -- 38
-end -- 54
-local Scrap -- 56
-do -- 56
-	local _class_0 -- 56
-	local _parent_0 = Cloth -- 56
-	local _base_0 = { -- 56
-		Model = Model("models/gibs/manhack_gib01.mdl"), -- 59
-		PrintName = "Scrap Cloth", -- 60
-		Description = "A sheet of cloth.\nCan be sewn into clothing.", -- 61
-		UseText = { -- 62
-			"%s cuts their tongue eating the sharp metal.", -- 62
-			"%s disfigures themselves enjoying a nice chunk of metal.", -- 63
-			"%s lets the sharp metal wreak havoc on their stomach.", -- 64
-			"%s pierces their cheeks trying to eat scrap metal." -- 65
-		}, -- 68
-		BiteDamage = 5 -- 56
-	} -- 56
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 68
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 56
-			_base_0[_key_0] = _val_0 -- 56
-		end -- 56
-	end -- 68
-	if _base_0.__index == nil then -- 56
-		_base_0.__index = _base_0 -- 56
-	end -- 68
-	setmetatable(_base_0, _parent_0.__base) -- 56
-	_class_0 = setmetatable({ -- 56
-		__init = function(self, ...) -- 56
-			return _class_0.__parent.__init(self, ...) -- 56
-		end, -- 56
-		__base = _base_0, -- 56
-		__name = "Scrap", -- 56
-		__parent = _parent_0 -- 56
-	}, { -- 56
-		__index = function(cls, name) -- 56
-			local val = rawget(_base_0, name) -- 56
-			if val == nil then -- 56
-				local parent = rawget(cls, "__parent") -- 56
-				if parent then -- 56
-					return parent[name] -- 56
-				end -- 56
-			else -- 56
-				return val -- 56
-			end -- 56
-		end, -- 56
-		__call = function(cls, ...) -- 56
-			local _self_0 = setmetatable({ }, _base_0) -- 56
-			cls.__init(_self_0, ...) -- 56
-			return _self_0 -- 56
-		end -- 56
-	}) -- 56
-	_base_0.__class = _class_0 -- 56
-	if _parent_0.__inherited then -- 56
-		_parent_0.__inherited(_parent_0, _class_0) -- 56
-	end -- 56
-	Scrap = _class_0 -- 56
-end -- 68
-local Leather -- 71
-do -- 71
-	local _class_0 -- 71
-	local _parent_0 = Cloth -- 71
-	local _base_0 = { -- 71
-		Model = Model("models/props_junk/rock001a.mdl"), -- 74
-		PrintName = "Scrap Leather", -- 75
-		Description = "A tanned slice of flesh.\nCan be sewn into clothing.", -- 76
-		UseText = { -- 77
-			"%s breaks their teeth trying to crack open the slag metal.", -- 77
-			"%s shatters their morals gnawing a piece of slag metal.", -- 78
-			"%s hurts their jaw on a piece of slag metal." -- 79
-		}, -- 82
-		BiteDamage = 5 -- 71
-	} -- 71
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 82
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 71
-			_base_0[_key_0] = _val_0 -- 71
-		end -- 71
-	end -- 82
-	if _base_0.__index == nil then -- 71
-		_base_0.__index = _base_0 -- 71
-	end -- 82
-	setmetatable(_base_0, _parent_0.__base) -- 71
-	_class_0 = setmetatable({ -- 71
-		__init = function(self, ...) -- 71
-			return _class_0.__parent.__init(self, ...) -- 71
-		end, -- 71
-		__base = _base_0, -- 71
-		__name = "Leather", -- 71
-		__parent = _parent_0 -- 71
-	}, { -- 71
-		__index = function(cls, name) -- 71
-			local val = rawget(_base_0, name) -- 71
-			if val == nil then -- 71
-				local parent = rawget(cls, "__parent") -- 71
-				if parent then -- 71
-					return parent[name] -- 71
-				end -- 71
-			else -- 71
-				return val -- 71
-			end -- 71
-		end, -- 71
-		__call = function(cls, ...) -- 71
-			local _self_0 = setmetatable({ }, _base_0) -- 71
-			cls.__init(_self_0, ...) -- 71
-			return _self_0 -- 71
-		end -- 71
-	}) -- 71
-	_base_0.__class = _class_0 -- 71
-	if _parent_0.__inherited then -- 71
-		_parent_0.__inherited(_parent_0, _class_0) -- 71
-	end -- 71
-	Leather = _class_0 -- 71
-	return _class_0 -- 82
-end -- 82
+end -- 87
+local Scrap -- 89
+do -- 89
+	local _class_0 -- 89
+	local _parent_0 = Cloth -- 89
+	local _base_0 = { -- 89
+		Model = Model("models/props/cs_office/downspackage.mdl"), -- 92
+		PrintName = "Scrap Cloth", -- 93
+		Description = "A sheet of cloth.\nCan be sewn into clothing.", -- 94
+		UseText = { -- 95
+			"chokes on a wad of cloth." -- 95
+		}, -- 98
+		BiteDamage = 5 -- 89
+	} -- 89
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 98
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 89
+			_base_0[_key_0] = _val_0 -- 89
+		end -- 89
+	end -- 98
+	if _base_0.__index == nil then -- 89
+		_base_0.__index = _base_0 -- 89
+	end -- 98
+	setmetatable(_base_0, _parent_0.__base) -- 89
+	_class_0 = setmetatable({ -- 89
+		__init = function(self, ...) -- 89
+			return _class_0.__parent.__init(self, ...) -- 89
+		end, -- 89
+		__base = _base_0, -- 89
+		__name = "Scrap", -- 89
+		__parent = _parent_0 -- 89
+	}, { -- 89
+		__index = function(cls, name) -- 89
+			local val = rawget(_base_0, name) -- 89
+			if val == nil then -- 89
+				local parent = rawget(cls, "__parent") -- 89
+				if parent then -- 89
+					return parent[name] -- 89
+				end -- 89
+			else -- 89
+				return val -- 89
+			end -- 89
+		end, -- 89
+		__call = function(cls, ...) -- 89
+			local _self_0 = setmetatable({ }, _base_0) -- 89
+			cls.__init(_self_0, ...) -- 89
+			return _self_0 -- 89
+		end -- 89
+	}) -- 89
+	_base_0.__class = _class_0 -- 89
+	if _parent_0.__inherited then -- 89
+		_parent_0.__inherited(_parent_0, _class_0) -- 89
+	end -- 89
+	Scrap = _class_0 -- 89
+end -- 98
+local Leather -- 101
+do -- 101
+	local _class_0 -- 101
+	local _parent_0 = Cloth -- 101
+	local _base_0 = { -- 101
+		Model = Model("models/gibs/antlion_gib_small_3.mdl"), -- 104
+		PrintName = "Scrap Leather", -- 105
+		Description = "A tanned slice of flesh.\nCan be sewn into clothing.", -- 106
+		UseText = { -- 107
+			"hurts their teeth tearing apart a strip of leather." -- 107
+		}, -- 110
+		BiteDamage = 5 -- 101
+	} -- 101
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 110
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 101
+			_base_0[_key_0] = _val_0 -- 101
+		end -- 101
+	end -- 110
+	if _base_0.__index == nil then -- 101
+		_base_0.__index = _base_0 -- 101
+	end -- 110
+	setmetatable(_base_0, _parent_0.__base) -- 101
+	_class_0 = setmetatable({ -- 101
+		__init = function(self, ...) -- 101
+			return _class_0.__parent.__init(self, ...) -- 101
+		end, -- 101
+		__base = _base_0, -- 101
+		__name = "Leather", -- 101
+		__parent = _parent_0 -- 101
+	}, { -- 101
+		__index = function(cls, name) -- 101
+			local val = rawget(_base_0, name) -- 101
+			if val == nil then -- 101
+				local parent = rawget(cls, "__parent") -- 101
+				if parent then -- 101
+					return parent[name] -- 101
+				end -- 101
+			else -- 101
+				return val -- 101
+			end -- 101
+		end, -- 101
+		__call = function(cls, ...) -- 101
+			local _self_0 = setmetatable({ }, _base_0) -- 101
+			cls.__init(_self_0, ...) -- 101
+			return _self_0 -- 101
+		end -- 101
+	}) -- 101
+	_base_0.__class = _class_0 -- 101
+	if _parent_0.__inherited then -- 101
+		_parent_0.__inherited(_parent_0, _class_0) -- 101
+	end -- 101
+	Leather = _class_0 -- 101
+	return _class_0 -- 110
+end -- 110

@@ -18,3 +18,32 @@ hook.Add "PlayerInitialSpawn", "evilrp_setup_donations", (ply) ->
   donations = sql.Query( "SELECT SteamID, Donations FROM evilrp_donations WHERE SteamID = '" .. ply\SteamID64! .. "'" )[1]
   donations = get_donations_from_string(donations.Donations)
   ply.donations = donations
+
+DONATION_EQUIPMENT = {
+  lfr_suit: { "eq/torso/outfit/suit", "lfr_spawn_suit" }
+  lfr_sunglasses: { "eq/eyes/glasses/sunglasses", "lfr_spawn_sunglasses" }
+}
+
+give_donation_equipment = (ply) ->
+  return unless IsValid(ply) and ply\Alive!
+  return if ply.InMainMenu
+  return if ply\Team! == TEAM_GHOST
+  for donation, {cls, convar} in pairs DONATION_EQUIPMENT
+    continue unless ply\HasDonation donation
+    continue unless ply\GetInfoNum(convar, 1) == 1
+    etab = scripted_ents.Get cls
+    continue unless etab and etab.EquipSlot
+    continue if IsValid EQUIPMENT\GetEquipped(ply, etab.EquipSlot)
+    ent = ents.Create cls
+    continue unless IsValid ent
+    with ent
+      \SetPos ply\GetPos!
+      \Spawn!
+      \Activate!
+    EQUIPMENT\Equip ply, ent
+  return
+
+hook.Add "PlayerSpawn", "evilrp_donation_equipment", (ply) ->
+  -- wait for the job loadout to finish setting bodygroups
+  timer.Simple 0.5, -> give_donation_equipment ply
+  return

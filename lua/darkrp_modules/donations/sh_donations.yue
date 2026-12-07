@@ -40,6 +40,8 @@ if CLIENT
   CreateClientConVar("lfr_rainbow_playermodel", 1, true, true, "Toggle whether Rainbow Knighthood is active for your lenses and such, if you have it.")
   CreateClientConVar("lfr_rainbow_physicsgun", 1, true, true, "Toggle whether Rainbow Knighthood is active for your Telegland, if you have it.")
   CreateClientConVar("lfr_rainbow_username", 1, true, true, "Toggle whether Rainbow Knighthood is active for your Steam name in OOC chat, if you have it.")
+  CreateClientConVar("lfr_spawn_suit", 1, true, true, "Toggle whether you spawn wearing the Sleek Suit, if you have it.")
+  CreateClientConVar("lfr_spawn_sunglasses", 1, true, true, "Toggle whether you spawn wearing the Sunglasses, if you have them.")
 
 rainbow_knighthood_think = ->
   import speed from rainbow_config

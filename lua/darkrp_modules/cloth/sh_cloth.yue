@@ -36,47 +36,75 @@ class Cloth extends ITEM
     @Remove!
       
 class RatFur extends Cloth
-  Model: Model"models/gibs/antlion_gib_small_3.mdl"
+  Model: Model"models/mosi/fnv/props/junk/hide.mdl"
 
   PrintName: "Rat Fur"
   Description: "A piece of rat flesh.\nRefine it or burn it."
   UseText: {
-    "%s cuts their tongue eating the sharp metal."
-    "%s disfigures themselves enjoying a nice chunk of metal."
-    "%s lets the sharp metal wreak havoc on their stomach."
-    "%s pierces their cheeks trying to eat scrap metal."
+    "Chews on a rat pelt."
   }
 
   BiteDamage: 5
     
   Refinement:
     result: "cloth/scrap"
-    time: 2
+    time: 1
+
+  BurnResult: "cloth/leather"
+  BurnTime: 3 -- seconds on fire before it tans into leather
+
+  OnTakeDamage: (dmg) =>
+    super dmg
+    -- fire, firebombs and the like set it alight
+    @Ignite 10 if SERVER and dmg\IsDamageType(DMG_BURN) and not @IsOnFire!
+
+  Think: =>
+    super!
+    if SERVER
+      if @IsOnFire!
+        @burn_start or= CurTime!
+        @Tan! if CurTime! - @burn_start >= @BurnTime
+      else
+        @burn_start = nil
+    return true
+
+  Tan: =>
+    return if @tanned
+    @tanned = true
+    leather = ents.Create @BurnResult
+    return unless IsValid leather
+    with leather
+      \SetPos @GetPos!
+      \SetAngles @GetAngles!
+      \Spawn!
+      \Activate!
+      submitter = @GetNWEntity "evilrp_submitter"
+      \SetNWEntity "evilrp_submitter", submitter if IsValid submitter
+      \EmitSound "ambient/fire/ignite.wav", 70, math.random(90, 110)
+    phys = leather\GetPhysicsObject!
+    phys\SetVelocity @GetVelocity! if IsValid phys
+    @Extinguish!
+    @Remove!
 
 class Scrap extends Cloth
-  Model: Model"models/gibs/manhack_gib01.mdl"
+  Model: Model"models/props/cs_office/downspackage.mdl"
 
   PrintName: "Scrap Cloth"
   Description: "A sheet of cloth.\nCan be sewn into clothing."
   UseText: {
-    "%s cuts their tongue eating the sharp metal."
-    "%s disfigures themselves enjoying a nice chunk of metal."
-    "%s lets the sharp metal wreak havoc on their stomach."
-    "%s pierces their cheeks trying to eat scrap metal."
+    "chokes on a wad of cloth."
   }
 
   BiteDamage: 5
 
 
 class Leather extends Cloth
-  Model: Model"models/props_junk/rock001a.mdl"
+  Model: Model"models/gibs/antlion_gib_small_3.mdl"
 
   PrintName: "Scrap Leather"
   Description: "A tanned slice of flesh.\nCan be sewn into clothing."
   UseText: {
-    "%s breaks their teeth trying to crack open the slag metal."
-    "%s shatters their morals gnawing a piece of slag metal."
-    "%s hurts their jaw on a piece of slag metal."
+    "hurts their teeth tearing apart a strip of leather."
   }
 
   BiteDamage: 5

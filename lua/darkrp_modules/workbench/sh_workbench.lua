@@ -2,376 +2,428 @@
 local noise = Material("models/props_lab/eyescanner_disp") -- 1
 local noise2 = Material("models/props_lab/cornerunit_cloud") -- 2
 local screen = Material("glass/glasswindow017a") -- 3
-local recipes = { -- 8
-	{ -- 9
-		inputs = { -- 9
-			"metal/scrap", -- 9
-			"metal/scrap" -- 9
-		}, -- 9
-		output = "material/bentpipe" -- 10
-	}, -- 8
-	{ -- 13
-		inputs = { -- 13
-			"metal/metalcan", -- 13
-			"metal/sheet" -- 13
-		}, -- 13
-		output = "material/frame" -- 14
-	}, -- 12
-	{ -- 17
-		inputs = { -- 17
-			"metal/metalcan", -- 17
-			"material/frame" -- 17
-		}, -- 17
-		output = "material/remnchop" -- 18
-	}, -- 16
-	{ -- 21
-		inputs = { -- 21
-			"material/frame", -- 21
-			"material/bentpipe" -- 21
-		}, -- 21
-		output = "material/remnpop" -- 22
-	}, -- 20
-	{ -- 25
-		inputs = { -- 25
-			"material/bentpipe", -- 25
-			"material/bentpipe" -- 25
-		}, -- 25
-		output = "material/impstirner" -- 26
-	}, -- 24
-	{ -- 29
-		inputs = { -- 29
-			"wood/scrap", -- 29
-			"wood/scrap" -- 29
-		}, -- 29
-		output = "material/woodenboard" -- 30
-	}, -- 28
-	{ -- 33
-		inputs = { -- 33
-			"polymer/thermoplastic", -- 33
-			"metal/scrap" -- 33
-		}, -- 33
-		output = "material/dullshiv" -- 34
-	}, -- 32
-	{ -- 37
-		inputs = { -- 37
-			"wood/scrap", -- 37
-			"material/bentpipe" -- 37
-		}, -- 37
-		output = "material/imphosepipe" -- 38
-	} -- 36
-} -- 7
-local recipeKey -- 42
-recipeKey = function(a, b) -- 42
-	if a > b then -- 43
-		a, b = b, a -- 43
-	end -- 43
-	return tostring(a) .. "|" .. tostring(b) -- 44
-end -- 42
-local RecipeOutputs = { } -- 47
-local IsInput = { } -- 48
-local GetRecipe -- 49
-GetRecipe = function(itemA, itemB) -- 49
-	return RecipeOutputs[recipeKey(itemA, itemB)] -- 49
-end -- 49
-for _index_0 = 1, #recipes do -- 51
-	local recipe = recipes[_index_0] -- 51
-	local a, b = recipe.inputs[1], recipe.inputs[2] -- 52
-	local key = recipeKey(a, b) -- 53
-	RecipeOutputs[key] = recipe.output -- 54
-	IsInput[a] = true -- 55
-	IsInput[b] = true -- 56
-end -- 56
-local WorkBench -- 58
-do -- 58
-	local _class_0 -- 58
-	local _parent_0 = ENTITY -- 58
-	local _base_0 = { -- 58
-		Base = "base_anim", -- 60
-		Type = "anim", -- 61
-		Category = "EvilRP: Workbench", -- 62
-		PrintName = "Workbench", -- 63
-		Interesting = true, -- 65
-		Spawnable = true, -- 66
-		AdminSpawnable = true, -- 68
-		Pocketable = false, -- 70
-		SetupDataTables = function(self) -- 70
-			self:NetworkVar("String", "Producing") -- 71
-			self:NetworkVar("String", "Input1") -- 72
-			self:NetworkVar("String", "Input2") -- 73
-			self:NetworkVar("Int", "ProductionStart") -- 74
-			self:NetworkVar("Int", "ProductionEnd") -- 75
-			self:NetworkVar("Int", "SoundLoop") -- 76
-			self:NetworkVar("Int", "Forge") -- 77
-			return self:NetworkVar("Entity", "Worker") -- 78
+local random_registered -- 8
+random_registered = function(prefix) -- 8
+	return function() -- 8
+		local choices -- 9
+		do -- 9
+			local _accum_0 = { } -- 9
+			local _len_0 = 1 -- 9
+			for cls in pairs(ENTITY.registered) do -- 9
+				if cls:sub(1, #prefix) == prefix then -- 9
+					_accum_0[_len_0] = cls -- 9
+					_len_0 = _len_0 + 1 -- 9
+				end -- 9
+			end -- 9
+			choices = _accum_0 -- 9
+		end -- 9
+		if #choices == 0 then -- 10
+			return nil -- 10
+		end -- 10
+		return choices[math.random(#choices)] -- 11
+	end -- 11
+end -- 8
+local recipes = { -- 15
+	{ -- 16
+		inputs = { -- 16
+			"metal/scrap", -- 16
+			"metal/scrap" -- 16
+		}, -- 16
+		output = "material/bentpipe" -- 17
+	}, -- 15
+	{ -- 20
+		inputs = { -- 20
+			"metal/metalcan", -- 20
+			"metal/sheet" -- 20
+		}, -- 20
+		output = "material/frame" -- 21
+	}, -- 19
+	{ -- 24
+		inputs = { -- 24
+			"metal/metalcan", -- 24
+			"material/frame" -- 24
+		}, -- 24
+		output = "material/remnchop" -- 25
+	}, -- 23
+	{ -- 28
+		inputs = { -- 28
+			"material/frame", -- 28
+			"material/bentpipe" -- 28
+		}, -- 28
+		output = "material/remnpop" -- 29
+	}, -- 27
+	{ -- 32
+		inputs = { -- 32
+			"material/bentpipe", -- 32
+			"material/bentpipe" -- 32
+		}, -- 32
+		output = "material/impstirner" -- 33
+	}, -- 31
+	{ -- 36
+		inputs = { -- 36
+			"wood/scrap", -- 36
+			"wood/scrap" -- 36
+		}, -- 36
+		output = "material/woodenboard" -- 37
+	}, -- 35
+	{ -- 40
+		inputs = { -- 40
+			"polymer/thermoplastic", -- 40
+			"metal/scrap" -- 40
+		}, -- 40
+		output = "material/dullshiv" -- 41
+	}, -- 39
+	{ -- 44
+		inputs = { -- 44
+			"wood/scrap", -- 44
+			"material/bentpipe" -- 44
+		}, -- 44
+		output = "material/imphosepipe" -- 45
+	}, -- 43
+	{ -- 48
+		inputs = { -- 48
+			"cloth/ratfur", -- 48
+			"cloth/ratfur" -- 48
+		}, -- 48
+		output = "eq/torso/jacket/ratjacket" -- 49
+	}, -- 47
+	{ -- 52
+		inputs = { -- 52
+			"cloth/leather", -- 52
+			"cloth/leather" -- 52
+		}, -- 52
+		output = "eq/torso/jacket/leatherjacket" -- 53
+	}, -- 51
+	{ -- 56
+		inputs = { -- 56
+			"cloth/scrap", -- 56
+			"cloth/scrap" -- 56
+		}, -- 56
+		output = random_registered("eq/head/hat/") -- 57
+	}, -- 55
+	{ -- 60
+		inputs = { -- 60
+			"cloth/leather", -- 60
+			"cloth/scrap" -- 60
+		}, -- 60
+		output = random_registered("eq/torso/jacket/") -- 61
+	} -- 59
+} -- 14
+local recipeKey -- 65
+recipeKey = function(a, b) -- 65
+	if a > b then -- 66
+		a, b = b, a -- 66
+	end -- 66
+	return tostring(a) .. "|" .. tostring(b) -- 67
+end -- 65
+local RecipeOutputs = { } -- 70
+local IsInput = { } -- 71
+local GetRecipe -- 72
+GetRecipe = function(itemA, itemB) -- 72
+	return RecipeOutputs[recipeKey(itemA, itemB)] -- 72
+end -- 72
+for _index_0 = 1, #recipes do -- 74
+	local recipe = recipes[_index_0] -- 74
+	local a, b = recipe.inputs[1], recipe.inputs[2] -- 75
+	local key = recipeKey(a, b) -- 76
+	RecipeOutputs[key] = recipe.output -- 77
+	IsInput[a] = true -- 78
+	IsInput[b] = true -- 79
+end -- 79
+local WorkBench -- 81
+do -- 81
+	local _class_0 -- 81
+	local _parent_0 = ENTITY -- 81
+	local _base_0 = { -- 81
+		Base = "base_anim", -- 83
+		Type = "anim", -- 84
+		Category = "EvilRP: Workbench", -- 85
+		PrintName = "Workbench", -- 86
+		Interesting = true, -- 88
+		Spawnable = true, -- 89
+		AdminSpawnable = true, -- 91
+		Pocketable = false, -- 93
+		SetupDataTables = function(self) -- 93
+			self:NetworkVar("String", "Producing") -- 94
+			self:NetworkVar("String", "Input1") -- 95
+			self:NetworkVar("String", "Input2") -- 96
+			self:NetworkVar("Int", "ProductionStart") -- 97
+			self:NetworkVar("Int", "ProductionEnd") -- 98
+			self:NetworkVar("Int", "SoundLoop") -- 99
+			self:NetworkVar("Int", "Forge") -- 100
+			return self:NetworkVar("Entity", "Worker") -- 101
+		end, -- 104
+		Initialize = function(self) -- 104
+			if CLIENT then -- 105
+				return -- 105
+			end -- 105
+			self:SetUseType(SIMPLE_USE) -- 106
+			self:SetModel("models/tnb/items/workbench.mdl") -- 107
+			self:PhysicsInit(SOLID_VPHYSICS) -- 108
+			self:PhysWake() -- 109
+			return self:SetForge(100) -- 110
+		end, -- 113
+		Use = function(self, ply) -- 113
+			if CLIENT then -- 114
+				return -- 114
+			end -- 114
+			if self:GetInput1() ~= "" and self:GetInput2() == "" and self:GetProducing() == "" then -- 115
+				ply:ConCommand("say /me takes something out of the workbench.") -- 116
+				self:EmitSound("buttons/lever6.wav") -- 117
+				local sp = ents.Create(self:GetInput1()) -- 118
+				self:SetInput1("") -- 119
+				local start = self:GetPos() -- 120
+				local endpos = start + (self:GetUp() * 128) + (self:GetForward() * 24) -- 121
+				local tr = util.TraceLine({ -- 123
+					start = start, -- 123
+					endpos = endpos, -- 124
+					filter = self, -- 125
+					mask = MASK_NPCWORLDSTATIC -- 126
+				}) -- 122
+				sp:SetPos(tr.HitPos - (self:GetUp() * 60) + (self:GetForward() * 38) - (self:GetRight() * 2)) -- 129
+				sp:Spawn() -- 130
+				sp:Activate() -- 131
+				return sp -- 128
+			end -- 115
+		end, -- 133
+		OnTakeDamage = function(self, dmg) -- 133
+			local attacker = dmg:GetAttacker() -- 134
+			if attacker and IsValid(attacker) then -- 135
+				if attacker:IsPlayer() then -- 136
+					if dmg:GetDamageType() == DMG_CLUB then -- 137
+						local forge = self:GetForge() -- 138
+						self:SetForge(math.max(0, forge + (dmg:GetDamage() * .7))) -- 139
+					end -- 137
+					if self:GetForge() > 100 then -- 140
+						return self:SetForge(100) -- 141
+					end -- 140
+				end -- 136
+			end -- 135
+		end, -- 144
+		Think = function(self) -- 144
+			if CLIENT then -- 145
+				return -- 145
+			end -- 145
+			local pend = self:GetProductionEnd() -- 146
+			local ct = CurTime() -- 147
+			local forge = self:GetForge() -- 148
+			if pend > 0 and ct >= pend then -- 149
+				local prod = scripted_ents.Get(self:GetProducing()) -- 150
+				self:SetForge(math.min(100, forge)) -- 151
+				self:EmitSound("buttons/lever6.wav") -- 152
+				self:StopLoopingSound(self:GetSoundLoop()) -- 153
+				local worker = self:GetWorker() -- 154
+				if worker and IsValid(worker) then -- 155
+					local start = self:GetPos() -- 156
+					local endpos = start + (self:GetUp() * 128) + (self:GetForward() * 24) -- 157
+					local tr = util.TraceLine({ -- 159
+						start = start, -- 159
+						endpos = endpos, -- 160
+						filter = self, -- 161
+						mask = MASK_NPCWORLDSTATIC -- 162
+					}) -- 158
+					if prod then -- 164
+						local sp = ents.Create(self:GetProducing()) -- 165
+						sp:SetPos(tr.HitPos - (self:GetUp() * 60) + (self:GetForward() * 38) - (self:GetRight() * 2)) -- 167
+						sp:Spawn() -- 168
+						sp:Activate() -- 169
+					end -- 164
+					self:SetWorker(nil) -- 170
+				end -- 155
+				self:SetProducing("") -- 171
+				self:SetInput1("") -- 172
+				self:SetInput2("") -- 173
+				self:SetProductionStart(0) -- 174
+				return self:SetProductionEnd(0) -- 175
+			end -- 149
+		end, -- 177
+		Touch = function(self, what) -- 177
+			if SERVER then -- 178
+				if self:GetProductionEnd() > 0 then -- 179
+					return -- 179
+				end -- 179
+				if not IsInput[what:GetClass()] then -- 180
+					return -- 180
+				end -- 180
+				if what.Processed then -- 181
+					return -- 181
+				end -- 181
+				local submitter = what:GetNWEntity("evilrp_submitter") -- 182
+				if not (submitter and IsValid(submitter)) then -- 183
+					return -- 183
+				end -- 183
+				if self:GetInput1() == "" then -- 186
+					self:SetInput1(what:GetClass()) -- 187
+					what.Processed = true -- 188
+					if what.Submitted then -- 189
+						what:Submitted() -- 189
+					end -- 189
+					if what.SubmitSound then -- 190
+						what:EmitSound(what.SubmitSound) -- 190
+					end -- 190
+					what:Remove() -- 191
+					return -- 192
+				end -- 186
+				local prod = GetRecipe(self:GetInput1(), what:GetClass()) -- 193
+				if isfunction(prod) then -- 194
+					prod = prod() -- 194
+				end -- 194
+				if not prod then -- 195
+					return -- 195
+				end -- 195
+				self:SetInput2(what:GetClass()) -- 197
+				what.Processed = true -- 198
+				if what.Submitted then -- 199
+					what:Submitted() -- 199
+				end -- 199
+				if what.SubmitSound then -- 200
+					what:EmitSound(what.SubmitSound) -- 200
+				end -- 200
+				if self:GetForge() >= 100 then -- 201
+					self:SetProducing(prod) -- 202
+					self:SetForge(0) -- 203
+				elseif self:GetForge() ~= 100 then -- 204
+					submitter:Notify("<c=0,200,0>The tools are out of shape, it needs to be beaten first.") -- 205
+					net.Start("evilrp_jumpscare") -- 206
+					net.Send(submitter) -- 207
+					local sp = ents.Create(self:GetInput1()) -- 208
+					local sp2 = ents.Create(self:GetInput2()) -- 209
+					self:SetInput1("") -- 210
+					self:SetInput2("") -- 211
+					local start = self:GetPos() -- 212
+					local endpos = start + (self:GetUp() * 128) + (self:GetForward() * 24) -- 213
+					local tr = util.TraceLine({ -- 215
+						start = start, -- 215
+						endpos = endpos, -- 216
+						filter = self, -- 217
+						mask = MASK_NPCWORLDSTATIC -- 218
+					}) -- 214
+					sp:SetPos(tr.HitPos - (self:GetUp() * 60) + (self:GetForward() * 38) - (self:GetRight() * 2)) -- 221
+					sp:Spawn() -- 222
+					sp:Activate() -- 223
+					sp2:SetPos(tr.HitPos - (self:GetUp() * 60) + (self:GetForward() * 38) - (self:GetRight() * 2)) -- 225
+					sp2:Spawn() -- 226
+					sp2:Activate() -- 227
+				end -- 201
+				local ct = CurTime() -- 229
+				self:SetProductionStart(ct) -- 230
+				local wait = 4 -- 231
+				self:SetProductionEnd(ct + wait) -- 232
+				self:SetWorker(submitter) -- 233
+				self:EmitSound("ambient/machines/machine1_hit1.wav") -- 234
+				self:SetSoundLoop(self:StartLoopingSound("ambient/machines/diesel_1.wav")) -- 235
+				local ed = EffectData() -- 236
+				ed:SetStart(self:GetPos()) -- 238
+				ed:SetOrigin(self:GetPos()) -- 239
+				ed:SetScale(2) -- 240
+				util.Effect("StunstickImpact", ed, true, true) -- 241
+				return what:Remove() -- 242
+			end -- 178
+		end, -- 244
+		Draw = function(self) -- 244
+			self:DrawModel() -- 245
+			return self:Render3D2D() -- 246
+		end, -- 248
+		HUDRender = function(self) -- 248
+			local ct = { } -- 249
+			ct[#ct + 1] = self.PrintName -- 250
+			ct[#ct + 1] = { -- 252
+				text = "A workbench that can assist me with improvising tools and whatever I can think of.", -- 252
+				font = "Spleen_Label_Small" -- 253
+			} -- 251
+			local forge = self:GetForge() -- 255
+			ct[#ct + 1] = { -- 257
+				text = "The tools are " .. tostring(forge) .. "% beaten back into shape, they must be perfect before I start tinkering.", -- 257
+				font = "Spleen_Label_Small" -- 258
+			} -- 256
+			return ct -- 260
+		end, -- 262
+		Render3D2D = function(self) -- 262
+			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 263
+			if not (dist_sqr < 128 ^ 2) then -- 264
+				return -- 264
+			end -- 264
+			local font = "Spleen_Label" -- 265
+			local desp = lp:GetDespair() * 0.01 -- 266
+			local ct = CurTime() -- 267
+			local pos = self:GetPos() + (self:GetUp() * 80) + (self:GetForward() * 20) + (self:GetRight() * 15) -- 268
+			local ang = self:GetAngles() -- 269
+			ang:RotateAroundAxis(ang:Up(), -90) -- 271
+			ang:RotateAroundAxis(ang:Forward(), 90) -- 272
+			ang:RotateAroundAxis(ang:Right(), 180) -- 273
+			pos = self:GetPos() + (self:GetUp() * 42) + (self:GetForward() * 31) + (self:GetRight() * 20) -- 275
+			cam.Start3D2D(pos, ang, 0.1) -- 276
+			surface.SetMaterial(noise2) -- 278
+			surface.SetDrawColor(Color(255, 191, 0, 255)) -- 279
+			surface.DrawTexturedRect(0, 0, 152, 38) -- 280
+			local txt = "awaiting." -- 282
+			local input -- 283
+			if self:GetInput1() ~= "" then -- 283
+				input = scripted_ents.Get(self:GetInput1()) -- 283
+			end -- 283
+			if input then -- 284
+				txt = input.PrintName -- 284
+			end -- 284
+			input = nil -- 285
+			local txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 286
+			txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 287
+			cam.End3D2D() -- 289
+			pos = self:GetPos() + (self:GetUp() * 42) + (self:GetForward() * 31) + (self:GetRight() * 2) -- 291
+			cam.Start3D2D(pos, ang, 0.1) -- 292
+			surface.SetMaterial(noise2) -- 294
+			surface.SetDrawColor(Color(255, 191, 0, 255)) -- 295
+			surface.DrawTexturedRect(0, 0, 152, 38) -- 296
+			txt = "awaiting." -- 298
+			if self:GetInput2() ~= "" then -- 299
+				input = scripted_ents.Get(self:GetInput2()) -- 299
+			end -- 299
+			if input then -- 300
+				txt = input.PrintName -- 300
+			end -- 300
+			input = nil -- 301
+			txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 302
+			txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 303
+			return cam.End3D2D() -- 305
+		end -- 81
+	} -- 81
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 305
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 81
+			_base_0[_key_0] = _val_0 -- 81
+		end -- 81
+	end -- 305
+	if _base_0.__index == nil then -- 81
+		_base_0.__index = _base_0 -- 81
+	end -- 305
+	setmetatable(_base_0, _parent_0.__base) -- 81
+	_class_0 = setmetatable({ -- 81
+		__init = function(self, ...) -- 81
+			return _class_0.__parent.__init(self, ...) -- 81
 		end, -- 81
-		Initialize = function(self) -- 81
-			if CLIENT then -- 82
-				return -- 82
-			end -- 82
-			self:SetUseType(SIMPLE_USE) -- 83
-			self:SetModel("models/tnb/items/workbench.mdl") -- 84
-			self:PhysicsInit(SOLID_VPHYSICS) -- 85
-			self:PhysWake() -- 86
-			return self:SetForge(100) -- 87
-		end, -- 90
-		Use = function(self, ply) -- 90
-			if CLIENT then -- 91
-				return -- 91
-			end -- 91
-			if self:GetInput1() ~= "" and self:GetInput2() == "" and self:GetProducing() == "" then -- 92
-				ply:ConCommand("say /me takes something out of the workbench.") -- 93
-				self:EmitSound("buttons/lever6.wav") -- 94
-				local sp = ents.Create(self:GetInput1()) -- 95
-				self:SetInput1("") -- 96
-				local start = self:GetPos() -- 97
-				local endpos = start + (self:GetUp() * 128) + (self:GetForward() * 24) -- 98
-				local tr = util.TraceLine({ -- 100
-					start = start, -- 100
-					endpos = endpos, -- 101
-					filter = self, -- 102
-					mask = MASK_NPCWORLDSTATIC -- 103
-				}) -- 99
-				sp:SetPos(tr.HitPos - (self:GetUp() * 60) + (self:GetForward() * 38) - (self:GetRight() * 2)) -- 106
-				sp:Spawn() -- 107
-				sp:Activate() -- 108
-				return sp -- 105
-			end -- 92
-		end, -- 110
-		OnTakeDamage = function(self, dmg) -- 110
-			local attacker = dmg:GetAttacker() -- 111
-			if attacker and IsValid(attacker) then -- 112
-				if attacker:IsPlayer() then -- 113
-					if dmg:GetDamageType() == DMG_CLUB then -- 114
-						local forge = self:GetForge() -- 115
-						self:SetForge(math.max(0, forge + (dmg:GetDamage() * .7))) -- 116
-					end -- 114
-					if self:GetForge() > 100 then -- 117
-						return self:SetForge(100) -- 118
-					end -- 117
-				end -- 113
-			end -- 112
-		end, -- 121
-		Think = function(self) -- 121
-			if CLIENT then -- 122
-				return -- 122
-			end -- 122
-			local pend = self:GetProductionEnd() -- 123
-			local ct = CurTime() -- 124
-			local forge = self:GetForge() -- 125
-			if pend > 0 and ct >= pend then -- 126
-				local prod = scripted_ents.Get(self:GetProducing()) -- 127
-				self:SetForge(math.min(100, forge)) -- 128
-				self:EmitSound("buttons/lever6.wav") -- 129
-				self:StopLoopingSound(self:GetSoundLoop()) -- 130
-				local worker = self:GetWorker() -- 131
-				if worker and IsValid(worker) then -- 132
-					local start = self:GetPos() -- 133
-					local endpos = start + (self:GetUp() * 128) + (self:GetForward() * 24) -- 134
-					local tr = util.TraceLine({ -- 136
-						start = start, -- 136
-						endpos = endpos, -- 137
-						filter = self, -- 138
-						mask = MASK_NPCWORLDSTATIC -- 139
-					}) -- 135
-					if prod then -- 141
-						local sp = ents.Create(self:GetProducing()) -- 142
-						sp:SetPos(tr.HitPos - (self:GetUp() * 60) + (self:GetForward() * 38) - (self:GetRight() * 2)) -- 144
-						sp:Spawn() -- 145
-						sp:Activate() -- 146
-					end -- 141
-					self:SetWorker(nil) -- 147
-				end -- 132
-				self:SetProducing("") -- 148
-				self:SetInput1("") -- 149
-				self:SetInput2("") -- 150
-				self:SetProductionStart(0) -- 151
-				return self:SetProductionEnd(0) -- 152
-			end -- 126
-		end, -- 154
-		Touch = function(self, what) -- 154
-			if SERVER then -- 155
-				if self:GetProductionEnd() > 0 then -- 156
-					return -- 156
-				end -- 156
-				if not IsInput[what:GetClass()] then -- 157
-					return -- 157
-				end -- 157
-				if what.Processed then -- 158
-					return -- 158
-				end -- 158
-				local submitter = what:GetNWEntity("evilrp_submitter") -- 159
-				if not (submitter and IsValid(submitter)) then -- 160
-					return -- 160
-				end -- 160
-				if self:GetInput1() == "" then -- 163
-					self:SetInput1(what:GetClass()) -- 164
-					what.Processed = true -- 165
-					if what.Submitted then -- 166
-						what:Submitted() -- 166
-					end -- 166
-					if what.SubmitSound then -- 167
-						what:EmitSound(what.SubmitSound) -- 167
-					end -- 167
-					what:Remove() -- 168
-					return -- 169
-				end -- 163
-				local prod = GetRecipe(self:GetInput1(), what:GetClass()) -- 170
-				if not prod then -- 171
-					return -- 171
-				end -- 171
-				self:SetInput2(what:GetClass()) -- 173
-				what.Processed = true -- 174
-				if what.Submitted then -- 175
-					what:Submitted() -- 175
-				end -- 175
-				if what.SubmitSound then -- 176
-					what:EmitSound(what.SubmitSound) -- 176
-				end -- 176
-				if self:GetForge() >= 100 then -- 177
-					self:SetProducing(prod) -- 178
-					self:SetForge(0) -- 179
-				elseif self:GetForge() ~= 100 then -- 180
-					submitter:Notify("<c=0,200,0>The tools are out of shape, it needs to be beaten first.") -- 181
-					net.Start("evilrp_jumpscare") -- 182
-					net.Send(submitter) -- 183
-					local sp = ents.Create(self:GetInput1()) -- 184
-					local sp2 = ents.Create(self:GetInput2()) -- 185
-					self:SetInput1("") -- 186
-					self:SetInput2("") -- 187
-					local start = self:GetPos() -- 188
-					local endpos = start + (self:GetUp() * 128) + (self:GetForward() * 24) -- 189
-					local tr = util.TraceLine({ -- 191
-						start = start, -- 191
-						endpos = endpos, -- 192
-						filter = self, -- 193
-						mask = MASK_NPCWORLDSTATIC -- 194
-					}) -- 190
-					sp:SetPos(tr.HitPos - (self:GetUp() * 60) + (self:GetForward() * 38) - (self:GetRight() * 2)) -- 197
-					sp:Spawn() -- 198
-					sp:Activate() -- 199
-					sp2:SetPos(tr.HitPos - (self:GetUp() * 60) + (self:GetForward() * 38) - (self:GetRight() * 2)) -- 201
-					sp2:Spawn() -- 202
-					sp2:Activate() -- 203
-				end -- 177
-				local ct = CurTime() -- 205
-				self:SetProductionStart(ct) -- 206
-				local wait = 4 -- 207
-				self:SetProductionEnd(ct + wait) -- 208
-				self:SetWorker(submitter) -- 209
-				self:EmitSound("ambient/machines/machine1_hit1.wav") -- 210
-				self:SetSoundLoop(self:StartLoopingSound("ambient/machines/diesel_1.wav")) -- 211
-				local ed = EffectData() -- 212
-				ed:SetStart(self:GetPos()) -- 214
-				ed:SetOrigin(self:GetPos()) -- 215
-				ed:SetScale(2) -- 216
-				util.Effect("StunstickImpact", ed, true, true) -- 217
-				return what:Remove() -- 218
-			end -- 155
-		end, -- 220
-		Draw = function(self) -- 220
-			self:DrawModel() -- 221
-			return self:Render3D2D() -- 222
-		end, -- 224
-		HUDRender = function(self) -- 224
-			local ct = { } -- 225
-			ct[#ct + 1] = self.PrintName -- 226
-			ct[#ct + 1] = { -- 228
-				text = "A workbench that can assist me with improvising tools and whatever I can think of.", -- 228
-				font = "Spleen_Label_Small" -- 229
-			} -- 227
-			local forge = self:GetForge() -- 231
-			ct[#ct + 1] = { -- 233
-				text = "The tools are " .. tostring(forge) .. "% beaten back into shape, they must be perfect before I start tinkering.", -- 233
-				font = "Spleen_Label_Small" -- 234
-			} -- 232
-			return ct -- 236
-		end, -- 238
-		Render3D2D = function(self) -- 238
-			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 239
-			if not (dist_sqr < 128 ^ 2) then -- 240
-				return -- 240
-			end -- 240
-			local font = "Spleen_Label" -- 241
-			local desp = lp:GetDespair() * 0.01 -- 242
-			local ct = CurTime() -- 243
-			local pos = self:GetPos() + (self:GetUp() * 80) + (self:GetForward() * 20) + (self:GetRight() * 15) -- 244
-			local ang = self:GetAngles() -- 245
-			ang:RotateAroundAxis(ang:Up(), -90) -- 247
-			ang:RotateAroundAxis(ang:Forward(), 90) -- 248
-			ang:RotateAroundAxis(ang:Right(), 180) -- 249
-			pos = self:GetPos() + (self:GetUp() * 42) + (self:GetForward() * 31) + (self:GetRight() * 20) -- 251
-			cam.Start3D2D(pos, ang, 0.1) -- 252
-			surface.SetMaterial(noise2) -- 254
-			surface.SetDrawColor(Color(255, 191, 0, 255)) -- 255
-			surface.DrawTexturedRect(0, 0, 152, 38) -- 256
-			local txt = "awaiting." -- 258
-			local input -- 259
-			if self:GetInput1() ~= "" then -- 259
-				input = scripted_ents.Get(self:GetInput1()) -- 259
-			end -- 259
-			if input then -- 260
-				txt = input.PrintName -- 260
-			end -- 260
-			input = nil -- 261
-			local txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 262
-			txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 263
-			cam.End3D2D() -- 265
-			pos = self:GetPos() + (self:GetUp() * 42) + (self:GetForward() * 31) + (self:GetRight() * 2) -- 267
-			cam.Start3D2D(pos, ang, 0.1) -- 268
-			surface.SetMaterial(noise2) -- 270
-			surface.SetDrawColor(Color(255, 191, 0, 255)) -- 271
-			surface.DrawTexturedRect(0, 0, 152, 38) -- 272
-			txt = "awaiting." -- 274
-			if self:GetInput2() ~= "" then -- 275
-				input = scripted_ents.Get(self:GetInput2()) -- 275
-			end -- 275
-			if input then -- 276
-				txt = input.PrintName -- 276
-			end -- 276
-			input = nil -- 277
-			txt_obj = scribe.Parse("<stutter><rgb=1,1,30><wiggle=" .. tostring(8 * desp) .. "," .. tostring(10 * desp) .. "><f=" .. tostring(font) .. "><wave=" .. tostring(6 * desp) .. "," .. tostring(0.38 * desp) .. ",2><ol=2>" .. tostring(txt)) -- 278
-			txt_obj:Draw(8, 6, 1, TEXT_ALIGN_LEFT) -- 279
-			return cam.End3D2D() -- 281
-		end -- 58
-	} -- 58
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 281
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 58
-			_base_0[_key_0] = _val_0 -- 58
-		end -- 58
-	end -- 281
-	if _base_0.__index == nil then -- 58
-		_base_0.__index = _base_0 -- 58
-	end -- 281
-	setmetatable(_base_0, _parent_0.__base) -- 58
-	_class_0 = setmetatable({ -- 58
-		__init = function(self, ...) -- 58
-			return _class_0.__parent.__init(self, ...) -- 58
-		end, -- 58
-		__base = _base_0, -- 58
-		__name = "WorkBench", -- 58
-		__parent = _parent_0 -- 58
-	}, { -- 58
-		__index = function(cls, name) -- 58
-			local val = rawget(_base_0, name) -- 58
-			if val == nil then -- 58
-				local parent = rawget(cls, "__parent") -- 58
-				if parent then -- 58
-					return parent[name] -- 58
-				end -- 58
-			else -- 58
-				return val -- 58
-			end -- 58
-		end, -- 58
-		__call = function(cls, ...) -- 58
-			local _self_0 = setmetatable({ }, _base_0) -- 58
-			cls.__init(_self_0, ...) -- 58
-			return _self_0 -- 58
-		end -- 58
-	}) -- 58
-	_base_0.__class = _class_0 -- 58
-	if _parent_0.__inherited then -- 58
-		_parent_0.__inherited(_parent_0, _class_0) -- 58
-	end -- 58
-	WorkBench = _class_0 -- 58
-	return _class_0 -- 281
-end -- 281
+		__base = _base_0, -- 81
+		__name = "WorkBench", -- 81
+		__parent = _parent_0 -- 81
+	}, { -- 81
+		__index = function(cls, name) -- 81
+			local val = rawget(_base_0, name) -- 81
+			if val == nil then -- 81
+				local parent = rawget(cls, "__parent") -- 81
+				if parent then -- 81
+					return parent[name] -- 81
+				end -- 81
+			else -- 81
+				return val -- 81
+			end -- 81
+		end, -- 81
+		__call = function(cls, ...) -- 81
+			local _self_0 = setmetatable({ }, _base_0) -- 81
+			cls.__init(_self_0, ...) -- 81
+			return _self_0 -- 81
+		end -- 81
+	}) -- 81
+	_base_0.__class = _class_0 -- 81
+	if _parent_0.__inherited then -- 81
+		_parent_0.__inherited(_parent_0, _class_0) -- 81
+	end -- 81
+	WorkBench = _class_0 -- 81
+	return _class_0 -- 305
+end -- 305

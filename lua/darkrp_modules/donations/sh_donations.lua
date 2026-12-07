@@ -69,60 +69,62 @@ if CLIENT then -- 39
 	CreateClientConVar("lfr_rainbow_playermodel", 1, true, true, "Toggle whether Rainbow Knighthood is active for your lenses and such, if you have it.") -- 40
 	CreateClientConVar("lfr_rainbow_physicsgun", 1, true, true, "Toggle whether Rainbow Knighthood is active for your Telegland, if you have it.") -- 41
 	CreateClientConVar("lfr_rainbow_username", 1, true, true, "Toggle whether Rainbow Knighthood is active for your Steam name in OOC chat, if you have it.") -- 42
+	CreateClientConVar("lfr_spawn_suit", 1, true, true, "Toggle whether you spawn wearing the Sleek Suit, if you have it.") -- 43
+	CreateClientConVar("lfr_spawn_sunglasses", 1, true, true, "Toggle whether you spawn wearing the Sunglasses, if you have them.") -- 44
 end -- 39
-local rainbow_knighthood_think -- 44
-rainbow_knighthood_think = function() -- 44
-	local speed = rainbow_config.speed -- 45
-	local _list_0 = player.GetAll() -- 46
-	for _index_0 = 1, #_list_0 do -- 46
-		local ply = _list_0[_index_0] -- 46
-		local _continue_0 = false -- 47
-		repeat -- 47
-			if not ply:HasDonation("rainbow") then -- 47
-				_continue_0 = true -- 47
-				break -- 47
-			end -- 47
-			local rgb = HSVToColor((CurTime() * 38) % 360, 1, 1) -- 48
-			local r -- 49
-			local g -- 50
-			local b -- 51
-			local enabled_playermodel -- 52
-			if SERVER then -- 53
-				enabled_playermodel = ply:GetInfoNum("lfr_rainbow_playermodel", 1) == 1 -- 54
-				local enabled_playermodel_nw = ply:GetNWBool("lfr_rainbow_playermodel", true) -- 55
-				if enabled_playermodel ~= enabled_playermodel_nw then -- 56
-					ply:SetNWBool("lfr_rainbow_playermodel", enabled_playermodel) -- 57
-				end -- 56
-			else -- 59
-				enabled_playermodel = ply:GetNWBool("lfr_rainbow_playermodel", true) -- 59
-			end -- 53
-			local enabled_physicsgun -- 60
-			if SERVER then -- 61
-				enabled_physicsgun = ply:GetInfoNum("lfr_rainbow_physicsgun", 1) == 1 -- 62
-				local enabled_physicsgun_nw = ply:GetNWBool("lfr_rainbow_physicsgun", true) -- 63
-				if enabled_physicsgun ~= enabled_physicsgun_nw then -- 64
-					ply:SetNWBool("lfr_rainbow_physicsgun", enabled_physicsgun) -- 65
-				end -- 64
-			else -- 67
-				enabled_physicsgun = ply:GetNWBool("lfr_rainbow_physicsgun", true) -- 67
-			end -- 61
-			if enabled_playermodel then -- 68
-				r = rgb.r / 255 -- 69
-				g = rgb.g / 255 -- 70
-				b = rgb.b / 255 -- 71
-				ply:SetPlayerColor(Vector(r, g, b)) -- 72
-			end -- 68
-			if enabled_physicsgun then -- 73
-				r = rgb.r / 255 -- 74
-				g = rgb.g / 255 -- 75
-				b = rgb.b / 255 -- 76
-				ply:SetWeaponColor(Vector(r, g, b)) -- 77
-			end -- 73
-			_continue_0 = true -- 47
-		until true -- 77
-		if not _continue_0 then -- 77
-			break -- 77
-		end -- 77
-	end -- 77
-end -- 44
-return hook.Add("Think", "evilrp_rainbow_donation", rainbow_knighthood_think) -- 78
+local rainbow_knighthood_think -- 46
+rainbow_knighthood_think = function() -- 46
+	local speed = rainbow_config.speed -- 47
+	local _list_0 = player.GetAll() -- 48
+	for _index_0 = 1, #_list_0 do -- 48
+		local ply = _list_0[_index_0] -- 48
+		local _continue_0 = false -- 49
+		repeat -- 49
+			if not ply:HasDonation("rainbow") then -- 49
+				_continue_0 = true -- 49
+				break -- 49
+			end -- 49
+			local rgb = HSVToColor((CurTime() * 38) % 360, 1, 1) -- 50
+			local r -- 51
+			local g -- 52
+			local b -- 53
+			local enabled_playermodel -- 54
+			if SERVER then -- 55
+				enabled_playermodel = ply:GetInfoNum("lfr_rainbow_playermodel", 1) == 1 -- 56
+				local enabled_playermodel_nw = ply:GetNWBool("lfr_rainbow_playermodel", true) -- 57
+				if enabled_playermodel ~= enabled_playermodel_nw then -- 58
+					ply:SetNWBool("lfr_rainbow_playermodel", enabled_playermodel) -- 59
+				end -- 58
+			else -- 61
+				enabled_playermodel = ply:GetNWBool("lfr_rainbow_playermodel", true) -- 61
+			end -- 55
+			local enabled_physicsgun -- 62
+			if SERVER then -- 63
+				enabled_physicsgun = ply:GetInfoNum("lfr_rainbow_physicsgun", 1) == 1 -- 64
+				local enabled_physicsgun_nw = ply:GetNWBool("lfr_rainbow_physicsgun", true) -- 65
+				if enabled_physicsgun ~= enabled_physicsgun_nw then -- 66
+					ply:SetNWBool("lfr_rainbow_physicsgun", enabled_physicsgun) -- 67
+				end -- 66
+			else -- 69
+				enabled_physicsgun = ply:GetNWBool("lfr_rainbow_physicsgun", true) -- 69
+			end -- 63
+			if enabled_playermodel then -- 70
+				r = rgb.r / 255 -- 71
+				g = rgb.g / 255 -- 72
+				b = rgb.b / 255 -- 73
+				ply:SetPlayerColor(Vector(r, g, b)) -- 74
+			end -- 70
+			if enabled_physicsgun then -- 75
+				r = rgb.r / 255 -- 76
+				g = rgb.g / 255 -- 77
+				b = rgb.b / 255 -- 78
+				ply:SetWeaponColor(Vector(r, g, b)) -- 79
+			end -- 75
+			_continue_0 = true -- 49
+		until true -- 79
+		if not _continue_0 then -- 79
+			break -- 79
+		end -- 79
+	end -- 79
+end -- 46
+return hook.Add("Think", "evilrp_rainbow_donation", rainbow_knighthood_think) -- 80

@@ -126,3 +126,34 @@ class Canned extends Dropbox
   -- deposited cans are put in stock, same as machine-produced items
   OnDeposited: (what, submitter) =>
     GAMEMODE\AddStock what\GetClass!
+
+class Clothes extends Dropbox
+  PrintName: "Clothes"
+  Description: "Feed me new clothes. Ready for distribution."
+  Spawnable: true
+  AdminSpawnable: true
+  Accepts: { "eq/torso/jacket", "eq/head/hat" }
+  Rate: 30
+
+  Rates: {
+    { prefix: "eq/torso/jacket", rate: 60, name: "jacket" }
+    { prefix: "eq/head/hat", rate: 30, name: "hat" }
+  }
+
+  ValueOf: (what) =>
+    cls = what\GetClass!
+    for r in *@Rates
+      return r.rate if cls == r.prefix or cls\sub(1, #r.prefix + 1) == "#{r.prefix}/"
+    super what
+
+  HUDRender: =>
+    ct = {}
+    ct[] = @PrintName
+    ct[] = { text: @Description, font: "Spleen_Label_Small" }
+    rates = ["$#{r.rate} per #{r.name}" for r in *@Rates]
+    ct[] = { text: "Pays #{table.concat rates, ', '}, minus labor tax.", font: "Spleen_Label_Small" }
+    return ct
+
+  -- deposited clothes are put in stock
+  OnDeposited: (what, submitter) =>
+    GAMEMODE\AddStock what\GetClass!
