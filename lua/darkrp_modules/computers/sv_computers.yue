@@ -6,6 +6,31 @@ util.AddNetworkString msg for msg in *{
   "evilrp_terminal_endtyping"
 }
 
+
+util.AddNetworkString "evilrp_terminal_scroll"
+
+global GetPlayerByName = (name) ->
+  return nil unless name and name != ""
+  name = name\lower!
+  for _, ply in pairs(player.GetAll!)
+    if ply\Nick!\lower!\match name
+        return ply
+  return nil
+
+global GetEtabByName = (name) ->   -- this will also check if there's any actually in stock
+  return nil unless name and name != ""
+  name = name\lower!
+  for item, avail in pairs(GAMEMODE.Stocks)
+    etab = scripted_ents.Get(item)
+    unless etab
+      -- it must be a SWEP
+      etab = weapons.Get(item)
+    
+    if etab.PrintName\lower!\match(name) and avail > 0
+      return etab
+  
+  return nil
+
 class TerminalPowered extends SOUND
   sound: "hl1/ambience/computalk2.wav"
   pitch: {150, 200}
@@ -544,6 +569,76 @@ class Public extends OS
         gterm\Broadcast(term, advice, MSG_COL_INFO) if IsValid(term)
       help: "Consult the infinite wisdom."
     }
+    [":stocks"]: {
+      Callback: (ply, term, args) =>
+        if ply\Team! ~= TEAM_URCHIN
+          gterm\Broadcast term, "You have no contacts within the market.", GT_COL_ERR
+          return
+        @cache or= {}
+        stocks = GAMEMODE.Stocks
+        with gterm
+          \Broadcast term, "STOCKS OF THE STATION:", GT_COL_INFO
+          for k, v in pairs(stocks)
+            if v >0
+              etab = @cache[k]
+              unless etab
+                etab = scripted_ents.Get(k) or weapons.Get(k)
+                @cache[k] = etab
+              display = etab.PrintName or k
+              \Broadcast term, "  #{display}: #{v} units", GT_COL_SUCC
+          \Broadcast term, "end list", GT_COL_INTL
+      help: "View the station's supplies."
+    }  
+    [":import"]: {
+      Callback: (ply, term, args) =>
+        if ply\Team! ~= TEAM_URCHIN
+          gterm\Broadcast term, "You have no contacts within the market.", GT_COL_ERR
+          return
+
+        name = args[1]
+        quantity = 1
+        if tonumber(args[2])
+          quantity = tonumber(args[2])
+        elseif type(args[2]) == "string" and tonumber(args[3])
+          name = args[1] .. " " .. args[2]
+          quantity = tonumber(args[3])
+        else
+          gterm\Broadcast term, "incorrect arguments", GT_COL_ERR
+          return
+
+        if name == "" or quantity <= 0
+          gterm\Broadcast term, "incorrect arguments", GT_COL_ERR
+          return
+        etab = GetEtabByName name
+        unless etab
+          gterm\Broadcast term, "#{name} not available", GT_COL_ERR
+          return
+        cname = etab.ClassName 
+        GAMEMODE.Stocks[cname] += quantity
+        money = ply\getDarkRPVar"money"
+        cost = (etab.Price * quantity) or (100 * quantity)
+        if money < cost
+          net.Start"evilrp_machine_fail"
+          ply\Notify"You don't have enough money. Ha!"
+          net.Send ply
+          term\EmitSound"TerminalDeath"
+          ply\ConCommand"say /me grimaces."
+          ply\AddDespair 2
+          return    
+        gterm\Broadcast term, "successfully imported x#{quantity} #{etab.PrintName} from the Market.", GT_COL_SUCC
+        gterm\Broadcast term, "Their takings: #{cost} bones", GT_COL_SUCC
+        ply\AddMoney (-cost*0.8), "The Market"
+        ply.import_value or= 0
+        ply.import_stem or= 0
+        ply.import_stem += cost
+        ply.import_value += cost
+        if ply.import_stem > 500
+          stems = (ply.import_stem) / 500
+          ply\AddStemCells(math.floor(stems))
+          ply.import_stem = ply.import_stem % 500
+        gterm\Broadcast term, "your total import value is: #{ply.import_value} bones", GT_COL_INFO
+      help: "Import supplies from the Market, into the station's stock."
+    }
     [":taxes"]: {
       Callback: (ply, term, args) =>
         taxes = GAMEMODE.taxes
@@ -652,5 +747,41 @@ net.Receive "evilrp_terminal_endconsole", (len, ply) ->
   name = sys and sys.unique_id or "unknown"
   finalized = "#{"<"\Escape!}#{name}@#{term\EntIndex!}#{">"\Escape!} #{text}"
   gterm\Broadcast(term, finalized, GT_COL_CMD)
+
+net.Receive "evilrp_terminal_scroll", (len, ply) ->
+  idx = net.ReadUInt(16)
+  dir = net.ReadInt(4) -- 1 arrow up, -1 arrow down
+  term = Entity(idx)
+  print(dir)
+  print(term)
+
+  return unless IsValid(term) and term.GetUser
+  user = term\GetUser!
+  return unless IsValid(user) and user == ply
+  
+  term.history or= {}
+  maxlines = term.max_lines or 25
+  term.offset or= 0
+  
+  if dir == 1
+    term.offset += 1
+  elseif dir == -1
+    term.offset -= 1
+    
+  maxscroll = math.max(0, #term.history - maxlines)
+  term.offset = math.Clamp(term.offset, 0, maxscroll)
+  
+  for i=0, maxlines
+    gterm\Broadcast term, "", GT_COL_NIL, i
+    
+  start = #term.history - maxlines - term.offset + 1
+  start = math.max(1, start)
+  
+  pos = 0
+  for i=start, start + maxlines - 1
+    line = term.history[i]
+    if line
+      gterm\Broadcast term, line.msg, line.col, pos
+    pos += 1
 
 MsgC Color(255,0,0), "INITIALIZED EVILRP TERMINALS\n"

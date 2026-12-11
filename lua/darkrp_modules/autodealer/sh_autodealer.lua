@@ -87,470 +87,476 @@ elseif SERVER then -- 10
 			etab = weapons.Get(item) -- 70
 			weapon = true -- 71
 		end -- 68
-		local cost = etab.Price or 10 -- 72
-		local taxed = math.floor(cost * (GetGlobalInt("tax_sales") / 100)) -- 73
-		local money = ply:getDarkRPVar("money") -- 74
-		if not avail then -- 75
-			return -- 75
-		end -- 75
-		if avail < 1 then -- 76
-			return -- 76
-		end -- 76
-		if money < cost then -- 77
-			net.Start("evilrp_machine_fail") -- 78
-			net.WriteString("You don't have enough money. Ha!") -- 79
-			net.Send(ply) -- 80
-			mach:EmitSound("Autodealer_Squeal_Bad") -- 81
-			mach:SetThanksText(mach.HateTexts[math.random(1, #mach.HateTexts)]) -- 82
-			ply:ConCommand("say /me grimaces.") -- 83
-			ply:AddDespair(10) -- 84
-			return -- 85
+		local cost = (etab.Price * 1.5) or 100 -- 72
+		if ply:Team() == TEAM_URCHIN then -- 73
+			cost = math.floor(cost * 0.7) -- 74
+		end -- 73
+		local taxed = math.floor(cost * (GetGlobalInt("tax_sales") / 100)) -- 75
+		local money = ply:getDarkRPVar("money") -- 76
+		if not avail then -- 77
+			return -- 77
 		end -- 77
-		ply:ConCommand("say /me " .. tostring(mach.UseText[math.random(1, #mach.UseText)])) -- 86
-		mach:SetThanksText(mach.ThanksTexts[math.random(1, #mach.ThanksTexts)]) -- 87
-		mach:EmitSound("Autodealer_Squeal") -- 88
-		ply:AddMoney(-cost, "Autocommerce") -- 89
-		local _obj_0 = GAMEMODE.taxes_stored -- 90
-		_obj_0.sales = _obj_0.sales + taxed -- 90
-		local _obj_1 = GAMEMODE.Stocks -- 91
-		_obj_1[item] = _obj_1[item] - 1 -- 91
-		local product -- 92
-		if weapon then -- 93
-			product = ents.Create("evilrp/spawned/weapon") -- 94
-			product:SetModel(etab.WorldModel) -- 96
-			product:SetWeaponClass(item) -- 97
-		else -- 99
-			product = ents.Create(item) -- 99
-		end -- 93
-		local ent_pos = mach:GetPos() -- 100
-		local tr = util.TraceLine({ -- 102
-			endpos = ent_pos + (mach:GetForward() * 32) + (mach:GetUp() * 16) + (mach:GetRight() * 8), -- 102
-			filter = ply, -- 103
-			start = ply:EyePos(), -- 104
-			mask = MASK_NPCWORLDSTATIC -- 105
-		}) -- 101
-		product:Spawn() -- 107
-		product:Activate() -- 108
-		product:SetAngles(Angle(90, 90, 90)) -- 109
-		DarkRP.placeEntity(product, tr, ply) -- 110
-		net.Start("evilrp_receive_stocks") -- 111
-		net.WriteTable(GAMEMODE.Stocks) -- 112
-		return net.Broadcast() -- 113
+		if avail < 1 then -- 78
+			return -- 78
+		end -- 78
+		if money < cost then -- 79
+			net.Start("evilrp_machine_fail") -- 80
+			net.WriteString("You don't have enough money. Ha!") -- 81
+			net.Send(ply) -- 82
+			mach:EmitSound("Autodealer_Squeal_Bad") -- 83
+			mach:SetThanksText(mach.HateTexts[math.random(1, #mach.HateTexts)]) -- 84
+			ply:ConCommand("say /me grimaces.") -- 85
+			ply:AddDespair(10) -- 86
+			return -- 87
+		end -- 79
+		ply:ConCommand("say /me " .. tostring(mach.UseText[math.random(1, #mach.UseText)])) -- 88
+		mach:SetThanksText(mach.ThanksTexts[math.random(1, #mach.ThanksTexts)]) -- 89
+		mach:EmitSound("Autodealer_Squeal") -- 90
+		ply:AddMoney(-cost, "Autocommerce") -- 91
+		local _obj_0 = GAMEMODE.taxes_stored -- 92
+		_obj_0.sales = _obj_0.sales + taxed -- 92
+		local _obj_1 = GAMEMODE.Stocks -- 93
+		_obj_1[item] = _obj_1[item] - 1 -- 93
+		local product -- 94
+		if weapon then -- 95
+			product = ents.Create("evilrp/spawned/weapon") -- 96
+			product:SetModel(etab.WorldModel) -- 98
+			product:SetWeaponClass(item) -- 99
+		else -- 101
+			product = ents.Create(item) -- 101
+		end -- 95
+		local ent_pos = mach:GetPos() -- 102
+		local tr = util.TraceLine({ -- 104
+			endpos = ent_pos + (mach:GetForward() * 32) + (mach:GetUp() * 16) + (mach:GetRight() * 8), -- 104
+			filter = ply, -- 105
+			start = ply:EyePos(), -- 106
+			mask = MASK_NPCWORLDSTATIC -- 107
+		}) -- 103
+		product:Spawn() -- 109
+		product:Activate() -- 110
+		product:SetAngles(Angle(90, 90, 90)) -- 111
+		DarkRP.placeEntity(product, tr, ply) -- 112
+		net.Start("evilrp_receive_stocks") -- 113
+		net.WriteTable(GAMEMODE.Stocks) -- 114
+		return net.Broadcast() -- 115
 	end) -- 59
 end -- 6
-local Autodealer_Squeal -- 115
-do -- 115
-	local _class_0 -- 115
-	local _parent_0 = SOUND -- 115
-	local _base_0 = { -- 115
-		sound = (function() -- 116
-			local _accum_0 = { } -- 116
-			local _len_0 = 1 -- 116
-			for i = 1, 4 do -- 116
-				_accum_0[_len_0] = "placenta/coinkeeper" .. tostring(i) .. ".wav" -- 116
-				_len_0 = _len_0 + 1 -- 116
-			end -- 116
-			return _accum_0 -- 116
-		end)(), -- 117
-		level = SNDLVL_70DB -- 115
-	} -- 115
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 117
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 115
-			_base_0[_key_0] = _val_0 -- 115
-		end -- 115
-	end -- 117
-	if _base_0.__index == nil then -- 115
-		_base_0.__index = _base_0 -- 115
-	end -- 117
-	setmetatable(_base_0, _parent_0.__base) -- 115
-	_class_0 = setmetatable({ -- 115
-		__init = function(self, ...) -- 115
-			return _class_0.__parent.__init(self, ...) -- 115
-		end, -- 115
-		__base = _base_0, -- 115
-		__name = "Autodealer_Squeal", -- 115
-		__parent = _parent_0 -- 115
-	}, { -- 115
-		__index = function(cls, name) -- 115
-			local val = rawget(_base_0, name) -- 115
-			if val == nil then -- 115
-				local parent = rawget(cls, "__parent") -- 115
-				if parent then -- 115
-					return parent[name] -- 115
-				end -- 115
-			else -- 115
-				return val -- 115
-			end -- 115
-		end, -- 115
-		__call = function(cls, ...) -- 115
-			local _self_0 = setmetatable({ }, _base_0) -- 115
-			cls.__init(_self_0, ...) -- 115
-			return _self_0 -- 115
-		end -- 115
-	}) -- 115
-	_base_0.__class = _class_0 -- 115
-	if _parent_0.__inherited then -- 115
-		_parent_0.__inherited(_parent_0, _class_0) -- 115
-	end -- 115
-	Autodealer_Squeal = _class_0 -- 115
-end -- 117
-local Autodealer_Squeal_Bad -- 119
-do -- 119
-	local _class_0 -- 119
-	local _parent_0 = Autodealer_Squeal -- 119
-	local _base_0 = { -- 119
-		pitch = { -- 120
-			80, -- 120
-			95 -- 120
-		} -- 119
-	} -- 119
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 120
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 119
-			_base_0[_key_0] = _val_0 -- 119
-		end -- 119
-	end -- 120
-	if _base_0.__index == nil then -- 119
-		_base_0.__index = _base_0 -- 119
-	end -- 120
-	setmetatable(_base_0, _parent_0.__base) -- 119
-	_class_0 = setmetatable({ -- 119
-		__init = function(self, ...) -- 119
-			return _class_0.__parent.__init(self, ...) -- 119
-		end, -- 119
-		__base = _base_0, -- 119
-		__name = "Autodealer_Squeal_Bad", -- 119
-		__parent = _parent_0 -- 119
-	}, { -- 119
-		__index = function(cls, name) -- 119
-			local val = rawget(_base_0, name) -- 119
-			if val == nil then -- 119
-				local parent = rawget(cls, "__parent") -- 119
-				if parent then -- 119
-					return parent[name] -- 119
-				end -- 119
-			else -- 119
-				return val -- 119
-			end -- 119
-		end, -- 119
-		__call = function(cls, ...) -- 119
-			local _self_0 = setmetatable({ }, _base_0) -- 119
-			cls.__init(_self_0, ...) -- 119
-			return _self_0 -- 119
-		end -- 119
-	}) -- 119
-	_base_0.__class = _class_0 -- 119
-	if _parent_0.__inherited then -- 119
-		_parent_0.__inherited(_parent_0, _class_0) -- 119
+local Autodealer_Squeal -- 117
+do -- 117
+	local _class_0 -- 117
+	local _parent_0 = SOUND -- 117
+	local _base_0 = { -- 117
+		sound = (function() -- 118
+			local _accum_0 = { } -- 118
+			local _len_0 = 1 -- 118
+			for i = 1, 4 do -- 118
+				_accum_0[_len_0] = "placenta/coinkeeper" .. tostring(i) .. ".wav" -- 118
+				_len_0 = _len_0 + 1 -- 118
+			end -- 118
+			return _accum_0 -- 118
+		end)(), -- 119
+		level = SNDLVL_70DB -- 117
+	} -- 117
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 119
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 117
+			_base_0[_key_0] = _val_0 -- 117
+		end -- 117
 	end -- 119
-	Autodealer_Squeal_Bad = _class_0 -- 119
-end -- 120
-if CLIENT then -- 122
-	local Spleen_Autodealer -- 123
-	do -- 123
-		local _class_0 -- 123
-		local _parent_0 = FONT -- 123
-		local _base_0 = { -- 123
-			font = "Spleen 6x12", -- 125
-			size = 14 -- 123
-		} -- 123
-		for _key_0, _val_0 in pairs(_parent_0.__base) do -- 125
-			if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 123
-				_base_0[_key_0] = _val_0 -- 123
-			end -- 123
-		end -- 125
-		if _base_0.__index == nil then -- 123
-			_base_0.__index = _base_0 -- 123
-		end -- 125
-		setmetatable(_base_0, _parent_0.__base) -- 123
-		_class_0 = setmetatable({ -- 123
-			__init = function(self, ...) -- 123
-				return _class_0.__parent.__init(self, ...) -- 123
-			end, -- 123
-			__base = _base_0, -- 123
-			__name = "Spleen_Autodealer", -- 123
-			__parent = _parent_0 -- 123
-		}, { -- 123
-			__index = function(cls, name) -- 123
-				local val = rawget(_base_0, name) -- 123
-				if val == nil then -- 123
-					local parent = rawget(cls, "__parent") -- 123
-					if parent then -- 123
-						return parent[name] -- 123
-					end -- 123
-				else -- 123
-					return val -- 123
-				end -- 123
-			end, -- 123
-			__call = function(cls, ...) -- 123
-				local _self_0 = setmetatable({ }, _base_0) -- 123
-				cls.__init(_self_0, ...) -- 123
-				return _self_0 -- 123
-			end -- 123
-		}) -- 123
-		_base_0.__class = _class_0 -- 123
-		if _parent_0.__inherited then -- 123
-			_parent_0.__inherited(_parent_0, _class_0) -- 123
-		end -- 123
-		Spleen_Autodealer = _class_0 -- 123
-	end -- 125
+	if _base_0.__index == nil then -- 117
+		_base_0.__index = _base_0 -- 117
+	end -- 119
+	setmetatable(_base_0, _parent_0.__base) -- 117
+	_class_0 = setmetatable({ -- 117
+		__init = function(self, ...) -- 117
+			return _class_0.__parent.__init(self, ...) -- 117
+		end, -- 117
+		__base = _base_0, -- 117
+		__name = "Autodealer_Squeal", -- 117
+		__parent = _parent_0 -- 117
+	}, { -- 117
+		__index = function(cls, name) -- 117
+			local val = rawget(_base_0, name) -- 117
+			if val == nil then -- 117
+				local parent = rawget(cls, "__parent") -- 117
+				if parent then -- 117
+					return parent[name] -- 117
+				end -- 117
+			else -- 117
+				return val -- 117
+			end -- 117
+		end, -- 117
+		__call = function(cls, ...) -- 117
+			local _self_0 = setmetatable({ }, _base_0) -- 117
+			cls.__init(_self_0, ...) -- 117
+			return _self_0 -- 117
+		end -- 117
+	}) -- 117
+	_base_0.__class = _class_0 -- 117
+	if _parent_0.__inherited then -- 117
+		_parent_0.__inherited(_parent_0, _class_0) -- 117
+	end -- 117
+	Autodealer_Squeal = _class_0 -- 117
+end -- 119
+local Autodealer_Squeal_Bad -- 121
+do -- 121
+	local _class_0 -- 121
+	local _parent_0 = Autodealer_Squeal -- 121
+	local _base_0 = { -- 121
+		pitch = { -- 122
+			80, -- 122
+			95 -- 122
+		} -- 121
+	} -- 121
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 122
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 121
+			_base_0[_key_0] = _val_0 -- 121
+		end -- 121
+	end -- 122
+	if _base_0.__index == nil then -- 121
+		_base_0.__index = _base_0 -- 121
+	end -- 122
+	setmetatable(_base_0, _parent_0.__base) -- 121
+	_class_0 = setmetatable({ -- 121
+		__init = function(self, ...) -- 121
+			return _class_0.__parent.__init(self, ...) -- 121
+		end, -- 121
+		__base = _base_0, -- 121
+		__name = "Autodealer_Squeal_Bad", -- 121
+		__parent = _parent_0 -- 121
+	}, { -- 121
+		__index = function(cls, name) -- 121
+			local val = rawget(_base_0, name) -- 121
+			if val == nil then -- 121
+				local parent = rawget(cls, "__parent") -- 121
+				if parent then -- 121
+					return parent[name] -- 121
+				end -- 121
+			else -- 121
+				return val -- 121
+			end -- 121
+		end, -- 121
+		__call = function(cls, ...) -- 121
+			local _self_0 = setmetatable({ }, _base_0) -- 121
+			cls.__init(_self_0, ...) -- 121
+			return _self_0 -- 121
+		end -- 121
+	}) -- 121
+	_base_0.__class = _class_0 -- 121
+	if _parent_0.__inherited then -- 121
+		_parent_0.__inherited(_parent_0, _class_0) -- 121
+	end -- 121
+	Autodealer_Squeal_Bad = _class_0 -- 121
 end -- 122
-local pressed = false -- 127
-local Autodealer -- 129
-do -- 129
-	local _class_0 -- 129
-	local _parent_0 = ENTITY -- 129
-	local _base_0 = { -- 129
-		Base = "base_anim", -- 131
-		Type = "anim", -- 132
-		PrintName = "Autodealer", -- 133
-		Spawnable = true, -- 134
-		AdminSpawnable = true, -- 135
-		Interesting = true, -- 137
-		Pocketable = false, -- 139
-		UseText = { -- 140
-			"purchases something.", -- 140
-			"exchanges money for goods and/or services.", -- 141
-			"wastes kronor on a capitalist device.", -- 142
-			"buys something from a kapitalist kiosk.", -- 143
-			"purchases a product.", -- 144
-			"feeds money to a capitalist machine.", -- 145
-			"performs a monetary exchange." -- 146
-		}, -- 148
-		SetupDataTables = function(self) -- 148
-			self:NetworkVar("Float", "CantPurchaseUntil") -- 149
-			self:NetworkVar("String", "ThanksText") -- 150
-			return self:NetworkVar("Int", "Kits") -- 151
-		end, -- 153
-		ThanksTexts = { -- 154
-			"Thanks", -- 154
-			"Buy more stuff", -- 155
-			"I love you", -- 156
-			"Keep spending", -- 157
-			"More krona now", -- 158
-			"Give more krona", -- 159
-			"Stay obedient", -- 160
-			"Again please", -- 161
-			"Please buy stuff", -- 162
-			"It feels good", -- 163
-			"Buy another" -- 164
-		}, -- 166
-		HateTexts = { -- 167
-			"I hope you die", -- 167
-			"How dare you?", -- 168
-			"You are nothing", -- 169
-			"I hate you", -- 170
-			"You're a bad person", -- 171
-			"Don't touch me", -- 172
-			"Kill yourself", -- 173
-			"Get a job", -- 174
-			"Deadbeat", -- 175
-			"Get away from me", -- 176
-			"Go away freak" -- 177
-		}, -- 179
-		AmmoCost = 50, -- 180
-		AmmoMax = 10, -- 182
-		Initialize = function(self) -- 182
-			if CLIENT then -- 183
-				return -- 183
-			end -- 183
-			self:SetModel("models/props_combine/combine_smallmonitor001.mdl") -- 184
-			self:PhysicsInit(SOLID_VPHYSICS) -- 185
-			self:PhysWake() -- 186
-			return self:GetPhysicsObject():EnableMotion(false) -- 187
-		end, -- 189
-		GetAmmoCost = function(self) -- 189
-			return math.ceil(self.AmmoCost + (self.AmmoCost * (GetGlobalInt("tax_sales") / 100))) -- 189
+if CLIENT then -- 124
+	local Spleen_Autodealer -- 125
+	do -- 125
+		local _class_0 -- 125
+		local _parent_0 = FONT -- 125
+		local _base_0 = { -- 125
+			font = "Spleen 6x12", -- 127
+			size = 14 -- 125
+		} -- 125
+		for _key_0, _val_0 in pairs(_parent_0.__base) do -- 127
+			if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 125
+				_base_0[_key_0] = _val_0 -- 125
+			end -- 125
+		end -- 127
+		if _base_0.__index == nil then -- 125
+			_base_0.__index = _base_0 -- 125
+		end -- 127
+		setmetatable(_base_0, _parent_0.__base) -- 125
+		_class_0 = setmetatable({ -- 125
+			__init = function(self, ...) -- 125
+				return _class_0.__parent.__init(self, ...) -- 125
+			end, -- 125
+			__base = _base_0, -- 125
+			__name = "Spleen_Autodealer", -- 125
+			__parent = _parent_0 -- 125
+		}, { -- 125
+			__index = function(cls, name) -- 125
+				local val = rawget(_base_0, name) -- 125
+				if val == nil then -- 125
+					local parent = rawget(cls, "__parent") -- 125
+					if parent then -- 125
+						return parent[name] -- 125
+					end -- 125
+				else -- 125
+					return val -- 125
+				end -- 125
+			end, -- 125
+			__call = function(cls, ...) -- 125
+				local _self_0 = setmetatable({ }, _base_0) -- 125
+				cls.__init(_self_0, ...) -- 125
+				return _self_0 -- 125
+			end -- 125
+		}) -- 125
+		_base_0.__class = _class_0 -- 125
+		if _parent_0.__inherited then -- 125
+			_parent_0.__inherited(_parent_0, _class_0) -- 125
+		end -- 125
+		Spleen_Autodealer = _class_0 -- 125
+	end -- 127
+end -- 124
+local pressed = false -- 129
+local Autodealer -- 131
+do -- 131
+	local _class_0 -- 131
+	local _parent_0 = ENTITY -- 131
+	local _base_0 = { -- 131
+		Base = "base_anim", -- 133
+		Type = "anim", -- 134
+		PrintName = "Autodealer", -- 135
+		Spawnable = true, -- 136
+		AdminSpawnable = true, -- 137
+		Interesting = true, -- 139
+		Pocketable = false, -- 141
+		UseText = { -- 142
+			"purchases something.", -- 142
+			"exchanges money for goods and/or services.", -- 143
+			"wastes kronor on a capitalist device.", -- 144
+			"buys something from a kapitalist kiosk.", -- 145
+			"purchases a product.", -- 146
+			"feeds money to a capitalist machine.", -- 147
+			"performs a monetary exchange." -- 148
+		}, -- 150
+		SetupDataTables = function(self) -- 150
+			self:NetworkVar("Float", "CantPurchaseUntil") -- 151
+			self:NetworkVar("String", "ThanksText") -- 152
+			return self:NetworkVar("Int", "Kits") -- 153
+		end, -- 155
+		ThanksTexts = { -- 156
+			"Thanks", -- 156
+			"Buy more stuff", -- 157
+			"I love you", -- 158
+			"Keep spending", -- 159
+			"More krona now", -- 160
+			"Give more krona", -- 161
+			"Stay obedient", -- 162
+			"Again please", -- 163
+			"Please buy stuff", -- 164
+			"It feels good", -- 165
+			"Buy another" -- 166
+		}, -- 168
+		HateTexts = { -- 169
+			"I hope you die", -- 169
+			"How dare you?", -- 170
+			"You are nothing", -- 171
+			"I hate you", -- 172
+			"You're a bad person", -- 173
+			"Don't touch me", -- 174
+			"Kill yourself", -- 175
+			"Get a job", -- 176
+			"Deadbeat", -- 177
+			"Get away from me", -- 178
+			"Go away freak" -- 179
+		}, -- 181
+		AmmoCost = 50, -- 182
+		AmmoMax = 10, -- 184
+		Initialize = function(self) -- 184
+			if CLIENT then -- 185
+				return -- 185
+			end -- 185
+			self:SetModel("models/props_combine/combine_smallmonitor001.mdl") -- 186
+			self:PhysicsInit(SOLID_VPHYSICS) -- 187
+			self:PhysWake() -- 188
+			return self:GetPhysicsObject():EnableMotion(false) -- 189
 		end, -- 191
-		Think = function(self) -- 191
-			if SERVER then -- 192
-				local ct = CurTime() -- 193
-				if not self.next_regen then -- 194
-					self.next_regen = ct + 15 -- 194
-				end -- 194
-				if ct >= self.next_regen then -- 195
+		GetAmmoCost = function(self) -- 191
+			return math.ceil(self.AmmoCost + (self.AmmoCost * (GetGlobalInt("tax_sales") / 100))) -- 191
+		end, -- 193
+		Think = function(self) -- 193
+			if SERVER then -- 194
+				local ct = CurTime() -- 195
+				if not self.next_regen then -- 196
 					self.next_regen = ct + 15 -- 196
-					local kits = self:GetKits() -- 197
-					if kits < self.AmmoMax then -- 198
-						kits = kits + 1 -- 199
-						self:SetKits(kits) -- 200
-						return self:EmitSound("buttons/weapon_confirm.wav") -- 201
-					end -- 198
-				end -- 195
-			end -- 192
-		end, -- 203
-		Draw = function(self) -- 203
-			local team = lp:Team() -- 204
-			self:DrawModel() -- 205
-			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 206
-			if not (dist_sqr < 128 ^ 2) then -- 207
-				return -- 207
-			end -- 207
-			self.cache = self.cache or { } -- 208
-			if not ui3d2d.startDraw(self:LocalToWorld(pos), self:LocalToWorldAngles(ang), .1, self) then -- 209
+				end -- 196
+				if ct >= self.next_regen then -- 197
+					self.next_regen = ct + 15 -- 198
+					local kits = self:GetKits() -- 199
+					if kits < self.AmmoMax then -- 200
+						kits = kits + 1 -- 201
+						self:SetKits(kits) -- 202
+						return self:EmitSound("buttons/weapon_confirm.wav") -- 203
+					end -- 200
+				end -- 197
+			end -- 194
+		end, -- 205
+		Draw = function(self) -- 205
+			local team = lp:Team() -- 206
+			self:DrawModel() -- 207
+			local dist_sqr = self:GetPos():DistToSqr(lp:GetPos()) -- 208
+			if not (dist_sqr < 128 ^ 2) then -- 209
 				return -- 209
 			end -- 209
-			surface.SetMaterial(noise) -- 210
-			surface.SetDrawColor(255, 255, 255, 255) -- 211
-			surface.DrawTexturedRect(0, 0, 212, 150) -- 212
-			local desp = (lp:GetDespair() * 0.01) -- 213
-			local font = "Spleen_Autodealer" -- 214
-			surface.SetFont(font) -- 215
-			local _, txt_h = surface.GetTextSize("[!]") -- 216
-			local y = 0 -- 217
-			if GAMEMODE.Stocks then -- 218
-				local keys = table.GetKeys(GAMEMODE.Stocks) -- 219
-				local pages = math.floor(#keys / 3) -- 220
-				page = math.min(page, pages) -- 221
-				local start = 1 + (page * 3) -- 223
-				for i = start, start + 2 do -- 224
-					local _continue_0 = false -- 225
-					repeat -- 225
-						local item = keys[i] -- 225
-						if not item then -- 226
-							_continue_0 = true -- 226
-							break -- 226
-						end -- 226
-						local amount = GAMEMODE.Stocks[item] -- 227
-						local etab = self.cache[item] -- 228
-						if not etab then -- 229
-							etab = scripted_ents.Get(item) or weapons.Get(item) -- 230
-							self.cache[item] = etab -- 231
-						end -- 229
-						local name = etab.PrintName -- 232
-						local price = etab.Price or 10 -- 233
-						local taxed = math.floor(price * (GetGlobalInt("tax_sales") / 100)) -- 234
-						price = price + taxed -- 235
-						local cost = tostring(price) .. " krona" -- 236
-						if amount <= 0 then -- 237
-							cost = "OUT OF STOCK" -- 238
-						elseif CurTime() < self:GetCantPurchaseUntil() then -- 239
-							cost = self:GetThanksText() -- 240
-						end -- 237
-						local txt = tostring(name) .. "<col=0,200,0> <col=0,200,200>(x" .. tostring(amount) .. ")\n<col=0,200,0>" .. tostring(cost) -- 241
-						local txt_obj = scribe.Parse("<f=" .. tostring(font) .. "><ol=2>" .. tostring(txt)) -- 242
-						txt_obj:Draw(24, y, 1, TEXT_ALIGN_LEFT) -- 243
-						local txt_h -- 244
-						txt_h = txt_obj:GetTall() -- 244
-						local button_txt = "[ ]" -- 245
-						if ui3d2d.isHovering(0, y, 24, txt_h) then -- 246
-							if ui3d2d.isPressing() and team ~= TEAM_GHOST then -- 247
-								button_txt = "[!]" -- 248
-								if not pressed and amount > 0 then -- 249
-									pressed = true -- 250
-									net.Start("evilrp_purchase_stock") -- 251
-									net.WriteEntity(self) -- 252
-									net.WriteString(item) -- 253
-									net.SendToServer() -- 254
-								end -- 249
-							else -- 256
-								button_txt = "[X]" -- 256
-							end -- 247
-						end -- 246
-						local button_txt_obj = scribe.Parse("<f=" .. tostring(font) .. ">" .. tostring(button_txt)) -- 257
-						button_txt_obj:Draw(0, y + 2, 1, TEXT_ALIGN_LEFT) -- 258
-						y = y + txt_h -- 259
-						_continue_0 = true -- 225
-					until true -- 259
-					if not _continue_0 then -- 259
-						break -- 259
-					end -- 259
-				end -- 259
-				local x = 0 -- 260
-				if not (page < 1) then -- 262
-					local button_txt = "[p]" -- 263
-					if ui3d2d.isHovering(x, y, 24, txt_h) then -- 264
-						button_txt = "[P]" -- 265
-						if ui3d2d.isPressing() and team ~= TEAM_GHOST then -- 266
-							if not pressed then -- 267
-								pressed = true -- 268
-								page = page - 1 -- 269
-							end -- 267
-						end -- 266
-					end -- 264
-					local button_txt_obj = scribe.Parse("<f=" .. tostring(font) .. ">" .. tostring(button_txt)) -- 270
-					button_txt_obj:Draw(x, y + 2, 1, TEXT_ALIGN_LEFT) -- 271
-					local txt_w = button_txt_obj:GetWide() -- 272
-					x = x + txt_w -- 273
-				end -- 262
-				if not (page >= pages) then -- 274
-					local button_txt = "[n]" -- 275
-					if ui3d2d.isHovering(x, y, 24, txt_h) then -- 276
-						button_txt = "[N]" -- 277
-						if ui3d2d.isPressing() and team ~= TEAM_GHOST then -- 278
-							if not pressed then -- 279
-								pressed = true -- 280
-								page = page + 1 -- 281
-							end -- 279
-						end -- 278
-					end -- 276
-					local button_txt_obj = scribe.Parse("<f=" .. tostring(font) .. ">" .. tostring(button_txt)) -- 282
-					button_txt_obj:Draw(x, y + 2, 1, TEXT_ALIGN_LEFT) -- 283
-				end -- 274
-				x = 0 -- 284
-				local wep = lp:GetActiveWeapon() -- 286
-				if IsValid(wep) and string.find(wep:GetClass(), "evilrp_weapon/") then -- 287
-					local button_txt = "[ammo:" .. tostring(self:GetKits()) .. "/<c=0,200,0>$" .. tostring(self:GetAmmoCost()) .. "</c>]" -- 288
-					local txt_w = surface.GetTextSize(button_txt) -- 289
-					y = y + txt_h -- 290
-					if ui3d2d.isHovering(x, y, txt_w, txt_h) then -- 291
-						button_txt = "[AMMO:" .. tostring(self:GetKits()) .. "/<c=0,200,0>$" .. tostring(self:GetAmmoCost()) .. "</c>]" -- 292
-						if ui3d2d.isPressing() and team ~= TEAM_GHOST then -- 293
-							if not pressed then -- 294
-								pressed = true -- 295
-								net.Start("evilrp_purchase_ammo") -- 296
-								net.WriteEntity(self) -- 297
-								net.SendToServer() -- 298
-							end -- 294
-						end -- 293
-					end -- 291
-					local button_txt_obj = scribe.Parse("<f=" .. tostring(font) .. ">" .. tostring(button_txt)) -- 299
-					button_txt_obj:Draw(x, y + 2, 1, TEXT_ALIGN_LEFT) -- 300
-				end -- 287
-			end -- 218
-			if pressed and not ui3d2d.isPressing() then -- 301
-				pressed = false -- 301
-			end -- 301
-			return ui3d2d.endDraw() -- 302
-		end -- 129
-	} -- 129
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 303
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 129
-			_base_0[_key_0] = _val_0 -- 129
-		end -- 129
-	end -- 303
-	if _base_0.__index == nil then -- 129
-		_base_0.__index = _base_0 -- 129
-	end -- 303
-	setmetatable(_base_0, _parent_0.__base) -- 129
-	_class_0 = setmetatable({ -- 129
-		__init = function(self, ...) -- 129
-			return _class_0.__parent.__init(self, ...) -- 129
-		end, -- 129
-		__base = _base_0, -- 129
-		__name = "Autodealer", -- 129
-		__parent = _parent_0 -- 129
-	}, { -- 129
-		__index = function(cls, name) -- 129
-			local val = rawget(_base_0, name) -- 129
-			if val == nil then -- 129
-				local parent = rawget(cls, "__parent") -- 129
-				if parent then -- 129
-					return parent[name] -- 129
-				end -- 129
-			else -- 129
-				return val -- 129
-			end -- 129
-		end, -- 129
-		__call = function(cls, ...) -- 129
-			local _self_0 = setmetatable({ }, _base_0) -- 129
-			cls.__init(_self_0, ...) -- 129
-			return _self_0 -- 129
-		end -- 129
-	}) -- 129
-	_base_0.__class = _class_0 -- 129
-	if _parent_0.__inherited then -- 129
-		_parent_0.__inherited(_parent_0, _class_0) -- 129
-	end -- 129
-	Autodealer = _class_0 -- 129
-	return _class_0 -- 303
-end -- 303
+			self.cache = self.cache or { } -- 210
+			if not ui3d2d.startDraw(self:LocalToWorld(pos), self:LocalToWorldAngles(ang), .1, self) then -- 211
+				return -- 211
+			end -- 211
+			surface.SetMaterial(noise) -- 212
+			surface.SetDrawColor(255, 255, 255, 255) -- 213
+			surface.DrawTexturedRect(0, 0, 212, 150) -- 214
+			local desp = (lp:GetDespair() * 0.01) -- 215
+			local font = "Spleen_Autodealer" -- 216
+			surface.SetFont(font) -- 217
+			local _, txt_h = surface.GetTextSize("[!]") -- 218
+			local y = 0 -- 219
+			if GAMEMODE.Stocks then -- 220
+				local keys = table.GetKeys(GAMEMODE.Stocks) -- 221
+				local pages = math.floor(#keys / 3) -- 222
+				page = math.min(page, pages) -- 223
+				local start = 1 + (page * 3) -- 225
+				for i = start, start + 2 do -- 226
+					local _continue_0 = false -- 227
+					repeat -- 227
+						local item = keys[i] -- 227
+						if not item then -- 228
+							_continue_0 = true -- 228
+							break -- 228
+						end -- 228
+						local amount = GAMEMODE.Stocks[item] -- 229
+						local etab = self.cache[item] -- 230
+						if not etab then -- 231
+							etab = scripted_ents.Get(item) or weapons.Get(item) -- 232
+							self.cache[item] = etab -- 233
+						end -- 231
+						local name = etab.PrintName -- 234
+						local price = (etab.Price * 1.5) or 100 -- 235
+						if ply:Team() == TEAM_URCHIN then -- 236
+							price = math.floor(cost * 0.7) -- 237
+						end -- 236
+						local taxed = math.floor(price * (GetGlobalInt("tax_sales") / 100)) -- 238
+						price = price + taxed -- 239
+						local cost = tostring(price) .. " krona" -- 240
+						if amount <= 0 then -- 241
+							cost = "OUT OF STOCK" -- 242
+						elseif CurTime() < self:GetCantPurchaseUntil() then -- 243
+							cost = self:GetThanksText() -- 244
+						end -- 241
+						local txt = tostring(name) .. "<col=0,200,0> <col=0,200,200>(x" .. tostring(amount) .. ")\n<col=0,200,0>" .. tostring(cost) -- 245
+						local txt_obj = scribe.Parse("<f=" .. tostring(font) .. "><ol=2>" .. tostring(txt)) -- 246
+						txt_obj:Draw(24, y, 1, TEXT_ALIGN_LEFT) -- 247
+						local txt_h -- 248
+						txt_h = txt_obj:GetTall() -- 248
+						local button_txt = "[ ]" -- 249
+						if ui3d2d.isHovering(0, y, 24, txt_h) then -- 250
+							if ui3d2d.isPressing() and team ~= TEAM_GHOST then -- 251
+								button_txt = "[!]" -- 252
+								if not pressed and amount > 0 then -- 253
+									pressed = true -- 254
+									net.Start("evilrp_purchase_stock") -- 255
+									net.WriteEntity(self) -- 256
+									net.WriteString(item) -- 257
+									net.SendToServer() -- 258
+								end -- 253
+							else -- 260
+								button_txt = "[X]" -- 260
+							end -- 251
+						end -- 250
+						local button_txt_obj = scribe.Parse("<f=" .. tostring(font) .. ">" .. tostring(button_txt)) -- 261
+						button_txt_obj:Draw(0, y + 2, 1, TEXT_ALIGN_LEFT) -- 262
+						y = y + txt_h -- 263
+						_continue_0 = true -- 227
+					until true -- 263
+					if not _continue_0 then -- 263
+						break -- 263
+					end -- 263
+				end -- 263
+				local x = 0 -- 264
+				if not (page < 1) then -- 266
+					local button_txt = "[p]" -- 267
+					if ui3d2d.isHovering(x, y, 24, txt_h) then -- 268
+						button_txt = "[P]" -- 269
+						if ui3d2d.isPressing() and team ~= TEAM_GHOST then -- 270
+							if not pressed then -- 271
+								pressed = true -- 272
+								page = page - 1 -- 273
+							end -- 271
+						end -- 270
+					end -- 268
+					local button_txt_obj = scribe.Parse("<f=" .. tostring(font) .. ">" .. tostring(button_txt)) -- 274
+					button_txt_obj:Draw(x, y + 2, 1, TEXT_ALIGN_LEFT) -- 275
+					local txt_w = button_txt_obj:GetWide() -- 276
+					x = x + txt_w -- 277
+				end -- 266
+				if not (page >= pages) then -- 278
+					local button_txt = "[n]" -- 279
+					if ui3d2d.isHovering(x, y, 24, txt_h) then -- 280
+						button_txt = "[N]" -- 281
+						if ui3d2d.isPressing() and team ~= TEAM_GHOST then -- 282
+							if not pressed then -- 283
+								pressed = true -- 284
+								page = page + 1 -- 285
+							end -- 283
+						end -- 282
+					end -- 280
+					local button_txt_obj = scribe.Parse("<f=" .. tostring(font) .. ">" .. tostring(button_txt)) -- 286
+					button_txt_obj:Draw(x, y + 2, 1, TEXT_ALIGN_LEFT) -- 287
+				end -- 278
+				x = 0 -- 288
+				local wep = lp:GetActiveWeapon() -- 290
+				if IsValid(wep) and string.find(wep:GetClass(), "evilrp_weapon/") then -- 291
+					local button_txt = "[ammo:" .. tostring(self:GetKits()) .. "/<c=0,200,0>$" .. tostring(self:GetAmmoCost()) .. "</c>]" -- 292
+					local txt_w = surface.GetTextSize(button_txt) -- 293
+					y = y + txt_h -- 294
+					if ui3d2d.isHovering(x, y, txt_w, txt_h) then -- 295
+						button_txt = "[AMMO:" .. tostring(self:GetKits()) .. "/<c=0,200,0>$" .. tostring(self:GetAmmoCost()) .. "</c>]" -- 296
+						if ui3d2d.isPressing() and team ~= TEAM_GHOST then -- 297
+							if not pressed then -- 298
+								pressed = true -- 299
+								net.Start("evilrp_purchase_ammo") -- 300
+								net.WriteEntity(self) -- 301
+								net.SendToServer() -- 302
+							end -- 298
+						end -- 297
+					end -- 295
+					local button_txt_obj = scribe.Parse("<f=" .. tostring(font) .. ">" .. tostring(button_txt)) -- 303
+					button_txt_obj:Draw(x, y + 2, 1, TEXT_ALIGN_LEFT) -- 304
+				end -- 291
+			end -- 220
+			if pressed and not ui3d2d.isPressing() then -- 305
+				pressed = false -- 305
+			end -- 305
+			return ui3d2d.endDraw() -- 306
+		end -- 131
+	} -- 131
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 307
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 131
+			_base_0[_key_0] = _val_0 -- 131
+		end -- 131
+	end -- 307
+	if _base_0.__index == nil then -- 131
+		_base_0.__index = _base_0 -- 131
+	end -- 307
+	setmetatable(_base_0, _parent_0.__base) -- 131
+	_class_0 = setmetatable({ -- 131
+		__init = function(self, ...) -- 131
+			return _class_0.__parent.__init(self, ...) -- 131
+		end, -- 131
+		__base = _base_0, -- 131
+		__name = "Autodealer", -- 131
+		__parent = _parent_0 -- 131
+	}, { -- 131
+		__index = function(cls, name) -- 131
+			local val = rawget(_base_0, name) -- 131
+			if val == nil then -- 131
+				local parent = rawget(cls, "__parent") -- 131
+				if parent then -- 131
+					return parent[name] -- 131
+				end -- 131
+			else -- 131
+				return val -- 131
+			end -- 131
+		end, -- 131
+		__call = function(cls, ...) -- 131
+			local _self_0 = setmetatable({ }, _base_0) -- 131
+			cls.__init(_self_0, ...) -- 131
+			return _self_0 -- 131
+		end -- 131
+	}) -- 131
+	_base_0.__class = _class_0 -- 131
+	if _parent_0.__inherited then -- 131
+		_parent_0.__inherited(_parent_0, _class_0) -- 131
+	end -- 131
+	Autodealer = _class_0 -- 131
+	return _class_0 -- 307
+end -- 307

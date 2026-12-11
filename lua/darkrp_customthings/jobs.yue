@@ -409,6 +409,7 @@ TEAM_URCHIN = DarkRP.createJob "Urchin",
     health: "insurance"
   PlayerLoadout: (ply) ->
     ply\ClearOddities!
+    oddities = [v for k, v in pairs(ODDITY.list) when v ~= ODDITY_ILLITERACY]
     ply\AddOddity ODDITY.list[math.random(#ODDITY.list)]
     ply\ClearPersonas!
     ply\AddPersona PERSONA.list[math.random(#PERSONA.list)]
