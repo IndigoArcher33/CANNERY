@@ -80,7 +80,6 @@ meta[k] = v for k, v in pairs{
     @SetGoalProgress goal, @GoalProgress(goal) + amt
 }
 
--- tracking
 return unless SERVER
 
 -- Can Man: canned food made from mincemeat the player threw in
@@ -94,7 +93,7 @@ hook.Add "OnNPCKilled", "evilrp_goal_ratslayer", (npc, attacker) ->
   return unless IsValid(attacker) and attacker\IsPlayer!
   attacker\AddGoalProgress GOAL_RATSLAYER, 1
 
--- Shopaholic: money spent; dropping money and buying the ticket don't count
+-- Shopaholic: money spent. dropping money and buying the ticket don't count
 SHOPAHOLIC_IGNORED = { Dropped: true, Ticket: true }
 hook.Add "EvilRP_MoneyChanged", "evilrp_goal_shopaholic", (ply, amt, src) ->
   return unless amt < 0
@@ -104,3 +103,8 @@ hook.Add "EvilRP_MoneyChanged", "evilrp_goal_shopaholic", (ply, amt, src) ->
 -- Hoarder: items in pockets at the moment the player leaves
 hook.Add "EvilRP_PlayerLeaving", "evilrp_goal_hoarder", (ply) ->
   ply\SetGoalProgress GOAL_HOARDER, table.Count(ply.darkRPPocket or {})
+
+-- dying resets the goals
+hook.Add "PlayerDeath", "evilrp_goal_reset", (ply) ->
+  ply\ClearGoals!
+  return

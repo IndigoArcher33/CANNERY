@@ -225,1094 +225,1041 @@ if SERVER then -- 156
 		end -- 168
 		return netstream.Send(targets, "SendChat", data) -- 169
 	end -- 165
-	GM.PlayerSay = function(self, ply, text, t) -- 171
-		Chat.Parse(ply, text) -- 172
-		return "" -- 173
-	end -- 171
+	Chat.Announce = function(name, data) -- 172
+		return Chat.Send(name, data, player.GetAll()) -- 173
+	end -- 172
+	GM.PlayerSay = function(self, ply, text, t) -- 175
+		Chat.Parse(ply, text) -- 176
+		return "" -- 177
+	end -- 175
 end -- 156
-meta.SendChat = function(self, name, data) -- 175
-	if CLIENT then -- 176
-		assert(self == lp, "Attempt to SendChat to a non-local player") -- 177
-		return Chat.Receive(name, data) -- 178
-	else -- 180
-		return Chat.Send(name, data, self) -- 180
-	end -- 176
-end -- 175
-Chat.StupidMistakes = { -- 183
-	["i"] = "I", -- 183
-	["u"] = "you", -- 184
-	["r"] = "are", -- 185
-	["dont"] = "don't", -- 186
-	["cant"] = "can't", -- 187
-	["wont"] = "won't", -- 188
-	["doesnt"] = "doesn't", -- 189
-	["didnt"] = "didn't", -- 190
-	["youve"] = "you've", -- 191
-	["i'll"] = "I'll", -- 192
-	["itll"] = "it'll", -- 193
-	["wouldnt"] = "wouldn't", -- 194
-	["shouldnt"] = "shouldn't", -- 195
-	["couldnt"] = "couldn't", -- 196
-	["whos"] = "who's", -- 197
-	["weve"] = "we've", -- 198
-	["arent"] = "aren't", -- 199
-	["ive"] = "I've", -- 200
-	["i've"] = "I've", -- 201
-	["hes"] = "he's", -- 202
-	["shes"] = "she's", -- 203
-	["her's"] = "hers", -- 204
-	["whatre"] = "what're", -- 205
-	["wheres"] = "where's", -- 206
-	["youre"] = "you're", -- 207
-	["theres"] = "there's", -- 208
-	["theyre"] = "they're", -- 209
-	["theyve"] = "they've", -- 210
-	["im"] = "I'm", -- 211
-	["i'm"] = "I'm", -- 212
-	["youll"] = "you'll", -- 213
-	["ol"] = "ol'", -- 214
-	["k"] = "okay", -- 215
-	["ok"] = "okay", -- 216
-	["ye"] = "yeah", -- 217
-	["yea"] = "yeah", -- 218
-	["idk"] = "I don't know", -- 219
-	["wtf"] = "what the fuck", -- 220
-	["rn"] = "right now", -- 221
-	["gtg"] = "gotta go", -- 222
-	["brb"] = "be right back", -- 223
-	["cmon"] = "c'mon", -- 224
-	["lol"] = "heh", -- 225
-	["lel"] = "*gag*", -- 226
-	["kek"] = "hrk", -- 227
-	["lmao"] = "haha", -- 228
-	["lmfao"] = "HAHA", -- 229
-	["rofl"] = "pfftaha", -- 230
-	["roflmao"] = "PFFFTHAH", -- 231
-	["nvm"] = "never mind", -- 232
-	["aint"] = "ain't", -- 233
-	["killin"] = "killin'", -- 234
-	["yknow"] = "y'know", -- 235
-	["n"] = "n'", -- 236
-	["fuckin"] = "fuckin'", -- 237
-	["eatin"] = "eatin'", -- 238
-	["drinkin"] = "drinkin'", -- 239
-	["huntin"] = "huntin'", -- 240
-	["lookin"] = "lookin'", -- 241
-	["searchin"] = "searchin'", -- 242
-	["shittin"] = "shittin'", -- 243
-	["jokin"] = "jokin'", -- 244
-	["gettin"] = "gettin'", -- 245
-	["lettin"] = "lettin'", -- 246
-	["fightin"] = "fightin'", -- 247
-	["gettin"] = "gettin'", -- 248
-	["motherfuckin"] = "motherfuckin'", -- 249
-	["ballin"] = "ballin'", -- 250
-	["rockin"] = "rockin'", -- 251
-	["bangin"] = "bangin'", -- 252
-	["rollin"] = "rollin'", -- 253
-	["movin"] = "movin'", -- 254
-	["somethin"] = "somethin'", -- 255
-	["doin"] = "doin'", -- 256
-	["th"] = "th'", -- 257
-	["tha"] = "tha'", -- 258
-	["tho"] = "though", -- 259
-	["frick"] = "fuck", -- 260
-	["pls"] = "please", -- 261
-	["plz"] = "please", -- 262
-	["pwned"] = "ruined", -- 263
-	["pwn"] = "ruin", -- 264
-	["rekt"] = "ruined", -- 265
-	["cuz"] = "because", -- 266
-	["dw"] = "don't worry", -- 267
-	["ty"] = "thank you", -- 268
-	["np"] = "no problem", -- 269
-	["omw"] = "on my way", -- 270
-	["thx"] = "thanks", -- 271
-	["gg"] = "gluh", -- 272
-	["money"] = "krona", -- 273
-	["would of"] = "would've", -- 274
-	["should of"] = "should've", -- 275
-	["could of"] = "could've", -- 276
-	["alot"] = "a lot", -- 277
-	["mb"] = "my bad", -- 278
-	["mfer"] = "motherfucker" -- 279
-} -- 182
-Chat.SkumAccent = { -- 283
-	["kommission"] = "BIG K", -- 283
-	["urchin"] = "money man", -- 284
-	["konvict"] = "wage slave", -- 285
-	["gun"] = "whizbang", -- 286
-	["guns"] = "whizbangz", -- 287
-	["security"] = "soldier boyz", -- 288
-	["sociosec"] = "soldier boyz", -- 289
-	["cannery"] = "can place", -- 290
-	["recycling plant"] = "trash place", -- 291
-	["scum"] = "sckum", -- 292
-	["skum"] = "sckum", -- 293
-	["crap"] = "pooh", -- 294
-	["shit"] = "shiet", -- 295
-	["bitch"] = "b wurd", -- 296
-	["asshole"] = "pooh hole", -- 297
-	["fuck"] = "fawk", -- 298
-	["motherfucker"] = "mutherfawkah", -- 299
-	["slop skull"] = "big head", -- 300
-	["slop skulls"] = "big heads", -- 301
-	["eyeshine"] = "eyeballshine", -- 302
-	["booze barrel"] = "beer buckit", -- 303
-	["money"] = "kash", -- 304
-	["rat"] = "fuzzfawk", -- 305
-	["rats"] = "fuzzfawks", -- 306
-	["factory"] = "place" -- 307
-} -- 282
-Chat.BadWords = { -- 310
-	"nigger", -- 310
-	"tranny", -- 310
-	"nigga", -- 310
-	"kike", -- 310
-	"autism", -- 310
-	"autistic", -- 310
-	"autist", -- 310
-	"trannies", -- 310
-	"faggot", -- 310
-	"fag", -- 310
-	"fgt", -- 310
-	"libtard", -- 310
-	"retard", -- 310
-	"gmyza", -- 310
-	"poggers", -- 310
-	"pogchamp", -- 310
-	"prole gaming", -- 310
-	"omegalol", -- 310
-	"kekw", -- 310
-	"trihard7", -- 310
-	"ur mom", -- 310
-	"ur mum", -- 310
-	"bri-ish", -- 310
-	"bri'ish", -- 310
-	"nword", -- 310
-	"rdm", -- 310
-	"nlr", -- 310
-	"failrp", -- 310
-	"chad", -- 310
-	"hoes mad", -- 310
-	"yeet", -- 310
-	"corpsed", -- 310
-	"kek", -- 310
-	"chungus", -- 310
-	"pog", -- 310
-	"fortnite", -- 310
-	"skinwalk", -- 310
-	"skinshift", -- 310
-	"skin walk", -- 310
-	"skin shift", -- 310
-	"unbindall", -- 310
-	"white walking", -- 310
-	"weeb", -- 310
-	"weeaboo", -- 310
-	"amogus", -- 310
-	"amog us", -- 310
-	"pretty cringe", -- 310
-	"that's cringe", -- 310
-	"redpilled", -- 310
-	"tradcath", -- 310
-	"zoomer", -- 310
-	"boomer", -- 310
-	"doomer", -- 310
-	"groyper", -- 310
-	"bluepill", -- 310
-	"redpill", -- 310
-	"tradwife", -- 310
-	"blackpill", -- 310
-	"big chungus", -- 310
-	"spongebob", -- 310
-	"impostor among us", -- 310
-	"imposter among us", -- 310
-	"ligma", -- 310
-	"trolled", -- 310
-	"deez", -- 310
-	"swag", -- 310
-	"font", -- 310
-	"bussin", -- 310
-	"sussy", -- 310
-	"bussy", -- 310
-	"meme", -- 310
-	"koom", -- 310
-	"niglet", -- 310
-	"stem cell meat", -- 310
-	"make me butcher", -- 310
-	"nlgger", -- 310
-	"nlgga", -- 310
-	"nlg", -- 310
-	"bruh", -- 310
-	"allah", -- 310
-	"akbar", -- 310
-	"alahu", -- 310
-	"ackbar", -- 310
-	"lifeweb", -- 310
-	"cuck", -- 310
-	"coom", -- 310
-	"tryhard", -- 310
-	"morbius", -- 310
-	"morbin", -- 310
-	"/advert", -- 310
-	"skibidi", -- 310
-	"rizz", -- 310
-	"gyatt", -- 310
-	"solta" -- 310
-} -- 310
-do -- 312
-	local _class_0 -- 312
-	local _parent_0 = CHAT_CMD -- 312
-	local _base_0 = { -- 312
-		name = "GENERIC", -- 314
-		color = Color(200, 200, 200), -- 315
-		font = "Spleen_Label", -- 316
-		OnReceive = function(self, data) -- 316
-			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 316
-		end -- 312
-	} -- 312
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 316
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 312
-			_base_0[_key_0] = _val_0 -- 312
-		end -- 312
+meta.SendChat = function(self, name, data) -- 179
+	if CLIENT then -- 180
+		assert(self == lp, "Attempt to SendChat to a non-local player") -- 181
+		return Chat.Receive(name, data) -- 182
+	else -- 184
+		return Chat.Send(name, data, self) -- 184
+	end -- 180
+end -- 179
+Chat.StupidMistakes = { -- 187
+	["i"] = "I", -- 187
+	["u"] = "you", -- 188
+	["r"] = "are", -- 189
+	["dont"] = "don't", -- 190
+	["cant"] = "can't", -- 191
+	["wont"] = "won't", -- 192
+	["doesnt"] = "doesn't", -- 193
+	["didnt"] = "didn't", -- 194
+	["youve"] = "you've", -- 195
+	["i'll"] = "I'll", -- 196
+	["itll"] = "it'll", -- 197
+	["wouldnt"] = "wouldn't", -- 198
+	["shouldnt"] = "shouldn't", -- 199
+	["couldnt"] = "couldn't", -- 200
+	["whos"] = "who's", -- 201
+	["weve"] = "we've", -- 202
+	["arent"] = "aren't", -- 203
+	["ive"] = "I've", -- 204
+	["i've"] = "I've", -- 205
+	["hes"] = "he's", -- 206
+	["shes"] = "she's", -- 207
+	["her's"] = "hers", -- 208
+	["whatre"] = "what're", -- 209
+	["wheres"] = "where's", -- 210
+	["youre"] = "you're", -- 211
+	["theres"] = "there's", -- 212
+	["theyre"] = "they're", -- 213
+	["theyve"] = "they've", -- 214
+	["im"] = "I'm", -- 215
+	["i'm"] = "I'm", -- 216
+	["youll"] = "you'll", -- 217
+	["ol"] = "ol'", -- 218
+	["k"] = "okay", -- 219
+	["ok"] = "okay", -- 220
+	["ye"] = "yeah", -- 221
+	["yea"] = "yeah", -- 222
+	["idk"] = "I don't know", -- 223
+	["wtf"] = "what the fuck", -- 224
+	["rn"] = "right now", -- 225
+	["gtg"] = "gotta go", -- 226
+	["brb"] = "be right back", -- 227
+	["cmon"] = "c'mon", -- 228
+	["lol"] = "heh", -- 229
+	["lel"] = "*gag*", -- 230
+	["kek"] = "hrk", -- 231
+	["lmao"] = "haha", -- 232
+	["lmfao"] = "HAHA", -- 233
+	["rofl"] = "pfftaha", -- 234
+	["roflmao"] = "PFFFTHAH", -- 235
+	["nvm"] = "never mind", -- 236
+	["aint"] = "ain't", -- 237
+	["killin"] = "killin'", -- 238
+	["yknow"] = "y'know", -- 239
+	["n"] = "n'", -- 240
+	["fuckin"] = "fuckin'", -- 241
+	["eatin"] = "eatin'", -- 242
+	["drinkin"] = "drinkin'", -- 243
+	["huntin"] = "huntin'", -- 244
+	["lookin"] = "lookin'", -- 245
+	["searchin"] = "searchin'", -- 246
+	["shittin"] = "shittin'", -- 247
+	["jokin"] = "jokin'", -- 248
+	["gettin"] = "gettin'", -- 249
+	["lettin"] = "lettin'", -- 250
+	["fightin"] = "fightin'", -- 251
+	["gettin"] = "gettin'", -- 252
+	["motherfuckin"] = "motherfuckin'", -- 253
+	["ballin"] = "ballin'", -- 254
+	["rockin"] = "rockin'", -- 255
+	["bangin"] = "bangin'", -- 256
+	["rollin"] = "rollin'", -- 257
+	["movin"] = "movin'", -- 258
+	["somethin"] = "somethin'", -- 259
+	["doin"] = "doin'", -- 260
+	["th"] = "th'", -- 261
+	["tha"] = "tha'", -- 262
+	["tho"] = "though", -- 263
+	["frick"] = "fuck", -- 264
+	["pls"] = "please", -- 265
+	["plz"] = "please", -- 266
+	["pwned"] = "ruined", -- 267
+	["pwn"] = "ruin", -- 268
+	["rekt"] = "ruined", -- 269
+	["cuz"] = "because", -- 270
+	["dw"] = "don't worry", -- 271
+	["ty"] = "thank you", -- 272
+	["np"] = "no problem", -- 273
+	["omw"] = "on my way", -- 274
+	["thx"] = "thanks", -- 275
+	["gg"] = "gluh", -- 276
+	["money"] = "krona", -- 277
+	["would of"] = "would've", -- 278
+	["should of"] = "should've", -- 279
+	["could of"] = "could've", -- 280
+	["alot"] = "a lot", -- 281
+	["mb"] = "my bad", -- 282
+	["mfer"] = "motherfucker" -- 283
+} -- 186
+Chat.SkumAccent = { -- 287
+	["kommission"] = "BIG K", -- 287
+	["urchin"] = "money man", -- 288
+	["konvict"] = "wage slave", -- 289
+	["gun"] = "whizbang", -- 290
+	["guns"] = "whizbangz", -- 291
+	["security"] = "soldier boyz", -- 292
+	["sociosec"] = "soldier boyz", -- 293
+	["cannery"] = "can place", -- 294
+	["recycling plant"] = "trash place", -- 295
+	["scum"] = "sckum", -- 296
+	["skum"] = "sckum", -- 297
+	["crap"] = "pooh", -- 298
+	["shit"] = "shiet", -- 299
+	["bitch"] = "b wurd", -- 300
+	["asshole"] = "pooh hole", -- 301
+	["fuck"] = "fawk", -- 302
+	["motherfucker"] = "mutherfawkah", -- 303
+	["slop skull"] = "big head", -- 304
+	["slop skulls"] = "big heads", -- 305
+	["eyeshine"] = "eyeballshine", -- 306
+	["booze barrel"] = "beer buckit", -- 307
+	["money"] = "kash", -- 308
+	["rat"] = "fuzzfawk", -- 309
+	["rats"] = "fuzzfawks", -- 310
+	["factory"] = "place" -- 311
+} -- 286
+Chat.BadWords = { -- 314
+	"nigger", -- 314
+	"tranny", -- 314
+	"nigga", -- 314
+	"kike", -- 314
+	"autism", -- 314
+	"autistic", -- 314
+	"autist", -- 314
+	"trannies", -- 314
+	"faggot", -- 314
+	"fag", -- 314
+	"fgt", -- 314
+	"libtard", -- 314
+	"retard", -- 314
+	"gmyza", -- 314
+	"poggers", -- 314
+	"pogchamp", -- 314
+	"prole gaming", -- 314
+	"omegalol", -- 314
+	"kekw", -- 314
+	"trihard7", -- 314
+	"ur mom", -- 314
+	"ur mum", -- 314
+	"bri-ish", -- 314
+	"bri'ish", -- 314
+	"nword", -- 314
+	"rdm", -- 314
+	"nlr", -- 314
+	"failrp", -- 314
+	"chad", -- 314
+	"hoes mad", -- 314
+	"yeet", -- 314
+	"corpsed", -- 314
+	"kek", -- 314
+	"chungus", -- 314
+	"pog", -- 314
+	"fortnite", -- 314
+	"skinwalk", -- 314
+	"skinshift", -- 314
+	"skin walk", -- 314
+	"skin shift", -- 314
+	"unbindall", -- 314
+	"white walking", -- 314
+	"weeb", -- 314
+	"weeaboo", -- 314
+	"amogus", -- 314
+	"amog us", -- 314
+	"pretty cringe", -- 314
+	"that's cringe", -- 314
+	"redpilled", -- 314
+	"tradcath", -- 314
+	"zoomer", -- 314
+	"boomer", -- 314
+	"doomer", -- 314
+	"groyper", -- 314
+	"bluepill", -- 314
+	"redpill", -- 314
+	"tradwife", -- 314
+	"blackpill", -- 314
+	"big chungus", -- 314
+	"spongebob", -- 314
+	"impostor among us", -- 314
+	"imposter among us", -- 314
+	"ligma", -- 314
+	"trolled", -- 314
+	"deez", -- 314
+	"swag", -- 314
+	"font", -- 314
+	"bussin", -- 314
+	"sussy", -- 314
+	"bussy", -- 314
+	"meme", -- 314
+	"koom", -- 314
+	"niglet", -- 314
+	"stem cell meat", -- 314
+	"make me butcher", -- 314
+	"nlgger", -- 314
+	"nlgga", -- 314
+	"nlg", -- 314
+	"bruh", -- 314
+	"allah", -- 314
+	"akbar", -- 314
+	"alahu", -- 314
+	"ackbar", -- 314
+	"lifeweb", -- 314
+	"cuck", -- 314
+	"coom", -- 314
+	"tryhard", -- 314
+	"morbius", -- 314
+	"morbin", -- 314
+	"/advert", -- 314
+	"skibidi", -- 314
+	"rizz", -- 314
+	"gyatt", -- 314
+	"solta" -- 314
+} -- 314
+do -- 316
+	local _class_0 -- 316
+	local _parent_0 = CHAT_CMD -- 316
+	local _base_0 = { -- 316
+		name = "GENERIC", -- 318
+		color = Color(200, 200, 200), -- 319
+		font = "Spleen_Label", -- 320
+		OnReceive = function(self, data) -- 320
+			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 320
+		end -- 316
+	} -- 316
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 320
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 316
+			_base_0[_key_0] = _val_0 -- 316
+		end -- 316
+	end -- 320
+	if _base_0.__index == nil then -- 316
+		_base_0.__index = _base_0 -- 316
+	end -- 320
+	setmetatable(_base_0, _parent_0.__base) -- 316
+	_class_0 = setmetatable({ -- 316
+		__init = function(self, ...) -- 316
+			return _class_0.__parent.__init(self, ...) -- 316
+		end, -- 316
+		__base = _base_0, -- 316
+		__parent = _parent_0 -- 316
+	}, { -- 316
+		__index = function(cls, name) -- 316
+			local val = rawget(_base_0, name) -- 316
+			if val == nil then -- 316
+				local parent = rawget(cls, "__parent") -- 316
+				if parent then -- 316
+					return parent[name] -- 316
+				end -- 316
+			else -- 316
+				return val -- 316
+			end -- 316
+		end, -- 316
+		__call = function(cls, ...) -- 316
+			local _self_0 = setmetatable({ }, _base_0) -- 316
+			cls.__init(_self_0, ...) -- 316
+			return _self_0 -- 316
+		end -- 316
+	}) -- 316
+	_base_0.__class = _class_0 -- 316
+	if _parent_0.__inherited then -- 316
+		_parent_0.__inherited(_parent_0, _class_0) -- 316
 	end -- 316
-	if _base_0.__index == nil then -- 312
-		_base_0.__index = _base_0 -- 312
-	end -- 316
-	setmetatable(_base_0, _parent_0.__base) -- 312
-	_class_0 = setmetatable({ -- 312
-		__init = function(self, ...) -- 312
-			return _class_0.__parent.__init(self, ...) -- 312
-		end, -- 312
-		__base = _base_0, -- 312
-		__parent = _parent_0 -- 312
-	}, { -- 312
-		__index = function(cls, name) -- 312
-			local val = rawget(_base_0, name) -- 312
-			if val == nil then -- 312
-				local parent = rawget(cls, "__parent") -- 312
-				if parent then -- 312
-					return parent[name] -- 312
-				end -- 312
-			else -- 312
-				return val -- 312
-			end -- 312
-		end, -- 312
-		__call = function(cls, ...) -- 312
-			local _self_0 = setmetatable({ }, _base_0) -- 312
-			cls.__init(_self_0, ...) -- 312
-			return _self_0 -- 312
-		end -- 312
-	}) -- 312
-	_base_0.__class = _class_0 -- 312
-	if _parent_0.__inherited then -- 312
-		_parent_0.__inherited(_parent_0, _class_0) -- 312
-	end -- 312
-end -- 316
-do -- 318
-	local _class_0 -- 318
-	local _parent_0 = CHAT_CMD -- 318
-	local _base_0 = { -- 318
-		name = "SMALL", -- 320
-		color = Color(200, 200, 200), -- 321
-		font = "Spleen_Label_Small", -- 322
-		OnReceive = function(self, data) -- 322
-			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 322
-		end -- 318
-	} -- 318
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 322
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 318
-			_base_0[_key_0] = _val_0 -- 318
-		end -- 318
+end -- 320
+do -- 322
+	local _class_0 -- 322
+	local _parent_0 = CHAT_CMD -- 322
+	local _base_0 = { -- 322
+		name = "SMALL", -- 324
+		color = Color(200, 200, 200), -- 325
+		font = "Spleen_Label_Small", -- 326
+		OnReceive = function(self, data) -- 326
+			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 326
+		end -- 322
+	} -- 322
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 326
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 322
+			_base_0[_key_0] = _val_0 -- 322
+		end -- 322
+	end -- 326
+	if _base_0.__index == nil then -- 322
+		_base_0.__index = _base_0 -- 322
+	end -- 326
+	setmetatable(_base_0, _parent_0.__base) -- 322
+	_class_0 = setmetatable({ -- 322
+		__init = function(self, ...) -- 322
+			return _class_0.__parent.__init(self, ...) -- 322
+		end, -- 322
+		__base = _base_0, -- 322
+		__parent = _parent_0 -- 322
+	}, { -- 322
+		__index = function(cls, name) -- 322
+			local val = rawget(_base_0, name) -- 322
+			if val == nil then -- 322
+				local parent = rawget(cls, "__parent") -- 322
+				if parent then -- 322
+					return parent[name] -- 322
+				end -- 322
+			else -- 322
+				return val -- 322
+			end -- 322
+		end, -- 322
+		__call = function(cls, ...) -- 322
+			local _self_0 = setmetatable({ }, _base_0) -- 322
+			cls.__init(_self_0, ...) -- 322
+			return _self_0 -- 322
+		end -- 322
+	}) -- 322
+	_base_0.__class = _class_0 -- 322
+	if _parent_0.__inherited then -- 322
+		_parent_0.__inherited(_parent_0, _class_0) -- 322
 	end -- 322
-	if _base_0.__index == nil then -- 318
-		_base_0.__index = _base_0 -- 318
-	end -- 322
-	setmetatable(_base_0, _parent_0.__base) -- 318
-	_class_0 = setmetatable({ -- 318
-		__init = function(self, ...) -- 318
-			return _class_0.__parent.__init(self, ...) -- 318
-		end, -- 318
-		__base = _base_0, -- 318
-		__parent = _parent_0 -- 318
-	}, { -- 318
-		__index = function(cls, name) -- 318
-			local val = rawget(_base_0, name) -- 318
-			if val == nil then -- 318
-				local parent = rawget(cls, "__parent") -- 318
-				if parent then -- 318
-					return parent[name] -- 318
-				end -- 318
-			else -- 318
-				return val -- 318
-			end -- 318
-		end, -- 318
-		__call = function(cls, ...) -- 318
-			local _self_0 = setmetatable({ }, _base_0) -- 318
-			cls.__init(_self_0, ...) -- 318
-			return _self_0 -- 318
-		end -- 318
-	}) -- 318
-	_base_0.__class = _class_0 -- 318
-	if _parent_0.__inherited then -- 318
-		_parent_0.__inherited(_parent_0, _class_0) -- 318
-	end -- 318
-end -- 322
-do -- 324
-	local _class_0 -- 324
-	local _parent_0 = CHAT_CMD -- 324
-	local _base_0 = { -- 324
-		name = "NOTICE", -- 326
-		color = Color(229, 201, 98), -- 327
-		font = "Spleen_Chat", -- 328
-		OnReceive = function(self, data) -- 328
-			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 328
-		end -- 324
-	} -- 324
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 328
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 324
-			_base_0[_key_0] = _val_0 -- 324
-		end -- 324
+end -- 326
+do -- 328
+	local _class_0 -- 328
+	local _parent_0 = CHAT_CMD -- 328
+	local _base_0 = { -- 328
+		name = "NOTICE", -- 330
+		color = Color(229, 201, 98), -- 331
+		font = "Spleen_Chat", -- 332
+		OnReceive = function(self, data) -- 332
+			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 332
+		end -- 328
+	} -- 328
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 332
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 328
+			_base_0[_key_0] = _val_0 -- 328
+		end -- 328
+	end -- 332
+	if _base_0.__index == nil then -- 328
+		_base_0.__index = _base_0 -- 328
+	end -- 332
+	setmetatable(_base_0, _parent_0.__base) -- 328
+	_class_0 = setmetatable({ -- 328
+		__init = function(self, ...) -- 328
+			return _class_0.__parent.__init(self, ...) -- 328
+		end, -- 328
+		__base = _base_0, -- 328
+		__parent = _parent_0 -- 328
+	}, { -- 328
+		__index = function(cls, name) -- 328
+			local val = rawget(_base_0, name) -- 328
+			if val == nil then -- 328
+				local parent = rawget(cls, "__parent") -- 328
+				if parent then -- 328
+					return parent[name] -- 328
+				end -- 328
+			else -- 328
+				return val -- 328
+			end -- 328
+		end, -- 328
+		__call = function(cls, ...) -- 328
+			local _self_0 = setmetatable({ }, _base_0) -- 328
+			cls.__init(_self_0, ...) -- 328
+			return _self_0 -- 328
+		end -- 328
+	}) -- 328
+	_base_0.__class = _class_0 -- 328
+	if _parent_0.__inherited then -- 328
+		_parent_0.__inherited(_parent_0, _class_0) -- 328
 	end -- 328
-	if _base_0.__index == nil then -- 324
-		_base_0.__index = _base_0 -- 324
-	end -- 328
-	setmetatable(_base_0, _parent_0.__base) -- 324
-	_class_0 = setmetatable({ -- 324
-		__init = function(self, ...) -- 324
-			return _class_0.__parent.__init(self, ...) -- 324
-		end, -- 324
-		__base = _base_0, -- 324
-		__parent = _parent_0 -- 324
-	}, { -- 324
-		__index = function(cls, name) -- 324
-			local val = rawget(_base_0, name) -- 324
-			if val == nil then -- 324
-				local parent = rawget(cls, "__parent") -- 324
-				if parent then -- 324
-					return parent[name] -- 324
-				end -- 324
-			else -- 324
-				return val -- 324
-			end -- 324
-		end, -- 324
-		__call = function(cls, ...) -- 324
-			local _self_0 = setmetatable({ }, _base_0) -- 324
-			cls.__init(_self_0, ...) -- 324
-			return _self_0 -- 324
-		end -- 324
-	}) -- 324
-	_base_0.__class = _class_0 -- 324
-	if _parent_0.__inherited then -- 324
-		_parent_0.__inherited(_parent_0, _class_0) -- 324
-	end -- 324
-end -- 328
-do -- 330
-	local _class_0 -- 330
-	local _parent_0 = CHAT_CMD -- 330
-	local _base_0 = { -- 330
-		name = "SUCCESS", -- 332
-		color = Color(5, 210, 5), -- 333
-		font = "Spleen_Chat", -- 334
-		OnReceive = function(self, data) -- 334
-			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 334
-		end -- 330
-	} -- 330
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 334
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 330
-			_base_0[_key_0] = _val_0 -- 330
-		end -- 330
+end -- 332
+do -- 334
+	local _class_0 -- 334
+	local _parent_0 = CHAT_CMD -- 334
+	local _base_0 = { -- 334
+		name = "SUCCESS", -- 336
+		color = Color(5, 210, 5), -- 337
+		font = "Spleen_Chat", -- 338
+		OnReceive = function(self, data) -- 338
+			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 338
+		end -- 334
+	} -- 334
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 338
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 334
+			_base_0[_key_0] = _val_0 -- 334
+		end -- 334
+	end -- 338
+	if _base_0.__index == nil then -- 334
+		_base_0.__index = _base_0 -- 334
+	end -- 338
+	setmetatable(_base_0, _parent_0.__base) -- 334
+	_class_0 = setmetatable({ -- 334
+		__init = function(self, ...) -- 334
+			return _class_0.__parent.__init(self, ...) -- 334
+		end, -- 334
+		__base = _base_0, -- 334
+		__parent = _parent_0 -- 334
+	}, { -- 334
+		__index = function(cls, name) -- 334
+			local val = rawget(_base_0, name) -- 334
+			if val == nil then -- 334
+				local parent = rawget(cls, "__parent") -- 334
+				if parent then -- 334
+					return parent[name] -- 334
+				end -- 334
+			else -- 334
+				return val -- 334
+			end -- 334
+		end, -- 334
+		__call = function(cls, ...) -- 334
+			local _self_0 = setmetatable({ }, _base_0) -- 334
+			cls.__init(_self_0, ...) -- 334
+			return _self_0 -- 334
+		end -- 334
+	}) -- 334
+	_base_0.__class = _class_0 -- 334
+	if _parent_0.__inherited then -- 334
+		_parent_0.__inherited(_parent_0, _class_0) -- 334
 	end -- 334
-	if _base_0.__index == nil then -- 330
-		_base_0.__index = _base_0 -- 330
-	end -- 334
-	setmetatable(_base_0, _parent_0.__base) -- 330
-	_class_0 = setmetatable({ -- 330
-		__init = function(self, ...) -- 330
-			return _class_0.__parent.__init(self, ...) -- 330
-		end, -- 330
-		__base = _base_0, -- 330
-		__parent = _parent_0 -- 330
-	}, { -- 330
-		__index = function(cls, name) -- 330
-			local val = rawget(_base_0, name) -- 330
-			if val == nil then -- 330
-				local parent = rawget(cls, "__parent") -- 330
-				if parent then -- 330
-					return parent[name] -- 330
-				end -- 330
-			else -- 330
-				return val -- 330
-			end -- 330
-		end, -- 330
-		__call = function(cls, ...) -- 330
-			local _self_0 = setmetatable({ }, _base_0) -- 330
-			cls.__init(_self_0, ...) -- 330
-			return _self_0 -- 330
-		end -- 330
-	}) -- 330
-	_base_0.__class = _class_0 -- 330
-	if _parent_0.__inherited then -- 330
-		_parent_0.__inherited(_parent_0, _class_0) -- 330
-	end -- 330
-end -- 334
-do -- 336
-	local _class_0 -- 336
-	local _parent_0 = CHAT_CMD -- 336
-	local _base_0 = { -- 336
-		name = "XOMBOKOM", -- 338
-		color = Color(230, 10, 10), -- 339
-		font = "Spleen_Chat", -- 340
-		OnReceive = function(self, data) -- 340
-			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 340
-		end -- 336
-	} -- 336
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 340
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 336
-			_base_0[_key_0] = _val_0 -- 336
-		end -- 336
+end -- 338
+do -- 340
+	local _class_0 -- 340
+	local _parent_0 = CHAT_CMD -- 340
+	local _base_0 = { -- 340
+		name = "XOMBOKOM", -- 342
+		color = Color(230, 10, 10), -- 343
+		font = "Spleen_Chat", -- 344
+		OnReceive = function(self, data) -- 344
+			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 344
+		end -- 340
+	} -- 340
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 344
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 340
+			_base_0[_key_0] = _val_0 -- 340
+		end -- 340
+	end -- 344
+	if _base_0.__index == nil then -- 340
+		_base_0.__index = _base_0 -- 340
+	end -- 344
+	setmetatable(_base_0, _parent_0.__base) -- 340
+	_class_0 = setmetatable({ -- 340
+		__init = function(self, ...) -- 340
+			return _class_0.__parent.__init(self, ...) -- 340
+		end, -- 340
+		__base = _base_0, -- 340
+		__parent = _parent_0 -- 340
+	}, { -- 340
+		__index = function(cls, name) -- 340
+			local val = rawget(_base_0, name) -- 340
+			if val == nil then -- 340
+				local parent = rawget(cls, "__parent") -- 340
+				if parent then -- 340
+					return parent[name] -- 340
+				end -- 340
+			else -- 340
+				return val -- 340
+			end -- 340
+		end, -- 340
+		__call = function(cls, ...) -- 340
+			local _self_0 = setmetatable({ }, _base_0) -- 340
+			cls.__init(_self_0, ...) -- 340
+			return _self_0 -- 340
+		end -- 340
+	}) -- 340
+	_base_0.__class = _class_0 -- 340
+	if _parent_0.__inherited then -- 340
+		_parent_0.__inherited(_parent_0, _class_0) -- 340
 	end -- 340
-	if _base_0.__index == nil then -- 336
-		_base_0.__index = _base_0 -- 336
-	end -- 340
-	setmetatable(_base_0, _parent_0.__base) -- 336
-	_class_0 = setmetatable({ -- 336
-		__init = function(self, ...) -- 336
-			return _class_0.__parent.__init(self, ...) -- 336
-		end, -- 336
-		__base = _base_0, -- 336
-		__parent = _parent_0 -- 336
-	}, { -- 336
-		__index = function(cls, name) -- 336
-			local val = rawget(_base_0, name) -- 336
-			if val == nil then -- 336
-				local parent = rawget(cls, "__parent") -- 336
-				if parent then -- 336
-					return parent[name] -- 336
-				end -- 336
-			else -- 336
-				return val -- 336
-			end -- 336
-		end, -- 336
-		__call = function(cls, ...) -- 336
-			local _self_0 = setmetatable({ }, _base_0) -- 336
-			cls.__init(_self_0, ...) -- 336
-			return _self_0 -- 336
-		end -- 336
-	}) -- 336
-	_base_0.__class = _class_0 -- 336
-	if _parent_0.__inherited then -- 336
-		_parent_0.__inherited(_parent_0, _class_0) -- 336
-	end -- 336
-end -- 340
-do -- 342
-	local _class_0 -- 342
-	local _parent_0 = CHAT_CMD -- 342
-	local _base_0 = { -- 342
-		name = "RADIO", -- 344
-		color = Color(230, 10, 10), -- 345
-		font = "Spleen_Chat", -- 346
-		OnReceive = function(self, data) -- 346
-			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 346
-		end -- 342
-	} -- 342
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 346
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 342
-			_base_0[_key_0] = _val_0 -- 342
-		end -- 342
+end -- 344
+do -- 346
+	local _class_0 -- 346
+	local _parent_0 = CHAT_CMD -- 346
+	local _base_0 = { -- 346
+		name = "RADIO", -- 348
+		color = Color(230, 10, 10), -- 349
+		font = "Spleen_Chat", -- 350
+		OnReceive = function(self, data) -- 350
+			return string.format("<font=%s><c=%s>%s", self.font, self.color, data.text) -- 350
+		end -- 346
+	} -- 346
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 350
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 346
+			_base_0[_key_0] = _val_0 -- 346
+		end -- 346
+	end -- 350
+	if _base_0.__index == nil then -- 346
+		_base_0.__index = _base_0 -- 346
+	end -- 350
+	setmetatable(_base_0, _parent_0.__base) -- 346
+	_class_0 = setmetatable({ -- 346
+		__init = function(self, ...) -- 346
+			return _class_0.__parent.__init(self, ...) -- 346
+		end, -- 346
+		__base = _base_0, -- 346
+		__parent = _parent_0 -- 346
+	}, { -- 346
+		__index = function(cls, name) -- 346
+			local val = rawget(_base_0, name) -- 346
+			if val == nil then -- 346
+				local parent = rawget(cls, "__parent") -- 346
+				if parent then -- 346
+					return parent[name] -- 346
+				end -- 346
+			else -- 346
+				return val -- 346
+			end -- 346
+		end, -- 346
+		__call = function(cls, ...) -- 346
+			local _self_0 = setmetatable({ }, _base_0) -- 346
+			cls.__init(_self_0, ...) -- 346
+			return _self_0 -- 346
+		end -- 346
+	}) -- 346
+	_base_0.__class = _class_0 -- 346
+	if _parent_0.__inherited then -- 346
+		_parent_0.__inherited(_parent_0, _class_0) -- 346
 	end -- 346
-	if _base_0.__index == nil then -- 342
-		_base_0.__index = _base_0 -- 342
-	end -- 346
-	setmetatable(_base_0, _parent_0.__base) -- 342
-	_class_0 = setmetatable({ -- 342
-		__init = function(self, ...) -- 342
-			return _class_0.__parent.__init(self, ...) -- 342
-		end, -- 342
-		__base = _base_0, -- 342
-		__parent = _parent_0 -- 342
-	}, { -- 342
-		__index = function(cls, name) -- 342
-			local val = rawget(_base_0, name) -- 342
-			if val == nil then -- 342
-				local parent = rawget(cls, "__parent") -- 342
-				if parent then -- 342
-					return parent[name] -- 342
-				end -- 342
-			else -- 342
-				return val -- 342
-			end -- 342
-		end, -- 342
-		__call = function(cls, ...) -- 342
-			local _self_0 = setmetatable({ }, _base_0) -- 342
-			cls.__init(_self_0, ...) -- 342
-			return _self_0 -- 342
-		end -- 342
-	}) -- 342
-	_base_0.__class = _class_0 -- 342
-	if _parent_0.__inherited then -- 342
-		_parent_0.__inherited(_parent_0, _class_0) -- 342
-	end -- 342
-end -- 346
-do -- 348
-	local _class_0 -- 348
-	local _parent_0 = CHAT_CMD -- 348
-	local _base_0 = { -- 348
-		name = "ERROR", -- 350
-		color = Color(200, 0, 0), -- 351
-		color_console = Color(255, 90, 90), -- 352
-		font = "Spleen_Chat", -- 353
-		OnReceive = function(self, data) -- 353
-			return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">ERROR: " .. tostring(data.text), "<c=" .. tostring(self.color_console) .. ">ERROR: " .. tostring(data.text) -- 353
-		end -- 348
-	} -- 348
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 353
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 348
-			_base_0[_key_0] = _val_0 -- 348
-		end -- 348
-	end -- 353
-	if _base_0.__index == nil then -- 348
-		_base_0.__index = _base_0 -- 348
-	end -- 353
-	setmetatable(_base_0, _parent_0.__base) -- 348
-	_class_0 = setmetatable({ -- 348
-		__init = function(self, ...) -- 348
-			return _class_0.__parent.__init(self, ...) -- 348
-		end, -- 348
-		__base = _base_0, -- 348
-		__parent = _parent_0 -- 348
-	}, { -- 348
-		__index = function(cls, name) -- 348
-			local val = rawget(_base_0, name) -- 348
-			if val == nil then -- 348
-				local parent = rawget(cls, "__parent") -- 348
-				if parent then -- 348
-					return parent[name] -- 348
-				end -- 348
-			else -- 348
-				return val -- 348
-			end -- 348
-		end, -- 348
-		__call = function(cls, ...) -- 348
-			local _self_0 = setmetatable({ }, _base_0) -- 348
-			cls.__init(_self_0, ...) -- 348
-			return _self_0 -- 348
-		end -- 348
-	}) -- 348
-	_base_0.__class = _class_0 -- 348
-	if _parent_0.__inherited then -- 348
-		_parent_0.__inherited(_parent_0, _class_0) -- 348
-	end -- 348
-end -- 353
-do -- 355
-	local _class_0 -- 355
-	local _parent_0 = CHAT_CMD -- 355
-	local _base_0 = { -- 355
-		tabs = TAB_IC, -- 357
-		log_category = "ic", -- 359
-		Handle = function(self, ply, lang, cmd, text) -- 359
-			if not ply:Alive() then -- 360
-				ply:SendChat("ERROR", "You're DEAD.") -- 361
-				return -- 362
-			end -- 360
-			return _class_0.__parent.__base.Handle(self, ply, lang, cmd, text) -- 363
-		end -- 355
-	} -- 355
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 363
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 355
-			_base_0[_key_0] = _val_0 -- 355
-		end -- 355
-	end -- 363
-	if _base_0.__index == nil then -- 355
-		_base_0.__index = _base_0 -- 355
-	end -- 363
-	setmetatable(_base_0, _parent_0.__base) -- 355
-	_class_0 = setmetatable({ -- 355
-		__init = function(self, ...) -- 355
-			return _class_0.__parent.__init(self, ...) -- 355
-		end, -- 355
-		__base = _base_0, -- 355
-		__name = "CHAT_CMD_IC", -- 355
-		__parent = _parent_0 -- 355
-	}, { -- 355
-		__index = function(cls, name) -- 355
-			local val = rawget(_base_0, name) -- 355
-			if val == nil then -- 355
-				local parent = rawget(cls, "__parent") -- 355
-				if parent then -- 355
-					return parent[name] -- 355
-				end -- 355
-			else -- 355
-				return val -- 355
-			end -- 355
-		end, -- 355
-		__call = function(cls, ...) -- 355
-			local _self_0 = setmetatable({ }, _base_0) -- 355
-			cls.__init(_self_0, ...) -- 355
-			return _self_0 -- 355
-		end -- 355
-	}) -- 355
-	_base_0.__class = _class_0 -- 355
-	if _parent_0.__inherited then -- 355
-		_parent_0.__inherited(_parent_0, _class_0) -- 355
-	end -- 355
-	CHAT_CMD_IC = _class_0 -- 355
-end -- 363
-local Action -- 365
-do -- 365
-	local _class_0 -- 365
-	local _parent_0 = CHAT_CMD_IC -- 365
-	local _base_0 = { -- 365
-		name = "Action", -- 367
-		desc = "Do something.", -- 368
-		typing = "Performing...", -- 370
-		commands = { -- 370
-			"me", -- 370
-			"em" -- 370
-		}, -- 371
-		aliases = { -- 371
-			":", -- 371
-			"*" -- 371
-		}, -- 373
-		range = 400, -- 374
-		range_muffled = 0, -- 376
-		font = "Spleen_Chat" -- 365
-	} -- 365
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 376
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 365
-			_base_0[_key_0] = _val_0 -- 365
-		end -- 365
-	end -- 376
-	if _base_0.__index == nil then -- 365
-		_base_0.__index = _base_0 -- 365
-	end -- 376
-	setmetatable(_base_0, _parent_0.__base) -- 365
-	_class_0 = setmetatable({ -- 365
-		__init = function(self, ...) -- 365
-			return _class_0.__parent.__init(self, ...) -- 365
-		end, -- 365
-		__base = _base_0, -- 365
-		__name = "Action", -- 365
-		__parent = _parent_0 -- 365
-	}, { -- 365
-		__index = function(cls, name) -- 365
-			local val = rawget(_base_0, name) -- 365
-			if val == nil then -- 365
-				local parent = rawget(cls, "__parent") -- 365
-				if parent then -- 365
-					return parent[name] -- 365
-				end -- 365
-			else -- 365
-				return val -- 365
-			end -- 365
-		end, -- 365
-		__call = function(cls, ...) -- 365
-			local _self_0 = setmetatable({ }, _base_0) -- 365
-			cls.__init(_self_0, ...) -- 365
-			return _self_0 -- 365
-		end -- 365
-	}) -- 365
-	_base_0.__class = _class_0 -- 365
-	if _parent_0.__inherited then -- 365
-		_parent_0.__inherited(_parent_0, _class_0) -- 365
-	end -- 365
-	Action = _class_0 -- 365
-end -- 376
-if CLIENT then -- 378
-	Action.OnReceive = function(self, data) -- 379
-		local text = data.text -- 380
-		if not string.match(text, "^[,.']") then -- 381
-			text = " " .. tostring(text) -- 381
-		end -- 381
-		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(data.color) .. ">** " .. tostring(Chat.DisplayName(data)) .. tostring(text) -- 382
-	end -- 379
-end -- 378
-if SERVER then -- 384
-	Action.Parse = function(self, ply, lang, cmd, text) -- 385
-		return { -- 386
-			name = ply:Name(), -- 386
-			sender = ply, -- 386
-			color = ply:getJobTable().color, -- 386
-			text = text -- 386
-		} -- 386
-	end -- 385
-end -- 384
-local Say -- 388
-do -- 388
-	local _class_0 -- 388
-	local _parent_0 = CHAT_CMD_IC -- 388
-	local _base_0 = { -- 388
-		name = "Say", -- 390
-		desc = "Speak out to those around you.", -- 391
-		typing = "Lying...", -- 392
-		tense = "said", -- 394
-		commands = { -- 394
-			"say" -- 394
-		}, -- 396
-		use_language = true, -- 397
-		hearable = true, -- 399
-		range = 500, -- 400
-		range_muffled = 200, -- 402
-		font = "Spleen_Chat", -- 404
-		color = Color(91, 166, 221), -- 405
-		color_lang = Color(255, 167, 73), -- 407
-		Process = function(self, ply, text) -- 407
-			return Chat.Speech(ply, text) -- 407
-		end -- 388
-	} -- 388
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 407
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 388
-			_base_0[_key_0] = _val_0 -- 388
-		end -- 388
-	end -- 407
-	if _base_0.__index == nil then -- 388
-		_base_0.__index = _base_0 -- 388
-	end -- 407
-	setmetatable(_base_0, _parent_0.__base) -- 388
-	_class_0 = setmetatable({ -- 388
-		__init = function(self, ...) -- 388
-			return _class_0.__parent.__init(self, ...) -- 388
-		end, -- 388
-		__base = _base_0, -- 388
-		__name = "Say", -- 388
-		__parent = _parent_0 -- 388
-	}, { -- 388
-		__index = function(cls, name) -- 388
-			local val = rawget(_base_0, name) -- 388
-			if val == nil then -- 388
-				local parent = rawget(cls, "__parent") -- 388
-				if parent then -- 388
-					return parent[name] -- 388
-				end -- 388
-			else -- 388
-				return val -- 388
-			end -- 388
-		end, -- 388
-		__call = function(cls, ...) -- 388
-			local _self_0 = setmetatable({ }, _base_0) -- 388
-			cls.__init(_self_0, ...) -- 388
-			return _self_0 -- 388
-		end -- 388
-	}) -- 388
-	_base_0.__class = _class_0 -- 388
-	if _parent_0.__inherited then -- 388
-		_parent_0.__inherited(_parent_0, _class_0) -- 388
-	end -- 388
-	Say = _class_0 -- 388
-end -- 407
-if CLIENT then -- 409
-	Say.OnReceive = function(self, data) -- 410
-		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(data.name_color) .. ">" .. tostring(Chat.DisplayName(data)) .. " <c=" .. tostring(Color(255, 255, 255)) .. ">" .. tostring(self.tense) .. ", <c=" .. tostring(self.color) .. ">\"" .. tostring(data.text) .. "\"" -- 410
-	end -- 410
-end -- 409
-if SERVER then -- 421
-	Say.Parse = function(self, ply, lang, cmd, text) -- 422
-		local targets = self:GetTargets(ply) -- 423
-		local valid = { } -- 424
-		local invalid = { } -- 425
-		for _index_0 = 1, #targets do -- 426
-			local target = targets[_index_0] -- 426
-			if target == ply or true then -- 428
-				valid[#valid + 1] = target -- 429
-			else -- 431
-				invalid[#invalid + 1] = target -- 431
-			end -- 428
-		end -- 431
-		local name_color = ply:getJobTable().color -- 434
-		text = self:Process(ply, text) -- 435
-		if not self.silent then -- 436
-			ply:PlaySpeechSound(text, SNDLVL_65DB) -- 436
-		end -- 436
-		return Chat.Send(self.name, { -- 438
-			name = ply:Name(), -- 438
-			sender = ply, -- 439
-			name_color = name_color, -- 440
-			lang = lang, -- 441
-			text = text -- 442
-		}, valid) -- 443
-	end -- 422
-end -- 421
-local Yell -- 446
-do -- 446
-	local _class_0 -- 446
-	local _parent_0 = Say -- 446
-	local _base_0 = { -- 446
-		name = "Yell", -- 448
-		desc = "Yell something at the top of your lungs.", -- 449
-		typing = "Yelling...", -- 450
-		tense = "shouted", -- 452
-		commands = { -- 452
-			"yell", -- 452
-			"y" -- 452
-		}, -- 454
-		range = 800, -- 455
-		range_muffled = 400, -- 457
-		color = Color(255, 50, 50), -- 458
-		color_lang = Color(255, 167, 73), -- 460
-		Process = function(self, ply, text) -- 460
-			text = _class_0.__parent.__base.Process(self, ply, text) -- 461
-			if ply:HasOddity(ODDITY_SKUMBORN) then -- 463
-				return "<wiggle=2>" .. tostring(text) .. "</wiggle>" -- 463
-			end -- 463
-			text = string.upper(text) -- 464
-			local punc = string.sub(text, string.len(text)) -- 465
-			if "." == punc then -- 467
-				text = tostring(string.sub(text, 1, -2)) .. "!" -- 468
-			elseif "?" == punc then -- 469
-				text = text .. "!" -- 470
-			else -- 472
-				text = text .. "!" -- 472
-			end -- 472
-			return "<wiggle=2>" .. tostring(text) .. "</wiggle>" -- 473
-		end -- 446
-	} -- 446
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 473
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 446
-			_base_0[_key_0] = _val_0 -- 446
-		end -- 446
-	end -- 473
-	if _base_0.__index == nil then -- 446
-		_base_0.__index = _base_0 -- 446
-	end -- 473
-	setmetatable(_base_0, _parent_0.__base) -- 446
-	_class_0 = setmetatable({ -- 446
-		__init = function(self, ...) -- 446
-			return _class_0.__parent.__init(self, ...) -- 446
-		end, -- 446
-		__base = _base_0, -- 446
-		__name = "Yell", -- 446
-		__parent = _parent_0 -- 446
-	}, { -- 446
-		__index = function(cls, name) -- 446
-			local val = rawget(_base_0, name) -- 446
-			if val == nil then -- 446
-				local parent = rawget(cls, "__parent") -- 446
-				if parent then -- 446
-					return parent[name] -- 446
-				end -- 446
-			else -- 446
-				return val -- 446
-			end -- 446
-		end, -- 446
-		__call = function(cls, ...) -- 446
-			local _self_0 = setmetatable({ }, _base_0) -- 446
-			cls.__init(_self_0, ...) -- 446
-			return _self_0 -- 446
-		end -- 446
-	}) -- 446
-	_base_0.__class = _class_0 -- 446
-	if _parent_0.__inherited then -- 446
-		_parent_0.__inherited(_parent_0, _class_0) -- 446
-	end -- 446
-	Yell = _class_0 -- 446
-end -- 473
-local Whisper -- 475
-do -- 475
-	local _class_0 -- 475
-	local _parent_0 = Say -- 475
-	local _base_0 = { -- 475
-		name = "Whisper", -- 477
-		desc = "Quietly transmit your secrets to your close ones.", -- 478
-		typing = "Whispering...", -- 479
-		tense = "whispered", -- 481
-		silent = true, -- 483
-		font = "Spleen_Chat_Small", -- 485
-		commands = { -- 485
-			"whisper", -- 485
-			"w" -- 485
-		}, -- 487
-		range = 150, -- 488
-		range_muffled = 0, -- 490
-		color = Color(151, 151, 151), -- 491
-		color_lang = Color(255, 167, 73) -- 475
-	} -- 475
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 491
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 475
-			_base_0[_key_0] = _val_0 -- 475
-		end -- 475
-	end -- 491
-	if _base_0.__index == nil then -- 475
-		_base_0.__index = _base_0 -- 475
-	end -- 491
-	setmetatable(_base_0, _parent_0.__base) -- 475
-	_class_0 = setmetatable({ -- 475
-		__init = function(self, ...) -- 475
-			return _class_0.__parent.__init(self, ...) -- 475
-		end, -- 475
-		__base = _base_0, -- 475
-		__name = "Whisper", -- 475
-		__parent = _parent_0 -- 475
-	}, { -- 475
-		__index = function(cls, name) -- 475
-			local val = rawget(_base_0, name) -- 475
-			if val == nil then -- 475
-				local parent = rawget(cls, "__parent") -- 475
-				if parent then -- 475
-					return parent[name] -- 475
-				end -- 475
-			else -- 475
-				return val -- 475
-			end -- 475
-		end, -- 475
-		__call = function(cls, ...) -- 475
-			local _self_0 = setmetatable({ }, _base_0) -- 475
-			cls.__init(_self_0, ...) -- 475
-			return _self_0 -- 475
-		end -- 475
-	}) -- 475
-	_base_0.__class = _class_0 -- 475
-	if _parent_0.__inherited then -- 475
-		_parent_0.__inherited(_parent_0, _class_0) -- 475
-	end -- 475
-	Whisper = _class_0 -- 475
-end -- 491
-local Radio -- 493
-do -- 493
-	local _class_0 -- 493
-	local _parent_0 = Say -- 493
-	local _base_0 = { -- 493
-		name = "Radio", -- 495
-		desc = "Call your squad.", -- 496
-		typing = "Chattering...", -- 497
-		tense = "called", -- 499
-		silent = true, -- 501
-		font = "Spleen_Chat_Small", -- 503
-		commands = { -- 503
-			"radio", -- 503
-			"r" -- 503
-		}, -- 505
-		tabs = TAB_RADIO, -- 506
-		log_category = "radio", -- 508
-		range = 1500, -- 509
-		range_muffled = 0, -- 511
-		color = Color(151, 151, 151), -- 512
-		color_lang = Color(255, 167, 73) -- 493
-	} -- 493
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 512
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 493
-			_base_0[_key_0] = _val_0 -- 493
-		end -- 493
-	end -- 512
-	if _base_0.__index == nil then -- 493
-		_base_0.__index = _base_0 -- 493
-	end -- 512
-	setmetatable(_base_0, _parent_0.__base) -- 493
-	_class_0 = setmetatable({ -- 493
-		__init = function(self, ...) -- 493
-			return _class_0.__parent.__init(self, ...) -- 493
-		end, -- 493
-		__base = _base_0, -- 493
-		__name = "Radio", -- 493
-		__parent = _parent_0 -- 493
-	}, { -- 493
-		__index = function(cls, name) -- 493
-			local val = rawget(_base_0, name) -- 493
-			if val == nil then -- 493
-				local parent = rawget(cls, "__parent") -- 493
-				if parent then -- 493
-					return parent[name] -- 493
-				end -- 493
-			else -- 493
-				return val -- 493
-			end -- 493
-		end, -- 493
-		__call = function(cls, ...) -- 493
-			local _self_0 = setmetatable({ }, _base_0) -- 493
-			cls.__init(_self_0, ...) -- 493
-			return _self_0 -- 493
-		end -- 493
-	}) -- 493
-	_base_0.__class = _class_0 -- 493
-	if _parent_0.__inherited then -- 493
-		_parent_0.__inherited(_parent_0, _class_0) -- 493
-	end -- 493
-	Radio = _class_0 -- 493
-end -- 512
-if SERVER then -- 514
-	Radio.Parse = function(self, ply, lang, cmd, text) -- 515
-		local my_category = ply:getJobTable().category -- 516
-		local valid = { } -- 517
-		for _, target in pairs(player.GetAll()) do -- 518
-			local _continue_0 = false -- 519
-			repeat -- 519
-				if not (target:getJobTable().category == my_category) then -- 519
-					_continue_0 = true -- 519
-					break -- 519
-				end -- 519
-				valid[#valid + 1] = target -- 520
-				_continue_0 = true -- 519
-			until true -- 520
-			if not _continue_0 then -- 520
-				break -- 520
-			end -- 520
-		end -- 520
-		local name_color = ply:getJobTable().color -- 522
-		text = self:Process(ply, text) -- 523
-		return Chat.Send(self.name, { -- 525
-			name = ply:Name(), -- 525
-			name_color = name_color, -- 526
-			lang = lang, -- 527
-			text = text -- 528
-		}, valid) -- 529
-	end -- 515
-end -- 514
-local XOMBOKOM -- 531
-do -- 531
-	local _class_0 -- 531
-	local _parent_0 = SOUND -- 531
-	local _base_0 = { -- 531
-		level = SNDLVL_NONE, -- 533
-		sound = (function() -- 533
-			local _accum_0 = { } -- 533
-			local _len_0 = 1 -- 533
-			for i = 1, 7 do -- 533
-				_accum_0[_len_0] = "kidneydagger/broadcast" .. tostring(i) .. ".wav" -- 533
-				_len_0 = _len_0 + 1 -- 533
-			end -- 533
-			return _accum_0 -- 533
-		end)() -- 531
-	} -- 531
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 533
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 531
-			_base_0[_key_0] = _val_0 -- 531
-		end -- 531
-	end -- 533
-	if _base_0.__index == nil then -- 531
-		_base_0.__index = _base_0 -- 531
-	end -- 533
-	setmetatable(_base_0, _parent_0.__base) -- 531
-	_class_0 = setmetatable({ -- 531
-		__init = function(self, ...) -- 531
-			return _class_0.__parent.__init(self, ...) -- 531
-		end, -- 531
-		__base = _base_0, -- 531
-		__name = "XOMBOKOM", -- 531
-		__parent = _parent_0 -- 531
-	}, { -- 531
-		__index = function(cls, name) -- 531
-			local val = rawget(_base_0, name) -- 531
-			if val == nil then -- 531
-				local parent = rawget(cls, "__parent") -- 531
-				if parent then -- 531
-					return parent[name] -- 531
-				end -- 531
-			else -- 531
-				return val -- 531
-			end -- 531
-		end, -- 531
-		__call = function(cls, ...) -- 531
-			local _self_0 = setmetatable({ }, _base_0) -- 531
-			cls.__init(_self_0, ...) -- 531
-			return _self_0 -- 531
-		end -- 531
-	}) -- 531
-	_base_0.__class = _class_0 -- 531
-	if _parent_0.__inherited then -- 531
-		_parent_0.__inherited(_parent_0, _class_0) -- 531
-	end -- 531
-	XOMBOKOM = _class_0 -- 531
-end -- 533
-local ADVERTKOM -- 535
+end -- 350
+do -- 352
+	local _class_0 -- 352
+	local _parent_0 = CHAT_CMD -- 352
+	local _base_0 = { -- 352
+		name = "ERROR", -- 354
+		color = Color(200, 0, 0), -- 355
+		color_console = Color(255, 90, 90), -- 356
+		font = "Spleen_Chat", -- 357
+		OnReceive = function(self, data) -- 357
+			return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">ERROR: " .. tostring(data.text), "<c=" .. tostring(self.color_console) .. ">ERROR: " .. tostring(data.text) -- 357
+		end -- 352
+	} -- 352
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 357
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 352
+			_base_0[_key_0] = _val_0 -- 352
+		end -- 352
+	end -- 357
+	if _base_0.__index == nil then -- 352
+		_base_0.__index = _base_0 -- 352
+	end -- 357
+	setmetatable(_base_0, _parent_0.__base) -- 352
+	_class_0 = setmetatable({ -- 352
+		__init = function(self, ...) -- 352
+			return _class_0.__parent.__init(self, ...) -- 352
+		end, -- 352
+		__base = _base_0, -- 352
+		__parent = _parent_0 -- 352
+	}, { -- 352
+		__index = function(cls, name) -- 352
+			local val = rawget(_base_0, name) -- 352
+			if val == nil then -- 352
+				local parent = rawget(cls, "__parent") -- 352
+				if parent then -- 352
+					return parent[name] -- 352
+				end -- 352
+			else -- 352
+				return val -- 352
+			end -- 352
+		end, -- 352
+		__call = function(cls, ...) -- 352
+			local _self_0 = setmetatable({ }, _base_0) -- 352
+			cls.__init(_self_0, ...) -- 352
+			return _self_0 -- 352
+		end -- 352
+	}) -- 352
+	_base_0.__class = _class_0 -- 352
+	if _parent_0.__inherited then -- 352
+		_parent_0.__inherited(_parent_0, _class_0) -- 352
+	end -- 352
+end -- 357
+do -- 359
+	local _class_0 -- 359
+	local _parent_0 = CHAT_CMD -- 359
+	local _base_0 = { -- 359
+		tabs = TAB_IC, -- 361
+		log_category = "ic", -- 363
+		Handle = function(self, ply, lang, cmd, text) -- 363
+			if not ply:Alive() then -- 364
+				ply:SendChat("ERROR", "You're DEAD.") -- 365
+				return -- 366
+			end -- 364
+			return _class_0.__parent.__base.Handle(self, ply, lang, cmd, text) -- 367
+		end -- 359
+	} -- 359
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 367
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 359
+			_base_0[_key_0] = _val_0 -- 359
+		end -- 359
+	end -- 367
+	if _base_0.__index == nil then -- 359
+		_base_0.__index = _base_0 -- 359
+	end -- 367
+	setmetatable(_base_0, _parent_0.__base) -- 359
+	_class_0 = setmetatable({ -- 359
+		__init = function(self, ...) -- 359
+			return _class_0.__parent.__init(self, ...) -- 359
+		end, -- 359
+		__base = _base_0, -- 359
+		__name = "CHAT_CMD_IC", -- 359
+		__parent = _parent_0 -- 359
+	}, { -- 359
+		__index = function(cls, name) -- 359
+			local val = rawget(_base_0, name) -- 359
+			if val == nil then -- 359
+				local parent = rawget(cls, "__parent") -- 359
+				if parent then -- 359
+					return parent[name] -- 359
+				end -- 359
+			else -- 359
+				return val -- 359
+			end -- 359
+		end, -- 359
+		__call = function(cls, ...) -- 359
+			local _self_0 = setmetatable({ }, _base_0) -- 359
+			cls.__init(_self_0, ...) -- 359
+			return _self_0 -- 359
+		end -- 359
+	}) -- 359
+	_base_0.__class = _class_0 -- 359
+	if _parent_0.__inherited then -- 359
+		_parent_0.__inherited(_parent_0, _class_0) -- 359
+	end -- 359
+	CHAT_CMD_IC = _class_0 -- 359
+end -- 367
+local Action -- 369
+do -- 369
+	local _class_0 -- 369
+	local _parent_0 = CHAT_CMD_IC -- 369
+	local _base_0 = { -- 369
+		name = "Action", -- 371
+		desc = "Do something.", -- 372
+		typing = "Performing...", -- 374
+		commands = { -- 374
+			"me", -- 374
+			"em" -- 374
+		}, -- 375
+		aliases = { -- 375
+			":", -- 375
+			"*" -- 375
+		}, -- 377
+		range = 400, -- 378
+		range_muffled = 0, -- 380
+		font = "Spleen_Chat" -- 369
+	} -- 369
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 380
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 369
+			_base_0[_key_0] = _val_0 -- 369
+		end -- 369
+	end -- 380
+	if _base_0.__index == nil then -- 369
+		_base_0.__index = _base_0 -- 369
+	end -- 380
+	setmetatable(_base_0, _parent_0.__base) -- 369
+	_class_0 = setmetatable({ -- 369
+		__init = function(self, ...) -- 369
+			return _class_0.__parent.__init(self, ...) -- 369
+		end, -- 369
+		__base = _base_0, -- 369
+		__name = "Action", -- 369
+		__parent = _parent_0 -- 369
+	}, { -- 369
+		__index = function(cls, name) -- 369
+			local val = rawget(_base_0, name) -- 369
+			if val == nil then -- 369
+				local parent = rawget(cls, "__parent") -- 369
+				if parent then -- 369
+					return parent[name] -- 369
+				end -- 369
+			else -- 369
+				return val -- 369
+			end -- 369
+		end, -- 369
+		__call = function(cls, ...) -- 369
+			local _self_0 = setmetatable({ }, _base_0) -- 369
+			cls.__init(_self_0, ...) -- 369
+			return _self_0 -- 369
+		end -- 369
+	}) -- 369
+	_base_0.__class = _class_0 -- 369
+	if _parent_0.__inherited then -- 369
+		_parent_0.__inherited(_parent_0, _class_0) -- 369
+	end -- 369
+	Action = _class_0 -- 369
+end -- 380
+if CLIENT then -- 382
+	Action.OnReceive = function(self, data) -- 383
+		local text = data.text -- 384
+		if not string.match(text, "^[,.']") then -- 385
+			text = " " .. tostring(text) -- 385
+		end -- 385
+		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(data.color) .. ">** " .. tostring(Chat.DisplayName(data)) .. tostring(text) -- 386
+	end -- 383
+end -- 382
+if SERVER then -- 388
+	Action.Parse = function(self, ply, lang, cmd, text) -- 389
+		return { -- 390
+			name = ply:Name(), -- 390
+			sender = ply, -- 390
+			color = ply:getJobTable().color, -- 390
+			text = text -- 390
+		} -- 390
+	end -- 389
+end -- 388
+local Say -- 392
+do -- 392
+	local _class_0 -- 392
+	local _parent_0 = CHAT_CMD_IC -- 392
+	local _base_0 = { -- 392
+		name = "Say", -- 394
+		desc = "Speak out to those around you.", -- 395
+		typing = "Lying...", -- 396
+		tense = "said", -- 398
+		commands = { -- 398
+			"say" -- 398
+		}, -- 400
+		use_language = true, -- 401
+		hearable = true, -- 403
+		range = 500, -- 404
+		range_muffled = 200, -- 406
+		font = "Spleen_Chat", -- 408
+		color = Color(91, 166, 221), -- 409
+		color_lang = Color(255, 167, 73), -- 411
+		Process = function(self, ply, text) -- 411
+			return Chat.Speech(ply, text) -- 411
+		end -- 392
+	} -- 392
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 411
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 392
+			_base_0[_key_0] = _val_0 -- 392
+		end -- 392
+	end -- 411
+	if _base_0.__index == nil then -- 392
+		_base_0.__index = _base_0 -- 392
+	end -- 411
+	setmetatable(_base_0, _parent_0.__base) -- 392
+	_class_0 = setmetatable({ -- 392
+		__init = function(self, ...) -- 392
+			return _class_0.__parent.__init(self, ...) -- 392
+		end, -- 392
+		__base = _base_0, -- 392
+		__name = "Say", -- 392
+		__parent = _parent_0 -- 392
+	}, { -- 392
+		__index = function(cls, name) -- 392
+			local val = rawget(_base_0, name) -- 392
+			if val == nil then -- 392
+				local parent = rawget(cls, "__parent") -- 392
+				if parent then -- 392
+					return parent[name] -- 392
+				end -- 392
+			else -- 392
+				return val -- 392
+			end -- 392
+		end, -- 392
+		__call = function(cls, ...) -- 392
+			local _self_0 = setmetatable({ }, _base_0) -- 392
+			cls.__init(_self_0, ...) -- 392
+			return _self_0 -- 392
+		end -- 392
+	}) -- 392
+	_base_0.__class = _class_0 -- 392
+	if _parent_0.__inherited then -- 392
+		_parent_0.__inherited(_parent_0, _class_0) -- 392
+	end -- 392
+	Say = _class_0 -- 392
+end -- 411
+if CLIENT then -- 413
+	Say.OnReceive = function(self, data) -- 414
+		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(data.name_color) .. ">" .. tostring(Chat.DisplayName(data)) .. " <c=" .. tostring(Color(255, 255, 255)) .. ">" .. tostring(self.tense) .. ", <c=" .. tostring(self.color) .. ">\"" .. tostring(data.text) .. "\"" -- 414
+	end -- 414
+end -- 413
+if SERVER then -- 425
+	Say.Parse = function(self, ply, lang, cmd, text) -- 426
+		local targets = self:GetTargets(ply) -- 427
+		local valid = { } -- 428
+		local invalid = { } -- 429
+		for _index_0 = 1, #targets do -- 430
+			local target = targets[_index_0] -- 430
+			if target == ply or true then -- 432
+				valid[#valid + 1] = target -- 433
+			else -- 435
+				invalid[#invalid + 1] = target -- 435
+			end -- 432
+		end -- 435
+		local name_color = ply:getJobTable().color -- 438
+		text = self:Process(ply, text) -- 439
+		if not self.silent then -- 440
+			ply:PlaySpeechSound(text, SNDLVL_65DB) -- 440
+		end -- 440
+		return Chat.Send(self.name, { -- 442
+			name = ply:Name(), -- 442
+			sender = ply, -- 443
+			name_color = name_color, -- 444
+			lang = lang, -- 445
+			text = text -- 446
+		}, valid) -- 447
+	end -- 426
+end -- 425
+local Yell -- 450
+do -- 450
+	local _class_0 -- 450
+	local _parent_0 = Say -- 450
+	local _base_0 = { -- 450
+		name = "Yell", -- 452
+		desc = "Yell something at the top of your lungs.", -- 453
+		typing = "Yelling...", -- 454
+		tense = "shouted", -- 456
+		commands = { -- 456
+			"yell", -- 456
+			"y" -- 456
+		}, -- 458
+		range = 800, -- 459
+		range_muffled = 400, -- 461
+		color = Color(255, 50, 50), -- 462
+		color_lang = Color(255, 167, 73), -- 464
+		Process = function(self, ply, text) -- 464
+			text = _class_0.__parent.__base.Process(self, ply, text) -- 465
+			if ply:HasOddity(ODDITY_SKUMBORN) then -- 467
+				return "<wiggle=2>" .. tostring(text) .. "</wiggle>" -- 467
+			end -- 467
+			text = string.upper(text) -- 468
+			local punc = string.sub(text, string.len(text)) -- 469
+			if "." == punc then -- 471
+				text = tostring(string.sub(text, 1, -2)) .. "!" -- 472
+			elseif "?" == punc then -- 473
+				text = text .. "!" -- 474
+			else -- 476
+				text = text .. "!" -- 476
+			end -- 476
+			return "<wiggle=2>" .. tostring(text) .. "</wiggle>" -- 477
+		end -- 450
+	} -- 450
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 477
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 450
+			_base_0[_key_0] = _val_0 -- 450
+		end -- 450
+	end -- 477
+	if _base_0.__index == nil then -- 450
+		_base_0.__index = _base_0 -- 450
+	end -- 477
+	setmetatable(_base_0, _parent_0.__base) -- 450
+	_class_0 = setmetatable({ -- 450
+		__init = function(self, ...) -- 450
+			return _class_0.__parent.__init(self, ...) -- 450
+		end, -- 450
+		__base = _base_0, -- 450
+		__name = "Yell", -- 450
+		__parent = _parent_0 -- 450
+	}, { -- 450
+		__index = function(cls, name) -- 450
+			local val = rawget(_base_0, name) -- 450
+			if val == nil then -- 450
+				local parent = rawget(cls, "__parent") -- 450
+				if parent then -- 450
+					return parent[name] -- 450
+				end -- 450
+			else -- 450
+				return val -- 450
+			end -- 450
+		end, -- 450
+		__call = function(cls, ...) -- 450
+			local _self_0 = setmetatable({ }, _base_0) -- 450
+			cls.__init(_self_0, ...) -- 450
+			return _self_0 -- 450
+		end -- 450
+	}) -- 450
+	_base_0.__class = _class_0 -- 450
+	if _parent_0.__inherited then -- 450
+		_parent_0.__inherited(_parent_0, _class_0) -- 450
+	end -- 450
+	Yell = _class_0 -- 450
+end -- 477
+local Whisper -- 479
+do -- 479
+	local _class_0 -- 479
+	local _parent_0 = Say -- 479
+	local _base_0 = { -- 479
+		name = "Whisper", -- 481
+		desc = "Quietly transmit your secrets to your close ones.", -- 482
+		typing = "Whispering...", -- 483
+		tense = "whispered", -- 485
+		silent = true, -- 487
+		font = "Spleen_Chat_Small", -- 489
+		commands = { -- 489
+			"whisper", -- 489
+			"w" -- 489
+		}, -- 491
+		range = 150, -- 492
+		range_muffled = 0, -- 494
+		color = Color(151, 151, 151), -- 495
+		color_lang = Color(255, 167, 73) -- 479
+	} -- 479
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 495
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 479
+			_base_0[_key_0] = _val_0 -- 479
+		end -- 479
+	end -- 495
+	if _base_0.__index == nil then -- 479
+		_base_0.__index = _base_0 -- 479
+	end -- 495
+	setmetatable(_base_0, _parent_0.__base) -- 479
+	_class_0 = setmetatable({ -- 479
+		__init = function(self, ...) -- 479
+			return _class_0.__parent.__init(self, ...) -- 479
+		end, -- 479
+		__base = _base_0, -- 479
+		__name = "Whisper", -- 479
+		__parent = _parent_0 -- 479
+	}, { -- 479
+		__index = function(cls, name) -- 479
+			local val = rawget(_base_0, name) -- 479
+			if val == nil then -- 479
+				local parent = rawget(cls, "__parent") -- 479
+				if parent then -- 479
+					return parent[name] -- 479
+				end -- 479
+			else -- 479
+				return val -- 479
+			end -- 479
+		end, -- 479
+		__call = function(cls, ...) -- 479
+			local _self_0 = setmetatable({ }, _base_0) -- 479
+			cls.__init(_self_0, ...) -- 479
+			return _self_0 -- 479
+		end -- 479
+	}) -- 479
+	_base_0.__class = _class_0 -- 479
+	if _parent_0.__inherited then -- 479
+		_parent_0.__inherited(_parent_0, _class_0) -- 479
+	end -- 479
+	Whisper = _class_0 -- 479
+end -- 495
+local Radio -- 497
+do -- 497
+	local _class_0 -- 497
+	local _parent_0 = Say -- 497
+	local _base_0 = { -- 497
+		name = "Radio", -- 499
+		desc = "Call your squad.", -- 500
+		typing = "Chattering...", -- 501
+		tense = "called", -- 503
+		silent = true, -- 505
+		font = "Spleen_Chat_Small", -- 507
+		commands = { -- 507
+			"radio", -- 507
+			"r" -- 507
+		}, -- 509
+		tabs = TAB_RADIO, -- 510
+		log_category = "radio", -- 512
+		range = 1500, -- 513
+		range_muffled = 0, -- 515
+		color = Color(151, 151, 151), -- 516
+		color_lang = Color(255, 167, 73) -- 497
+	} -- 497
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 516
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 497
+			_base_0[_key_0] = _val_0 -- 497
+		end -- 497
+	end -- 516
+	if _base_0.__index == nil then -- 497
+		_base_0.__index = _base_0 -- 497
+	end -- 516
+	setmetatable(_base_0, _parent_0.__base) -- 497
+	_class_0 = setmetatable({ -- 497
+		__init = function(self, ...) -- 497
+			return _class_0.__parent.__init(self, ...) -- 497
+		end, -- 497
+		__base = _base_0, -- 497
+		__name = "Radio", -- 497
+		__parent = _parent_0 -- 497
+	}, { -- 497
+		__index = function(cls, name) -- 497
+			local val = rawget(_base_0, name) -- 497
+			if val == nil then -- 497
+				local parent = rawget(cls, "__parent") -- 497
+				if parent then -- 497
+					return parent[name] -- 497
+				end -- 497
+			else -- 497
+				return val -- 497
+			end -- 497
+		end, -- 497
+		__call = function(cls, ...) -- 497
+			local _self_0 = setmetatable({ }, _base_0) -- 497
+			cls.__init(_self_0, ...) -- 497
+			return _self_0 -- 497
+		end -- 497
+	}) -- 497
+	_base_0.__class = _class_0 -- 497
+	if _parent_0.__inherited then -- 497
+		_parent_0.__inherited(_parent_0, _class_0) -- 497
+	end -- 497
+	Radio = _class_0 -- 497
+end -- 516
+if SERVER then -- 518
+	Radio.Parse = function(self, ply, lang, cmd, text) -- 519
+		local my_category = ply:getJobTable().category -- 520
+		local valid = { } -- 521
+		for _, target in pairs(player.GetAll()) do -- 522
+			local _continue_0 = false -- 523
+			repeat -- 523
+				if not (target:getJobTable().category == my_category) then -- 523
+					_continue_0 = true -- 523
+					break -- 523
+				end -- 523
+				valid[#valid + 1] = target -- 524
+				_continue_0 = true -- 523
+			until true -- 524
+			if not _continue_0 then -- 524
+				break -- 524
+			end -- 524
+		end -- 524
+		local name_color = ply:getJobTable().color -- 526
+		text = self:Process(ply, text) -- 527
+		return Chat.Send(self.name, { -- 529
+			name = ply:Name(), -- 529
+			name_color = name_color, -- 530
+			lang = lang, -- 531
+			text = text -- 532
+		}, valid) -- 533
+	end -- 519
+end -- 518
+local XOMBOKOM -- 535
 do -- 535
 	local _class_0 -- 535
 	local _parent_0 = SOUND -- 535
@@ -1321,8 +1268,8 @@ do -- 535
 		sound = (function() -- 537
 			local _accum_0 = { } -- 537
 			local _len_0 = 1 -- 537
-			for i = 1, 5 do -- 537
-				_accum_0[_len_0] = "cannery/xombocom/advertkom" .. tostring(i) .. ".ogg" -- 537
+			for i = 1, 7 do -- 537
+				_accum_0[_len_0] = "kidneydagger/broadcast" .. tostring(i) .. ".wav" -- 537
 				_len_0 = _len_0 + 1 -- 537
 			end -- 537
 			return _accum_0 -- 537
@@ -1342,7 +1289,7 @@ do -- 535
 			return _class_0.__parent.__init(self, ...) -- 535
 		end, -- 535
 		__base = _base_0, -- 535
-		__name = "ADVERTKOM", -- 535
+		__name = "XOMBOKOM", -- 535
 		__parent = _parent_0 -- 535
 	}, { -- 535
 		__index = function(cls, name) -- 535
@@ -1366,9 +1313,9 @@ do -- 535
 	if _parent_0.__inherited then -- 535
 		_parent_0.__inherited(_parent_0, _class_0) -- 535
 	end -- 535
-	ADVERTKOM = _class_0 -- 535
+	XOMBOKOM = _class_0 -- 535
 end -- 537
-local DEUS -- 539
+local ADVERTKOM -- 539
 do -- 539
 	local _class_0 -- 539
 	local _parent_0 = SOUND -- 539
@@ -1377,8 +1324,8 @@ do -- 539
 		sound = (function() -- 541
 			local _accum_0 = { } -- 541
 			local _len_0 = 1 -- 541
-			for i = 1, 2 do -- 541
-				_accum_0[_len_0] = "changes" .. tostring(i) .. ".ogg" -- 541
+			for i = 1, 5 do -- 541
+				_accum_0[_len_0] = "cannery/xombocom/advertkom" .. tostring(i) .. ".ogg" -- 541
 				_len_0 = _len_0 + 1 -- 541
 			end -- 541
 			return _accum_0 -- 541
@@ -1398,7 +1345,7 @@ do -- 539
 			return _class_0.__parent.__init(self, ...) -- 539
 		end, -- 539
 		__base = _base_0, -- 539
-		__name = "DEUS", -- 539
+		__name = "ADVERTKOM", -- 539
 		__parent = _parent_0 -- 539
 	}, { -- 539
 		__index = function(cls, name) -- 539
@@ -1422,47 +1369,39 @@ do -- 539
 	if _parent_0.__inherited then -- 539
 		_parent_0.__inherited(_parent_0, _class_0) -- 539
 	end -- 539
-	DEUS = _class_0 -- 539
+	ADVERTKOM = _class_0 -- 539
 end -- 541
-local Advertcast -- 543
+local DEUS -- 543
 do -- 543
 	local _class_0 -- 543
-	local _parent_0 = CHAT_CMD_IC -- 543
+	local _parent_0 = SOUND -- 543
 	local _base_0 = { -- 543
-		name = "ADVERTKOM", -- 545
-		color = Color(210, 100, 0), -- 546
-		font = "Spleen_Chat", -- 547
-		cost = 50, -- 549
-		Handle = function(self, ply, lang, cmd, text) -- 549
-			if not (ply:Team() == TEAM_URCHIN) then -- 550
-				ply:Notify("<c=200,0,0>This power is NOT FOR YOU.") -- 551
-				return -- 552
-			end -- 550
-			if (ply:getDarkRPVar("money") or 0) < self.cost then -- 553
-				ply:Notify("<c=200,0,0>Advertising costs " .. tostring(self.cost) .. ". You're poor.") -- 554
-				return -- 555
-			end -- 553
-			return _class_0.__parent.__base.Handle(self, ply, lang, cmd, text) -- 556
-		end, -- 558
-		Process = function(self, ply, text) -- 558
-			return Chat.Autopretty(ply, text:upper()) -- 558
-		end -- 543
+		level = SNDLVL_NONE, -- 545
+		sound = (function() -- 545
+			local _accum_0 = { } -- 545
+			local _len_0 = 1 -- 545
+			for i = 1, 2 do -- 545
+				_accum_0[_len_0] = "changes" .. tostring(i) .. ".ogg" -- 545
+				_len_0 = _len_0 + 1 -- 545
+			end -- 545
+			return _accum_0 -- 545
+		end)() -- 543
 	} -- 543
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 558
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 545
 		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 543
 			_base_0[_key_0] = _val_0 -- 543
 		end -- 543
-	end -- 558
+	end -- 545
 	if _base_0.__index == nil then -- 543
 		_base_0.__index = _base_0 -- 543
-	end -- 558
+	end -- 545
 	setmetatable(_base_0, _parent_0.__base) -- 543
 	_class_0 = setmetatable({ -- 543
 		__init = function(self, ...) -- 543
 			return _class_0.__parent.__init(self, ...) -- 543
 		end, -- 543
 		__base = _base_0, -- 543
-		__name = "Advertcast", -- 543
+		__name = "DEUS", -- 543
 		__parent = _parent_0 -- 543
 	}, { -- 543
 		__index = function(cls, name) -- 543
@@ -1486,392 +1425,456 @@ do -- 543
 	if _parent_0.__inherited then -- 543
 		_parent_0.__inherited(_parent_0, _class_0) -- 543
 	end -- 543
-	Advertcast = _class_0 -- 543
-end -- 558
-local Xombocast -- 560
-do -- 560
-	local _class_0 -- 560
-	local _parent_0 = CHAT_CMD_IC -- 560
-	local _base_0 = { -- 560
-		name = "XOMBOKOM", -- 562
-		color = Color(210, 0, 0), -- 563
-		font = "Spleen_Chat", -- 565
-		Handle = function(self, ply, lang, cmd, text) -- 565
-			if not (ply:Team() == TEAM_WARDEN) then -- 566
-				ply:Notify("<c=200,0,0>This power is NOT FOR YOU.") -- 567
-				return -- 568
-			end -- 566
-			return _class_0.__parent.__base.Handle(self, ply, lang, cmd, text) -- 569
-		end, -- 571
-		Process = function(self, ply, text) -- 571
-			return Chat.Autopretty(ply, text:upper()) -- 571
-		end -- 560
-	} -- 560
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 571
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 560
-			_base_0[_key_0] = _val_0 -- 560
-		end -- 560
-	end -- 571
-	if _base_0.__index == nil then -- 560
-		_base_0.__index = _base_0 -- 560
-	end -- 571
-	setmetatable(_base_0, _parent_0.__base) -- 560
-	_class_0 = setmetatable({ -- 560
-		__init = function(self, ...) -- 560
-			return _class_0.__parent.__init(self, ...) -- 560
-		end, -- 560
-		__base = _base_0, -- 560
-		__name = "Xombocast", -- 560
-		__parent = _parent_0 -- 560
-	}, { -- 560
-		__index = function(cls, name) -- 560
-			local val = rawget(_base_0, name) -- 560
-			if val == nil then -- 560
-				local parent = rawget(cls, "__parent") -- 560
-				if parent then -- 560
-					return parent[name] -- 560
-				end -- 560
-			else -- 560
-				return val -- 560
-			end -- 560
-		end, -- 560
-		__call = function(cls, ...) -- 560
-			local _self_0 = setmetatable({ }, _base_0) -- 560
-			cls.__init(_self_0, ...) -- 560
-			return _self_0 -- 560
-		end -- 560
-	}) -- 560
-	_base_0.__class = _class_0 -- 560
-	if _parent_0.__inherited then -- 560
-		_parent_0.__inherited(_parent_0, _class_0) -- 560
-	end -- 560
-	Xombocast = _class_0 -- 560
-end -- 571
-local Broadcast -- 573
-do -- 573
-	local _class_0 -- 573
-	local _parent_0 = CHAT_CMD_IC -- 573
-	local _base_0 = { -- 573
-		name = "Broadcast", -- 575
-		desc = "Make them all listen.", -- 576
-		typing = "Decreeing...", -- 578
-		commands = { -- 578
-			"broadcast", -- 578
-			"ad" -- 578
-		}, -- 580
-		color = Color(200, 0, 0), -- 582
-		font = "Spleen_Chat", -- 584
-		Handle = function(self, ply, lang, cmd, text) -- 584
-			local _exp_0 = ply:Team() -- 585
-			if TEAM_URCHIN == _exp_0 then -- 586
-				return Advertcast:Handle(ply, lang, cmd, text) -- 587
-			elseif TEAM_WARDEN == _exp_0 then -- 588
-				return Xombocast:Handle(ply, lang, cmd, text) -- 589
-			end -- 589
-		end -- 573
-	} -- 573
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 589
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 573
-			_base_0[_key_0] = _val_0 -- 573
-		end -- 573
-	end -- 589
-	if _base_0.__index == nil then -- 573
-		_base_0.__index = _base_0 -- 573
-	end -- 589
-	setmetatable(_base_0, _parent_0.__base) -- 573
-	_class_0 = setmetatable({ -- 573
-		__init = function(self, ...) -- 573
-			return _class_0.__parent.__init(self, ...) -- 573
-		end, -- 573
-		__base = _base_0, -- 573
-		__name = "Broadcast", -- 573
-		__parent = _parent_0 -- 573
-	}, { -- 573
-		__index = function(cls, name) -- 573
-			local val = rawget(_base_0, name) -- 573
-			if val == nil then -- 573
-				local parent = rawget(cls, "__parent") -- 573
-				if parent then -- 573
-					return parent[name] -- 573
-				end -- 573
-			else -- 573
-				return val -- 573
-			end -- 573
-		end, -- 573
-		__call = function(cls, ...) -- 573
-			local _self_0 = setmetatable({ }, _base_0) -- 573
-			cls.__init(_self_0, ...) -- 573
-			return _self_0 -- 573
-		end -- 573
-	}) -- 573
-	_base_0.__class = _class_0 -- 573
-	if _parent_0.__inherited then -- 573
-		_parent_0.__inherited(_parent_0, _class_0) -- 573
-	end -- 573
-	Broadcast = _class_0 -- 573
-end -- 589
-local Godcast -- 591
-do -- 591
-	local _class_0 -- 591
-	local _parent_0 = CHAT_CMD_IC -- 591
-	local _base_0 = { -- 591
-		name = "Godcast", -- 593
-		desc = "Make them all listen.", -- 594
-		typing = "Decreeing...", -- 596
-		commands = { -- 596
-			"godcast", -- 596
-			"god" -- 596
-		}, -- 598
-		color = Color(0, 0, 0), -- 600
-		font = "Spleen_Chat", -- 602
-		Process = function(self, ply, text) -- 602
-			return Chat.Autopretty(ply, text:upper()) -- 602
-		end, -- 604
-		Handle = function(self, ply, lang, cmd, text) -- 604
-			if not ply:IsSuperAdmin() then -- 605
-				ply:Notify("<c=200,0,0>This power is NOT FOR YOU.") -- 606
-				return -- 607
-			end -- 605
-			return _class_0.__parent.__base.Handle(self, ply, lang, cmd, text) -- 608
-		end -- 591
-	} -- 591
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 608
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 591
-			_base_0[_key_0] = _val_0 -- 591
-		end -- 591
-	end -- 608
-	if _base_0.__index == nil then -- 591
-		_base_0.__index = _base_0 -- 591
-	end -- 608
-	setmetatable(_base_0, _parent_0.__base) -- 591
-	_class_0 = setmetatable({ -- 591
-		__init = function(self, ...) -- 591
-			return _class_0.__parent.__init(self, ...) -- 591
-		end, -- 591
-		__base = _base_0, -- 591
-		__name = "Godcast", -- 591
-		__parent = _parent_0 -- 591
-	}, { -- 591
-		__index = function(cls, name) -- 591
-			local val = rawget(_base_0, name) -- 591
-			if val == nil then -- 591
-				local parent = rawget(cls, "__parent") -- 591
-				if parent then -- 591
-					return parent[name] -- 591
-				end -- 591
-			else -- 591
-				return val -- 591
-			end -- 591
-		end, -- 591
-		__call = function(cls, ...) -- 591
-			local _self_0 = setmetatable({ }, _base_0) -- 591
-			cls.__init(_self_0, ...) -- 591
-			return _self_0 -- 591
-		end -- 591
-	}) -- 591
-	_base_0.__class = _class_0 -- 591
-	if _parent_0.__inherited then -- 591
-		_parent_0.__inherited(_parent_0, _class_0) -- 591
-	end -- 591
-	Godcast = _class_0 -- 591
-end -- 608
-if CLIENT then -- 610
-	Xombocast.OnReceive = function(self, data) -- 611
-		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[XOMBOKOM] <wiggle>" .. tostring(data.text) -- 611
-	end -- 611
-	Godcast.OnReceive = function(self, data) -- 612
-		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[ORACLEKOM] <wiggle>" .. tostring(data.text) -- 612
+	DEUS = _class_0 -- 543
+end -- 545
+local Advertcast -- 547
+do -- 547
+	local _class_0 -- 547
+	local _parent_0 = CHAT_CMD_IC -- 547
+	local _base_0 = { -- 547
+		name = "ADVERTKOM", -- 549
+		color = Color(210, 100, 0), -- 550
+		font = "Spleen_Chat", -- 551
+		cost = 50, -- 553
+		Handle = function(self, ply, lang, cmd, text) -- 553
+			if not (ply:Team() == TEAM_URCHIN) then -- 554
+				ply:Notify("<c=200,0,0>This power is NOT FOR YOU.") -- 555
+				return -- 556
+			end -- 554
+			if (ply:getDarkRPVar("money") or 0) < self.cost then -- 557
+				ply:Notify("<c=200,0,0>Advertising costs " .. tostring(self.cost) .. ". You're poor.") -- 558
+				return -- 559
+			end -- 557
+			return _class_0.__parent.__base.Handle(self, ply, lang, cmd, text) -- 560
+		end, -- 562
+		Process = function(self, ply, text) -- 562
+			return Chat.Autopretty(ply, text:upper()) -- 562
+		end -- 547
+	} -- 547
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 562
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 547
+			_base_0[_key_0] = _val_0 -- 547
+		end -- 547
+	end -- 562
+	if _base_0.__index == nil then -- 547
+		_base_0.__index = _base_0 -- 547
+	end -- 562
+	setmetatable(_base_0, _parent_0.__base) -- 547
+	_class_0 = setmetatable({ -- 547
+		__init = function(self, ...) -- 547
+			return _class_0.__parent.__init(self, ...) -- 547
+		end, -- 547
+		__base = _base_0, -- 547
+		__name = "Advertcast", -- 547
+		__parent = _parent_0 -- 547
+	}, { -- 547
+		__index = function(cls, name) -- 547
+			local val = rawget(_base_0, name) -- 547
+			if val == nil then -- 547
+				local parent = rawget(cls, "__parent") -- 547
+				if parent then -- 547
+					return parent[name] -- 547
+				end -- 547
+			else -- 547
+				return val -- 547
+			end -- 547
+		end, -- 547
+		__call = function(cls, ...) -- 547
+			local _self_0 = setmetatable({ }, _base_0) -- 547
+			cls.__init(_self_0, ...) -- 547
+			return _self_0 -- 547
+		end -- 547
+	}) -- 547
+	_base_0.__class = _class_0 -- 547
+	if _parent_0.__inherited then -- 547
+		_parent_0.__inherited(_parent_0, _class_0) -- 547
+	end -- 547
+	Advertcast = _class_0 -- 547
+end -- 562
+local Xombocast -- 564
+do -- 564
+	local _class_0 -- 564
+	local _parent_0 = CHAT_CMD_IC -- 564
+	local _base_0 = { -- 564
+		name = "XOMBOKOM", -- 566
+		color = Color(210, 0, 0), -- 567
+		font = "Spleen_Chat", -- 569
+		Handle = function(self, ply, lang, cmd, text) -- 569
+			if not (ply:Team() == TEAM_WARDEN) then -- 570
+				ply:Notify("<c=200,0,0>This power is NOT FOR YOU.") -- 571
+				return -- 572
+			end -- 570
+			return _class_0.__parent.__base.Handle(self, ply, lang, cmd, text) -- 573
+		end, -- 575
+		Process = function(self, ply, text) -- 575
+			return Chat.Autopretty(ply, text:upper()) -- 575
+		end -- 564
+	} -- 564
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 575
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 564
+			_base_0[_key_0] = _val_0 -- 564
+		end -- 564
+	end -- 575
+	if _base_0.__index == nil then -- 564
+		_base_0.__index = _base_0 -- 564
+	end -- 575
+	setmetatable(_base_0, _parent_0.__base) -- 564
+	_class_0 = setmetatable({ -- 564
+		__init = function(self, ...) -- 564
+			return _class_0.__parent.__init(self, ...) -- 564
+		end, -- 564
+		__base = _base_0, -- 564
+		__name = "Xombocast", -- 564
+		__parent = _parent_0 -- 564
+	}, { -- 564
+		__index = function(cls, name) -- 564
+			local val = rawget(_base_0, name) -- 564
+			if val == nil then -- 564
+				local parent = rawget(cls, "__parent") -- 564
+				if parent then -- 564
+					return parent[name] -- 564
+				end -- 564
+			else -- 564
+				return val -- 564
+			end -- 564
+		end, -- 564
+		__call = function(cls, ...) -- 564
+			local _self_0 = setmetatable({ }, _base_0) -- 564
+			cls.__init(_self_0, ...) -- 564
+			return _self_0 -- 564
+		end -- 564
+	}) -- 564
+	_base_0.__class = _class_0 -- 564
+	if _parent_0.__inherited then -- 564
+		_parent_0.__inherited(_parent_0, _class_0) -- 564
+	end -- 564
+	Xombocast = _class_0 -- 564
+end -- 575
+local Broadcast -- 577
+do -- 577
+	local _class_0 -- 577
+	local _parent_0 = CHAT_CMD_IC -- 577
+	local _base_0 = { -- 577
+		name = "Broadcast", -- 579
+		desc = "Make them all listen.", -- 580
+		typing = "Decreeing...", -- 582
+		commands = { -- 582
+			"broadcast", -- 582
+			"ad" -- 582
+		}, -- 584
+		color = Color(200, 0, 0), -- 586
+		font = "Spleen_Chat", -- 588
+		Handle = function(self, ply, lang, cmd, text) -- 588
+			local _exp_0 = ply:Team() -- 589
+			if TEAM_URCHIN == _exp_0 then -- 590
+				return Advertcast:Handle(ply, lang, cmd, text) -- 591
+			elseif TEAM_WARDEN == _exp_0 then -- 592
+				return Xombocast:Handle(ply, lang, cmd, text) -- 593
+			end -- 593
+		end -- 577
+	} -- 577
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 593
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 577
+			_base_0[_key_0] = _val_0 -- 577
+		end -- 577
+	end -- 593
+	if _base_0.__index == nil then -- 577
+		_base_0.__index = _base_0 -- 577
+	end -- 593
+	setmetatable(_base_0, _parent_0.__base) -- 577
+	_class_0 = setmetatable({ -- 577
+		__init = function(self, ...) -- 577
+			return _class_0.__parent.__init(self, ...) -- 577
+		end, -- 577
+		__base = _base_0, -- 577
+		__name = "Broadcast", -- 577
+		__parent = _parent_0 -- 577
+	}, { -- 577
+		__index = function(cls, name) -- 577
+			local val = rawget(_base_0, name) -- 577
+			if val == nil then -- 577
+				local parent = rawget(cls, "__parent") -- 577
+				if parent then -- 577
+					return parent[name] -- 577
+				end -- 577
+			else -- 577
+				return val -- 577
+			end -- 577
+		end, -- 577
+		__call = function(cls, ...) -- 577
+			local _self_0 = setmetatable({ }, _base_0) -- 577
+			cls.__init(_self_0, ...) -- 577
+			return _self_0 -- 577
+		end -- 577
+	}) -- 577
+	_base_0.__class = _class_0 -- 577
+	if _parent_0.__inherited then -- 577
+		_parent_0.__inherited(_parent_0, _class_0) -- 577
+	end -- 577
+	Broadcast = _class_0 -- 577
+end -- 593
+local Godcast -- 595
+do -- 595
+	local _class_0 -- 595
+	local _parent_0 = CHAT_CMD_IC -- 595
+	local _base_0 = { -- 595
+		name = "Godcast", -- 597
+		desc = "Make them all listen.", -- 598
+		typing = "Decreeing...", -- 600
+		commands = { -- 600
+			"godcast", -- 600
+			"god" -- 600
+		}, -- 602
+		color = Color(0, 0, 0), -- 604
+		font = "Spleen_Chat", -- 606
+		Process = function(self, ply, text) -- 606
+			return Chat.Autopretty(ply, text:upper()) -- 606
+		end, -- 608
+		Handle = function(self, ply, lang, cmd, text) -- 608
+			if not ply:IsSuperAdmin() then -- 609
+				ply:Notify("<c=200,0,0>This power is NOT FOR YOU.") -- 610
+				return -- 611
+			end -- 609
+			return _class_0.__parent.__base.Handle(self, ply, lang, cmd, text) -- 612
+		end -- 595
+	} -- 595
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 612
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 595
+			_base_0[_key_0] = _val_0 -- 595
+		end -- 595
 	end -- 612
-	Advertcast.OnReceive = function(self, data) -- 613
-		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[AD] <wiggle>" .. tostring(data.text) -- 613
-	end -- 613
-end -- 610
-if SERVER then -- 614
-	Xombocast.Parse = function(self, ply, lang, cmd, text) -- 615
-		text = self:Process(ply, text) -- 616
-		ply:EmitSound("XOMBOKOM") -- 617
-		return { -- 618
-			text = text -- 618
-		} -- 618
+	if _base_0.__index == nil then -- 595
+		_base_0.__index = _base_0 -- 595
+	end -- 612
+	setmetatable(_base_0, _parent_0.__base) -- 595
+	_class_0 = setmetatable({ -- 595
+		__init = function(self, ...) -- 595
+			return _class_0.__parent.__init(self, ...) -- 595
+		end, -- 595
+		__base = _base_0, -- 595
+		__name = "Godcast", -- 595
+		__parent = _parent_0 -- 595
+	}, { -- 595
+		__index = function(cls, name) -- 595
+			local val = rawget(_base_0, name) -- 595
+			if val == nil then -- 595
+				local parent = rawget(cls, "__parent") -- 595
+				if parent then -- 595
+					return parent[name] -- 595
+				end -- 595
+			else -- 595
+				return val -- 595
+			end -- 595
+		end, -- 595
+		__call = function(cls, ...) -- 595
+			local _self_0 = setmetatable({ }, _base_0) -- 595
+			cls.__init(_self_0, ...) -- 595
+			return _self_0 -- 595
+		end -- 595
+	}) -- 595
+	_base_0.__class = _class_0 -- 595
+	if _parent_0.__inherited then -- 595
+		_parent_0.__inherited(_parent_0, _class_0) -- 595
+	end -- 595
+	Godcast = _class_0 -- 595
+end -- 612
+if CLIENT then -- 614
+	Xombocast.OnReceive = function(self, data) -- 615
+		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[XOMBOKOM] <wiggle>" .. tostring(data.text) -- 615
 	end -- 615
-	Advertcast.Parse = function(self, ply, lang, cmd, text) -- 620
-		text = self:Process(ply, text) -- 621
-		ply:AddMoney(-self.cost, "Advertisement") -- 622
-		ply:EmitSound("ADVERTKOM") -- 623
-		return { -- 624
-			text = text -- 624
-		} -- 624
-	end -- 620
-	Godcast.Parse = function(self, ply, lang, cmd, text) -- 626
-		text = self:Process(ply, text) -- 627
-		ply:EmitSound("DEUS") -- 628
-		ply:AddDespair(5) -- 629
-		net.Start("evilrp_frighten") -- 630
-		net.Send(ply) -- 631
-		ply:Notify("<c=200,0,0> " .. tostring(text) .. ".") -- 632
-		return { -- 633
-			text = text -- 633
-		} -- 633
-	end -- 626
+	Godcast.OnReceive = function(self, data) -- 616
+		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[ORACLEKOM] <wiggle>" .. tostring(data.text) -- 616
+	end -- 616
+	Advertcast.OnReceive = function(self, data) -- 617
+		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[AD] <wiggle>" .. tostring(data.text) -- 617
+	end -- 617
 end -- 614
-local OOC -- 636
-do -- 636
-	local _class_0 -- 636
-	local _parent_0 = CHAT_CMD -- 636
-	local _base_0 = { -- 636
-		name = "OOC", -- 638
-		desc = "Global out-of-character chat.", -- 639
-		typing = "Typing...", -- 641
-		commands = { -- 641
-			"ooc" -- 641
-		}, -- 642
-		aliases = { -- 642
-			"//" -- 642
-		}, -- 644
-		tabs = TAB_OOC, -- 645
-		log_category = "ooc", -- 647
-		color = Color(200, 0, 0), -- 649
-		font = "Spleen_Chat_Small" -- 636
-	} -- 636
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 649
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 636
-			_base_0[_key_0] = _val_0 -- 636
-		end -- 636
-	end -- 649
-	if _base_0.__index == nil then -- 636
-		_base_0.__index = _base_0 -- 636
-	end -- 649
-	setmetatable(_base_0, _parent_0.__base) -- 636
-	_class_0 = setmetatable({ -- 636
-		__init = function(self, ...) -- 636
-			return _class_0.__parent.__init(self, ...) -- 636
-		end, -- 636
-		__base = _base_0, -- 636
-		__name = "OOC", -- 636
-		__parent = _parent_0 -- 636
-	}, { -- 636
-		__index = function(cls, name) -- 636
-			local val = rawget(_base_0, name) -- 636
-			if val == nil then -- 636
-				local parent = rawget(cls, "__parent") -- 636
-				if parent then -- 636
-					return parent[name] -- 636
-				end -- 636
-			else -- 636
-				return val -- 636
-			end -- 636
-		end, -- 636
-		__call = function(cls, ...) -- 636
-			local _self_0 = setmetatable({ }, _base_0) -- 636
-			cls.__init(_self_0, ...) -- 636
-			return _self_0 -- 636
-		end -- 636
-	}) -- 636
-	_base_0.__class = _class_0 -- 636
-	if _parent_0.__inherited then -- 636
-		_parent_0.__inherited(_parent_0, _class_0) -- 636
-	end -- 636
-	OOC = _class_0 -- 636
-end -- 649
-if CLIENT then -- 651
-	OOC.OnReceive = function(self, data) -- 652
-		local prefix -- 653
-		if data.rainbow_name then -- 654
-			prefix = "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[OOC]</c> <rgb=1,13,30>" .. tostring(data.name) .. "</rgb>" -- 655
-		else -- 657
-			prefix = "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[OOC]</c> <c=" .. tostring(data.color) .. ">" .. tostring(data.name) .. "</c>" -- 657
-		end -- 654
-		return tostring(prefix) .. ": " .. tostring(data.text) -- 658
-	end -- 652
-end -- 651
-if SERVER then -- 659
-	OOC.Parse = function(self, ply, lang, cmd, text) -- 662
-		local sid = ply:SteamID() -- 663
-		local r = util.SharedRandom(sid, 0, 255, 1) -- 664
-		local g = util.SharedRandom(sid, 0, 255, 2) -- 665
-		local b = util.SharedRandom(sid, 0, 255, 3) -- 666
-		local color = Color(r, g, b) -- 667
-		local rainbow_name = ply:HasDonation("rainbow") and (ply:GetInfoNum("lfr_rainbow_username", 1) == 1) -- 668
-		return { -- 669
-			name = ply:SteamName(), -- 669
-			color = color, -- 669
-			text = text, -- 669
-			rainbow_name = rainbow_name -- 669
-		} -- 669
-	end -- 662
-end -- 659
-local LOOC -- 672
-do -- 672
-	local _class_0 -- 672
-	local _parent_0 = CHAT_CMD -- 672
-	local _base_0 = { -- 672
-		name = "Local OOC", -- 674
-		desc = "Local out-of-character chat.", -- 675
-		typing = "Typing...", -- 677
-		commands = { -- 677
-			"looc" -- 677
-		}, -- 678
-		aliases = { -- 678
-			"[[", -- 678
-			".//" -- 678
-		}, -- 680
-		range = 400, -- 682
-		tabs = TABS_LOOC, -- 683
-		log_category = "ooc", -- 685
-		color = Color(138, 185, 209), -- 687
-		font = "Spleen_Chat_Small" -- 672
-	} -- 672
-	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 687
-		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 672
-			_base_0[_key_0] = _val_0 -- 672
-		end -- 672
-	end -- 687
-	if _base_0.__index == nil then -- 672
-		_base_0.__index = _base_0 -- 672
-	end -- 687
-	setmetatable(_base_0, _parent_0.__base) -- 672
-	_class_0 = setmetatable({ -- 672
-		__init = function(self, ...) -- 672
-			return _class_0.__parent.__init(self, ...) -- 672
-		end, -- 672
-		__base = _base_0, -- 672
-		__name = "LOOC", -- 672
-		__parent = _parent_0 -- 672
-	}, { -- 672
-		__index = function(cls, name) -- 672
-			local val = rawget(_base_0, name) -- 672
-			if val == nil then -- 672
-				local parent = rawget(cls, "__parent") -- 672
-				if parent then -- 672
-					return parent[name] -- 672
-				end -- 672
-			else -- 672
-				return val -- 672
-			end -- 672
-		end, -- 672
-		__call = function(cls, ...) -- 672
-			local _self_0 = setmetatable({ }, _base_0) -- 672
-			cls.__init(_self_0, ...) -- 672
-			return _self_0 -- 672
-		end -- 672
-	}) -- 672
-	_base_0.__class = _class_0 -- 672
-	if _parent_0.__inherited then -- 672
-		_parent_0.__inherited(_parent_0, _class_0) -- 672
-	end -- 672
-	LOOC = _class_0 -- 672
-end -- 687
-if CLIENT then -- 689
-	LOOC.OnReceive = function(self, data) -- 690
-		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[OOC-LOCAL]</c> <c=" .. tostring(data.color) .. ">" .. tostring(data.name) .. "</c>: " .. tostring(data.text) -- 690
-	end -- 690
-end -- 689
-if SERVER then -- 691
-	LOOC.Parse = function(self, ply, lang, cmd, text) -- 692
-		return { -- 692
-			name = ply:Name(), -- 692
-			color = team.GetColor(ply:Team()), -- 692
-			text = text -- 692
-		} -- 692
-	end -- 692
+if SERVER then -- 618
+	Xombocast.Parse = function(self, ply, lang, cmd, text) -- 619
+		text = self:Process(ply, text) -- 620
+		ply:EmitSound("XOMBOKOM") -- 621
+		return { -- 622
+			text = text -- 622
+		} -- 622
+	end -- 619
+	Advertcast.Parse = function(self, ply, lang, cmd, text) -- 624
+		text = self:Process(ply, text) -- 625
+		ply:AddMoney(-self.cost, "Advertisement") -- 626
+		ply:EmitSound("ADVERTKOM") -- 627
+		return { -- 628
+			text = text -- 628
+		} -- 628
+	end -- 624
+	Godcast.Parse = function(self, ply, lang, cmd, text) -- 630
+		text = self:Process(ply, text) -- 631
+		ply:EmitSound("DEUS") -- 632
+		ply:AddDespair(5) -- 633
+		net.Start("evilrp_frighten") -- 634
+		net.Send(ply) -- 635
+		ply:Notify("<c=200,0,0> " .. tostring(text) .. ".") -- 636
+		return { -- 637
+			text = text -- 637
+		} -- 637
+	end -- 630
+end -- 618
+local OOC -- 640
+do -- 640
+	local _class_0 -- 640
+	local _parent_0 = CHAT_CMD -- 640
+	local _base_0 = { -- 640
+		name = "OOC", -- 642
+		desc = "Global out-of-character chat.", -- 643
+		typing = "Typing...", -- 645
+		commands = { -- 645
+			"ooc" -- 645
+		}, -- 646
+		aliases = { -- 646
+			"//" -- 646
+		}, -- 648
+		tabs = TAB_OOC, -- 649
+		log_category = "ooc", -- 651
+		color = Color(200, 0, 0), -- 653
+		font = "Spleen_Chat_Small" -- 640
+	} -- 640
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 653
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 640
+			_base_0[_key_0] = _val_0 -- 640
+		end -- 640
+	end -- 653
+	if _base_0.__index == nil then -- 640
+		_base_0.__index = _base_0 -- 640
+	end -- 653
+	setmetatable(_base_0, _parent_0.__base) -- 640
+	_class_0 = setmetatable({ -- 640
+		__init = function(self, ...) -- 640
+			return _class_0.__parent.__init(self, ...) -- 640
+		end, -- 640
+		__base = _base_0, -- 640
+		__name = "OOC", -- 640
+		__parent = _parent_0 -- 640
+	}, { -- 640
+		__index = function(cls, name) -- 640
+			local val = rawget(_base_0, name) -- 640
+			if val == nil then -- 640
+				local parent = rawget(cls, "__parent") -- 640
+				if parent then -- 640
+					return parent[name] -- 640
+				end -- 640
+			else -- 640
+				return val -- 640
+			end -- 640
+		end, -- 640
+		__call = function(cls, ...) -- 640
+			local _self_0 = setmetatable({ }, _base_0) -- 640
+			cls.__init(_self_0, ...) -- 640
+			return _self_0 -- 640
+		end -- 640
+	}) -- 640
+	_base_0.__class = _class_0 -- 640
+	if _parent_0.__inherited then -- 640
+		_parent_0.__inherited(_parent_0, _class_0) -- 640
+	end -- 640
+	OOC = _class_0 -- 640
+end -- 653
+if CLIENT then -- 655
+	OOC.OnReceive = function(self, data) -- 656
+		local prefix -- 657
+		if data.rainbow_name then -- 658
+			prefix = "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[OOC]</c> <rgb=1,13,30>" .. tostring(data.name) .. "</rgb>" -- 659
+		else -- 661
+			prefix = "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[OOC]</c> <c=" .. tostring(data.color) .. ">" .. tostring(data.name) .. "</c>" -- 661
+		end -- 658
+		return tostring(prefix) .. ": " .. tostring(data.text) -- 662
+	end -- 656
+end -- 655
+if SERVER then -- 663
+	OOC.Parse = function(self, ply, lang, cmd, text) -- 666
+		local sid = ply:SteamID() -- 667
+		local r = util.SharedRandom(sid, 0, 255, 1) -- 668
+		local g = util.SharedRandom(sid, 0, 255, 2) -- 669
+		local b = util.SharedRandom(sid, 0, 255, 3) -- 670
+		local color = Color(r, g, b) -- 671
+		local rainbow_name = ply:HasDonation("rainbow") and (ply:GetInfoNum("lfr_rainbow_username", 1) == 1) -- 672
+		return { -- 673
+			name = ply:SteamName(), -- 673
+			color = color, -- 673
+			text = text, -- 673
+			rainbow_name = rainbow_name -- 673
+		} -- 673
+	end -- 666
+end -- 663
+local LOOC -- 676
+do -- 676
+	local _class_0 -- 676
+	local _parent_0 = CHAT_CMD -- 676
+	local _base_0 = { -- 676
+		name = "Local OOC", -- 678
+		desc = "Local out-of-character chat.", -- 679
+		typing = "Typing...", -- 681
+		commands = { -- 681
+			"looc" -- 681
+		}, -- 682
+		aliases = { -- 682
+			"[[", -- 682
+			".//" -- 682
+		}, -- 684
+		range = 400, -- 686
+		tabs = TABS_LOOC, -- 687
+		log_category = "ooc", -- 689
+		color = Color(138, 185, 209), -- 691
+		font = "Spleen_Chat_Small" -- 676
+	} -- 676
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 691
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 676
+			_base_0[_key_0] = _val_0 -- 676
+		end -- 676
+	end -- 691
+	if _base_0.__index == nil then -- 676
+		_base_0.__index = _base_0 -- 676
+	end -- 691
+	setmetatable(_base_0, _parent_0.__base) -- 676
+	_class_0 = setmetatable({ -- 676
+		__init = function(self, ...) -- 676
+			return _class_0.__parent.__init(self, ...) -- 676
+		end, -- 676
+		__base = _base_0, -- 676
+		__name = "LOOC", -- 676
+		__parent = _parent_0 -- 676
+	}, { -- 676
+		__index = function(cls, name) -- 676
+			local val = rawget(_base_0, name) -- 676
+			if val == nil then -- 676
+				local parent = rawget(cls, "__parent") -- 676
+				if parent then -- 676
+					return parent[name] -- 676
+				end -- 676
+			else -- 676
+				return val -- 676
+			end -- 676
+		end, -- 676
+		__call = function(cls, ...) -- 676
+			local _self_0 = setmetatable({ }, _base_0) -- 676
+			cls.__init(_self_0, ...) -- 676
+			return _self_0 -- 676
+		end -- 676
+	}) -- 676
+	_base_0.__class = _class_0 -- 676
+	if _parent_0.__inherited then -- 676
+		_parent_0.__inherited(_parent_0, _class_0) -- 676
+	end -- 676
+	LOOC = _class_0 -- 676
 end -- 691
+if CLIENT then -- 693
+	LOOC.OnReceive = function(self, data) -- 694
+		return "<font=" .. tostring(self.font) .. "><c=" .. tostring(self.color) .. ">[OOC-LOCAL]</c> <c=" .. tostring(data.color) .. ">" .. tostring(data.name) .. "</c>: " .. tostring(data.text) -- 694
+	end -- 694
+end -- 693
+if SERVER then -- 695
+	LOOC.Parse = function(self, ply, lang, cmd, text) -- 696
+		return { -- 696
+			name = ply:Name(), -- 696
+			color = team.GetColor(ply:Team()), -- 696
+			text = text -- 696
+		} -- 696
+	end -- 696
+end -- 695

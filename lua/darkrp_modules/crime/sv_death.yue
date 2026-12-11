@@ -2,8 +2,8 @@ justice = (ply, attacker, dmg) ->
   return unless ply and IsValid(ply)
   return unless ply\IsPlayer!
   return unless ply\Wanted!
-  Chat.Announce("GENERIC","<c=230,0,0>Despicable criminal #{ply\Name!} was slain. Good riddance!")
   ply\MakeUnwanted!
+  Chat.Announce("GENERIC","<c=230,0,0>#{ply\Name!} was Terminated. Happy retirement!")
   return unless attacker and IsValid(attacker)
   return unless attacker\IsPlayer!
   return if attacker\Wanted!

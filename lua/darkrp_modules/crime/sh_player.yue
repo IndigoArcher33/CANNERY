@@ -6,16 +6,15 @@ meta[k] = v for k, v in pairs {
     ct = CurTime!
     @SetWantedSince(ct)
     @SetWantedUntil(ct + dur)
-    for ply in *player.GetAll!
-      Chat.Announce("GENERIC","<c=230,0,0>#{@Name!} is WANTED for #{why}!")
-      for term in *ents.FindByClass("terminal*")
-        continue unless IsValid(term)
-        switch term\GetOS!
-          when "public"
-            net.Start"evilrp_terminal_flicker"
-            net.WriteUInt(16, term\EntIndex!)
-            net.Broadcast!
-            gterm\Broadcast term, "#{@Name!} IS WANTED FOR #{why\upper!}.", GT_COL_ERR
+    Chat.Announce("GENERIC","<c=230,0,0>#{@Name!} is WANTED for #{why}!")
+    for term in *ents.FindByClass("terminal*")
+      continue unless IsValid(term)
+      switch term\GetOS!
+        when "public"
+          net.Start"evilrp_terminal_flicker"
+          net.WriteUInt(term\EntIndex!, 16)
+          net.Broadcast!
+          gterm\Broadcast term, "#{@Name!} IS WANTED FOR #{why\upper!}.", GT_COL_ERR
     @EmitSound("ambient/alarms/manhack_alert_pass1.wav", 0, math.random(60,80)) for i=1,3
   Wanted: =>
     wanted_until = @WantedUntil!

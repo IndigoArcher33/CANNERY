@@ -168,6 +168,9 @@ if SERVER
     targets = {targets} unless istable(targets)
     netstream.Send targets, "SendChat", data
 
+  Chat.Announce = (name, data) ->
+    Chat.Send name, data, player.GetAll!
+
   GM.PlayerSay = (ply, text, t) =>
     Chat.Parse ply, text
     return ""

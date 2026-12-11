@@ -45,6 +45,7 @@ class Ticket extends ITEM
     ply\SetPos pos
     ply\SetEyeAngles ang
     ply\AddStemCells cells
+    ply\ClearGoals!
     @Remove!
 
 class TicketMachine extends ENTITY

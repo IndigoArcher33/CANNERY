@@ -10,8 +10,8 @@ justice = function(ply, attacker, dmg) -- 1
 	if not ply:Wanted() then -- 4
 		return -- 4
 	end -- 4
-	Chat.Announce("GENERIC", "<c=230,0,0>Despicable criminal " .. tostring(ply:Name()) .. " was slain. Good riddance!") -- 5
-	ply:MakeUnwanted() -- 6
+	ply:MakeUnwanted() -- 5
+	Chat.Announce("GENERIC", "<c=230,0,0>" .. tostring(ply:Name()) .. " was Terminated. Happy retirement!") -- 6
 	if not (attacker and IsValid(attacker)) then -- 7
 		return -- 7
 	end -- 7

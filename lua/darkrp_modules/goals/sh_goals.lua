@@ -306,37 +306,41 @@ for k, v in pairs({ -- 36
 }) do -- 81
 	meta[k] = v -- 35
 end -- 35
-if not SERVER then -- 84
-	return -- 84
-end -- 84
-hook.Add("EvilRP_FoodCanned", "evilrp_goal_canman", function(submitter, canned) -- 87
-	if not (IsValid(submitter) and submitter:IsPlayer()) then -- 88
-		return -- 88
-	end -- 88
-	return submitter:AddGoalProgress(GOAL_CANMAN, 1) -- 89
-end) -- 87
-hook.Add("OnNPCKilled", "evilrp_goal_ratslayer", function(npc, attacker) -- 92
-	if not (IsValid(npc) and npc:GetClass() == "rat") then -- 93
+if not SERVER then -- 83
+	return -- 83
+end -- 83
+hook.Add("EvilRP_FoodCanned", "evilrp_goal_canman", function(submitter, canned) -- 86
+	if not (IsValid(submitter) and submitter:IsPlayer()) then -- 87
+		return -- 87
+	end -- 87
+	return submitter:AddGoalProgress(GOAL_CANMAN, 1) -- 88
+end) -- 86
+hook.Add("OnNPCKilled", "evilrp_goal_ratslayer", function(npc, attacker) -- 91
+	if not (IsValid(npc) and npc:GetClass() == "rat") then -- 92
+		return -- 92
+	end -- 92
+	if not (IsValid(attacker) and attacker:IsPlayer()) then -- 93
 		return -- 93
 	end -- 93
-	if not (IsValid(attacker) and attacker:IsPlayer()) then -- 94
-		return -- 94
-	end -- 94
-	return attacker:AddGoalProgress(GOAL_RATSLAYER, 1) -- 95
-end) -- 92
-local SHOPAHOLIC_IGNORED = { -- 98
-	Dropped = true, -- 98
-	Ticket = true -- 98
-} -- 98
-hook.Add("EvilRP_MoneyChanged", "evilrp_goal_shopaholic", function(ply, amt, src) -- 99
-	if not (amt < 0) then -- 100
+	return attacker:AddGoalProgress(GOAL_RATSLAYER, 1) -- 94
+end) -- 91
+local SHOPAHOLIC_IGNORED = { -- 97
+	Dropped = true, -- 97
+	Ticket = true -- 97
+} -- 97
+hook.Add("EvilRP_MoneyChanged", "evilrp_goal_shopaholic", function(ply, amt, src) -- 98
+	if not (amt < 0) then -- 99
+		return -- 99
+	end -- 99
+	if SHOPAHOLIC_IGNORED[src] then -- 100
 		return -- 100
 	end -- 100
-	if SHOPAHOLIC_IGNORED[src] then -- 101
-		return -- 101
-	end -- 101
-	return ply:AddGoalProgress(GOAL_SHOPAHOLIC, -amt) -- 102
-end) -- 99
-return hook.Add("EvilRP_PlayerLeaving", "evilrp_goal_hoarder", function(ply) -- 105
-	return ply:SetGoalProgress(GOAL_HOARDER, table.Count(ply.darkRPPocket or { })) -- 106
-end) -- 106
+	return ply:AddGoalProgress(GOAL_SHOPAHOLIC, -amt) -- 101
+end) -- 98
+hook.Add("EvilRP_PlayerLeaving", "evilrp_goal_hoarder", function(ply) -- 104
+	return ply:SetGoalProgress(GOAL_HOARDER, table.Count(ply.darkRPPocket or { })) -- 105
+end) -- 104
+return hook.Add("PlayerDeath", "evilrp_goal_reset", function(ply) -- 108
+	ply:ClearGoals() -- 109
+	return -- 110
+end) -- 110
