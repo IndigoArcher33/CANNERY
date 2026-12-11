@@ -31,6 +31,11 @@ global MUSIC =
         artist: "Amanita"
         path: "placenta/music/ghost.ogg"
         duration: 114
+    work: -- working hard at the recycling plant
+      * name: "All Hail The Fishmen"
+        artist: "W2D"
+        path: "cannery/music/allhailthefishmen.ogg"
+        loop: true
     menu:
       * name: "Bleed Me An Ocean"
         artist: "Acid Bath"
@@ -130,11 +135,32 @@ global MUSIC =
     AMBIENCE_COOLDOWN = CurTime! + 10
     @CreateAmbient!
 
+  -- working hard at the recycling plant (see recycling/sv_hardwork)
+  IsWorkingHard: =>
+    lp = LocalPlayer!
+    return false unless IsValid(lp) and lp\Alive!
+    return false if lp.InMainMenu or (not lp.Team) or lp\Team! == TEAM_GHOST
+    lp\GetNWFloat("evilrp_working_hard_until", 0) > CurTime!
+
+  -- fade a channel out over `time` seconds, then stop it
+  FadeOut: (chan, time=3) =>
+    return unless IsValid chan
+    start = chan\GetVolume!
+    steps = 30
+    for i = 1, steps
+      timer.Simple time * i / steps, ->
+        return unless IsValid chan
+        if i == steps
+          chan\Stop!
+        else
+          chan\SetVolume start * (1 - i / steps)
+
   CreateAmbient: =>
     vol = 0.666
     songs = @songs.living
     lp = LocalPlayer!
     return unless IsValid(lp)
+    songs = @songs.work if @IsWorkingHard!
     autostitcher = lp\GetNWEntity("evilrp_autostitcher", NULL)
     if IsValid(autostitcher) and autostitcher\GetPatient! == lp
       songs = @songs.autostitcher
@@ -147,6 +173,10 @@ global MUSIC =
     import path, duration from song
     sound.PlayFile "sound/#{song.path}", "noblock", (amb) ->
       if IsValid amb
+        -- the shift ended while the work song was loading
+        if song.loop and not @IsWorkingHard!
+          amb\Stop!
+          return
         AMBIENCE\Stop! if IsValid AMBIENCE
 
         amb\SetVolume vol
@@ -164,7 +194,12 @@ global MUSIC =
           Color(150,150,150),
           "...\n"
 
-        AMBIENCE_COOLDOWN = CurTime! + duration + math.random(6,666)
+        if song.loop
+          -- loops until something fades it out
+          amb\EnableLooping true
+          AMBIENCE_COOLDOWN = math.huge
+        else
+          AMBIENCE_COOLDOWN = CurTime! + duration + math.random(6,666)
 
 if SERVER
   util.AddNetworkString"evilrp_music_start"
@@ -186,3 +221,18 @@ if CLIENT
     AMBIENCE_COOLDOWN = CurTime!
     return
   hook.Add "OnPlayerChangedTeam", "evilrp_reset_music", reset_music
+
+  -- swap to the work song when working hard, fade back to ambience when it stops
+  timer.Create "evilrp_work_music", 1, 0, ->
+    working = MUSIC\IsWorkingHard!
+    return if working == (MUSIC.work_mode or false)
+    MUSIC.work_mode = working
+    if working
+      MUSIC\FadeOut AMBIENCE, 1.5
+      AMBIENCE = nil
+      MUSIC\CreateAmbient!
+    else
+      MUSIC\FadeOut AMBIENCE, 5
+      AMBIENCE = nil
+      -- the ambient timer picks a regular song once the fade is done
+      AMBIENCE_COOLDOWN = CurTime! + 5

@@ -1,0 +1,23 @@
+HARDWORK_DEPOSITS = 6 -- deposits needed
+HARDWORK_WINDOW = 45 -- within this many seconds to start working hard
+HARDWORK_GRACE = 20 -- stop working hard this long after the last deposit
+
+hook.Add "EvilRP_Deposited", "evilrp_hardwork", (box, what, submitter) ->
+  return unless box.RecyclingPlant
+  return unless IsValid(submitter) and submitter\IsPlayer! and submitter\Alive!
+  ct = CurTime!
+  times = [t for t in *(submitter.evilrp_deposit_times or {}) when ct - t <= HARDWORK_WINDOW]
+  times[] = ct
+  submitter.evilrp_deposit_times = times
+  working = submitter\GetNWFloat("evilrp_working_hard_until", 0) > ct
+  if working or #times >= HARDWORK_DEPOSITS
+    submitter\SetNWFloat "evilrp_working_hard_until", ct + HARDWORK_GRACE
+
+-- dying or changing job ends the shift
+stop_working = (ply) ->
+  ply\SetNWFloat "evilrp_working_hard_until", 0
+  ply.evilrp_deposit_times = nil
+  return
+
+hook.Add "PlayerDeath", "evilrp_hardwork", stop_working
+hook.Add "OnPlayerChangedTeam", "evilrp_hardwork", stop_working

@@ -50,10 +50,11 @@ class Dropbox extends ENTITY
     GAMEMODE.taxes_stored.labor += taxed if taxed > 0
     submitter = what\GetNWEntity "evilrp_submitter", NULL
     if IsValid(submitter) and submitter\IsPlayer! and submitter\Alive!
-      submitter\AddMoney reward, "The Operation" if reward > 0
+      submitter\AddMoney reward, "The Deposit" if reward > 0
     elseif reward > 0
       GAMEMODE.taxes_stored.labor += reward
     @OnDeposited what, submitter
+    hook.Run "EvilRP_Deposited", @, what, submitter
     what\Remove!
 
   -- override in subclasses to do something with a deposited item
@@ -97,6 +98,7 @@ class Plastic extends Dropbox
   Spawnable: true
   AdminSpawnable: true
   Accepts: { "trash/plastic" }
+  RecyclingPlant: true
   Rate: 2
 
 class Glass extends Dropbox
@@ -105,6 +107,7 @@ class Glass extends Dropbox
   Spawnable: true
   AdminSpawnable: true
   Accepts: { "item/food" }
+  RecyclingPlant: true
   Rate: 6
 
 class Tech extends Dropbox
@@ -113,6 +116,7 @@ class Tech extends Dropbox
   Spawnable: true
   AdminSpawnable: true
   Accepts: { "trash/tech" }
+  RecyclingPlant: true
   Rate: 18
 
 class Canned extends Dropbox
