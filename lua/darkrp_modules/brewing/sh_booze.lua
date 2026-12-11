@@ -259,5 +259,72 @@ do -- 69
 		_parent_0.__inherited(_parent_0, _class_0) -- 69
 	end -- 69
 	EyeShine = _class_0 -- 69
-	return _class_0 -- 129
 end -- 129
+local CavernDew -- 131
+do -- 131
+	local _class_0 -- 131
+	local _parent_0 = Booze -- 131
+	local _base_0 = { -- 131
+		PrintName = "Cavern Dew", -- 133
+		Model = Model("models/props_junk/garbage_plasticbottle003a.mdl"), -- 134
+		Tint = Color(33, 255, 0), -- 135
+		Thirst = -20, -- 136
+		Despair = -30, -- 137
+		Description = "A bottle of fermented, bright green drink.\nNamed after the underground brewers who make it.", -- 139
+		Price = 80, -- 141
+		TrashClass = "trash/plastic/twitchel", -- 143
+		UseText = { -- 144
+			"necks a bottle of dew.", -- 144
+			"can't get enough of that neon green stuff.", -- 145
+			"sucks down a bottle of glowing green stuff.", -- 146
+			"pours dew down their throat.", -- 147
+			"slurps up some green shine." -- 148
+		}, -- 151
+		Initialize = function(self) -- 151
+			_class_0.__parent.__base.Initialize(self) -- 152
+			if SERVER then -- 153
+				return self:SetColor(self.Tint) -- 153
+			end -- 153
+		end -- 131
+	} -- 131
+	for _key_0, _val_0 in pairs(_parent_0.__base) do -- 153
+		if _base_0[_key_0] == nil and _key_0:match("^__") and not (_key_0 == "__index" and _val_0 == _parent_0.__base) then -- 131
+			_base_0[_key_0] = _val_0 -- 131
+		end -- 131
+	end -- 153
+	if _base_0.__index == nil then -- 131
+		_base_0.__index = _base_0 -- 131
+	end -- 153
+	setmetatable(_base_0, _parent_0.__base) -- 131
+	_class_0 = setmetatable({ -- 131
+		__init = function(self, ...) -- 131
+			return _class_0.__parent.__init(self, ...) -- 131
+		end, -- 131
+		__base = _base_0, -- 131
+		__name = "CavernDew", -- 131
+		__parent = _parent_0 -- 131
+	}, { -- 131
+		__index = function(cls, name) -- 131
+			local val = rawget(_base_0, name) -- 131
+			if val == nil then -- 131
+				local parent = rawget(cls, "__parent") -- 131
+				if parent then -- 131
+					return parent[name] -- 131
+				end -- 131
+			else -- 131
+				return val -- 131
+			end -- 131
+		end, -- 131
+		__call = function(cls, ...) -- 131
+			local _self_0 = setmetatable({ }, _base_0) -- 131
+			cls.__init(_self_0, ...) -- 131
+			return _self_0 -- 131
+		end -- 131
+	}) -- 131
+	_base_0.__class = _class_0 -- 131
+	if _parent_0.__inherited then -- 131
+		_parent_0.__inherited(_parent_0, _class_0) -- 131
+	end -- 131
+	CavernDew = _class_0 -- 131
+	return _class_0 -- 153
+end -- 153

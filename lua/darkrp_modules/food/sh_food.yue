@@ -460,7 +460,12 @@ class Twitchel extends Drink
   Thirst: -44
   Hunger: 6
   Despair: 6
-  Description: "A bottle of refreshingly lukewarm, cloudy green drink."
+  Description: "A bottle of refreshingly lukewarm, cloudy green drink.\nThe favorite drink of underground brewers across the territories."
+
+  Brewing: 
+    result: "item/booze/caverndew"
+    time: 40
+    hunger: 25
 
   Price: 80
 

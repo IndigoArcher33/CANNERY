@@ -127,3 +127,27 @@ class EyeShine extends Booze
     @EmitSound"BottleSmash"
     @GibBreakServer force
     @Remove!
+
+class CavernDew extends Booze
+  PrintName: "Cavern Dew"
+  Model: Model"models/props_junk/garbage_plasticbottle003a.mdl"
+  Tint: Color(33, 255, 0) 
+  Thirst: -20
+  Despair: -30
+  Description: "A bottle of fermented, bright green drink.\nNamed after the underground brewers who make it."
+
+  Price: 80
+
+  TrashClass: "trash/plastic/twitchel"
+
+  UseText: {
+    "necks a bottle of dew."
+    "can't get enough of that neon green stuff."
+    "sucks down a bottle of glowing green stuff."
+    "pours dew down their throat."
+    "slurps up some green shine."
+  }
+
+  Initialize: =>
+    super!
+    @SetColor @Tint if SERVER
